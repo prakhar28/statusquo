@@ -1,0 +1,344 @@
+{
+  "items": 1360,
+  "partitions": {
+    "audit-log-export": {
+      "file": "partitions/audit-log-export.jsonl",
+      "items": 115,
+      "scope": [
+        "audit-log-export"
+      ]
+    },
+    "audit-log-export+mobile-approvals+offline-mode": {
+      "file": "partitions/audit-log-export+mobile-approvals+offline-mode.jsonl",
+      "items": 1,
+      "scope": [
+        "audit-log-export",
+        "mobile-approvals",
+        "offline-mode"
+      ]
+    },
+    "audit-log-export+mobile-approvals+offline-mode+self-serve-checkout+sso-scim+usage-billing": {
+      "file": "partitions/audit-log-export+mobile-approvals+offline-mode+self-serve-checkout+sso-scim+usage-billing.jsonl",
+      "items": 1,
+      "scope": [
+        "audit-log-export",
+        "mobile-approvals",
+        "offline-mode",
+        "self-serve-checkout",
+        "sso-scim",
+        "usage-billing"
+      ]
+    },
+    "audit-log-export+mobile-approvals+offline-mode+sso-scim": {
+      "file": "partitions/audit-log-export+mobile-approvals+offline-mode+sso-scim.jsonl",
+      "items": 7,
+      "scope": [
+        "audit-log-export",
+        "mobile-approvals",
+        "offline-mode",
+        "sso-scim"
+      ]
+    },
+    "audit-log-export+mobile-approvals+sso-scim": {
+      "file": "partitions/audit-log-export+mobile-approvals+sso-scim.jsonl",
+      "items": 5,
+      "scope": [
+        "audit-log-export",
+        "mobile-approvals",
+        "sso-scim"
+      ]
+    },
+    "audit-log-export+offline-mode+sso-scim": {
+      "file": "partitions/audit-log-export+offline-mode+sso-scim.jsonl",
+      "items": 5,
+      "scope": [
+        "audit-log-export",
+        "offline-mode",
+        "sso-scim"
+      ]
+    },
+    "audit-log-export+self-serve-checkout+sso-scim": {
+      "file": "partitions/audit-log-export+self-serve-checkout+sso-scim.jsonl",
+      "items": 3,
+      "scope": [
+        "audit-log-export",
+        "self-serve-checkout",
+        "sso-scim"
+      ]
+    },
+    "audit-log-export+self-serve-checkout+sso-scim+usage-billing": {
+      "file": "partitions/audit-log-export+self-serve-checkout+sso-scim+usage-billing.jsonl",
+      "items": 6,
+      "scope": [
+        "audit-log-export",
+        "self-serve-checkout",
+        "sso-scim",
+        "usage-billing"
+      ]
+    },
+    "audit-log-export+self-serve-checkout+usage-billing": {
+      "file": "partitions/audit-log-export+self-serve-checkout+usage-billing.jsonl",
+      "items": 2,
+      "scope": [
+        "audit-log-export",
+        "self-serve-checkout",
+        "usage-billing"
+      ]
+    },
+    "audit-log-export+sso-scim": {
+      "file": "partitions/audit-log-export+sso-scim.jsonl",
+      "items": 143,
+      "scope": [
+        "audit-log-export",
+        "sso-scim"
+      ]
+    },
+    "audit-log-export+sso-scim+usage-billing": {
+      "file": "partitions/audit-log-export+sso-scim+usage-billing.jsonl",
+      "items": 4,
+      "scope": [
+        "audit-log-export",
+        "sso-scim",
+        "usage-billing"
+      ]
+    },
+    "mobile-approvals": {
+      "file": "partitions/mobile-approvals.jsonl",
+      "items": 200,
+      "scope": [
+        "mobile-approvals"
+      ]
+    },
+    "mobile-approvals+offline-mode": {
+      "file": "partitions/mobile-approvals+offline-mode.jsonl",
+      "items": 144,
+      "scope": [
+        "mobile-approvals",
+        "offline-mode"
+      ]
+    },
+    "mobile-approvals+offline-mode+self-serve-checkout": {
+      "file": "partitions/mobile-approvals+offline-mode+self-serve-checkout.jsonl",
+      "items": 3,
+      "scope": [
+        "mobile-approvals",
+        "offline-mode",
+        "self-serve-checkout"
+      ]
+    },
+    "mobile-approvals+offline-mode+self-serve-checkout+usage-billing": {
+      "file": "partitions/mobile-approvals+offline-mode+self-serve-checkout+usage-billing.jsonl",
+      "items": 1,
+      "scope": [
+        "mobile-approvals",
+        "offline-mode",
+        "self-serve-checkout",
+        "usage-billing"
+      ]
+    },
+    "mobile-approvals+offline-mode+sso-scim": {
+      "file": "partitions/mobile-approvals+offline-mode+sso-scim.jsonl",
+      "items": 2,
+      "scope": [
+        "mobile-approvals",
+        "offline-mode",
+        "sso-scim"
+      ]
+    },
+    "offline-mode": {
+      "file": "partitions/offline-mode.jsonl",
+      "items": 59,
+      "scope": [
+        "offline-mode"
+      ]
+    },
+    "offline-mode+self-serve-checkout+usage-billing": {
+      "file": "partitions/offline-mode+self-serve-checkout+usage-billing.jsonl",
+      "items": 1,
+      "scope": [
+        "offline-mode",
+        "self-serve-checkout",
+        "usage-billing"
+      ]
+    },
+    "self-serve-checkout": {
+      "file": "partitions/self-serve-checkout.jsonl",
+      "items": 163,
+      "scope": [
+        "self-serve-checkout"
+      ]
+    },
+    "self-serve-checkout+sso-scim+usage-billing": {
+      "file": "partitions/self-serve-checkout+sso-scim+usage-billing.jsonl",
+      "items": 1,
+      "scope": [
+        "self-serve-checkout",
+        "sso-scim",
+        "usage-billing"
+      ]
+    },
+    "self-serve-checkout+usage-billing": {
+      "file": "partitions/self-serve-checkout+usage-billing.jsonl",
+      "items": 157,
+      "scope": [
+        "self-serve-checkout",
+        "usage-billing"
+      ]
+    },
+    "sso-scim": {
+      "file": "partitions/sso-scim.jsonl",
+      "items": 174,
+      "scope": [
+        "sso-scim"
+      ]
+    },
+    "usage-billing": {
+      "file": "partitions/usage-billing.jsonl",
+      "items": 163,
+      "scope": [
+        "usage-billing"
+      ]
+    }
+  },
+  "person_features": {
+    "aisha": [
+      "audit-log-export",
+      "sso-scim"
+    ],
+    "arjun": [
+      "audit-log-export",
+      "sso-scim"
+    ],
+    "chloe": [
+      "mobile-approvals",
+      "offline-mode"
+    ],
+    "dana": [
+      "self-serve-checkout",
+      "usage-billing"
+    ],
+    "elena": [],
+    "grace": [
+      "self-serve-checkout",
+      "usage-billing"
+    ],
+    "hana": [
+      "audit-log-export",
+      "sso-scim"
+    ],
+    "jae": [
+      "mobile-approvals",
+      "offline-mode"
+    ],
+    "kwame": [
+      "self-serve-checkout",
+      "usage-billing"
+    ],
+    "liam": [
+      "audit-log-export",
+      "sso-scim"
+    ],
+    "lucia": [
+      "self-serve-checkout"
+    ],
+    "marcus": [
+      "audit-log-export",
+      "sso-scim"
+    ],
+    "mateo": [
+      "audit-log-export",
+      "offline-mode",
+      "usage-billing"
+    ],
+    "nina": [
+      "mobile-approvals",
+      "offline-mode"
+    ],
+    "omar": [
+      "mobile-approvals",
+      "offline-mode"
+    ],
+    "priya": [
+      "self-serve-checkout",
+      "usage-billing"
+    ],
+    "ravi": [
+      "mobile-approvals"
+    ],
+    "sofia": [
+      "audit-log-export",
+      "sso-scim"
+    ],
+    "tom": [
+      "self-serve-checkout",
+      "usage-billing"
+    ],
+    "zoe": [
+      "mobile-approvals",
+      "self-serve-checkout",
+      "sso-scim"
+    ]
+  },
+  "ticket_feature": {
+    "BILL-101": "usage-billing",
+    "BILL-102": "usage-billing",
+    "BILL-103": "usage-billing",
+    "BILL-104": "usage-billing",
+    "BILL-105": "usage-billing",
+    "BILL-106": "usage-billing",
+    "BILL-107": "usage-billing",
+    "BILL-108": "usage-billing",
+    "BILL-109": "usage-billing",
+    "BILL-110": "usage-billing",
+    "BILL-111": "self-serve-checkout",
+    "BILL-112": "self-serve-checkout",
+    "BILL-113": "self-serve-checkout",
+    "BILL-114": "self-serve-checkout",
+    "BILL-115": "self-serve-checkout",
+    "BILL-116": "self-serve-checkout",
+    "BILL-117": "self-serve-checkout",
+    "BILL-118": "self-serve-checkout",
+    "BILL-119": "self-serve-checkout",
+    "BILL-120": "self-serve-checkout",
+    "BILL-121": "self-serve-checkout",
+    "BILL-122": "self-serve-checkout",
+    "BILL-123": "self-serve-checkout",
+    "BILL-124": "self-serve-checkout",
+    "MOB-101": "mobile-approvals",
+    "MOB-102": "mobile-approvals",
+    "MOB-103": "mobile-approvals",
+    "MOB-104": "mobile-approvals",
+    "MOB-105": "mobile-approvals",
+    "MOB-106": "mobile-approvals",
+    "MOB-107": "mobile-approvals",
+    "MOB-108": "mobile-approvals",
+    "MOB-109": "mobile-approvals",
+    "MOB-110": "mobile-approvals",
+    "MOB-111": "mobile-approvals",
+    "MOB-112": "offline-mode",
+    "MOB-113": "offline-mode",
+    "MOB-114": "offline-mode",
+    "MOB-115": "offline-mode",
+    "MOB-116": "offline-mode",
+    "MOB-117": "offline-mode",
+    "MOB-118": "mobile-approvals",
+    "MOB-119": "mobile-approvals",
+    "PLAT-101": "sso-scim",
+    "PLAT-102": "sso-scim",
+    "PLAT-103": "sso-scim",
+    "PLAT-104": "sso-scim",
+    "PLAT-105": "sso-scim",
+    "PLAT-106": "sso-scim",
+    "PLAT-107": "sso-scim",
+    "PLAT-108": "sso-scim",
+    "PLAT-109": "sso-scim",
+    "PLAT-110": "audit-log-export",
+    "PLAT-111": "audit-log-export",
+    "PLAT-112": "audit-log-export",
+    "PLAT-113": "audit-log-export",
+    "PLAT-114": "audit-log-export",
+    "PLAT-115": "audit-log-export",
+    "PLAT-116": "audit-log-export"
+  },
+  "version": 1
+}
