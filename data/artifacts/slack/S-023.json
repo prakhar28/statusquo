@@ -1,0 +1,85 @@
+{
+  "id": "S-023",
+  "artifact": "slack",
+  "kind": "reassignment",
+  "day": 12,
+  "date": "2026-10-20",
+  "start": "2026-10-20T09:56:00-04:00",
+  "channel": "#team-mobile",
+  "participants": [
+    "omar",
+    "chloe"
+  ],
+  "brief_hash": "41c201c17e3e772b",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "messages": [
+      {
+        "minute": 0,
+        "user": "Omar Haddad",
+        "text": "hey chloe! quick question for you. hope your week is going great. totally random but i have a conflict in 5 mins so typing fast",
+        "ts": "2026-10-20T09:56:00-04:00"
+      },
+      {
+        "minute": 1,
+        "user": "Omar Haddad",
+        "text": "could you jump over to help on Mobile approvals for a while? we need some extra hands there to push it through :pray:",
+        "ts": "2026-10-20T09:57:00-04:00"
+      },
+      {
+        "minute": 2,
+        "user": "Chloe Martin",
+        "text": "hey! yes, of course, i can absolutely help with that! :smile:",
+        "ts": "2026-10-20T09:58:00-04:00"
+      },
+      {
+        "minute": 4,
+        "user": "Chloe Martin",
+        "text": "i will park MOB-114 for now so i can focus on the approvals work",
+        "ts": "2026-10-20T10:00:00-04:00"
+      },
+      {
+        "minute": 5,
+        "user": "Omar Haddad",
+        "text": "awesome thank you so much! you are a lifesaver. gotta run to my other meeting now, let's sync up later!",
+        "reactions": [
+          "raised_hands",
+          "rocket"
+        ],
+        "ts": "2026-10-20T10:01:00-04:00"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0421",
+          "present": true,
+          "evidence": "could you jump over to help on Mobile approvals for a while?"
+        },
+        {
+          "id": "F-0422",
+          "present": true,
+          "evidence": "hey! yes, of course, i can absolutely help with that! :smile:\n(+4m) Chloe Martin: i will park MOB-114 for now"
+        }
+      ],
+      "forbidden": [],
+      "unplanned": []
+    }
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "id": "M-standup-billing-d04",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 4,
+  "date": "2026-10-08",
+  "start": "2026-10-08T09:45:00-04:00",
+  "minutes": 15,
+  "title": "Billing daily standup",
+  "attendees": [
+    "grace",
+    "priya",
+    "tom",
+    "kwame",
+    "lucia"
+  ],
+  "organizer": "grace",
+  "team": "billing",
+  "brief_hash": "da0ef20df7600075",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:01",
+        "speaker": "Grace Kim",
+        "text": "Hey everyone, happy Thursday. Sorry, just uh, replying to a quick Slack thread with product. Let's kick off our daily standup. Who wants to go first? Priya, you want to start us off?"
+      },
+      {
+        "t": "00:23",
+        "speaker": "Priya Raman",
+        "text": "Sure. So, yesterday I spent my time working on BILL-102. That's the one for the metering consumer that handles all the expense events."
+      },
+      {
+        "t": "00:54",
+        "speaker": "Tom Becker",
+        "text": "Oh, neat. Is that the one that has to handle like, millions of things, or..."
+      },
+      {
+        "t": "01:03",
+        "speaker": "Priya Raman",
+        "text": "Yeah, exactly. It's the high-throughput consumer. Today I'm just going to continue writing some unit tests for it and hopefully get a pull request ready for review."
+      },
+      {
+        "t": "01:21",
+        "speaker": "Grace Kim",
+        "text": "Awesome, thanks Priya. Sorry, I was typing, but I caught that. Tom, how about you? What's your update?"
+      },
+      {
+        "t": "01:34",
+        "speaker": "Tom Becker",
+        "text": "Yeah, so, yesterday I was diving deep into BILL-113, which is the Stripe Checkout session integration. Man, Stripe's documentation is always a journey, you know? I actually found this funny meme about their API versions yesterday, I should post it in the random channel. Oh, and [crosstalk] before I forget..."
+      },
+      {
+        "t": "02:01",
+        "speaker": "Grace Kim",
+        "text": "Let's uh [crosstalk] keep it to the standup, Tom, but yes, please post the meme."
+      },
+      {
+        "t": "02:08",
+        "speaker": "Tom Becker",
+        "text": "Right, sorry, got distracted! So yeah, yesterday was all about that Stripe Checkout work on 113. Today, I'm planning to finish up the success redirect flow and then I'll pass it over for review."
+      },
+      {
+        "t": "02:30",
+        "speaker": "Grace Kim",
+        "text": "Sounds good. Thank you. Kwame, you're up."
+      },
+      {
+        "t": "02:41",
+        "speaker": "Kwame Asante",
+        "text": "Thank you, Grace. So, yesterday I worked on BILL-103. This is the usage aggregation job. I spent most of the day refining the query logic."
+      },
+      {
+        "t": "03:11",
+        "speaker": "Kwame Asante",
+        "text": "And... let's see. Today, my plan is to run some dry runs in the staging environment to make sure the data matches up. No blockers on my side."
+      },
+      {
+        "t": "03:32",
+        "speaker": "Grace Kim",
+        "text": "Excellent, staging tests sound like a great next step. Let's see, Lucia, how are things going on your end?"
+      },
+      {
+        "t": "03:45",
+        "speaker": "Lucia Ferreira",
+        "text": "Hi. Um, yesterday I worked on BILL-112, which is the plan picker page. It's coming along. I was, like, working through the component layout."
+      },
+      {
+        "t": "04:10",
+        "speaker": "Lucia Ferreira",
+        "text": "I think I might need some... well, a quick second pair of eyes on the CSS grid setup later today, if anyone has ten minutes to spare?"
+      },
+      {
+        "t": "04:26",
+        "speaker": "Kwame Asante",
+        "text": "I can definitely help you with that, Lucia. Let's connect right after this meeting or maybe later this afternoon."
+      },
+      {
+        "t": "04:40",
+        "speaker": "Lucia Ferreira",
+        "text": "That would be wonderful, Kwame, thank you. So yeah, today I will keep working on that page."
+      },
+      {
+        "t": "04:52",
+        "speaker": "Grace Kim",
+        "text": "Perfect. Glad we could coordinate that. Is there anything else from anyone before we wrap up today's sync? I know we have some cross-team [inaudible] coming up later, but we can chat about that in Slack."
+      },
+      {
+        "t": "05:12",
+        "speaker": "Tom Becker",
+        "text": "Wait, did you say boss-team sync or cross-team sync?"
+      },
+      {
+        "t": "05:19",
+        "speaker": "Grace Kim",
+        "text": "Cross-team, haha. Okay, thanks everyone! Have a productive day."
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 2,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": false,
+        "problems": [
+          "missing F-0111: Lucia Ferreira says yesterday they worked on BILL-112 (Plan picker page).",
+          "unplanned blocker: Priya Raman: I'm just, um, dealing with some flaky local test infrastructure again. It's so frustrating because it passes on the third try but fails the first t"
+        ],
+        "warnings": []
+      },
+      {
+        "attempt": 2,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0108",
+          "present": true,
+          "evidence": "Priya Raman: Sure. So, yesterday I spent my time working on BILL-102. That's the one for the metering consumer that handles all the expense events."
+        },
+        {
+          "id": "F-0109",
+          "present": true,
+          "evidence": "Tom Becker: Yeah, so, yesterday I was diving deep into BILL-113, which is the Stripe Checkout session integration."
+        },
+        {
+          "id": "F-0110",
+          "present": true,
+          "evidence": "Kwame Asante: So, yesterday I worked on BILL-103. This is the usage aggregation job."
+        },
+        {
+          "id": "F-0111",
+          "present": true,
+          "evidence": "Lucia Ferreira: Hi. Um, yesterday I worked on BILL-112, which is the plan picker page."
+        }
+      ],
+      "forbidden": [],
+      "unplanned": []
+    }
+  }
+}

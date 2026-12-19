@@ -1,0 +1,76 @@
+{
+  "id": "S-015",
+  "artifact": "slack",
+  "kind": "pr_review",
+  "day": 8,
+  "date": "2026-10-14",
+  "start": "2026-10-14T11:31:00-04:00",
+  "channel": "#team-platform",
+  "participants": [
+    "liam",
+    "hana"
+  ],
+  "brief_hash": "d542ce8ea0bf10d4",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "messages": [
+      {
+        "minute": 0,
+        "user": "Liam O'Connor",
+        "text": "hey! could i get a quick review on PR #414 (PLAT-115) when anyone has a sec? i think it's mostly good to go but wanted another set of eyes. sorry to bother, got a bit sidetracked earlier with some other things haha",
+        "reactions": [
+          "pray",
+          "sweat_smile"
+        ],
+        "ts": "2026-10-14T11:31:00-04:00"
+      },
+      {
+        "minute": 12,
+        "user": "Hana Sato",
+        "text": "i'll look this afternoon.",
+        "reactions": [
+          "thumbsup"
+        ],
+        "ts": "2026-10-14T11:43:00-04:00"
+      },
+      {
+        "minute": 14,
+        "user": "Liam O'Connor",
+        "text": "awesome, thank you so much! no rush at all",
+        "ts": "2026-10-14T11:45:00-04:00"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0431",
+          "present": true,
+          "evidence": "Liam O'Connor: hey! could i get a quick review on PR #414 (PLAT-115)"
+        },
+        {
+          "id": "F-0432",
+          "present": true,
+          "evidence": "Hana Sato: i'll look this afternoon."
+        }
+      ],
+      "forbidden": [],
+      "unplanned": []
+    }
+  }
+}

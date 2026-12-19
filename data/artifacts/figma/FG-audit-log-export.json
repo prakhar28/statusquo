@@ -1,0 +1,108 @@
+{
+  "id": "FG-audit-log-export",
+  "artifact": "figma",
+  "feature": "audit-log-export",
+  "participants": [
+    "mateo",
+    "aisha",
+    "hana"
+  ],
+  "file": "Kestrel / Audit log export",
+  "brief_hash": "8741f23673ff0c57",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "threads": [
+      {
+        "index": 0,
+        "comments": [
+          {
+            "user": "Mateo Silva",
+            "text": "Hey everyone, sharing the v1 mocks for the new export modal and toast notifications here. Let me know if you have any quick feedback before we take this into the formal review."
+          }
+        ],
+        "date": "2026-10-08"
+      },
+      {
+        "index": 1,
+        "comments": [
+          {
+            "user": "Mateo Silva",
+            "text": "Quick update from the review: the export modal layout and the success toast copy are officially approved as-is."
+          },
+          {
+            "user": "Aisha Bello",
+            "text": "Confirmed. I have documented this and marked the design spec as approved for build."
+          }
+        ],
+        "date": "2026-10-09"
+      },
+      {
+        "index": 2,
+        "comments": [
+          {
+            "user": "Hana Sato",
+            "text": "Quick question on this screen: what happens to the download button if the audit log export file size exceeds the system limit?"
+          },
+          {
+            "user": "Mateo Silva",
+            "text": "In that edge case, the button becomes disabled and we display an inline error message below the date range selectors explaining the file size limit."
+          }
+        ],
+        "date": "2026-10-13"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0460",
+          "present": true,
+          "evidence": "sharing the v1 mocks for the new export modal and toast notifications here. Let me know if you have any quick feedback before we take this into the formal review."
+        },
+        {
+          "id": "F-0461",
+          "present": true,
+          "evidence": "the export modal layout and the success toast copy are officially approved as-is."
+        },
+        {
+          "id": "F-0464",
+          "present": true,
+          "evidence": "marked the design spec as approved for build."
+        },
+        {
+          "id": "F-0462",
+          "present": true,
+          "evidence": "what happens to the download button if the audit log export file size exceeds the system limit?"
+        },
+        {
+          "id": "F-0463",
+          "present": true,
+          "evidence": "the button becomes disabled and we display an inline error message below the date range selectors"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0109",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

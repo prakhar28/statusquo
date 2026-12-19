@@ -1,0 +1,90 @@
+{
+  "id": "S-021",
+  "artifact": "slack",
+  "kind": "chatter",
+  "day": 11,
+  "date": "2026-10-19",
+  "start": "2026-10-19T12:30:00-04:00",
+  "channel": "#team-billing",
+  "participants": [
+    "lucia",
+    "grace",
+    "dana"
+  ],
+  "brief_hash": "45737e70bec38da7",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "messages": [
+      {
+        "minute": 0,
+        "user": "Lucia Ferreira",
+        "text": "hey everyone, my new mechanical keyboard just arrived at the office! it is a 75% layout with silent tactile switches",
+        "reactions": [
+          "heart_eyes",
+          "tada"
+        ],
+        "ts": "2026-10-19T12:30:00-04:00"
+      },
+      {
+        "minute": 4,
+        "user": "Grace Kim",
+        "text": "oh nice! i love tactile switches. are they quiet enough for when we are back in the office together?",
+        "reactions": [
+          "smile"
+        ],
+        "ts": "2026-10-19T12:34:00-04:00"
+      },
+      {
+        "minute": 5,
+        "user": "Lucia Ferreira",
+        "text": "yeah they are super quiet, actually quieter than the standard membrane ones. sounds like raindrops!",
+        "reactions": [
+          "raised_hands"
+        ],
+        "ts": "2026-10-19T12:35:00-04:00"
+      },
+      {
+        "minute": 8,
+        "user": "Dana Whitfield",
+        "text": "that sounds amazing lucia!! we love a good desk upgrade :sparkles: you have to post a photo of the keycap color scheme!",
+        "reactions": [
+          "camera_with_flash"
+        ],
+        "ts": "2026-10-19T12:38:00-04:00"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0452",
+          "present": true,
+          "evidence": "my new mechanical keyboard just arrived at the office!"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0108",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

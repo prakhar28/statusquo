@@ -1,0 +1,162 @@
+{
+  "id": "M-standup-mobile-d15",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 15,
+  "date": "2026-10-23",
+  "start": "2026-10-23T10:00:00-04:00",
+  "minutes": 15,
+  "title": "Mobile daily standup",
+  "attendees": [
+    "omar",
+    "jae",
+    "ravi",
+    "chloe"
+  ],
+  "organizer": "omar",
+  "team": "mobile",
+  "brief_hash": "44af50564ad8d861",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:02",
+        "speaker": "Omar Haddad",
+        "text": "Hey everyone, welcome to Thursday's daily. Let's make this quick because I have a hard stop and I think I actually double-booked myself with the product alignment sync, which is, uh, classic me."
+      },
+      {
+        "t": "00:21",
+        "speaker": "Ravi Iyer",
+        "text": "Morning! Did anyone see the game last night? That comeback was just insane."
+      },
+      {
+        "t": "00:30",
+        "speaker": "Omar Haddad",
+        "text": "Oh, totally wild. But yeah, we should probably jump right in. Jae, do you want to kick us off today?"
+      },
+      {
+        "t": "00:39",
+        "speaker": "Jae Park",
+        "text": "Sure. Yesterday, spent time on MOB-107. That's the report detail view. I'll drop the PR link in the chat."
+      },
+      {
+        "t": "00:52",
+        "speaker": "Omar Haddad",
+        "text": "Awesome, thanks. Any blockers on that, or is it, like, ready for review?"
+      },
+      {
+        "t": "01:01",
+        "speaker": "Jae Park",
+        "text": "Needs review. It's in the channel."
+      },
+      {
+        "t": "01:08",
+        "speaker": "Ravi Iyer",
+        "text": "I can definitely look at that today, Jae! I love reviewing your Swift code. So, for my update, yesterday I was deep in the Android world working on MOB-106. Got the approval API v2 endpoint stuff hooked up on our side. It's looking super solid, and I'm ready to take on a bunch of new stuff today too!"
+      },
+      {
+        "t": "01:32",
+        "speaker": "Omar Haddad",
+        "text": "Awesome, Ravi. You're always so energized. Make sure you don't burn yourself out [crosstalk] with the extra tasks."
+      },
+      {
+        "t": "01:40",
+        "speaker": "Ravi Iyer",
+        "text": "[crosstalk] Oh, no worries at all, I've got this!"
+      },
+      {
+        "t": "01:44",
+        "speaker": "Omar Haddad",
+        "text": "Cool. Um, Chloe, how are things going on your end?"
+      },
+      {
+        "t": "01:51",
+        "speaker": "Chloe Martin",
+        "text": "Hey. So yesterday I worked on MOB-118, which is the in-app polling fallback for approvals. It's coming along. I'm just doing some final cleanup on that today."
+      },
+      {
+        "t": "02:08",
+        "speaker": "Ravi Iyer",
+        "text": "Oh, nice. Hey Chloe, do you think you could help me later with some, uh, styling on the Android layout? I'm having this weird margin issue."
+      },
+      {
+        "t": "02:18",
+        "speaker": "Chloe Martin",
+        "text": "Yeah, absolutely! Just ping me whenever you're free and we can jump on a quick huddle to knock it out."
+      },
+      {
+        "t": "02:26",
+        "speaker": "Omar Haddad",
+        "text": "You're a lifesaver, Chloe. Oh, by the way, did we get the APNs auth key revoked issue sorted out? I know some users mentioned it."
+      },
+      {
+        "t": "02:37",
+        "speaker": "Jae Park",
+        "text": "Fixed. Reuploaded the key."
+      },
+      {
+        "t": "02:42",
+        "speaker": "Omar Haddad",
+        "text": "Wait, did you say [inaudible] or... oh, reuploaded. Got it. Awesome. Glad we didn't need to do any major troubleshooting there."
+      },
+      {
+        "t": "02:51",
+        "speaker": "Ravi Iyer",
+        "text": "Yeah, that's great news. So yeah, I think we are in really good shape."
+      },
+      {
+        "t": "02:58",
+        "speaker": "Omar Haddad",
+        "text": "Perfect. Well, I need to run to this other meeting before they start pinging me. Thanks everyone, let's keep up the momentum!"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0315",
+          "present": true,
+          "evidence": "Jae Park: Sure. Yesterday, spent time on MOB-107. That's the report detail view."
+        },
+        {
+          "id": "F-0316",
+          "present": true,
+          "evidence": "Ravi Iyer: ...yesterday I was deep in the Android world working on MOB-106. Got the approval API v2 endpoint stuff hooked up on our side."
+        },
+        {
+          "id": "F-0317",
+          "present": true,
+          "evidence": "Chloe Martin: Hey. So yesterday I worked on MOB-118, which is the in-app polling fallback for approvals."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0059",
+          "violated": false,
+          "evidence": ""
+        },
+        {
+          "id": "N-0060",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

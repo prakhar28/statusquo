@@ -1,0 +1,173 @@
+{
+  "id": "M-standup-platform-d18",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 18,
+  "date": "2026-10-28",
+  "start": "2026-10-28T09:30:00-04:00",
+  "minutes": 15,
+  "title": "Platform daily standup",
+  "attendees": [
+    "marcus",
+    "arjun",
+    "sofia",
+    "liam",
+    "hana"
+  ],
+  "organizer": "marcus",
+  "team": "platform",
+  "brief_hash": "90905154dff6bbf3",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:01",
+        "speaker": "Marcus Chen",
+        "text": "All right, let's, uh, kick off. It is time for the Platform daily standup. Let's keep this tight and efficient today as usual. Um, Hana, do you want to start us off?"
+      },
+      {
+        "t": "00:22",
+        "speaker": "Hana Sato",
+        "text": "Sure. Yesterday I focused on PLAT-109, which is the Just-in-time user provisioning. It's moving along fine. No blockers."
+      },
+      {
+        "t": "00:41",
+        "speaker": "Marcus Chen",
+        "text": "Great, thanks Hana. Short and sweet. Let's move to Arjun next."
+      },
+      {
+        "t": "00:54",
+        "speaker": "Arjun Mehta",
+        "text": "Hey. So, yeah, yesterday I was working on, uh, PLAT-107. That is the one about enforcing SSO-only login per workspace. I also managed to get PR #420 merged, so that should be fine now."
+      },
+      {
+        "t": "01:21",
+        "speaker": "Liam O'Connor",
+        "text": "Oh, awesome. I actually, um, I spent some time yesterday looking at that too. I reviewed PR #420. It looked really solid, Arjun."
+      },
+      {
+        "t": "01:40",
+        "speaker": "Arjun Mehta",
+        "text": "Thanks, Liam. Appreciate the eyes on it."
+      },
+      {
+        "t": "01:52",
+        "speaker": "Liam O'Connor",
+        "text": "Yeah, of course! Oh, did anyone see that new coffee machine they put in the kitchen, by the way? It has like [crosstalk] fifteen different-"
+      },
+      {
+        "t": "02:03",
+        "speaker": "Sofia Novak",
+        "text": "[crosstalk] Liam, let's keep going. We can talk coffee after the standup."
+      },
+      {
+        "t": "02:11",
+        "speaker": "Liam O'Connor",
+        "text": "Right, sorry! Uh, so yeah, right now I'm basically looking for the next work item to pick up today. Just seeing what's open."
+      },
+      {
+        "t": "02:27",
+        "speaker": "Marcus Chen",
+        "text": "No worries. Sofia, what is your update?"
+      },
+      {
+        "t": "02:35",
+        "speaker": "Sofia Novak",
+        "text": "Yesterday was mostly code reviews and doing some small cleanup in the repo. I'm also looking for the next work item to pick up now."
+      },
+      {
+        "t": "02:51",
+        "speaker": "Marcus Chen",
+        "text": "Okay, sounds good. It looks like we have both Sofia and Liam looking for new tasks today. I'll make sure we get those, uh, those assigned right after this."
+      },
+      {
+        "t": "03:12",
+        "speaker": "Liam O'Connor",
+        "text": "Sounds like a plan. Hey, did we ever resolve the issue with the... wait, never mind, that was a different team's [inaudible] thing."
+      },
+      {
+        "t": "03:28",
+        "speaker": "Marcus Chen",
+        "text": "Yeah, let's stick to our board. Sofia, did you see any issues during your cleanup, or was it all pretty straightforward?"
+      },
+      {
+        "t": "03:41",
+        "speaker": "Sofia Novak",
+        "text": "It was straightforward. No issues."
+      },
+      {
+        "t": "03:49",
+        "speaker": "Marcus Chen",
+        "text": "Excellent. Hana, are you still on track to finish up the, uh, Justin time provisioning soon? Or JIT as we call it?"
+      },
+      {
+        "t": "04:02",
+        "speaker": "Hana Sato",
+        "text": "Yes, still on it. No issues."
+      },
+      {
+        "t": "04:11",
+        "speaker": "Marcus Chen",
+        "text": "Perfect. Thanks, Hana. Arjun, any other things on your radar?"
+      },
+      {
+        "t": "04:22",
+        "speaker": "Arjun Mehta",
+        "text": "Nothing else. Everything should be fine."
+      },
+      {
+        "t": "04:31",
+        "speaker": "Marcus Chen",
+        "text": "Okay. Well, that was a quick one today. I will follow up with Liam and Sofia on your next tickets. Have a great day, everyone."
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0354",
+          "present": true,
+          "evidence": "Arjun Mehta: Hey. So, yeah, yesterday I was working on, uh, PLAT-107. That is the one about enforcing SSO-only login per workspace. I also managed to get PR #420 merged, so that should be fine now."
+        },
+        {
+          "id": "F-0355",
+          "present": true,
+          "evidence": "Sofia Novak: Yesterday was mostly code reviews and doing some small cleanup in the repo. I'm also looking for the next work item to pick up now."
+        },
+        {
+          "id": "F-0356",
+          "present": true,
+          "evidence": "Liam O'Connor: I reviewed PR #420... right now I'm basically looking for the next work item to pick up today."
+        },
+        {
+          "id": "F-0357",
+          "present": true,
+          "evidence": "Hana Sato: Yesterday I focused on PLAT-109, which is the Just-in-time user provisioning."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0075",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

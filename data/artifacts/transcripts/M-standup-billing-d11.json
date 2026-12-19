@@ -1,0 +1,154 @@
+{
+  "id": "M-standup-billing-d11",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 11,
+  "date": "2026-10-19",
+  "start": "2026-10-19T09:45:00-04:00",
+  "minutes": 15,
+  "title": "Billing daily standup",
+  "attendees": [
+    "grace",
+    "priya",
+    "tom",
+    "kwame",
+    "lucia",
+    "dana"
+  ],
+  "organizer": "grace",
+  "team": "billing",
+  "brief_hash": "37d34bbf1e21c96a",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:03",
+        "speaker": "Grace Kim",
+        "text": "Morning everyone. Uh, let's get our daily update going for the billing team. I am typing up some notes on another screen, so excuse the keyboard noises. Who wants to kick us off today?"
+      },
+      {
+        "t": "00:24",
+        "speaker": "Tom Becker",
+        "text": "I can jump in! So yesterday I spent my time working on BILL-116. Got those checkout analytics events sorted out. Oh, and by the way, did anyone see that wild game last night? That last-second field goal was absolutely insane, I thought we were done for."
+      },
+      {
+        "t": "00:46",
+        "speaker": "Grace Kim",
+        "text": "Oh, yeah, [crosstalk] totally."
+      },
+      {
+        "t": "00:48",
+        "speaker": "Dana Whitfield",
+        "text": "[crosstalk] That was so exciting! I love when it comes down to the wire like that. Keep that great energy going, Tom!"
+      },
+      {
+        "t": "00:55",
+        "speaker": "Priya Raman",
+        "text": "If we can focus, please. Yesterday, I finished up my work on BILL-104 for the Stripe metered price sync, and I opened pull request 236. Today, I'm shifting over to start on BILL-106, which covers invoice line items for usage."
+      },
+      {
+        "t": "01:18",
+        "speaker": "Grace Kim",
+        "text": "Awesome progress, Priya. And what's the status on BILL-102?"
+      },
+      {
+        "t": "01:25",
+        "speaker": "Priya Raman",
+        "text": "It is still totally blocked by those duplicate expense events that we keep getting after Kafka rebalances. It is incredibly frustrating to deal with this flaky infrastructure."
+      },
+      {
+        "t": "01:39",
+        "speaker": "Kwame Asante",
+        "text": "Wait, Priya, sorry, I didn't quite catch that. Did you say duplicate expense events after Kafka rebalances?"
+      },
+      {
+        "t": "01:49",
+        "speaker": "Priya Raman",
+        "text": "Yes, exactly. It is the duplicate expense events after Kafka rebalances causing the block on BILL-102."
+      },
+      {
+        "t": "01:58",
+        "speaker": "Kwame Asante",
+        "text": "I see. Thank you for clarifying that. As for me, yesterday I worked on BILL-105. That is the usage dashboard for admins. It's coming along nicely, so yeah, just plugging away at it."
+      },
+      {
+        "t": "02:18",
+        "speaker": "Lucia Ferreira",
+        "text": "Um, hello. Yesterday I, uh, I worked on BILL-115, which is the trial-to-paid upgrade flow. I am still working on that."
+      },
+      {
+        "t": "02:35",
+        "speaker": "Dana Whitfield",
+        "text": "Fantastic! It sounds like we are making wonderful headway across the board. These dates are looking super bright and I'm really optimistic we're on track for a great week."
+      },
+      {
+        "t": "02:49",
+        "speaker": "Tom Becker",
+        "text": "Hey, is anyone else hearing a weird, like, static noise on the call or is it just my headphones? It sounds like [inaudible] or something."
+      },
+      {
+        "t": "03:01",
+        "speaker": "Grace Kim",
+        "text": "I don't hear it, Tom. It might just be your setup. Okay, so we have Priya on BILL-106 today, with the duplicate Kafka thing blocking BILL-102. Thanks for the updates, everyone. Let's keep pushing."
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0241",
+          "present": true,
+          "evidence": "Yesterday, I finished up my work on BILL-104 for the Stripe metered price sync, and I opened pull request 236."
+        },
+        {
+          "id": "F-0242",
+          "present": true,
+          "evidence": "Today, I'm shifting over to start on BILL-106, which covers invoice line items for usage."
+        },
+        {
+          "id": "F-0243",
+          "present": true,
+          "evidence": "It is still totally blocked by those duplicate expense events that we keep getting after Kafka rebalances."
+        },
+        {
+          "id": "F-0244",
+          "present": true,
+          "evidence": "yesterday I spent my time working on BILL-116. Got those checkout analytics events sorted out."
+        },
+        {
+          "id": "F-0245",
+          "present": true,
+          "evidence": "yesterday I worked on BILL-105. That is the usage dashboard for admins."
+        },
+        {
+          "id": "F-0246",
+          "present": true,
+          "evidence": "Yesterday I, uh, I worked on BILL-115, which is the trial-to-paid upgrade flow."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0038",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

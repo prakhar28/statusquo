@@ -1,0 +1,142 @@
+{
+  "id": "M-standup-platform-d05",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 5,
+  "date": "2026-10-09",
+  "start": "2026-10-09T09:30:00-04:00",
+  "minutes": 15,
+  "title": "Platform daily standup",
+  "attendees": [
+    "marcus",
+    "arjun",
+    "sofia",
+    "liam",
+    "hana"
+  ],
+  "organizer": "marcus",
+  "team": "platform",
+  "brief_hash": "85cd46c1cc8190d2",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:01",
+        "speaker": "Marcus Chen",
+        "text": "All right, everyone, let's get started with the Platform standup. Hope everyone is having a good morning. Uh, let's keep it tight today. Arjun, do you want to kick us off?"
+      },
+      {
+        "t": "00:23",
+        "speaker": "Arjun Mehta",
+        "text": "Yeah, sure. Um, yesterday I spent most of my time on PLAT-102. That's the SAML login flow stuff for Okta. It had a couple of little quirks, but, you know, it should be fine. I'm just polishing that up now."
+      },
+      {
+        "t": "00:48",
+        "speaker": "Marcus Chen",
+        "text": "Excellent. Thanks, Arjun. Sofia, you're next on my grid."
+      },
+      {
+        "t": "01:02",
+        "speaker": "Sofia Novak",
+        "text": "Yesterday I focused on PLAT-103. Got the Azure AD OIDC support mostly wrapped up, so that's ready for some eyes. Send me your PRs today, I'll clear them out fast. Oh, and by the way, did anyone try that new coffee place on the corner? It's like, surprisingly good."
+      },
+      {
+        "t": "01:28",
+        "speaker": "Liam O'Connor",
+        "text": "Oh, yeah! I went there—"
+      },
+      {
+        "t": "01:30",
+        "speaker": "Sofia Novak",
+        "text": "[crosstalk] Right? It's really fast too."
+      },
+      {
+        "t": "01:32",
+        "speaker": "Marcus Chen",
+        "text": "[crosstalk] Let's, uh, let's keep the focus on the tickets. Liam, what's your update?"
+      },
+      {
+        "t": "01:45",
+        "speaker": "Liam O'Connor",
+        "text": "Right, sorry! So, let's see. Yesterday I was working on, uh, PLAT-105. That's the SCIM group sync work. I think it went okay. Today, I'm actually picking up that SEV-2 incident. I think the ticket is INC-2026-031? It's the one where audit export requests time out for large workspaces. And I'm also starting on the follow-up ticket, PLAT-115, to paginate audit export queries. So yeah, jumping into those today."
+      },
+      {
+        "t": "02:22",
+        "speaker": "Marcus Chen",
+        "text": "Sounds good. Hana, over to you."
+      },
+      {
+        "t": "02:35",
+        "speaker": "Hana Sato",
+        "text": "Yesterday I worked on PLAT-111, which is the Audit event schema v2. I'm just continuing to plug away on that today. That's my main focus."
+      },
+      {
+        "t": "02:55",
+        "speaker": "Marcus Chen",
+        "text": "Great. Short and sweet. Wait, did you say audit event, or did I hear audit prevent? The [inaudible] cut out for a second."
+      },
+      {
+        "t": "03:10",
+        "speaker": "Hana Sato",
+        "text": "Oh, sorry. Yes, audit event. Audit event schema v2."
+      },
+      {
+        "t": "03:18",
+        "speaker": "Marcus Chen",
+        "text": "Perfect. Got it. Well, thanks, everyone. Looks like we have clear paths forward. Let's get to it."
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0115",
+          "present": true,
+          "evidence": "Arjun Mehta: Yeah, sure. Um, yesterday I spent most of my time on PLAT-102. That's the SAML login flow stuff for Okta."
+        },
+        {
+          "id": "F-0116",
+          "present": true,
+          "evidence": "Sofia Novak: Yesterday I focused on PLAT-103. Got the Azure AD OIDC support mostly wrapped up"
+        },
+        {
+          "id": "F-0117",
+          "present": true,
+          "evidence": "Liam O'Connor: Today, I'm actually picking up that SEV-2 incident. I think the ticket is INC-2026-031? It's the one where audit export requests time out for large workspaces."
+        },
+        {
+          "id": "F-0118",
+          "present": true,
+          "evidence": "Liam O'Connor: Yesterday I was working on, uh, PLAT-105. That's the SCIM group sync work."
+        },
+        {
+          "id": "F-0119",
+          "present": true,
+          "evidence": "Liam O'Connor: And I'm also starting on the follow-up ticket, PLAT-115, to paginate audit export queries."
+        },
+        {
+          "id": "F-0120",
+          "present": true,
+          "evidence": "Hana Sato: Yesterday I worked on PLAT-111, which is the Audit event schema v2."
+        }
+      ],
+      "forbidden": [],
+      "unplanned": []
+    }
+  }
+}

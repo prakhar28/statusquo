@@ -1,0 +1,157 @@
+{
+  "id": "M-standup-mobile-d07",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 7,
+  "date": "2026-10-13",
+  "start": "2026-10-13T10:00:00-04:00",
+  "minutes": 15,
+  "title": "Mobile daily standup",
+  "attendees": [
+    "omar",
+    "jae",
+    "ravi",
+    "chloe"
+  ],
+  "organizer": "omar",
+  "team": "mobile",
+  "brief_hash": "c3dd7e76d1f73973",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:02",
+        "speaker": "Omar Haddad",
+        "text": "Hey everyone, welcome to Monday. Uh, sorry I'm a minute late, I was actually in another planning meeting that ran over and I might have to hop off early for a sync. Classic me, right? Um, anyway, let's get our daily mobile update rolling. Who wants to go first? Jae, you want to start?"
+      },
+      {
+        "t": "00:31",
+        "speaker": "Jae Park",
+        "text": "Sure. Yesterday I was focused on MOB-105. That's the swipe gesture for approving or rejecting, plus the undo action. I'll drop the PR link in the Slack channel."
+      },
+      {
+        "t": "00:52",
+        "speaker": "Omar Haddad",
+        "text": "Awesome. Swipe to approve sounds super slick, I can't wait to play with that in the next TestFlight build. Ravi, what's on your plate?"
+      },
+      {
+        "t": "01:08",
+        "speaker": "Ravi Iyer",
+        "text": "Yeah! So yesterday, I was diving deep into MOB-102, which is the main approval inbox screen. It is looking absolutely amazing! I'm so excited about how the layout is coming together. I can definitely pair with anyone today who needs an extra set of eyes on stuff, I have tons of capacity!"
+      },
+      {
+        "t": "01:34",
+        "speaker": "Chloe Martin",
+        "text": "Oh, Ravi, that's awesome. I might actually need a quick hand later if you're free."
+      },
+      {
+        "t": "01:42",
+        "speaker": "Ravi Iyer",
+        "text": "Absolutely, just ping me. I'm like, always down to help."
+      },
+      {
+        "t": "01:48",
+        "speaker": "Chloe Martin",
+        "text": "Perfect, thanks. So, for my update, yesterday I spent my time on MOB-113. I was working on the offline receipt capture functionality, making sure we store those images locally when there's no connection."
+      },
+      {
+        "t": "02:11",
+        "speaker": "Omar Haddad",
+        "text": "That is so crucial for travellers. [crosstalk] Offline mode is-"
+      },
+      {
+        "t": "02:15",
+        "speaker": "Chloe Martin",
+        "text": "[crosstalk] Yeah, exactly. Oh, sorry, go ahead Omar."
+      },
+      {
+        "t": "02:19",
+        "speaker": "Omar Haddad",
+        "text": "No, go ahead! I was just saying how great that is. Did you finish up with the, uh, local DB storage?"
+      },
+      {
+        "t": "02:28",
+        "speaker": "Chloe Martin",
+        "text": "Yeah, mostly. I think the core logic is there, just doing some cleanup now."
+      },
+      {
+        "t": "02:35",
+        "speaker": "Omar Haddad",
+        "text": "Sweet. Hey, did anyone see that new coffee machine they put on the third floor? It has like, twelve different espresso options. I think I had three cups before this meeting and my heart is [inaudible] right now."
+      },
+      {
+        "t": "02:51",
+        "speaker": "Ravi Iyer",
+        "text": "Oh yeah! The macchiato from that machine is so good, I'm literally obsessed with it."
+      },
+      {
+        "t": "03:00",
+        "speaker": "Jae Park",
+        "text": "It's too loud."
+      },
+      {
+        "t": "03:03",
+        "speaker": "Omar Haddad",
+        "text": "Haha, classic Jae. True, it does sound like a jet engine. But, so yeah, anyway, back to business. Chloe, do you need help with anything else on MOB-113 today?"
+      },
+      {
+        "t": "03:20",
+        "speaker": "Chloe Martin",
+        "text": "No, I'm good. I'll just sync with Ravi later on a small thing. I can also help you, Jae, if you need anyone to review your code or test the gestures on an older device?"
+      },
+      {
+        "t": "03:34",
+        "speaker": "Jae Park",
+        "text": "I'm good. PR is in Slack. Just need approvals."
+      },
+      {
+        "t": "03:41",
+        "speaker": "Omar Haddad",
+        "text": "I'll take a look at that right after this. Or, well, after my next meeting. I think I'm double-booked for the next hour, typical Monday. Alright, if there's nothing else, let's wrap this up and get some of that jet engine coffee. Thanks team!"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0167",
+          "present": true,
+          "evidence": "Jae Park: Sure. Yesterday I was focused on MOB-105. That's the swipe gesture for approving or rejecting, plus the undo action."
+        },
+        {
+          "id": "F-0168",
+          "present": true,
+          "evidence": "Ravi Iyer: Yeah! So yesterday, I was diving deep into MOB-102, which is the main approval inbox screen."
+        },
+        {
+          "id": "F-0169",
+          "present": true,
+          "evidence": "Chloe Martin: So, for my update, yesterday I spent my time on MOB-113. I was working on the offline receipt capture functionality"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0017",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

@@ -1,0 +1,264 @@
+{
+  "id": "M-director_review-d20",
+  "artifact": "transcript",
+  "kind": "director_review",
+  "day": 20,
+  "date": "2026-10-30",
+  "start": "2026-10-30T16:00:00-04:00",
+  "minutes": 45,
+  "title": "Weekly director review",
+  "attendees": [
+    "elena",
+    "marcus",
+    "grace",
+    "omar",
+    "aisha",
+    "dana",
+    "nina"
+  ],
+  "organizer": "elena",
+  "brief_hash": "a677a38d4bb945cd",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:12",
+        "speaker": "Marcus Chen",
+        "text": "Alright, let's get started. We have a lot to cover for our weekly director review. Elena, do you want to kick us off or should we jump straight into the updates?"
+      },
+      {
+        "t": "00:45",
+        "speaker": "Elena Ruiz",
+        "text": "Let's dive straight in. I want to make sure we're on top of all the upcoming milestones, and please, no surprises today. Platform team, you're up first."
+      },
+      {
+        "t": "01:05",
+        "speaker": "Aisha Bello",
+        "text": "I can go. So, first piece of good news, we actually shipped the audit log export feature. That went out on October twenty-eighth, so that is officially done and in production."
+      },
+      {
+        "t": "01:28",
+        "speaker": "Elena Ruiz",
+        "text": "Great. What about the other major Platform item?"
+      },
+      {
+        "t": "01:43",
+        "speaker": "Aisha Bello",
+        "text": "Right, so, um, regarding the single sign-on and SCIM provisioning work... we are seeing some blockers there, so I have to flag that this is at risk for our November thirteenth target."
+      },
+      {
+        "t": "02:11",
+        "speaker": "Elena Ruiz",
+        "text": "At risk? Aisha, what's the hold up? We really need that for the enterprise pipeline."
+      },
+      {
+        "t": "02:30",
+        "speaker": "Marcus Chen",
+        "text": "We are looking into how we can unblock the team, Elena. I'm working with Aisha to see if we can shift some things around, you know, to get back on track."
+      },
+      {
+        "t": "02:55",
+        "speaker": "Aisha Bello",
+        "text": "Yeah, Marcus and I are digging into the details right after this meeting to figure out the exact mitigation plan."
+      },
+      {
+        "t": "03:15",
+        "speaker": "Omar Haddad",
+        "text": "Hey, sorry I'm late! I was, like, double-booked with another sync but I'm here now. Did I miss the coffee discussion? Oh wait, did anyone see that new sandwich place downstairs?"
+      },
+      {
+        "t": "03:32",
+        "speaker": "Elena Ruiz",
+        "text": "Omar, let's focus on the status updates. We can talk about lunch options later. Billing team, let's hear from you next."
+      },
+      {
+        "t": "03:50",
+        "speaker": "Dana Whitfield",
+        "text": "Hi everyone! I have some really wonderful updates for the Billing track. Everything is looking super positive. First, our self-serve checkout feature is completely on track for November thirteenth. No concerns there at all!"
+      },
+      {
+        "t": "04:18",
+        "speaker": "Elena Ruiz",
+        "text": "And the usage-based billing changes? That's a massive shift for our pricing model."
+      },
+      {
+        "t": "04:32",
+        "speaker": "Dana Whitfield",
+        "text": "Yes! The usage-based billing is also, um, we are totally on track to hit our November twentieth date. The team is making incredible progress."
+      },
+      {
+        "t": "04:55",
+        "speaker": "Grace Kim",
+        "text": "I can second that. I mean, my team has been, we've been working extremely hard on this, even though we are a bit stretched across a few different areas right now. [inaudible] doing great."
+      },
+      {
+        "t": "05:18",
+        "speaker": "Elena Ruiz",
+        "text": "Grace, are you sure you have enough coverage for both of those billing streams? I don't want us missing November twentieth."
+      },
+      {
+        "t": "05:35",
+        "speaker": "Grace Kim",
+        "text": "Yes, it is tight, but we are managing the load. Dana has been keeping the scope very clear, so we're focused."
+      },
+      {
+        "t": "05:52",
+        "speaker": "Marcus Chen",
+        "text": "Excellent. Let's move to Mobile. Nina, what do you have for us?"
+      },
+      {
+        "t": "06:10",
+        "speaker": "Nina Petrova",
+        "text": "Hi. So, on the mobile side, we are following the project plan exactly as defined. The mobile approvals feature is on track for November sixth."
+      },
+      {
+        "t": "06:31",
+        "speaker": "Omar Haddad",
+        "text": "Yeah, the approvals work is looking amazing! The dev build is super snappy. Oh, and for the offline mode, we're definitely, like, targeting December fourth for that, which is totally on schedule."
+      },
+      {
+        "t": "06:52",
+        "speaker": "Nina Petrova",
+        "text": "Yes, that is correct. To confirm what Omar said, the offline mode is on track for December fourth."
+      },
+      {
+        "t": "07:10",
+        "speaker": "Elena Ruiz",
+        "text": "Good. I'm glad to hear Mobile is hitting their dates. What about the quality issues we saw last week?"
+      },
+      {
+        "t": "07:28",
+        "speaker": "Omar Haddad",
+        "text": "Oh, that was just a minor thing with the login screen [crosstalk] but it's resolved."
+      },
+      {
+        "t": "07:33",
+        "speaker": "Nina Petrova",
+        "text": "[crosstalk] Yes, we resolved that."
+      },
+      {
+        "t": "07:42",
+        "speaker": "Elena Ruiz",
+        "text": "Okay. I just want to ensure we don't have any surprise delays as we get closer to these November milestones."
+      },
+      {
+        "t": "08:05",
+        "speaker": "Marcus Chen",
+        "text": "So, to recap, Platform has shipped the audit log export, but SSO and SCIM provisioning is a risk for November thirteenth. Billing has self-serve checkout on track for November thirteenth, and usage-based billing on track for November twentieth. Mobile has approvals on track for November sixth, and offline mode on track for December fourth."
+      },
+      {
+        "t": "08:35",
+        "speaker": "Aisha Bello",
+        "text": "That matches my notes exactly."
+      },
+      {
+        "t": "08:48",
+        "speaker": "Elena Ruiz",
+        "text": "Alright, thank you everyone. Let's make sure we unblock that SSO work immediately. Marcus and Aisha, keep me posted on your plan."
+      },
+      {
+        "t": "09:05",
+        "speaker": "Marcus Chen",
+        "text": "Will do. Thanks, team. Talk to you all later."
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [
+      "unplanned risk: we are a bit stretched across a few different areas right now",
+      "unplanned status: that was just a minor thing with the login screen [crosstalk] but it's resolved."
+    ],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": [
+          "unplanned risk: we are a bit stretched across a few different areas right now",
+          "unplanned status: that was just a minor thing with the login screen [crosstalk] but it's resolved."
+        ]
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0402",
+          "present": true,
+          "evidence": "regarding the single sign-on and SCIM provisioning work... we are seeing some blockers there, so I have to flag that this is at risk for our November thirteenth target."
+        },
+        {
+          "id": "F-0403",
+          "present": true,
+          "evidence": "we actually shipped the audit log export feature. That went out on October twenty-eighth"
+        },
+        {
+          "id": "F-0404",
+          "present": true,
+          "evidence": "The usage-based billing is also, um, we are totally on track to hit our November twentieth date."
+        },
+        {
+          "id": "F-0405",
+          "present": true,
+          "evidence": "our self-serve checkout feature is completely on track for November thirteenth."
+        },
+        {
+          "id": "F-0406",
+          "present": true,
+          "evidence": "The mobile approvals feature is on track for November sixth."
+        },
+        {
+          "id": "F-0407",
+          "present": true,
+          "evidence": "the offline mode is on track for December fourth."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0093",
+          "violated": false,
+          "evidence": ""
+        },
+        {
+          "id": "N-0094",
+          "violated": false,
+          "evidence": ""
+        },
+        {
+          "id": "N-0095",
+          "violated": false,
+          "evidence": ""
+        },
+        {
+          "id": "N-0096",
+          "violated": false,
+          "evidence": ""
+        },
+        {
+          "id": "N-0097",
+          "violated": false,
+          "evidence": ""
+        },
+        {
+          "id": "N-0098",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": [
+        {
+          "kind": "risk",
+          "quote": "we are a bit stretched across a few different areas right now"
+        },
+        {
+          "kind": "status",
+          "quote": "that was just a minor thing with the login screen [crosstalk] but it's resolved."
+        }
+      ]
+    }
+  }
+}

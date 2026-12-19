@@ -1,0 +1,181 @@
+{
+  "id": "M-standup-platform-d04",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 4,
+  "date": "2026-10-08",
+  "start": "2026-10-08T09:30:00-04:00",
+  "minutes": 15,
+  "title": "Platform daily standup",
+  "attendees": [
+    "marcus",
+    "arjun",
+    "sofia",
+    "liam",
+    "hana"
+  ],
+  "organizer": "marcus",
+  "team": "platform",
+  "brief_hash": "8ab772076225b8cb",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:01",
+        "speaker": "Marcus Chen",
+        "text": "All right, let's, uh, kick off the daily standup. I know it's chilly this morning, but we've got a tight fifteen minutes. Who wants to go first? Hana, do you want to kick us off?"
+      },
+      {
+        "t": "00:19",
+        "speaker": "Hana Sato",
+        "text": "Yeah, sure. Yesterday I spent my time working on PLAT-111. I finished restructuring the audit event schema v2. It's ready for review now. Today I am just going to pick up some minor cleanup tasks."
+      },
+      {
+        "t": "00:38",
+        "speaker": "Marcus Chen",
+        "text": "Great, thanks Hana. Short and sweet. Let's head over to Arjun next."
+      },
+      {
+        "t": "00:45",
+        "speaker": "Arjun Mehta",
+        "text": "Hi everyone. So yeah, yesterday I was focusing on the SAML login flow with Okta. That is, um, under PLAT-102. It has been a bit tricky, but it should be fine."
+      },
+      {
+        "t": "01:05",
+        "speaker": "Sofia Novak",
+        "text": "Arjun, did you push that branch? I can take a look after this."
+      },
+      {
+        "t": "01:09",
+        "speaker": "Arjun Mehta",
+        "text": "Yeah, it's pushed. Thanks, Sofia."
+      },
+      {
+        "t": "01:12",
+        "speaker": "Marcus Chen",
+        "text": "Awesome. Sofia, do you want to give your update while you have the floor?"
+      },
+      {
+        "t": "01:17",
+        "speaker": "Sofia Novak",
+        "text": "Yep. Yesterday I worked on PLAT-103, which is the Azure AD OIDC support. I got the initial draft PR up. It's ready for eyes."
+      },
+      {
+        "t": "01:29",
+        "speaker": "Liam O'Connor",
+        "text": "Oh cool, I can definitely look at that. I love [crosstalk]"
+      },
+      {
+        "t": "01:31",
+        "speaker": "Sofia Novak",
+        "text": "[crosstalk] Thanks, but make sure you focus on your own stuff first, Liam."
+      },
+      {
+        "t": "01:36",
+        "speaker": "Liam O'Connor",
+        "text": "Right, yeah. Well, speaking of, yesterday I was, like, diving into the SCIM group sync work under PLAT-105. It's, you know, coming along. I got a bit side-tracked helping with some other team's question, but, uh, yeah, it's moving."
+      },
+      {
+        "t": "01:54",
+        "speaker": "Marcus Chen",
+        "text": "Wait, did you say skin group sync? I think the, um, audio cut out."
+      },
+      {
+        "t": "01:59",
+        "speaker": "Liam O'Connor",
+        "text": "Oh, sorry, yeah, SCIM group sync. PLAT-105."
+      },
+      {
+        "t": "02:04",
+        "speaker": "Marcus Chen",
+        "text": "Got it, thanks for clarifying. Oh, by the way, did anyone see that new coffee machine they put in the breakroom on the third floor?"
+      },
+      {
+        "t": "02:11",
+        "speaker": "Liam O'Connor",
+        "text": "Oh, yes! It actually makes hot chocolate too, which is [inaudible] pretty amazing."
+      },
+      {
+        "t": "02:17",
+        "speaker": "Marcus Chen",
+        "text": "Alright, let's keep us on track. We've got a busy day. Hana, I'll follow up with you on the schema review. Everyone else, let's make sure we unblock each other on the PRs. Have a good day, all."
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 3,
+    "problems": [],
+    "warnings": [
+      "unplanned status: I finished restructuring the audit event schema v2. It's ready for review now.",
+      "unplanned status: I got the initial draft PR up. It's ready for eyes."
+    ],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": false,
+        "problems": [
+          "unplanned work: Today I will begin the migration docs for the new audit schema."
+        ],
+        "warnings": []
+      },
+      {
+        "attempt": 2,
+        "passed": false,
+        "problems": [
+          "unplanned blocker: I had some issues with the local container"
+        ],
+        "warnings": [
+          "unplanned status: That is all wrapped up on my end.",
+          "unplanned status: The code is ready for review."
+        ]
+      },
+      {
+        "attempt": 3,
+        "passed": true,
+        "problems": [],
+        "warnings": [
+          "unplanned status: I finished restructuring the audit event schema v2. It's ready for review now.",
+          "unplanned status: I got the initial draft PR up. It's ready for eyes."
+        ]
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0104",
+          "present": true,
+          "evidence": "Arjun Mehta: Hi everyone. So yeah, yesterday I was focusing on the SAML login flow with Okta. That is, um, under PLAT-102."
+        },
+        {
+          "id": "F-0105",
+          "present": true,
+          "evidence": "Sofia Novak: Yep. Yesterday I worked on PLAT-103, which is the Azure AD OIDC support."
+        },
+        {
+          "id": "F-0106",
+          "present": true,
+          "evidence": "Liam O'Connor: Right, yeah. Well, speaking of, yesterday I was, like, diving into the SCIM group sync work under PLAT-105."
+        },
+        {
+          "id": "F-0107",
+          "present": true,
+          "evidence": "Hana Sato: Yeah, sure. Yesterday I spent my time working on PLAT-111."
+        }
+      ],
+      "forbidden": [],
+      "unplanned": [
+        {
+          "kind": "status",
+          "quote": "I finished restructuring the audit event schema v2. It's ready for review now."
+        },
+        {
+          "kind": "status",
+          "quote": "I got the initial draft PR up. It's ready for eyes."
+        }
+      ]
+    }
+  }
+}

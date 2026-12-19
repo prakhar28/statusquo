@@ -1,0 +1,5001 @@
+{
+  "as_of_day": 20,
+  "as_of": "2026-10-30",
+  "method": {
+    "projection": "remaining dev-days (estimate minus progress; 0.5 for tickets in review) divided by devs still working on the feature, plus a 1 day QA buffer, plus 5 working days if any blocker is unresolved",
+    "verdict": "on_track if >= 3 working days of slack, at_risk if -2..2 or any open blocker/stale ticket, else off_track",
+    "stale": "In Progress with no commit, PR, or status change for >= 5 working days"
+  },
+  "tickets": [
+    {
+      "key": "PLAT-102",
+      "feature": "sso-scim",
+      "summary": "SAML login flow with Okta",
+      "estimate_days": 6,
+      "owner": "arjun",
+      "type": "Story",
+      "status": "Done",
+      "progress": 6.6,
+      "created_day": 1,
+      "started_day": 2,
+      "done_day": 9,
+      "pr": 415,
+      "activity_days": [
+        1,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        4,
+        4,
+        5,
+        5,
+        5,
+        6,
+        7,
+        7,
+        8,
+        8,
+        8,
+        9
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "PLAT-103",
+      "feature": "sso-scim",
+      "summary": "Azure AD OIDC support",
+      "estimate_days": 6,
+      "owner": "sofia",
+      "type": "Story",
+      "status": "Done",
+      "progress": 6.959999999999999,
+      "created_day": 1,
+      "started_day": 2,
+      "done_day": 9,
+      "pr": 413,
+      "activity_days": [
+        1,
+        2,
+        2,
+        3,
+        4,
+        5,
+        5,
+        6,
+        6,
+        7,
+        7,
+        7,
+        9
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "PLAT-104",
+      "feature": "sso-scim",
+      "summary": "SCIM user provisioning endpoint",
+      "estimate_days": 6,
+      "owner": "arjun",
+      "type": "Story",
+      "status": "Done",
+      "progress": 6.6000000000000005,
+      "created_day": 1,
+      "started_day": 9,
+      "done_day": 17,
+      "pr": 420,
+      "activity_days": [
+        1,
+        9,
+        9,
+        10,
+        10,
+        10,
+        11,
+        11,
+        11,
+        12,
+        13,
+        13,
+        13,
+        14,
+        14,
+        14,
+        14,
+        16,
+        17
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "PLAT-105",
+      "feature": "sso-scim",
+      "summary": "SCIM group sync",
+      "estimate_days": 7,
+      "owner": "liam",
+      "type": "Story",
+      "status": "In Progress",
+      "progress": 3.2,
+      "created_day": 1,
+      "started_day": 2,
+      "done_day": null,
+      "pr": null,
+      "activity_days": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        4,
+        4,
+        4
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "PLAT-106",
+      "feature": "sso-scim",
+      "summary": "SSO settings page in admin console",
+      "estimate_days": 5,
+      "owner": "sofia",
+      "type": "Story",
+      "status": "Done",
+      "progress": 6.0,
+      "created_day": 1,
+      "started_day": 8,
+      "done_day": 14,
+      "pr": 418,
+      "activity_days": [
+        1,
+        8,
+        8,
+        9,
+        9,
+        9,
+        10,
+        11,
+        11,
+        11,
+        12,
+        12,
+        13,
+        14
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "PLAT-107",
+      "feature": "sso-scim",
+      "summary": "Enforce SSO-only login per workspace",
+      "estimate_days": 4,
+      "owner": "arjun",
+      "type": "Story",
+      "status": "Done",
+      "progress": 5.0,
+      "created_day": 1,
+      "started_day": 15,
+      "done_day": 20,
+      "pr": 423,
+      "activity_days": [
+        1,
+        15,
+        15,
+        16,
+        16,
+        16,
+        17,
+        17,
+        18,
+        18,
+        18,
+        19,
+        19,
+        19,
+        19,
+        20
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "PLAT-108",
+      "feature": "sso-scim",
+      "summary": "SSO audit events",
+      "estimate_days": 4,
+      "owner": "sofia",
+      "type": "Story",
+      "status": "Done",
+      "progress": 4.8,
+      "created_day": 1,
+      "started_day": 13,
+      "done_day": 18,
+      "pr": 421,
+      "activity_days": [
+        1,
+        13,
+        13,
+        13,
+        13,
+        14,
+        14,
+        15,
+        16,
+        16,
+        18
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "PLAT-109",
+      "feature": "sso-scim",
+      "summary": "Just-in-time user provisioning",
+      "estimate_days": 5,
+      "owner": "hana",
+      "type": "Story",
+      "status": "In Review",
+      "progress": 6.16,
+      "created_day": 1,
+      "started_day": 15,
+      "done_day": null,
+      "pr": 424,
+      "activity_days": [
+        1,
+        15,
+        15,
+        16,
+        17,
+        17,
+        18,
+        18,
+        19,
+        19,
+        20,
+        20,
+        20
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "PLAT-111",
+      "feature": "audit-log-export",
+      "summary": "Audit event schema v2",
+      "estimate_days": 3,
+      "owner": "hana",
+      "type": "Story",
+      "status": "Done",
+      "progress": 3.74,
+      "created_day": 1,
+      "started_day": 2,
+      "done_day": 6,
+      "pr": 412,
+      "activity_days": [
+        1,
+        2,
+        2,
+        3,
+        3,
+        4,
+        4,
+        5,
+        5,
+        6
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "PLAT-112",
+      "feature": "audit-log-export",
+      "summary": "CSV export job",
+      "estimate_days": 4,
+      "owner": "hana",
+      "type": "Story",
+      "status": "Done",
+      "progress": 4.4,
+      "created_day": 1,
+      "started_day": 6,
+      "done_day": 10,
+      "pr": 416,
+      "activity_days": [
+        1,
+        6,
+        6,
+        6,
+        6,
+        7,
+        8,
+        8,
+        8,
+        9,
+        9,
+        9,
+        10
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "PLAT-113",
+      "feature": "audit-log-export",
+      "summary": "S3 streaming destination",
+      "estimate_days": 3,
+      "owner": "hana",
+      "type": "Story",
+      "status": "Done",
+      "progress": 3.74,
+      "created_day": 1,
+      "started_day": 10,
+      "done_day": 14,
+      "pr": 419,
+      "activity_days": [
+        1,
+        10,
+        10,
+        11,
+        11,
+        12,
+        12,
+        12,
+        13,
+        13,
+        13,
+        13,
+        14
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "PLAT-114",
+      "feature": "audit-log-export",
+      "summary": "Export UI in admin console",
+      "estimate_days": 4,
+      "owner": "liam",
+      "type": "Story",
+      "status": "Done",
+      "progress": 4.8,
+      "created_day": 1,
+      "started_day": 12,
+      "done_day": 18,
+      "pr": 422,
+      "activity_days": [
+        1,
+        12,
+        12,
+        12,
+        12,
+        13,
+        13,
+        13,
+        14,
+        15,
+        15,
+        16,
+        16,
+        16,
+        17,
+        18
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "BILL-102",
+      "feature": "usage-billing",
+      "summary": "Metering consumer for expense events",
+      "estimate_days": 6,
+      "owner": "priya",
+      "type": "Story",
+      "status": "In Progress",
+      "progress": 2.0,
+      "created_day": 2,
+      "started_day": 3,
+      "done_day": null,
+      "pr": null,
+      "activity_days": [
+        2,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20
+      ],
+      "blocked_by": "T-BLOCK-1"
+    },
+    {
+      "key": "BILL-103",
+      "feature": "usage-billing",
+      "summary": "Usage aggregation job",
+      "estimate_days": 5,
+      "owner": "kwame",
+      "type": "Story",
+      "status": "Done",
+      "progress": 6.0,
+      "created_day": 2,
+      "started_day": 3,
+      "done_day": 9,
+      "pr": 235,
+      "activity_days": [
+        2,
+        3,
+        3,
+        3,
+        4,
+        5,
+        5,
+        6,
+        6,
+        7,
+        7,
+        7,
+        8,
+        8,
+        8,
+        9
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "BILL-104",
+      "feature": "usage-billing",
+      "summary": "Stripe metered price sync",
+      "estimate_days": 5,
+      "owner": "priya",
+      "type": "Story",
+      "status": "Done",
+      "progress": 5.3999999999999995,
+      "created_day": 2,
+      "started_day": 5,
+      "done_day": 13,
+      "pr": 236,
+      "activity_days": [
+        2,
+        5,
+        5,
+        5,
+        5,
+        6,
+        6,
+        6,
+        7,
+        7,
+        8,
+        8,
+        9,
+        9,
+        10,
+        10,
+        12,
+        13
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "BILL-105",
+      "feature": "usage-billing",
+      "summary": "Usage dashboard for admins",
+      "estimate_days": 6,
+      "owner": "kwame",
+      "type": "Story",
+      "status": "Done",
+      "progress": 6.2,
+      "created_day": 2,
+      "started_day": 9,
+      "done_day": 15,
+      "pr": 238,
+      "activity_days": [
+        2,
+        9,
+        9,
+        10,
+        11,
+        11,
+        12,
+        13,
+        13,
+        14,
+        14,
+        15
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "BILL-106",
+      "feature": "usage-billing",
+      "summary": "Invoice line items for usage",
+      "estimate_days": 5,
+      "owner": "priya",
+      "type": "Story",
+      "status": "Done",
+      "progress": 5.8,
+      "created_day": 2,
+      "started_day": 11,
+      "done_day": 18,
+      "pr": 241,
+      "activity_days": [
+        2,
+        11,
+        11,
+        11,
+        11,
+        12,
+        13,
+        13,
+        13,
+        14,
+        14,
+        15,
+        15,
+        16,
+        16,
+        16,
+        18
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "BILL-107",
+      "feature": "usage-billing",
+      "summary": "Usage alert emails",
+      "estimate_days": 4,
+      "owner": "kwame",
+      "type": "Story",
+      "status": "Done",
+      "progress": 4.0,
+      "created_day": 2,
+      "started_day": 15,
+      "done_day": 19,
+      "pr": 242,
+      "activity_days": [
+        2,
+        15,
+        15,
+        15,
+        16,
+        16,
+        16,
+        17,
+        18,
+        18,
+        18,
+        19
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "BILL-108",
+      "feature": "usage-billing",
+      "summary": "Backfill historical usage",
+      "estimate_days": 4,
+      "owner": "priya",
+      "type": "Story",
+      "status": "In Progress",
+      "progress": 3.6,
+      "created_day": 2,
+      "started_day": 17,
+      "done_day": null,
+      "pr": null,
+      "activity_days": [
+        2,
+        17,
+        17,
+        18,
+        19,
+        20
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "BILL-109",
+      "feature": "usage-billing",
+      "summary": "Usage API for customers",
+      "estimate_days": 5,
+      "owner": "kwame",
+      "type": "Story",
+      "status": "In Progress",
+      "progress": 2.2,
+      "created_day": 2,
+      "started_day": 19,
+      "done_day": null,
+      "pr": null,
+      "activity_days": [
+        2,
+        19,
+        19,
+        19,
+        20,
+        20
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "BILL-110",
+      "feature": "usage-billing",
+      "summary": "Proration for mid-cycle plan changes",
+      "estimate_days": 5,
+      "owner": "priya",
+      "type": "Story",
+      "status": "To Do",
+      "progress": 0.0,
+      "created_day": 2,
+      "started_day": null,
+      "done_day": null,
+      "pr": null,
+      "activity_days": [
+        2
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "BILL-112",
+      "feature": "self-serve-checkout",
+      "summary": "Plan picker page",
+      "estimate_days": 4,
+      "owner": "lucia",
+      "type": "Story",
+      "status": "Done",
+      "progress": 4.32,
+      "created_day": 2,
+      "started_day": 3,
+      "done_day": 9,
+      "pr": 233,
+      "activity_days": [
+        2,
+        3,
+        3,
+        4,
+        4,
+        4,
+        5,
+        6,
+        7,
+        7,
+        7,
+        8,
+        9
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "BILL-113",
+      "feature": "self-serve-checkout",
+      "summary": "Stripe Checkout session integration",
+      "estimate_days": 6,
+      "owner": "tom",
+      "type": "Story",
+      "status": "Done",
+      "progress": 6.6000000000000005,
+      "created_day": 2,
+      "started_day": 3,
+      "done_day": 9,
+      "pr": 234,
+      "activity_days": [
+        2,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4,
+        5,
+        6,
+        6,
+        6,
+        7,
+        8,
+        8,
+        9
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "BILL-114",
+      "feature": "self-serve-checkout",
+      "summary": "Sales tax via Stripe Tax",
+      "estimate_days": 4,
+      "owner": "tom",
+      "type": "Story",
+      "status": "Done",
+      "progress": 4.2,
+      "created_day": 2,
+      "started_day": 9,
+      "done_day": 17,
+      "pr": 239,
+      "activity_days": [
+        2,
+        9,
+        9,
+        10,
+        12,
+        13,
+        13,
+        14,
+        14,
+        14,
+        15,
+        15,
+        16,
+        17
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "BILL-115",
+      "feature": "self-serve-checkout",
+      "summary": "Trial-to-paid upgrade flow",
+      "estimate_days": 6,
+      "owner": "lucia",
+      "type": "Story",
+      "status": "Done",
+      "progress": 6.72,
+      "created_day": 2,
+      "started_day": 8,
+      "done_day": 17,
+      "pr": 240,
+      "activity_days": [
+        2,
+        8,
+        8,
+        8,
+        9,
+        10,
+        11,
+        12,
+        12,
+        12,
+        13,
+        13,
+        14,
+        14,
+        15,
+        15,
+        15,
+        17
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "BILL-116",
+      "feature": "self-serve-checkout",
+      "summary": "Checkout analytics events",
+      "estimate_days": 3,
+      "owner": "tom",
+      "type": "Story",
+      "status": "Done",
+      "progress": 3.0,
+      "created_day": 2,
+      "started_day": 10,
+      "done_day": 13,
+      "pr": 237,
+      "activity_days": [
+        2,
+        10,
+        10,
+        11,
+        12,
+        12,
+        13
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "BILL-117",
+      "feature": "self-serve-checkout",
+      "summary": "Coupon and promo codes",
+      "estimate_days": 5,
+      "owner": "tom",
+      "type": "Story",
+      "status": "In Review",
+      "progress": 5.2,
+      "created_day": 2,
+      "started_day": 16,
+      "done_day": null,
+      "pr": 244,
+      "activity_days": [
+        2,
+        16,
+        16,
+        16,
+        17,
+        17,
+        17,
+        18,
+        18,
+        18,
+        19,
+        20,
+        20
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "BILL-118",
+      "feature": "self-serve-checkout",
+      "summary": "Receipt emails",
+      "estimate_days": 3,
+      "owner": "lucia",
+      "type": "Story",
+      "status": "Done",
+      "progress": 3.04,
+      "created_day": 2,
+      "started_day": 16,
+      "done_day": 20,
+      "pr": 243,
+      "activity_days": [
+        2,
+        16,
+        16,
+        17,
+        17,
+        18,
+        18,
+        19,
+        19,
+        19,
+        20
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "BILL-119",
+      "feature": "self-serve-checkout",
+      "summary": "Seat-based pricing calculator",
+      "estimate_days": 5,
+      "owner": "lucia",
+      "type": "Story",
+      "status": "In Progress",
+      "progress": 0.6400000000000001,
+      "created_day": 2,
+      "started_day": 20,
+      "done_day": null,
+      "pr": null,
+      "activity_days": [
+        2,
+        20,
+        20,
+        20,
+        20
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "BILL-120",
+      "feature": "self-serve-checkout",
+      "summary": "Failed payment dunning flow",
+      "estimate_days": 6,
+      "owner": "tom",
+      "type": "Story",
+      "status": "To Do",
+      "progress": 0.0,
+      "created_day": 2,
+      "started_day": null,
+      "done_day": null,
+      "pr": null,
+      "activity_days": [
+        2
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "BILL-121",
+      "feature": "self-serve-checkout",
+      "summary": "Checkout end-to-end tests",
+      "estimate_days": 4,
+      "owner": "lucia",
+      "type": "Story",
+      "status": "To Do",
+      "progress": 0.0,
+      "created_day": 2,
+      "started_day": null,
+      "done_day": null,
+      "pr": null,
+      "activity_days": [
+        2
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "MOB-102",
+      "feature": "mobile-approvals",
+      "summary": "Approval inbox screen",
+      "estimate_days": 5,
+      "owner": "ravi",
+      "type": "Story",
+      "status": "Done",
+      "progress": 5.6000000000000005,
+      "created_day": 3,
+      "started_day": 4,
+      "done_day": 10,
+      "pr": 158,
+      "activity_days": [
+        3,
+        4,
+        4,
+        5,
+        5,
+        6,
+        6,
+        7,
+        7,
+        8,
+        8,
+        8,
+        10
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "MOB-103",
+      "feature": "mobile-approvals",
+      "summary": "Push notifications for new reports (iOS)",
+      "estimate_days": 5,
+      "owner": "jae",
+      "type": "Story",
+      "status": "In Progress",
+      "progress": 1.8,
+      "created_day": 3,
+      "started_day": 4,
+      "done_day": null,
+      "pr": null,
+      "activity_days": [
+        3,
+        4,
+        4,
+        5,
+        5,
+        5,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20
+      ],
+      "blocked_by": "T-BLOCK-2"
+    },
+    {
+      "key": "MOB-104",
+      "feature": "mobile-approvals",
+      "summary": "Push notifications for new reports (Android)",
+      "estimate_days": 5,
+      "owner": "ravi",
+      "type": "Story",
+      "status": "Done",
+      "progress": 5.6000000000000005,
+      "created_day": 3,
+      "started_day": 9,
+      "done_day": 15,
+      "pr": 160,
+      "activity_days": [
+        3,
+        9,
+        9,
+        10,
+        10,
+        11,
+        11,
+        11,
+        12,
+        13,
+        13,
+        13,
+        15
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "MOB-105",
+      "feature": "mobile-approvals",
+      "summary": "Swipe to approve/reject with undo",
+      "estimate_days": 4,
+      "owner": "jae",
+      "type": "Story",
+      "status": "Done",
+      "progress": 4.6,
+      "created_day": 3,
+      "started_day": 6,
+      "done_day": 11,
+      "pr": 159,
+      "activity_days": [
+        3,
+        6,
+        6,
+        7,
+        7,
+        8,
+        8,
+        9,
+        9,
+        9,
+        10,
+        10,
+        10,
+        11
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "MOB-106",
+      "feature": "mobile-approvals",
+      "summary": "Approval API v2 endpoint",
+      "estimate_days": 5,
+      "owner": "ravi",
+      "type": "Story",
+      "status": "Done",
+      "progress": 5.0,
+      "created_day": 3,
+      "started_day": 14,
+      "done_day": 20,
+      "pr": 163,
+      "activity_days": [
+        3,
+        14,
+        14,
+        14,
+        14,
+        15,
+        16,
+        16,
+        17,
+        17,
+        18,
+        18,
+        18,
+        20
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "MOB-107",
+      "feature": "mobile-approvals",
+      "summary": "Report detail view",
+      "estimate_days": 5,
+      "owner": "jae",
+      "type": "Story",
+      "status": "Done",
+      "progress": 5.4,
+      "created_day": 3,
+      "started_day": 11,
+      "done_day": 16,
+      "pr": 161,
+      "activity_days": [
+        3,
+        11,
+        11,
+        11,
+        11,
+        12,
+        12,
+        13,
+        14,
+        14,
+        14,
+        15,
+        15,
+        15,
+        15,
+        16
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "MOB-108",
+      "feature": "mobile-approvals",
+      "summary": "Biometric confirm for large amounts",
+      "estimate_days": 4,
+      "owner": "jae",
+      "type": "Story",
+      "status": "In Review",
+      "progress": 4.8,
+      "created_day": 3,
+      "started_day": 16,
+      "done_day": null,
+      "pr": 165,
+      "activity_days": [
+        3,
+        16,
+        16,
+        17,
+        17,
+        18,
+        19,
+        19,
+        20,
+        20
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "MOB-109",
+      "feature": "mobile-approvals",
+      "summary": "Deep links from push notifications",
+      "estimate_days": 4,
+      "owner": "ravi",
+      "type": "Story",
+      "status": "In Progress",
+      "progress": 2.4,
+      "created_day": 3,
+      "started_day": 19,
+      "done_day": null,
+      "pr": null,
+      "activity_days": [
+        3,
+        19,
+        19,
+        19,
+        20
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "MOB-110",
+      "feature": "mobile-approvals",
+      "summary": "Accessibility pass",
+      "estimate_days": 3,
+      "owner": "jae",
+      "type": "Story",
+      "status": "To Do",
+      "progress": 0.0,
+      "created_day": 3,
+      "started_day": null,
+      "done_day": null,
+      "pr": null,
+      "activity_days": [
+        3
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "MOB-111",
+      "feature": "mobile-approvals",
+      "summary": "Approval analytics events",
+      "estimate_days": 3,
+      "owner": "ravi",
+      "type": "Story",
+      "status": "To Do",
+      "progress": 0.0,
+      "created_day": 3,
+      "started_day": null,
+      "done_day": null,
+      "pr": null,
+      "activity_days": [
+        3
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "MOB-113",
+      "feature": "offline-mode",
+      "summary": "Offline receipt capture",
+      "estimate_days": 4,
+      "owner": "chloe",
+      "type": "Story",
+      "status": "Done",
+      "progress": 4.2,
+      "created_day": 3,
+      "started_day": 4,
+      "done_day": 8,
+      "pr": 157,
+      "activity_days": [
+        3,
+        4,
+        4,
+        5,
+        5,
+        6,
+        6,
+        6,
+        7,
+        7,
+        8
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "MOB-114",
+      "feature": "offline-mode",
+      "summary": "Local cache sync engine",
+      "estimate_days": 7,
+      "owner": "chloe",
+      "type": "Story",
+      "status": "In Progress",
+      "progress": 4.2,
+      "created_day": 3,
+      "started_day": 8,
+      "done_day": null,
+      "pr": null,
+      "activity_days": [
+        3,
+        8,
+        8,
+        8,
+        8,
+        9,
+        9,
+        9,
+        10,
+        10,
+        11,
+        11
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "MOB-115",
+      "feature": "offline-mode",
+      "summary": "Conflict resolution rules",
+      "estimate_days": 6,
+      "owner": "chloe",
+      "type": "Story",
+      "status": "In Progress",
+      "progress": 1.2,
+      "created_day": 3,
+      "started_day": 20,
+      "done_day": null,
+      "pr": null,
+      "activity_days": [
+        3,
+        20,
+        20,
+        20
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "MOB-116",
+      "feature": "offline-mode",
+      "summary": "Offline indicator and retry UI",
+      "estimate_days": 3,
+      "owner": "chloe",
+      "type": "Story",
+      "status": "To Do",
+      "progress": 0.0,
+      "created_day": 3,
+      "started_day": null,
+      "done_day": null,
+      "pr": null,
+      "activity_days": [
+        3
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "MOB-117",
+      "feature": "offline-mode",
+      "summary": "Background sync scheduler",
+      "estimate_days": 5,
+      "owner": "chloe",
+      "type": "Story",
+      "status": "To Do",
+      "progress": 0.0,
+      "created_day": 3,
+      "started_day": null,
+      "done_day": null,
+      "pr": null,
+      "activity_days": [
+        3
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "PLAT-115",
+      "feature": "audit-log-export",
+      "summary": "SEV-2 follow-up: paginate audit export queries",
+      "estimate_days": 3,
+      "owner": "liam",
+      "type": "Bug",
+      "status": "Done",
+      "progress": 3.2,
+      "created_day": 5,
+      "started_day": 5,
+      "done_day": 9,
+      "pr": 414,
+      "activity_days": [
+        5,
+        5,
+        5,
+        5,
+        6,
+        6,
+        6,
+        7,
+        7,
+        7,
+        9
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "PLAT-116",
+      "feature": "audit-log-export",
+      "summary": "Retention settings for audit export",
+      "estimate_days": 4,
+      "owner": "liam",
+      "type": "Story",
+      "status": "Done",
+      "progress": 4.0,
+      "created_day": 5,
+      "started_day": 8,
+      "done_day": 12,
+      "pr": 417,
+      "activity_days": [
+        5,
+        8,
+        8,
+        8,
+        9,
+        9,
+        10,
+        11,
+        11,
+        11,
+        12
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "BILL-122",
+      "feature": "self-serve-checkout",
+      "summary": "Rework plan picker per design review",
+      "estimate_days": 4,
+      "owner": "lucia",
+      "type": "Story",
+      "status": "To Do",
+      "progress": 0.0,
+      "created_day": 6,
+      "started_day": null,
+      "done_day": null,
+      "pr": null,
+      "activity_days": [
+        6
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "BILL-123",
+      "feature": "self-serve-checkout",
+      "summary": "Annual billing toggle",
+      "estimate_days": 5,
+      "owner": "tom",
+      "type": "Story",
+      "status": "To Do",
+      "progress": 0.0,
+      "created_day": 6,
+      "started_day": null,
+      "done_day": null,
+      "pr": null,
+      "activity_days": [
+        6
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "BILL-124",
+      "feature": "self-serve-checkout",
+      "summary": "Enable Stripe Tax on production Stripe account",
+      "estimate_days": 1,
+      "owner": "tom",
+      "type": "Bug",
+      "status": "Done",
+      "progress": 0.0,
+      "created_day": 10,
+      "started_day": null,
+      "done_day": 13,
+      "pr": null,
+      "activity_days": [
+        10,
+        13,
+        13
+      ],
+      "blocked_by": null,
+      "is_blocker_ticket": true
+    },
+    {
+      "key": "MOB-118",
+      "feature": "mobile-approvals",
+      "summary": "In-app polling fallback for approvals",
+      "estimate_days": 5,
+      "owner": "chloe",
+      "type": "Story",
+      "status": "Done",
+      "progress": 5.0,
+      "created_day": 12,
+      "started_day": 12,
+      "done_day": 17,
+      "pr": 162,
+      "activity_days": [
+        12,
+        12,
+        12,
+        13,
+        13,
+        14,
+        15,
+        15,
+        15,
+        16,
+        16,
+        16,
+        16,
+        17
+      ],
+      "blocked_by": null
+    },
+    {
+      "key": "MOB-119",
+      "feature": "mobile-approvals",
+      "summary": "Approval inbox empty and error states",
+      "estimate_days": 3,
+      "owner": "chloe",
+      "type": "Story",
+      "status": "In Review",
+      "progress": 3.0,
+      "created_day": 12,
+      "started_day": 17,
+      "done_day": null,
+      "pr": 164,
+      "activity_days": [
+        12,
+        17,
+        17,
+        17,
+        18,
+        18,
+        18,
+        19,
+        19,
+        19,
+        19,
+        20
+      ],
+      "blocked_by": null
+    }
+  ],
+  "pull_requests": [
+    {
+      "repo": "kestrel-hq/platform",
+      "number": 412,
+      "ticket": "PLAT-111",
+      "feature": "audit-log-export",
+      "author": "hana",
+      "reviewer": "liam",
+      "opened_day": 5,
+      "review_day": 6,
+      "state": "merged",
+      "had_changes": false,
+      "merged_day": 6,
+      "title": "PLAT-111: Audit event schema v2",
+      "branch": "hana/plat-111"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "number": 413,
+      "ticket": "PLAT-103",
+      "feature": "sso-scim",
+      "author": "sofia",
+      "reviewer": "hana",
+      "opened_day": 7,
+      "review_day": 9,
+      "state": "merged",
+      "had_changes": false,
+      "merged_day": 9,
+      "title": "PLAT-103: Azure AD OIDC support",
+      "branch": "sofia/plat-103"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "number": 414,
+      "ticket": "PLAT-115",
+      "feature": "audit-log-export",
+      "author": "liam",
+      "reviewer": "hana",
+      "opened_day": 7,
+      "review_day": 9,
+      "state": "merged",
+      "had_changes": false,
+      "merged_day": 9,
+      "title": "PLAT-115: SEV-2 follow-up: paginate audit export queries",
+      "branch": "liam/plat-115"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "number": 233,
+      "ticket": "BILL-112",
+      "feature": "self-serve-checkout",
+      "author": "lucia",
+      "reviewer": "priya",
+      "opened_day": 7,
+      "review_day": 9,
+      "state": "merged",
+      "had_changes": true,
+      "merged_day": 9,
+      "title": "BILL-112: Plan picker page",
+      "branch": "lucia/bill-112"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "number": 157,
+      "ticket": "MOB-113",
+      "feature": "offline-mode",
+      "author": "chloe",
+      "reviewer": "jae",
+      "opened_day": 7,
+      "review_day": 8,
+      "state": "merged",
+      "had_changes": false,
+      "merged_day": 8,
+      "title": "MOB-113: Offline receipt capture",
+      "branch": "chloe/mob-113"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "number": 415,
+      "ticket": "PLAT-102",
+      "feature": "sso-scim",
+      "author": "arjun",
+      "reviewer": "hana",
+      "opened_day": 8,
+      "review_day": 9,
+      "state": "merged",
+      "had_changes": false,
+      "merged_day": 9,
+      "title": "PLAT-102: SAML login flow with Okta",
+      "branch": "arjun/plat-102"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "number": 234,
+      "ticket": "BILL-113",
+      "feature": "self-serve-checkout",
+      "author": "tom",
+      "reviewer": "lucia",
+      "opened_day": 8,
+      "review_day": 9,
+      "state": "merged",
+      "had_changes": false,
+      "merged_day": 9,
+      "title": "BILL-113: Stripe Checkout session integration",
+      "branch": "tom/bill-113"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "number": 235,
+      "ticket": "BILL-103",
+      "feature": "usage-billing",
+      "author": "kwame",
+      "reviewer": "tom",
+      "opened_day": 8,
+      "review_day": 9,
+      "state": "merged",
+      "had_changes": false,
+      "merged_day": 9,
+      "title": "BILL-103: Usage aggregation job",
+      "branch": "kwame/bill-103"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "number": 158,
+      "ticket": "MOB-102",
+      "feature": "mobile-approvals",
+      "author": "ravi",
+      "reviewer": "jae",
+      "opened_day": 8,
+      "review_day": 10,
+      "state": "merged",
+      "had_changes": false,
+      "merged_day": 10,
+      "title": "MOB-102: Approval inbox screen",
+      "branch": "ravi/mob-102"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "number": 416,
+      "ticket": "PLAT-112",
+      "feature": "audit-log-export",
+      "author": "hana",
+      "reviewer": "arjun",
+      "opened_day": 9,
+      "review_day": 10,
+      "state": "merged",
+      "had_changes": false,
+      "merged_day": 10,
+      "title": "PLAT-112: CSV export job",
+      "branch": "hana/plat-112"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "number": 236,
+      "ticket": "BILL-104",
+      "feature": "usage-billing",
+      "author": "priya",
+      "reviewer": "kwame",
+      "opened_day": 10,
+      "review_day": 13,
+      "state": "merged",
+      "had_changes": true,
+      "merged_day": 13,
+      "title": "BILL-104: Stripe metered price sync",
+      "branch": "priya/bill-104"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "number": 159,
+      "ticket": "MOB-105",
+      "feature": "mobile-approvals",
+      "author": "jae",
+      "reviewer": "chloe",
+      "opened_day": 10,
+      "review_day": 11,
+      "state": "merged",
+      "had_changes": false,
+      "merged_day": 11,
+      "title": "MOB-105: Swipe to approve/reject with undo",
+      "branch": "jae/mob-105"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "number": 417,
+      "ticket": "PLAT-116",
+      "feature": "audit-log-export",
+      "author": "liam",
+      "reviewer": "sofia",
+      "opened_day": 11,
+      "review_day": 12,
+      "state": "merged",
+      "had_changes": false,
+      "merged_day": 12,
+      "title": "PLAT-116: Retention settings for audit export",
+      "branch": "liam/plat-116"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "number": 418,
+      "ticket": "PLAT-106",
+      "feature": "sso-scim",
+      "author": "sofia",
+      "reviewer": "arjun",
+      "opened_day": 12,
+      "review_day": 14,
+      "state": "merged",
+      "had_changes": true,
+      "merged_day": 14,
+      "title": "PLAT-106: SSO settings page in admin console",
+      "branch": "sofia/plat-106"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "number": 237,
+      "ticket": "BILL-116",
+      "feature": "self-serve-checkout",
+      "author": "tom",
+      "reviewer": "lucia",
+      "opened_day": 12,
+      "review_day": 13,
+      "state": "merged",
+      "had_changes": false,
+      "merged_day": 13,
+      "title": "BILL-116: Checkout analytics events",
+      "branch": "tom/bill-116"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "number": 419,
+      "ticket": "PLAT-113",
+      "feature": "audit-log-export",
+      "author": "hana",
+      "reviewer": "arjun",
+      "opened_day": 13,
+      "review_day": 14,
+      "state": "merged",
+      "had_changes": false,
+      "merged_day": 14,
+      "title": "PLAT-113: S3 streaming destination",
+      "branch": "hana/plat-113"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "number": 160,
+      "ticket": "MOB-104",
+      "feature": "mobile-approvals",
+      "author": "ravi",
+      "reviewer": "jae",
+      "opened_day": 13,
+      "review_day": 15,
+      "state": "merged",
+      "had_changes": false,
+      "merged_day": 15,
+      "title": "MOB-104: Push notifications for new reports (Android)",
+      "branch": "ravi/mob-104"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "number": 420,
+      "ticket": "PLAT-104",
+      "feature": "sso-scim",
+      "author": "arjun",
+      "reviewer": "liam",
+      "opened_day": 14,
+      "review_day": 17,
+      "state": "merged",
+      "had_changes": true,
+      "merged_day": 17,
+      "title": "PLAT-104: SCIM user provisioning endpoint",
+      "branch": "arjun/plat-104"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "number": 238,
+      "ticket": "BILL-105",
+      "feature": "usage-billing",
+      "author": "kwame",
+      "reviewer": "priya",
+      "opened_day": 14,
+      "review_day": 15,
+      "state": "merged",
+      "had_changes": false,
+      "merged_day": 15,
+      "title": "BILL-105: Usage dashboard for admins",
+      "branch": "kwame/bill-105"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "number": 239,
+      "ticket": "BILL-114",
+      "feature": "self-serve-checkout",
+      "author": "tom",
+      "reviewer": "kwame",
+      "opened_day": 15,
+      "review_day": 17,
+      "state": "merged",
+      "had_changes": true,
+      "merged_day": 17,
+      "title": "BILL-114: Sales tax via Stripe Tax",
+      "branch": "tom/bill-114"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "number": 240,
+      "ticket": "BILL-115",
+      "feature": "self-serve-checkout",
+      "author": "lucia",
+      "reviewer": "tom",
+      "opened_day": 15,
+      "review_day": 17,
+      "state": "merged",
+      "had_changes": false,
+      "merged_day": 17,
+      "title": "BILL-115: Trial-to-paid upgrade flow",
+      "branch": "lucia/bill-115"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "number": 161,
+      "ticket": "MOB-107",
+      "feature": "mobile-approvals",
+      "author": "jae",
+      "reviewer": "ravi",
+      "opened_day": 15,
+      "review_day": 16,
+      "state": "merged",
+      "had_changes": false,
+      "merged_day": 16,
+      "title": "MOB-107: Report detail view",
+      "branch": "jae/mob-107"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "number": 421,
+      "ticket": "PLAT-108",
+      "feature": "sso-scim",
+      "author": "sofia",
+      "reviewer": "arjun",
+      "opened_day": 16,
+      "review_day": 18,
+      "state": "merged",
+      "had_changes": false,
+      "merged_day": 18,
+      "title": "PLAT-108: SSO audit events",
+      "branch": "sofia/plat-108"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "number": 422,
+      "ticket": "PLAT-114",
+      "feature": "audit-log-export",
+      "author": "liam",
+      "reviewer": "arjun",
+      "opened_day": 16,
+      "review_day": 18,
+      "state": "merged",
+      "had_changes": true,
+      "merged_day": 18,
+      "title": "PLAT-114: Export UI in admin console",
+      "branch": "liam/plat-114"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "number": 241,
+      "ticket": "BILL-106",
+      "feature": "usage-billing",
+      "author": "priya",
+      "reviewer": "tom",
+      "opened_day": 16,
+      "review_day": 18,
+      "state": "merged",
+      "had_changes": false,
+      "merged_day": 18,
+      "title": "BILL-106: Invoice line items for usage",
+      "branch": "priya/bill-106"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "number": 162,
+      "ticket": "MOB-118",
+      "feature": "mobile-approvals",
+      "author": "chloe",
+      "reviewer": "ravi",
+      "opened_day": 16,
+      "review_day": 17,
+      "state": "merged",
+      "had_changes": false,
+      "merged_day": 17,
+      "title": "MOB-118: In-app polling fallback for approvals",
+      "branch": "chloe/mob-118"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "number": 242,
+      "ticket": "BILL-107",
+      "feature": "usage-billing",
+      "author": "kwame",
+      "reviewer": "priya",
+      "opened_day": 18,
+      "review_day": 19,
+      "state": "merged",
+      "had_changes": false,
+      "merged_day": 19,
+      "title": "BILL-107: Usage alert emails",
+      "branch": "kwame/bill-107"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "number": 163,
+      "ticket": "MOB-106",
+      "feature": "mobile-approvals",
+      "author": "ravi",
+      "reviewer": "jae",
+      "opened_day": 18,
+      "review_day": 20,
+      "state": "merged",
+      "had_changes": false,
+      "merged_day": 20,
+      "title": "MOB-106: Approval API v2 endpoint",
+      "branch": "ravi/mob-106"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "number": 423,
+      "ticket": "PLAT-107",
+      "feature": "sso-scim",
+      "author": "arjun",
+      "reviewer": "sofia",
+      "opened_day": 19,
+      "review_day": 20,
+      "state": "merged",
+      "had_changes": false,
+      "merged_day": 20,
+      "title": "PLAT-107: Enforce SSO-only login per workspace",
+      "branch": "arjun/plat-107"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "number": 243,
+      "ticket": "BILL-118",
+      "feature": "self-serve-checkout",
+      "author": "lucia",
+      "reviewer": "tom",
+      "opened_day": 19,
+      "review_day": 20,
+      "state": "merged",
+      "had_changes": false,
+      "merged_day": 20,
+      "title": "BILL-118: Receipt emails",
+      "branch": "lucia/bill-118"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "number": 164,
+      "ticket": "MOB-119",
+      "feature": "mobile-approvals",
+      "author": "chloe",
+      "reviewer": "ravi",
+      "opened_day": 19,
+      "review_day": 21,
+      "state": "open",
+      "had_changes": true,
+      "merged_day": null,
+      "title": "MOB-119: Approval inbox empty and error states",
+      "branch": "chloe/mob-119"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "number": 424,
+      "ticket": "PLAT-109",
+      "feature": "sso-scim",
+      "author": "hana",
+      "reviewer": "arjun",
+      "opened_day": 20,
+      "review_day": 21,
+      "state": "open",
+      "had_changes": false,
+      "merged_day": null,
+      "title": "PLAT-109: Just-in-time user provisioning",
+      "branch": "hana/plat-109"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "number": 244,
+      "ticket": "BILL-117",
+      "feature": "self-serve-checkout",
+      "author": "tom",
+      "reviewer": "lucia",
+      "opened_day": 20,
+      "review_day": 22,
+      "state": "open",
+      "had_changes": false,
+      "merged_day": null,
+      "title": "BILL-117: Coupon and promo codes",
+      "branch": "tom/bill-117"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "number": 165,
+      "ticket": "MOB-108",
+      "feature": "mobile-approvals",
+      "author": "jae",
+      "reviewer": "chloe",
+      "opened_day": 20,
+      "review_day": 21,
+      "state": "open",
+      "had_changes": false,
+      "merged_day": null,
+      "title": "MOB-108: Biometric confirm for large amounts",
+      "branch": "jae/mob-108"
+    }
+  ],
+  "blockers": [
+    {
+      "id": "T-BLOCK-1",
+      "trap": "blocker_no_ticket",
+      "feature": "usage-billing",
+      "ticket": "BILL-102",
+      "dev": "priya",
+      "raised_day": 5,
+      "resolved_day": null,
+      "text": "Expense events from the Platform ingestion pipeline arrive duplicated and out of order after Kafka consumer rebalances, so metered usage counts are wrong.",
+      "short": "duplicate expense events after Kafka rebalances",
+      "ticketed": false,
+      "tracking_ticket": null,
+      "owner_team": "platform"
+    },
+    {
+      "id": "T-BLOCK-2",
+      "trap": "blocker_no_ticket",
+      "feature": "mobile-approvals",
+      "ticket": "MOB-103",
+      "dev": "jae",
+      "raised_day": 6,
+      "resolved_day": null,
+      "text": "The APNs auth key was revoked during an Apple Developer account cleanup. Only the account holder in Finance can create a new one, so iOS push can't be tested or shipped.",
+      "short": "APNs auth key revoked",
+      "ticketed": false,
+      "tracking_ticket": null,
+      "owner_team": null
+    },
+    {
+      "id": "C-BLOCK-1",
+      "trap": null,
+      "feature": "self-serve-checkout",
+      "ticket": "BILL-114",
+      "dev": "tom",
+      "raised_day": 10,
+      "resolved_day": 13,
+      "text": "Stripe Tax isn't enabled on the production Stripe account, so tax calculation fails outside test mode.",
+      "short": "Stripe Tax not enabled on the production account",
+      "ticketed": true,
+      "tracking_ticket": "BILL-124",
+      "owner_team": null
+    }
+  ],
+  "incidents": [
+    {
+      "id": "INC-2026-031",
+      "title": "SEV-2: audit export requests time out for large workspaces",
+      "bug_summary": "SEV-2 follow-up: paginate audit export queries",
+      "bug_estimate": 3,
+      "day": 5,
+      "responder": "liam",
+      "feature": "audit-log-export"
+    }
+  ],
+  "reassignments": [
+    {
+      "dev": "liam",
+      "day": 5,
+      "from_feature": "sso-scim",
+      "to_feature": "audit-log-export",
+      "reason": "incident",
+      "left_ticket": "PLAT-105"
+    },
+    {
+      "dev": "chloe",
+      "day": 12,
+      "from_feature": "offline-mode",
+      "to_feature": "mobile-approvals",
+      "reason": "reassigned",
+      "left_ticket": "MOB-114"
+    }
+  ],
+  "design_reviews": {
+    "audit-log-export": {
+      "day": 5,
+      "meeting": "M-design-audit-log-export",
+      "outcome": "approved",
+      "notes": "Export modal approved as-is.",
+      "added": [],
+      "signoff_day": 5
+    },
+    "sso-scim": {
+      "day": 6,
+      "meeting": "M-design-sso-scim",
+      "outcome": "approved",
+      "notes": "Admin SSO settings layout approved with minor copy tweaks.",
+      "added": [],
+      "signoff_day": 6
+    },
+    "self-serve-checkout": {
+      "day": 6,
+      "meeting": "M-design-self-serve-checkout",
+      "outcome": "changes_requested",
+      "notes": "Plan picker needs a rework: monthly/annual toggle and a clearer seat selector.",
+      "added": [
+        "BILL-122",
+        "BILL-123"
+      ],
+      "signoff_day": 10
+    },
+    "mobile-approvals": {
+      "day": 6,
+      "meeting": "M-design-mobile-approvals",
+      "outcome": "approved",
+      "notes": "Swipe gestures approved; undo toast must last 5 seconds.",
+      "added": [],
+      "signoff_day": 6
+    },
+    "usage-billing": {
+      "day": 7,
+      "meeting": "M-design-usage-billing",
+      "outcome": "approved",
+      "notes": "Usage dashboard approved; chart colors to follow the design system.",
+      "added": [],
+      "signoff_day": 7
+    },
+    "offline-mode": {
+      "day": 8,
+      "meeting": "M-design-offline-mode",
+      "outcome": "changes_requested",
+      "notes": "Offline banner is too alarming; use a subtle status pill instead.",
+      "added": [],
+      "signoff_day": 11
+    }
+  },
+  "releases": {
+    "audit-log-export": "2026-10-28"
+  },
+  "features": {
+    "sso-scim": {
+      "state": "in_progress",
+      "verdict": "at_risk",
+      "projected_date": "2026-11-09",
+      "target_date": "2026-11-13",
+      "slack_working_days": 4,
+      "remaining_dev_days": 4.3,
+      "active_devs": [
+        "hana"
+      ],
+      "open_blockers": [],
+      "stale_tickets": [
+        "PLAT-105"
+      ]
+    },
+    "audit-log-export": {
+      "state": "shipped",
+      "verdict": "shipped_on_time",
+      "projected_date": "2026-10-28",
+      "target_date": "2026-10-28",
+      "slack_working_days": 0,
+      "remaining_dev_days": 0
+    },
+    "usage-billing": {
+      "state": "in_progress",
+      "verdict": "at_risk",
+      "projected_date": "2026-11-18",
+      "target_date": "2026-11-20",
+      "slack_working_days": 2,
+      "remaining_dev_days": 12.3,
+      "active_devs": [
+        "kwame",
+        "priya"
+      ],
+      "open_blockers": [
+        "T-BLOCK-1"
+      ],
+      "stale_tickets": []
+    },
+    "self-serve-checkout": {
+      "state": "in_progress",
+      "verdict": "off_track",
+      "projected_date": "2026-11-18",
+      "target_date": "2026-11-13",
+      "slack_working_days": -3,
+      "remaining_dev_days": 23.9,
+      "active_devs": [
+        "lucia",
+        "tom"
+      ],
+      "open_blockers": [],
+      "stale_tickets": []
+    },
+    "mobile-approvals": {
+      "state": "in_progress",
+      "verdict": "off_track",
+      "projected_date": "2026-11-13",
+      "target_date": "2026-11-06",
+      "slack_working_days": -5,
+      "remaining_dev_days": 11.8,
+      "active_devs": [
+        "chloe",
+        "jae",
+        "ravi"
+      ],
+      "open_blockers": [
+        "T-BLOCK-2"
+      ],
+      "stale_tickets": []
+    },
+    "offline-mode": {
+      "state": "in_progress",
+      "verdict": "at_risk",
+      "projected_date": null,
+      "target_date": "2026-12-04",
+      "slack_working_days": null,
+      "remaining_dev_days": 15.6,
+      "active_devs": [],
+      "open_blockers": [],
+      "stale_tickets": [
+        "MOB-114"
+      ],
+      "note": "work remains but no one is assigned to it"
+    }
+  },
+  "stale_tickets": [
+    {
+      "ticket": "PLAT-105",
+      "feature": "sso-scim",
+      "owner": "liam",
+      "last_activity_day": 4,
+      "last_activity_date": "2026-10-08",
+      "idle_working_days": 16
+    },
+    {
+      "ticket": "MOB-114",
+      "feature": "offline-mode",
+      "owner": "chloe",
+      "last_activity_day": 11,
+      "last_activity_date": "2026-10-19",
+      "idle_working_days": 9
+    }
+  ],
+  "daily": {
+    "1": {
+      "arjun": {
+        "worked": [],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "sofia": {
+        "worked": [],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "liam": {
+        "worked": [],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "hana": {
+        "worked": [],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      }
+    },
+    "2": {
+      "arjun": {
+        "worked": [
+          "PLAT-102"
+        ],
+        "started": [
+          "PLAT-102"
+        ],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "sofia": {
+        "worked": [
+          "PLAT-103"
+        ],
+        "started": [
+          "PLAT-103"
+        ],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "liam": {
+        "worked": [
+          "PLAT-105"
+        ],
+        "started": [
+          "PLAT-105"
+        ],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "hana": {
+        "worked": [
+          "PLAT-111"
+        ],
+        "started": [
+          "PLAT-111"
+        ],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "priya": {
+        "worked": [],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "tom": {
+        "worked": [],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "kwame": {
+        "worked": [],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "lucia": {
+        "worked": [],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      }
+    },
+    "3": {
+      "arjun": {
+        "worked": [
+          "PLAT-102"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "sofia": {
+        "worked": [
+          "PLAT-103"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "liam": {
+        "worked": [
+          "PLAT-105"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "hana": {
+        "worked": [
+          "PLAT-111"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "priya": {
+        "worked": [
+          "BILL-102"
+        ],
+        "started": [
+          "BILL-102"
+        ],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "tom": {
+        "worked": [
+          "BILL-113"
+        ],
+        "started": [
+          "BILL-113"
+        ],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "kwame": {
+        "worked": [
+          "BILL-103"
+        ],
+        "started": [
+          "BILL-103"
+        ],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "lucia": {
+        "worked": [
+          "BILL-112"
+        ],
+        "started": [
+          "BILL-112"
+        ],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "jae": {
+        "worked": [],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "ravi": {
+        "worked": [],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "chloe": {
+        "worked": [],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      }
+    },
+    "4": {
+      "arjun": {
+        "worked": [
+          "PLAT-102"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "sofia": {
+        "worked": [
+          "PLAT-103"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "liam": {
+        "worked": [
+          "PLAT-105"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "hana": {
+        "worked": [
+          "PLAT-111"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "priya": {
+        "worked": [
+          "BILL-102"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "tom": {
+        "worked": [
+          "BILL-113"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "kwame": {
+        "worked": [
+          "BILL-103"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "lucia": {
+        "worked": [
+          "BILL-112"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "jae": {
+        "worked": [
+          "MOB-103"
+        ],
+        "started": [
+          "MOB-103"
+        ],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "ravi": {
+        "worked": [
+          "MOB-102"
+        ],
+        "started": [
+          "MOB-102"
+        ],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "chloe": {
+        "worked": [
+          "MOB-113"
+        ],
+        "started": [
+          "MOB-113"
+        ],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      }
+    },
+    "5": {
+      "liam": {
+        "worked": [
+          "PLAT-115"
+        ],
+        "started": [
+          "PLAT-115"
+        ],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": "incident"
+      },
+      "arjun": {
+        "worked": [
+          "PLAT-102"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "sofia": {
+        "worked": [
+          "PLAT-103"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "hana": {
+        "worked": [
+          "PLAT-111"
+        ],
+        "started": [],
+        "opened_pr": [
+          412
+        ],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "priya": {
+        "worked": [
+          "BILL-104"
+        ],
+        "started": [
+          "BILL-104"
+        ],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "tom": {
+        "worked": [
+          "BILL-113"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "kwame": {
+        "worked": [
+          "BILL-103"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "lucia": {
+        "worked": [
+          "BILL-112"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "jae": {
+        "worked": [
+          "MOB-103"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "ravi": {
+        "worked": [
+          "MOB-102"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "chloe": {
+        "worked": [
+          "MOB-113"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      }
+    },
+    "6": {
+      "liam": {
+        "worked": [
+          "PLAT-115"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [
+          412
+        ],
+        "investigated": [],
+        "context": null
+      },
+      "hana": {
+        "worked": [
+          "PLAT-112"
+        ],
+        "started": [
+          "PLAT-112"
+        ],
+        "opened_pr": [],
+        "merged": [
+          412
+        ],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "arjun": {
+        "worked": [
+          "PLAT-102"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "sofia": {
+        "worked": [
+          "PLAT-103"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "priya": {
+        "worked": [
+          "BILL-104"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [
+          "BILL-102"
+        ],
+        "context": null
+      },
+      "tom": {
+        "worked": [
+          "BILL-113"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "kwame": {
+        "worked": [
+          "BILL-103"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "lucia": {
+        "worked": [
+          "BILL-112"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "jae": {
+        "worked": [
+          "MOB-105"
+        ],
+        "started": [
+          "MOB-105"
+        ],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [
+          "MOB-103"
+        ],
+        "context": null
+      },
+      "ravi": {
+        "worked": [
+          "MOB-102"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "chloe": {
+        "worked": [
+          "MOB-113"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      }
+    },
+    "7": {
+      "arjun": {
+        "worked": [
+          "PLAT-102"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "sofia": {
+        "worked": [
+          "PLAT-103"
+        ],
+        "started": [],
+        "opened_pr": [
+          413
+        ],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "liam": {
+        "worked": [
+          "PLAT-115"
+        ],
+        "started": [],
+        "opened_pr": [
+          414
+        ],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "hana": {
+        "worked": [
+          "PLAT-112"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "priya": {
+        "worked": [
+          "BILL-104"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "tom": {
+        "worked": [
+          "BILL-113"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "kwame": {
+        "worked": [
+          "BILL-103"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "lucia": {
+        "worked": [
+          "BILL-112"
+        ],
+        "started": [],
+        "opened_pr": [
+          233
+        ],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "jae": {
+        "worked": [
+          "MOB-105"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "ravi": {
+        "worked": [
+          "MOB-102"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "chloe": {
+        "worked": [
+          "MOB-113"
+        ],
+        "started": [],
+        "opened_pr": [
+          157
+        ],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      }
+    },
+    "8": {
+      "priya": {
+        "worked": [
+          "BILL-104"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [
+          233
+        ],
+        "investigated": [
+          "BILL-102"
+        ],
+        "context": null
+      },
+      "jae": {
+        "worked": [
+          "MOB-105"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [
+          157
+        ],
+        "investigated": [
+          "MOB-103"
+        ],
+        "context": null
+      },
+      "chloe": {
+        "worked": [
+          "MOB-114"
+        ],
+        "started": [
+          "MOB-114"
+        ],
+        "opened_pr": [],
+        "merged": [
+          157
+        ],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "arjun": {
+        "worked": [
+          "PLAT-102"
+        ],
+        "started": [],
+        "opened_pr": [
+          415
+        ],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "sofia": {
+        "worked": [
+          "PLAT-106"
+        ],
+        "started": [
+          "PLAT-106"
+        ],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "liam": {
+        "worked": [
+          "PLAT-116"
+        ],
+        "started": [
+          "PLAT-116"
+        ],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "hana": {
+        "worked": [
+          "PLAT-112"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "tom": {
+        "worked": [
+          "BILL-113"
+        ],
+        "started": [],
+        "opened_pr": [
+          234
+        ],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "kwame": {
+        "worked": [
+          "BILL-103"
+        ],
+        "started": [],
+        "opened_pr": [
+          235
+        ],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "lucia": {
+        "worked": [
+          "BILL-115"
+        ],
+        "started": [
+          "BILL-115"
+        ],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "ravi": {
+        "worked": [
+          "MOB-102"
+        ],
+        "started": [],
+        "opened_pr": [
+          158
+        ],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      }
+    },
+    "9": {
+      "hana": {
+        "worked": [
+          "PLAT-112"
+        ],
+        "started": [],
+        "opened_pr": [
+          416
+        ],
+        "merged": [],
+        "reviewed": [
+          413,
+          414,
+          415
+        ],
+        "investigated": [],
+        "context": null
+      },
+      "sofia": {
+        "worked": [
+          "PLAT-106"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [
+          413
+        ],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "liam": {
+        "worked": [
+          "PLAT-116"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [
+          414
+        ],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "priya": {
+        "worked": [
+          "BILL-104"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [
+          233
+        ],
+        "investigated": [],
+        "context": null
+      },
+      "lucia": {
+        "worked": [
+          "BILL-115"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [
+          233
+        ],
+        "reviewed": [
+          234
+        ],
+        "investigated": [],
+        "context": null
+      },
+      "arjun": {
+        "worked": [
+          "PLAT-104"
+        ],
+        "started": [
+          "PLAT-104"
+        ],
+        "opened_pr": [],
+        "merged": [
+          415
+        ],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "tom": {
+        "worked": [
+          "BILL-114"
+        ],
+        "started": [
+          "BILL-114"
+        ],
+        "opened_pr": [],
+        "merged": [
+          234
+        ],
+        "reviewed": [
+          235
+        ],
+        "investigated": [],
+        "context": null
+      },
+      "kwame": {
+        "worked": [
+          "BILL-105"
+        ],
+        "started": [
+          "BILL-105"
+        ],
+        "opened_pr": [],
+        "merged": [
+          235
+        ],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "jae": {
+        "worked": [
+          "MOB-105"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "ravi": {
+        "worked": [
+          "MOB-104"
+        ],
+        "started": [
+          "MOB-104"
+        ],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "chloe": {
+        "worked": [
+          "MOB-114"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      }
+    },
+    "10": {
+      "jae": {
+        "worked": [
+          "MOB-105"
+        ],
+        "started": [],
+        "opened_pr": [
+          159
+        ],
+        "merged": [],
+        "reviewed": [
+          158
+        ],
+        "investigated": [
+          "MOB-103"
+        ],
+        "context": null
+      },
+      "ravi": {
+        "worked": [
+          "MOB-104"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [
+          158
+        ],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "arjun": {
+        "worked": [
+          "PLAT-104"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [
+          416
+        ],
+        "investigated": [],
+        "context": null
+      },
+      "hana": {
+        "worked": [
+          "PLAT-113"
+        ],
+        "started": [
+          "PLAT-113"
+        ],
+        "opened_pr": [],
+        "merged": [
+          416
+        ],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "sofia": {
+        "worked": [
+          "PLAT-106"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "liam": {
+        "worked": [
+          "PLAT-116"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "priya": {
+        "worked": [
+          "BILL-104"
+        ],
+        "started": [],
+        "opened_pr": [
+          236
+        ],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [
+          "BILL-102"
+        ],
+        "context": null
+      },
+      "tom": {
+        "worked": [
+          "BILL-116"
+        ],
+        "started": [
+          "BILL-116"
+        ],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [
+          "BILL-114"
+        ],
+        "context": null
+      },
+      "kwame": {
+        "worked": [
+          "BILL-105"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "lucia": {
+        "worked": [
+          "BILL-115"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "chloe": {
+        "worked": [
+          "MOB-114"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      }
+    },
+    "11": {
+      "chloe": {
+        "worked": [
+          "MOB-114"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [
+          159
+        ],
+        "investigated": [],
+        "context": null
+      },
+      "jae": {
+        "worked": [
+          "MOB-107"
+        ],
+        "started": [
+          "MOB-107"
+        ],
+        "opened_pr": [],
+        "merged": [
+          159
+        ],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "arjun": {
+        "worked": [
+          "PLAT-104"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "sofia": {
+        "worked": [
+          "PLAT-106"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "liam": {
+        "worked": [
+          "PLAT-116"
+        ],
+        "started": [],
+        "opened_pr": [
+          417
+        ],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "hana": {
+        "worked": [
+          "PLAT-113"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "priya": {
+        "worked": [
+          "BILL-106"
+        ],
+        "started": [
+          "BILL-106"
+        ],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "tom": {
+        "worked": [
+          "BILL-116"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "kwame": {
+        "worked": [
+          "BILL-105"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "lucia": {
+        "worked": [
+          "BILL-115"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "ravi": {
+        "worked": [
+          "MOB-104"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      }
+    },
+    "12": {
+      "chloe": {
+        "worked": [
+          "MOB-118"
+        ],
+        "started": [
+          "MOB-118"
+        ],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": "reassigned"
+      },
+      "kwame": {
+        "worked": [
+          "BILL-105"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [
+          236
+        ],
+        "investigated": [],
+        "context": null
+      },
+      "sofia": {
+        "worked": [
+          "PLAT-106"
+        ],
+        "started": [],
+        "opened_pr": [
+          418
+        ],
+        "merged": [],
+        "reviewed": [
+          417
+        ],
+        "investigated": [],
+        "context": null
+      },
+      "liam": {
+        "worked": [
+          "PLAT-114"
+        ],
+        "started": [
+          "PLAT-114"
+        ],
+        "opened_pr": [],
+        "merged": [
+          417
+        ],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "arjun": {
+        "worked": [
+          "PLAT-104"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "hana": {
+        "worked": [
+          "PLAT-113"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "priya": {
+        "worked": [
+          "BILL-106"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [
+          "BILL-102"
+        ],
+        "context": null
+      },
+      "tom": {
+        "worked": [
+          "BILL-116"
+        ],
+        "started": [],
+        "opened_pr": [
+          237
+        ],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [
+          "BILL-114"
+        ],
+        "context": null
+      },
+      "lucia": {
+        "worked": [
+          "BILL-115"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "jae": {
+        "worked": [
+          "MOB-107"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [
+          "MOB-103"
+        ],
+        "context": null
+      },
+      "ravi": {
+        "worked": [
+          "MOB-104"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      }
+    },
+    "13": {
+      "kwame": {
+        "worked": [
+          "BILL-105"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [
+          236
+        ],
+        "investigated": [],
+        "context": null
+      },
+      "priya": {
+        "worked": [
+          "BILL-106"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [
+          236
+        ],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "arjun": {
+        "worked": [
+          "PLAT-104"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [
+          418
+        ],
+        "investigated": [],
+        "context": null
+      },
+      "lucia": {
+        "worked": [
+          "BILL-115"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [
+          237
+        ],
+        "investigated": [],
+        "context": null
+      },
+      "tom": {
+        "worked": [
+          "BILL-114"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [
+          237
+        ],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "sofia": {
+        "worked": [
+          "PLAT-108"
+        ],
+        "started": [
+          "PLAT-108"
+        ],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "liam": {
+        "worked": [
+          "PLAT-114"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "hana": {
+        "worked": [
+          "PLAT-113"
+        ],
+        "started": [],
+        "opened_pr": [
+          419
+        ],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "jae": {
+        "worked": [
+          "MOB-107"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "ravi": {
+        "worked": [
+          "MOB-104"
+        ],
+        "started": [],
+        "opened_pr": [
+          160
+        ],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "chloe": {
+        "worked": [
+          "MOB-118"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      }
+    },
+    "14": {
+      "arjun": {
+        "worked": [
+          "PLAT-104"
+        ],
+        "started": [],
+        "opened_pr": [
+          420
+        ],
+        "merged": [],
+        "reviewed": [
+          418,
+          419
+        ],
+        "investigated": [],
+        "context": null
+      },
+      "sofia": {
+        "worked": [
+          "PLAT-108"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [
+          418
+        ],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "hana": {
+        "worked": [],
+        "started": [],
+        "opened_pr": [],
+        "merged": [
+          419
+        ],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "liam": {
+        "worked": [
+          "PLAT-114"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "priya": {
+        "worked": [
+          "BILL-106"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [
+          "BILL-102"
+        ],
+        "context": null
+      },
+      "tom": {
+        "worked": [
+          "BILL-114"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "kwame": {
+        "worked": [
+          "BILL-105"
+        ],
+        "started": [],
+        "opened_pr": [
+          238
+        ],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "lucia": {
+        "worked": [
+          "BILL-115"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "jae": {
+        "worked": [
+          "MOB-107"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [
+          "MOB-103"
+        ],
+        "context": null
+      },
+      "ravi": {
+        "worked": [
+          "MOB-106"
+        ],
+        "started": [
+          "MOB-106"
+        ],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "chloe": {
+        "worked": [
+          "MOB-118"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      }
+    },
+    "15": {
+      "jae": {
+        "worked": [
+          "MOB-107"
+        ],
+        "started": [],
+        "opened_pr": [
+          161
+        ],
+        "merged": [],
+        "reviewed": [
+          160
+        ],
+        "investigated": [],
+        "context": null
+      },
+      "ravi": {
+        "worked": [
+          "MOB-106"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [
+          160
+        ],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "priya": {
+        "worked": [
+          "BILL-106"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [
+          238
+        ],
+        "investigated": [],
+        "context": null
+      },
+      "kwame": {
+        "worked": [
+          "BILL-107"
+        ],
+        "started": [
+          "BILL-107"
+        ],
+        "opened_pr": [],
+        "merged": [
+          238
+        ],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "arjun": {
+        "worked": [
+          "PLAT-107"
+        ],
+        "started": [
+          "PLAT-107"
+        ],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "sofia": {
+        "worked": [
+          "PLAT-108"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "liam": {
+        "worked": [
+          "PLAT-114"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "hana": {
+        "worked": [
+          "PLAT-109"
+        ],
+        "started": [
+          "PLAT-109"
+        ],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "tom": {
+        "worked": [
+          "BILL-114"
+        ],
+        "started": [],
+        "opened_pr": [
+          239
+        ],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "lucia": {
+        "worked": [
+          "BILL-115"
+        ],
+        "started": [],
+        "opened_pr": [
+          240
+        ],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "chloe": {
+        "worked": [
+          "MOB-118"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      }
+    },
+    "16": {
+      "liam": {
+        "worked": [
+          "PLAT-114"
+        ],
+        "started": [],
+        "opened_pr": [
+          422
+        ],
+        "merged": [],
+        "reviewed": [
+          420
+        ],
+        "investigated": [],
+        "context": null
+      },
+      "kwame": {
+        "worked": [
+          "BILL-107"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [
+          239
+        ],
+        "investigated": [],
+        "context": null
+      },
+      "ravi": {
+        "worked": [
+          "MOB-106"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [
+          161
+        ],
+        "investigated": [],
+        "context": null
+      },
+      "jae": {
+        "worked": [
+          "MOB-108"
+        ],
+        "started": [
+          "MOB-108"
+        ],
+        "opened_pr": [],
+        "merged": [
+          161
+        ],
+        "reviewed": [],
+        "investigated": [
+          "MOB-103"
+        ],
+        "context": null
+      },
+      "arjun": {
+        "worked": [
+          "PLAT-107"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "sofia": {
+        "worked": [
+          "PLAT-108"
+        ],
+        "started": [],
+        "opened_pr": [
+          421
+        ],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "hana": {
+        "worked": [
+          "PLAT-109"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "priya": {
+        "worked": [
+          "BILL-106"
+        ],
+        "started": [],
+        "opened_pr": [
+          241
+        ],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [
+          "BILL-102"
+        ],
+        "context": null
+      },
+      "tom": {
+        "worked": [
+          "BILL-117"
+        ],
+        "started": [
+          "BILL-117"
+        ],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "lucia": {
+        "worked": [
+          "BILL-118"
+        ],
+        "started": [
+          "BILL-118"
+        ],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "chloe": {
+        "worked": [
+          "MOB-118"
+        ],
+        "started": [],
+        "opened_pr": [
+          162
+        ],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      }
+    },
+    "17": {
+      "liam": {
+        "worked": [],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [
+          420
+        ],
+        "investigated": [],
+        "context": null
+      },
+      "arjun": {
+        "worked": [
+          "PLAT-107"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [
+          420
+        ],
+        "reviewed": [
+          422
+        ],
+        "investigated": [],
+        "context": null
+      },
+      "kwame": {
+        "worked": [
+          "BILL-107"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [
+          239
+        ],
+        "investigated": [],
+        "context": null
+      },
+      "tom": {
+        "worked": [
+          "BILL-117"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [
+          239
+        ],
+        "reviewed": [
+          240
+        ],
+        "investigated": [],
+        "context": null
+      },
+      "lucia": {
+        "worked": [
+          "BILL-118"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [
+          240
+        ],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "ravi": {
+        "worked": [
+          "MOB-106"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [
+          162
+        ],
+        "investigated": [],
+        "context": null
+      },
+      "chloe": {
+        "worked": [
+          "MOB-119"
+        ],
+        "started": [
+          "MOB-119"
+        ],
+        "opened_pr": [],
+        "merged": [
+          162
+        ],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "sofia": {
+        "worked": [],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "hana": {
+        "worked": [
+          "PLAT-109"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "priya": {
+        "worked": [
+          "BILL-108"
+        ],
+        "started": [
+          "BILL-108"
+        ],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "jae": {
+        "worked": [
+          "MOB-108"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      }
+    },
+    "18": {
+      "arjun": {
+        "worked": [
+          "PLAT-107"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [
+          421,
+          422
+        ],
+        "investigated": [],
+        "context": null
+      },
+      "sofia": {
+        "worked": [],
+        "started": [],
+        "opened_pr": [],
+        "merged": [
+          421
+        ],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "liam": {
+        "worked": [],
+        "started": [],
+        "opened_pr": [],
+        "merged": [
+          422
+        ],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "tom": {
+        "worked": [
+          "BILL-117"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [
+          241
+        ],
+        "investigated": [],
+        "context": null
+      },
+      "priya": {
+        "worked": [
+          "BILL-108"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [
+          241
+        ],
+        "reviewed": [],
+        "investigated": [
+          "BILL-102"
+        ],
+        "context": null
+      },
+      "hana": {
+        "worked": [
+          "PLAT-109"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "kwame": {
+        "worked": [
+          "BILL-107"
+        ],
+        "started": [],
+        "opened_pr": [
+          242
+        ],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "lucia": {
+        "worked": [
+          "BILL-118"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "jae": {
+        "worked": [
+          "MOB-108"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [
+          "MOB-103"
+        ],
+        "context": null
+      },
+      "ravi": {
+        "worked": [
+          "MOB-106"
+        ],
+        "started": [],
+        "opened_pr": [
+          163
+        ],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "chloe": {
+        "worked": [
+          "MOB-119"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      }
+    },
+    "19": {
+      "priya": {
+        "worked": [
+          "BILL-108"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [
+          242
+        ],
+        "investigated": [],
+        "context": null
+      },
+      "kwame": {
+        "worked": [
+          "BILL-109"
+        ],
+        "started": [
+          "BILL-109"
+        ],
+        "opened_pr": [],
+        "merged": [
+          242
+        ],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "arjun": {
+        "worked": [
+          "PLAT-107"
+        ],
+        "started": [],
+        "opened_pr": [
+          423
+        ],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "sofia": {
+        "worked": [],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "liam": {
+        "worked": [],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "hana": {
+        "worked": [
+          "PLAT-109"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "tom": {
+        "worked": [
+          "BILL-117"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "lucia": {
+        "worked": [
+          "BILL-118"
+        ],
+        "started": [],
+        "opened_pr": [
+          243
+        ],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "jae": {
+        "worked": [
+          "MOB-108"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "ravi": {
+        "worked": [
+          "MOB-109"
+        ],
+        "started": [
+          "MOB-109"
+        ],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "chloe": {
+        "worked": [
+          "MOB-119"
+        ],
+        "started": [],
+        "opened_pr": [
+          164
+        ],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      }
+    },
+    "20": {
+      "jae": {
+        "worked": [
+          "MOB-108"
+        ],
+        "started": [],
+        "opened_pr": [
+          165
+        ],
+        "merged": [],
+        "reviewed": [
+          163
+        ],
+        "investigated": [
+          "MOB-103"
+        ],
+        "context": null
+      },
+      "ravi": {
+        "worked": [
+          "MOB-109"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [
+          163
+        ],
+        "reviewed": [
+          164
+        ],
+        "investigated": [],
+        "context": null
+      },
+      "sofia": {
+        "worked": [],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [
+          423
+        ],
+        "investigated": [],
+        "context": null
+      },
+      "arjun": {
+        "worked": [],
+        "started": [],
+        "opened_pr": [],
+        "merged": [
+          423
+        ],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "tom": {
+        "worked": [
+          "BILL-117"
+        ],
+        "started": [],
+        "opened_pr": [
+          244
+        ],
+        "merged": [],
+        "reviewed": [
+          243
+        ],
+        "investigated": [],
+        "context": null
+      },
+      "lucia": {
+        "worked": [
+          "BILL-119"
+        ],
+        "started": [
+          "BILL-119"
+        ],
+        "opened_pr": [],
+        "merged": [
+          243
+        ],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "liam": {
+        "worked": [],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "hana": {
+        "worked": [
+          "PLAT-109"
+        ],
+        "started": [],
+        "opened_pr": [
+          424
+        ],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "priya": {
+        "worked": [
+          "BILL-108"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [
+          "BILL-102"
+        ],
+        "context": null
+      },
+      "kwame": {
+        "worked": [
+          "BILL-109"
+        ],
+        "started": [],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      },
+      "chloe": {
+        "worked": [
+          "MOB-115"
+        ],
+        "started": [
+          "MOB-115"
+        ],
+        "opened_pr": [],
+        "merged": [],
+        "reviewed": [],
+        "investigated": [],
+        "context": null
+      }
+    }
+  },
+  "projections_by_day": {
+    "1": {
+      "sso-scim": "2026-10-27",
+      "audit-log-export": "2026-10-26",
+      "usage-billing": null,
+      "self-serve-checkout": null,
+      "mobile-approvals": null,
+      "offline-mode": null
+    },
+    "2": {
+      "sso-scim": "2026-10-27",
+      "audit-log-export": "2026-10-26",
+      "usage-billing": "2026-11-09",
+      "self-serve-checkout": "2026-11-09",
+      "mobile-approvals": null,
+      "offline-mode": null
+    },
+    "3": {
+      "sso-scim": "2026-10-27",
+      "audit-log-export": "2026-10-27",
+      "usage-billing": "2026-11-09",
+      "self-serve-checkout": "2026-11-10",
+      "mobile-approvals": "2026-11-09",
+      "offline-mode": "2026-11-12"
+    },
+    "4": {
+      "sso-scim": "2026-10-27",
+      "audit-log-export": "2026-10-27",
+      "usage-billing": "2026-11-09",
+      "self-serve-checkout": "2026-11-09",
+      "mobile-approvals": "2026-11-09",
+      "offline-mode": "2026-11-13"
+    },
+    "5": {
+      "sso-scim": "2026-11-04",
+      "audit-log-export": "2026-10-23",
+      "usage-billing": "2026-11-16",
+      "self-serve-checkout": "2026-11-09",
+      "mobile-approvals": "2026-11-09",
+      "offline-mode": "2026-11-12"
+    },
+    "6": {
+      "sso-scim": "2026-11-03",
+      "audit-log-export": "2026-10-23",
+      "usage-billing": "2026-11-16",
+      "self-serve-checkout": "2026-11-16",
+      "mobile-approvals": "2026-11-16",
+      "offline-mode": "2026-11-12"
+    },
+    "7": {
+      "sso-scim": "2026-11-04",
+      "audit-log-export": "2026-10-23",
+      "usage-billing": "2026-11-16",
+      "self-serve-checkout": "2026-11-16",
+      "mobile-approvals": "2026-11-16",
+      "offline-mode": "2026-11-13"
+    },
+    "8": {
+      "sso-scim": "2026-11-04",
+      "audit-log-export": "2026-10-23",
+      "usage-billing": "2026-11-17",
+      "self-serve-checkout": "2026-11-17",
+      "mobile-approvals": "2026-11-16",
+      "offline-mode": "2026-11-12"
+    },
+    "9": {
+      "sso-scim": "2026-11-04",
+      "audit-log-export": "2026-10-23",
+      "usage-billing": "2026-11-17",
+      "self-serve-checkout": "2026-11-17",
+      "mobile-approvals": "2026-11-16",
+      "offline-mode": "2026-11-12"
+    },
+    "10": {
+      "sso-scim": "2026-11-04",
+      "audit-log-export": "2026-10-23",
+      "usage-billing": "2026-11-17",
+      "self-serve-checkout": "2026-11-24",
+      "mobile-approvals": "2026-11-17",
+      "offline-mode": "2026-11-12"
+    },
+    "11": {
+      "sso-scim": "2026-11-04",
+      "audit-log-export": "2026-10-23",
+      "usage-billing": "2026-11-17",
+      "self-serve-checkout": "2026-11-24",
+      "mobile-approvals": "2026-11-16",
+      "offline-mode": "2026-11-12"
+    },
+    "12": {
+      "sso-scim": "2026-11-04",
+      "audit-log-export": "2026-10-23",
+      "usage-billing": "2026-11-17",
+      "self-serve-checkout": "2026-11-25",
+      "mobile-approvals": "2026-11-12",
+      "offline-mode": null
+    },
+    "13": {
+      "sso-scim": "2026-11-04",
+      "audit-log-export": "2026-10-26",
+      "usage-billing": "2026-11-17",
+      "self-serve-checkout": "2026-11-17",
+      "mobile-approvals": "2026-11-13",
+      "offline-mode": null
+    },
+    "14": {
+      "sso-scim": "2026-11-04",
+      "audit-log-export": "2026-10-26",
+      "usage-billing": "2026-11-17",
+      "self-serve-checkout": "2026-11-17",
+      "mobile-approvals": "2026-11-13",
+      "offline-mode": null
+    },
+    "15": {
+      "sso-scim": "2026-10-30",
+      "audit-log-export": "2026-10-27",
+      "usage-billing": "2026-11-17",
+      "self-serve-checkout": "2026-11-18",
+      "mobile-approvals": "2026-11-13",
+      "offline-mode": null
+    },
+    "16": {
+      "sso-scim": "2026-11-02",
+      "audit-log-export": "2026-10-28",
+      "usage-billing": "2026-11-18",
+      "self-serve-checkout": "2026-11-18",
+      "mobile-approvals": "2026-11-13",
+      "offline-mode": null
+    },
+    "17": {
+      "sso-scim": "2026-11-02",
+      "audit-log-export": "2026-10-29",
+      "usage-billing": "2026-11-18",
+      "self-serve-checkout": "2026-11-18",
+      "mobile-approvals": "2026-11-13",
+      "offline-mode": null
+    },
+    "18": {
+      "sso-scim": "2026-11-03",
+      "audit-log-export": "2026-10-28",
+      "usage-billing": "2026-11-18",
+      "self-serve-checkout": "2026-11-18",
+      "mobile-approvals": "2026-11-13",
+      "offline-mode": null
+    },
+    "19": {
+      "sso-scim": "2026-11-04",
+      "audit-log-export": "2026-10-28",
+      "usage-billing": "2026-11-18",
+      "self-serve-checkout": "2026-11-18",
+      "mobile-approvals": "2026-11-13",
+      "offline-mode": null
+    },
+    "20": {
+      "sso-scim": "2026-11-09",
+      "audit-log-export": "2026-10-28",
+      "usage-billing": "2026-11-18",
+      "self-serve-checkout": "2026-11-18",
+      "mobile-approvals": "2026-11-13",
+      "offline-mode": null
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "id": "S-034",
+  "artifact": "slack",
+  "kind": "date_drift",
+  "day": 18,
+  "date": "2026-10-28",
+  "start": "2026-10-28T13:10:00-04:00",
+  "feature": "self-serve-checkout",
+  "channel": "#feat-self-serve-checkout",
+  "participants": [
+    "lucia",
+    "dana"
+  ],
+  "brief_hash": "56b58af05f30c22e",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "messages": [
+      {
+        "minute": 0,
+        "user": "Lucia Ferreira",
+        "text": "hey @Dana Whitfield, just wanted to give you an update on the self-serve checkout timeline. looking at the remaining scope, i think it realistically lands around Nov 18, not Nov 13.",
+        "reactions": [
+          "thinking_face"
+        ],
+        "ts": "2026-10-28T13:10:00-04:00"
+      },
+      {
+        "minute": 14,
+        "user": "Dana Whitfield",
+        "text": "hey lucia! thanks for the heads up, appreciate you looking into this. let's keep Nov 13 as the official date for now though!",
+        "reactions": [
+          "crossed_fingers",
+          "muscle"
+        ],
+        "ts": "2026-10-28T13:24:00-04:00"
+      },
+      {
+        "minute": 18,
+        "user": "Lucia Ferreira",
+        "text": "ok, sounds good. i will keep pushing towards it and keep you posted",
+        "reactions": [
+          "thumbsup"
+        ],
+        "ts": "2026-10-28T13:28:00-04:00"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 2,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": false,
+        "problems": [
+          "unplanned work: looking closer at the billing setup for this"
+        ],
+        "warnings": []
+      },
+      {
+        "attempt": 2,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0425",
+          "present": true,
+          "evidence": "i think it realistically lands around Nov 18, not Nov 13"
+        },
+        {
+          "id": "F-0426",
+          "present": true,
+          "evidence": "let's keep Nov 13 as the official date for now though"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0105",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

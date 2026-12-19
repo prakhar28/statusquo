@@ -1,0 +1,179 @@
+{
+  "id": "M-standup-platform-d11",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 11,
+  "date": "2026-10-19",
+  "start": "2026-10-19T09:30:00-04:00",
+  "minutes": 15,
+  "title": "Platform daily standup",
+  "attendees": [
+    "marcus",
+    "arjun",
+    "sofia",
+    "liam",
+    "hana",
+    "aisha"
+  ],
+  "organizer": "marcus",
+  "team": "platform",
+  "brief_hash": "80019d96eb1a8401",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:01",
+        "speaker": "Marcus Chen",
+        "text": "Alright, let's get started with the Platform daily. Good morning everyone. We have a tight fifteen as usual, so let's jump right in. Um, Hana, do you want to kick us off today?"
+      },
+      {
+        "t": "00:18",
+        "speaker": "Hana Sato",
+        "text": "Sure. Yesterday I focused on PLAT-113, which is the S3 streaming destination. I managed to get PR #416 merged. Today I'll be starting on the test coverage for it. That's it from me."
+      },
+      {
+        "t": "00:35",
+        "speaker": "Marcus Chen",
+        "text": "Awesome, love to see PRs merging early. Sofia, how about you?"
+      },
+      {
+        "t": "00:41",
+        "speaker": "Sofia Novak",
+        "text": "Yesterday I was working on the SSO settings page in the admin console. That's PLAT-106. I spent most of the day digging into some, like, annoying styling inconsistencies, but it's sorted now. No blockers."
+      },
+      {
+        "t": "01:03",
+        "speaker": "Arjun Mehta",
+        "text": "Nice, Sofia. I saw that PR. It looks really clean."
+      },
+      {
+        "t": "01:10",
+        "speaker": "Sofia Novak",
+        "text": "Thanks. I'll need you to take another look at the latest commit though."
+      },
+      {
+        "t": "01:15",
+        "speaker": "Arjun Mehta",
+        "text": "Yeah, absolutely. I can do that after this."
+      },
+      {
+        "t": "01:21",
+        "speaker": "Marcus Chen",
+        "text": "Great, and Arjun, what's your update for today?"
+      },
+      {
+        "t": "01:25",
+        "speaker": "Arjun Mehta",
+        "text": "So, yesterday my main focus was on PLAT-104. That's the SCIM user provisioning endpoint. Uh, had a few minor hiccups with the payload format, but it should be fine."
+      },
+      {
+        "t": "01:43",
+        "speaker": "Aisha Bello",
+        "text": "Hey Arjun, did you get the latest specs I dropped in the Slack channel? Just wanted to make sure we don't miss anything on the schema."
+      },
+      {
+        "t": "01:52",
+        "speaker": "Arjun Mehta",
+        "text": "Oh, yeah, I saw those. Uh, it should be fine, I'll double-check it against the endpoint today."
+      },
+      {
+        "t": "01:58",
+        "speaker": "Aisha Bello",
+        "text": "Perfect, thanks. I'll note that down."
+      },
+      {
+        "t": "02:02",
+        "speaker": "Marcus Chen",
+        "text": "Thanks, Aisha. Let's move to Liam. Liam, what were you up to?"
+      },
+      {
+        "t": "02:08",
+        "speaker": "Liam O'Connor",
+        "text": "Hey guys, yeah. So yesterday I worked on PLAT-116, which is the retention settings for the audit export. I got a bit, you know, distracted helping some folks on the customer success team with a random query, but yeah, made some progress on the audit exports. Oh, did anyone watch that football game last night? It was insane."
+      },
+      {
+        "t": "02:35",
+        "speaker": "Sofia Novak",
+        "text": "[crosstalk] No, missed it."
+      },
+      {
+        "t": "02:36",
+        "speaker": "Arjun Mehta",
+        "text": "[crosstalk] Yeah, I did."
+      },
+      {
+        "t": "02:38",
+        "speaker": "Marcus Chen",
+        "text": "Let's keep the sports talk for the watercooler channel, Liam. So you're continuing on the retention settings today?"
+      },
+      {
+        "t": "02:44",
+        "speaker": "Liam O'Connor",
+        "text": "Yeah, sorry. Yes, continuing on PLAT-116. I should be getting some... wait, did you say tension settings? No, retention settings. Sorry, bad audio. But yeah, I'll be working on that today."
+      },
+      {
+        "t": "02:59",
+        "speaker": "Marcus Chen",
+        "text": "Sounds good. Aisha, any updates or flags from your end as PM?"
+      },
+      {
+        "t": "03:04",
+        "speaker": "Aisha Bello",
+        "text": "Nothing major from me today. Just making sure everything we discussed is captured in the tickets. I'm [inaudible] tracking the progress on PLAT-104 and PLAT-106 closely for our upcoming review. Everyone's updates look great."
+      },
+      {
+        "t": "03:20",
+        "speaker": "Marcus Chen",
+        "text": "Alright, perfect. We got through that in record time. Thanks everyone, let's have a productive day. Bye!"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0237",
+          "present": true,
+          "evidence": "Arjun Mehta: So, yesterday my main focus was on PLAT-104. That's the SCIM user provisioning endpoint."
+        },
+        {
+          "id": "F-0238",
+          "present": true,
+          "evidence": "Sofia Novak: Yesterday I was working on the SSO settings page in the admin console. That's PLAT-106."
+        },
+        {
+          "id": "F-0239",
+          "present": true,
+          "evidence": "Liam O'Connor: So yesterday I worked on PLAT-116, which is the retention settings for the audit export."
+        },
+        {
+          "id": "F-0240",
+          "present": true,
+          "evidence": "Hana Sato: Yesterday I focused on PLAT-113, which is the S3 streaming destination. I managed to get PR #416 merged."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0037",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

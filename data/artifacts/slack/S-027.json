@@ -1,0 +1,90 @@
+{
+  "id": "S-027",
+  "artifact": "slack",
+  "kind": "chatter",
+  "day": 14,
+  "date": "2026-10-22",
+  "start": "2026-10-22T12:02:00-04:00",
+  "channel": "#team-platform",
+  "participants": [
+    "arjun",
+    "sofia",
+    "liam"
+  ],
+  "brief_hash": "c9c71068d3b63476",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "messages": [
+      {
+        "minute": 0,
+        "user": "Liam O'Connor",
+        "text": "hey everyone, i know we have a bit of quiet time today. has anyone listened to that new episode of the 'scaling platforms' podcast? they interview the infrastructure lead at that big fintech firm.",
+        "reactions": [
+          "thumbsup",
+          "notes"
+        ],
+        "ts": "2026-10-22T12:02:00-04:00"
+      },
+      {
+        "minute": 4,
+        "user": "Sofia Novak",
+        "text": "yeah, i listened to it during my morning run. good breakdown on legacy system deprecation. no fluff, which is rare for those shows.",
+        "reactions": [
+          "100"
+        ],
+        "ts": "2026-10-22T12:06:00-04:00"
+      },
+      {
+        "minute": 9,
+        "user": "Arjun Mehta",
+        "text": "i saw that in my feed. was worried it would be too high-level, but if sofia says it is good then it should be fine. i will queue it up for later.",
+        "reactions": [
+          "smile"
+        ],
+        "ts": "2026-10-22T12:11:00-04:00"
+      },
+      {
+        "minute": 11,
+        "user": "Liam O'Connor",
+        "text": "awesome, let me know what you think when you get to it arjun. they talk about shared data layers around the 20 minute mark, found that part pretty neat.",
+        "reactions": [
+          "raised_hands"
+        ],
+        "ts": "2026-10-22T12:13:00-04:00"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0448",
+          "present": true,
+          "evidence": "has anyone listened to that new episode of the 'scaling platforms' podcast?"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0108",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

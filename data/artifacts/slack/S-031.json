@@ -1,0 +1,82 @@
+{
+  "id": "S-031",
+  "artifact": "slack",
+  "kind": "pr_review",
+  "day": 16,
+  "date": "2026-10-26",
+  "start": "2026-10-26T11:45:00-04:00",
+  "channel": "#team-billing",
+  "participants": [
+    "lucia",
+    "tom"
+  ],
+  "brief_hash": "5f339bd707c624dd",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "messages": [
+      {
+        "minute": 0,
+        "user": "Lucia Ferreira",
+        "text": "hey everyone, could someone please help me with a review on PR #240 (BILL-115) when you get a chance? sorry for the delay on this one, took me a bit longer than expected to wrap up.",
+        "reactions": [
+          "pray"
+        ],
+        "ts": "2026-10-26T11:45:00-04:00"
+      },
+      {
+        "minute": 12,
+        "user": "Tom Becker",
+        "text": "lucia! no worries at all, good things take time! like a fine wine or a slow-cooked brisket... now i am hungry :drool:",
+        "ts": "2026-10-26T11:57:00-04:00"
+      },
+      {
+        "minute": 13,
+        "user": "Tom Becker",
+        "text": "i'll look this afternoon for sure! got some focus time blocked out in a bit so i will dive deep into it then. prepare yourself for some classic tom comments :stuck_out_tongue_winking_eye:",
+        "reactions": [
+          "heart",
+          "eyes"
+        ],
+        "ts": "2026-10-26T11:58:00-04:00"
+      },
+      {
+        "minute": 15,
+        "user": "Lucia Ferreira",
+        "text": "thank you so much tom! really appreciate it. looking forward to your feedback :sweat_smile:",
+        "ts": "2026-10-26T12:00:00-04:00"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0435",
+          "present": true,
+          "evidence": "could someone please help me with a review on PR #240 (BILL-115)"
+        },
+        {
+          "id": "F-0436",
+          "present": true,
+          "evidence": "i'll look this afternoon for sure!"
+        }
+      ],
+      "forbidden": [],
+      "unplanned": []
+    }
+  }
+}

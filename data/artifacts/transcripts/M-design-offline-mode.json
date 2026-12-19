@@ -1,0 +1,152 @@
+{
+  "id": "M-design-offline-mode",
+  "artifact": "transcript",
+  "kind": "design_review",
+  "day": 8,
+  "date": "2026-10-14",
+  "start": "2026-10-14T14:00:00-04:00",
+  "minutes": 30,
+  "title": "Design review: Offline mode",
+  "attendees": [
+    "mateo",
+    "nina",
+    "omar",
+    "chloe"
+  ],
+  "organizer": "mateo",
+  "feature": "offline-mode",
+  "brief_hash": "d20ec10197a66a27",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:02",
+        "speaker": "Omar Haddad",
+        "text": "Hey everyone! Sorry I am a minute late, I was actually just dropping off another call that was double-booked. Classic me, right?"
+      },
+      {
+        "t": "00:23",
+        "speaker": "Nina Petrova",
+        "text": "No worries, Omar. We are all here now. So yeah, the main goal today is to go over the design review for the new offline mode in our mobile app."
+      },
+      {
+        "t": "00:41",
+        "speaker": "Mateo Silva",
+        "text": "Yeah, sounds good. I can share my screen and we can just jump right into the mocks I put together. Let me just get the window up. Can you guys see it?"
+      },
+      {
+        "t": "01:05",
+        "speaker": "Chloe Martin",
+        "text": "Oh, yes, I can see them. By the way, Mateo, I loved that new coffee shop you recommended last week, the cold brew was so good."
+      },
+      {
+        "t": "01:21",
+        "speaker": "Mateo Silva",
+        "text": "Right? It is super chill there. Glad you liked it. Okay, so looking at the first screen here, I designed this banner to show up when the user loses connection. It is bright red and sits right under the header to let them know they are offline."
+      },
+      {
+        "t": "01:52",
+        "speaker": "Nina Petrova",
+        "text": "Um, thanks Mateo. Looking at this, my first thought is that the red banner is maybe a bit too alarming. It feels like a major error happened rather than just a normal connection drop. What do you think, Omar?"
+      },
+      {
+        "t": "02:18",
+        "speaker": "Omar Haddad",
+        "text": "Oh, yeah, totally. It looks like the whole app is broken or something, you know? What if we did something much more subtle, like a little status pill instead? Like, maybe near the top corner or something?"
+      },
+      {
+        "t": "02:35",
+        "speaker": "Mateo Silva",
+        "text": "That is fair. Honestly, a status pill works fine for v1. We do not need to overcomplicate it. I can easily swap out the big red banner for a smaller, more subtle status pill indicator instead. That is a quick fix."
+      },
+      {
+        "t": "03:01",
+        "speaker": "Chloe Martin",
+        "text": "I think that makes a lot of sense. The pill will be [crosstalk] much cleaner."
+      },
+      {
+        "t": "03:08",
+        "speaker": "Nina Petrova",
+        "text": "[crosstalk] Yeah, I agree. So we will change the banner to a status pill. Let's make sure we document that change request. Mateo, how should we handle the sign-off once you make that update?"
+      },
+      {
+        "t": "03:26",
+        "speaker": "Mateo Silva",
+        "text": "So, what I can do is, uh, I will just post the revised mocks directly in Figma. Once they are up there, we can do an async sign-off. You guys can just look at them whenever you have a second and leave a comment."
+      },
+      {
+        "t": "03:49",
+        "speaker": "Nina Petrova",
+        "text": "Perfect, that aligns with our plan. I prefer doing the final approval asynchronously anyway to save us another meeting. When do you think you will have those ready, Mateo?"
+      },
+      {
+        "t": "04:08",
+        "speaker": "Mateo Silva",
+        "text": "I will probably, like, get those updated in the next couple of hours. I will drop the link in our channel when it is ready."
+      },
+      {
+        "t": "04:22",
+        "speaker": "Omar Haddad",
+        "text": "Awesome. This is great. I actually have to run to my next meeting now, but this looks like a solid plan. Thanks, everyone!"
+      },
+      {
+        "t": "04:39",
+        "speaker": "Chloe Martin",
+        "text": "Sounds good! Let me know if you need any help with anything else, I am happy to jump in on whatever."
+      },
+      {
+        "t": "04:55",
+        "speaker": "Nina Petrova",
+        "text": "Thanks, Chloe. I think we are all set for today then. I will look out for the Figma link, Mateo. Have a good day, everyone."
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 3,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": false,
+        "problems": [
+          "unplanned blocker: Chloe Martin: Hey Omar. Oh, by the way, I saw your message about that build issue yesterday. I can totally jump on a call later today to help you debug that if "
+        ],
+        "warnings": []
+      },
+      {
+        "attempt": 2,
+        "passed": false,
+        "problems": [
+          "unplanned work: Chloe Martin: ... once you update those designs, I can help test how the pill looks on different screen sizes if you need me to."
+        ],
+        "warnings": []
+      },
+      {
+        "attempt": 3,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0187",
+          "present": true,
+          "evidence": "I can easily swap out the big red banner for a smaller, more subtle status pill indicator instead."
+        },
+        {
+          "id": "F-0188",
+          "present": true,
+          "evidence": "I will just post the revised mocks directly in Figma. Once they are up there, we can do an async sign-off."
+        }
+      ],
+      "forbidden": [],
+      "unplanned": []
+    }
+  }
+}

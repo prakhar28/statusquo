@@ -1,0 +1,168 @@
+{
+  "id": "M-standup-billing-d01",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 1,
+  "date": "2026-10-05",
+  "start": "2026-10-05T09:45:00-04:00",
+  "minutes": 15,
+  "title": "Billing daily standup",
+  "attendees": [
+    "grace",
+    "priya",
+    "tom",
+    "kwame",
+    "lucia",
+    "dana"
+  ],
+  "organizer": "grace",
+  "team": "billing",
+  "brief_hash": "0c7c537902c16534",
+  "prompt_version": "v1",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:02",
+        "speaker": "Grace Kim",
+        "text": "Alright, let's get started. Sorry I'm a minute late, just trying to resolve this Slack ping... but yeah, let's go."
+      },
+      {
+        "t": "00:15",
+        "speaker": "Dana Whitfield",
+        "text": "No worries, Grace! Hope everyone is having a fabulous morning. I'm really excited about our week."
+      },
+      {
+        "t": "00:28",
+        "speaker": "Tom Becker",
+        "text": "Fabulous is one word for it, Dana. I think my coffee machine is plotting against me, but we survive."
+      },
+      {
+        "t": "00:39",
+        "speaker": "Priya Raman",
+        "text": "Can we, um, maybe start with updates? I have a hard stop later."
+      },
+      {
+        "t": "00:48",
+        "speaker": "Grace Kim",
+        "text": "Yes, let's do updates. Priya, go ahead."
+      },
+      {
+        "t": "00:55",
+        "speaker": "Priya Raman",
+        "text": "Right. So, for my status... I'm basically waiting on the kickoff, and I will start on my first work item after it. That's pretty much it from me."
+      },
+      {
+        "t": "01:15",
+        "speaker": "Kwame Asante",
+        "text": "Priya, sorry, did you say you are waiting on the kickoff? Is that the internal billing kickoff or a different one?"
+      },
+      {
+        "t": "01:30",
+        "speaker": "Priya Raman",
+        "text": "The internal billing kickoff. It hasn't happened yet."
+      },
+      {
+        "t": "01:42",
+        "speaker": "Kwame Asante",
+        "text": "Ah, I see. Thank you for clarifying."
+      },
+      {
+        "t": "01:55",
+        "speaker": "Dana Whitfield",
+        "text": "Yes, we are finalizing that! It's going to be scheduled super soon, so no worries at all."
+      },
+      {
+        "t": "02:10",
+        "speaker": "Tom Becker",
+        "text": "Perfect. Well, on my end, same deal. I'm waiting on the kickoff and will start on my first work item after it. In the meantime, I've just been, you know, clearing out some old emails."
+      },
+      {
+        "t": "02:28",
+        "speaker": "Grace Kim",
+        "text": "[crosstalk] Thanks Tom. Let's make sure we keep the focus on the billing tasks."
+      },
+      {
+        "t": "02:38",
+        "speaker": "Tom Becker",
+        "text": "Right, right, sorry. Just trying to keep things light."
+      },
+      {
+        "t": "02:48",
+        "speaker": "Kwame Asante",
+        "text": "For my update... I am also waiting on the kickoff, and I will start on my first work item after it. I want to ensure we have the architecture diagram ready before we begin."
+      },
+      {
+        "t": "03:08",
+        "speaker": "Lucia Ferreira",
+        "text": "Um, hi everyone. I... sorry, I probably should have asked this earlier, but I'm also waiting on the kickoff, and I'll start on my first work item after it. Is there any pre-reading I should do?"
+      },
+      {
+        "t": "03:30",
+        "speaker": "Dana Whitfield",
+        "text": "Oh, don't worry, Lucia! You're doing great. We will share all the materials right during the kickoff. It's going to be very straightforward."
+      },
+      {
+        "t": "03:45",
+        "speaker": "Grace Kim",
+        "text": "Yeah, don't sweat it, Lucia. Just ping us if you need anything. I'm multi-tasking a bit here but I'm tracking."
+      },
+      {
+        "t": "04:02",
+        "speaker": "Priya Raman",
+        "text": "Honestly, I'm just eager to get started once we actually have the green light."
+      },
+      {
+        "t": "04:18",
+        "speaker": "Dana Whitfield",
+        "text": "Well, we'll get it all sorted! I think we are in a really good spot. Once that kickoff is done, we're going to fly."
+      },
+      {
+        "t": "04:35",
+        "speaker": "Grace Kim",
+        "text": "Awesome. Sounds like everyone is on the same page. Let's drop and get some time back. Thanks everyone!"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0023",
+          "present": true,
+          "evidence": "Priya Raman: Right. So, for my status... I'm basically waiting on the kickoff, and I will start on my first work item after it."
+        },
+        {
+          "id": "F-0024",
+          "present": true,
+          "evidence": "Tom Becker: Perfect. Well, on my end, same deal. I'm waiting on the kickoff and will start on my first work item after it."
+        },
+        {
+          "id": "F-0025",
+          "present": true,
+          "evidence": "Kwame Asante: For my update... I am also waiting on the kickoff, and I will start on my first work item after it."
+        },
+        {
+          "id": "F-0026",
+          "present": true,
+          "evidence": "Lucia Ferreira: Um, hi everyone. I... sorry, I probably should have asked this earlier, but I'm also waiting on the kickoff, and I'll start on my first work item after it."
+        }
+      ],
+      "forbidden": [],
+      "unplanned": []
+    }
+  }
+}

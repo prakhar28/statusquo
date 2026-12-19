@@ -1,0 +1,178 @@
+{
+  "id": "M-standup-platform-d19",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 19,
+  "date": "2026-10-29",
+  "start": "2026-10-29T09:30:00-04:00",
+  "minutes": 15,
+  "title": "Platform daily standup",
+  "attendees": [
+    "marcus",
+    "arjun",
+    "sofia",
+    "liam",
+    "hana"
+  ],
+  "organizer": "marcus",
+  "team": "platform",
+  "brief_hash": "43f8e0ecb02cfaae",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:01",
+        "speaker": "Marcus Chen",
+        "text": "All right, let's get rolling. Platform standup. Um, hope everyone's having a good morning. How was the rain last night, Sofia?"
+      },
+      {
+        "t": "00:15",
+        "speaker": "Sofia Novak",
+        "text": "Woke me up at three, but otherwise fine. I'm ready to go."
+      },
+      {
+        "t": "00:23",
+        "speaker": "Marcus Chen",
+        "text": "Perfect. Let's run through the updates. Hana, do you want to kick us off today?"
+      },
+      {
+        "t": "00:32",
+        "speaker": "Hana Sato",
+        "text": "Sure. Yesterday I focused on PLAT-109, which is the just-in-time user provisioning work. It is moving along smoothly. That's it for me."
+      },
+      {
+        "t": "00:51",
+        "speaker": "Marcus Chen",
+        "text": "Nice, thank you Hana. Appreciate the focus. Sofia, what about you?"
+      },
+      {
+        "t": "01:00",
+        "speaker": "Sofia Novak",
+        "text": "I got PR #421 merged yesterday. It's done, so I am moving on to my next items today."
+      },
+      {
+        "t": "01:14",
+        "speaker": "Marcus Chen",
+        "text": "Awesome. Glad that's in. Arjun, you're up next."
+      },
+      {
+        "t": "01:21",
+        "speaker": "Arjun Mehta",
+        "text": "Yeah, so, uh, yesterday I spent my time working on PLAT-107. That's the one for enforcing SSO-only logins on a per-workspace basis. Ran into some tiny configuration quirks, but they should be fine."
+      },
+      {
+        "t": "01:42",
+        "speaker": "Marcus Chen",
+        "text": "Cool. Do you need any eyes on that or is it—"
+      },
+      {
+        "t": "01:46",
+        "speaker": "Arjun Mehta",
+        "text": "No, it, uh... yeah, it should be fine. I'll keep plugging away."
+      },
+      {
+        "t": "01:52",
+        "speaker": "Marcus Chen",
+        "text": "Sounds good. Liam, let's hear from you."
+      },
+      {
+        "t": "01:57",
+        "speaker": "Liam O'Connor",
+        "text": "Hey, morning! So yesterday I, like, actually got PR #422 merged, which is awesome. And, uh, then I got a bit sidetracked helping someone in the public Slack channel with some setup questions, you know how it is. But yeah, got that PR through."
+      },
+      {
+        "t": "02:22",
+        "speaker": "Sofia Novak",
+        "text": "Yeah, I saw your merge. Code looked clean."
+      },
+      {
+        "t": "02:26",
+        "speaker": "Liam O'Connor",
+        "text": "Thanks! I appreciate [crosstalk]"
+      },
+      {
+        "t": "02:28",
+        "speaker": "Sofia Novak",
+        "text": "[crosstalk] fast turnaround."
+      },
+      {
+        "t": "02:30",
+        "speaker": "Liam O'Connor",
+        "text": "Oh, sorry, go ahead. Yeah, I was just saying it felt good to get that out of the way. Today, um, I'm just planning to jump on whatever needs help next. I might check out some of the other open issues."
+      },
+      {
+        "t": "02:49",
+        "speaker": "Marcus Chen",
+        "text": "Excellent. Keep an eye on the queue. I think we are, wait, is someone [inaudible] on the line? Ah, never mind. Just some static. Let's make sure we keep our momentum. We've got a lot of good stuff landing."
+      },
+      {
+        "t": "03:10",
+        "speaker": "Liam O'Connor",
+        "text": "Oh, by the way, did anyone see that new coffee machine they put in the kitchen on the third floor?"
+      },
+      {
+        "t": "03:18",
+        "speaker": "Sofia Novak",
+        "text": "Liam, we are remote or in different offices."
+      },
+      {
+        "t": "03:22",
+        "speaker": "Liam O'Connor",
+        "text": "Oh right, haha. Well, for those of us near the HQ, it's pretty fancy. It even makes espresso."
+      },
+      {
+        "t": "03:31",
+        "speaker": "Marcus Chen",
+        "text": "Okay, let's keep the espresso chat for the watercooler. We have our goals set. Thanks everyone, short and sweet today. Let's get back to it."
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0374",
+          "present": true,
+          "evidence": "Arjun Mehta: Yeah, so, uh, yesterday I spent my time working on PLAT-107. That's the one for enforcing SSO-only logins on a per-workspace basis."
+        },
+        {
+          "id": "F-0375",
+          "present": true,
+          "evidence": "Sofia Novak: I got PR #421 merged yesterday."
+        },
+        {
+          "id": "F-0376",
+          "present": true,
+          "evidence": "Liam O'Connor: So yesterday I, like, actually got PR #422 merged, which is awesome."
+        },
+        {
+          "id": "F-0377",
+          "present": true,
+          "evidence": "Hana Sato: Yesterday I focused on PLAT-109, which is the just-in-time user provisioning work."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0085",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

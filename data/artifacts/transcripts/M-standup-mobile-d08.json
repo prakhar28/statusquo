@@ -1,0 +1,177 @@
+{
+  "id": "M-standup-mobile-d08",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 8,
+  "date": "2026-10-14",
+  "start": "2026-10-14T10:00:00-04:00",
+  "minutes": 15,
+  "title": "Mobile daily standup",
+  "attendees": [
+    "omar",
+    "jae",
+    "ravi",
+    "chloe"
+  ],
+  "organizer": "omar",
+  "team": "mobile",
+  "brief_hash": "29c2cee40848dad6",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:01",
+        "speaker": "Omar Haddad",
+        "text": "Hey everyone, welcome to the mobile sync! I am actually double-booked with product right now but we can, uh, we can fly through this. Oh, did anyone watch the game last night? Crazy finish."
+      },
+      {
+        "t": "00:21",
+        "speaker": "Chloe Martin",
+        "text": "Oh, totally! I couldn't believe that last-minute play. So exciting."
+      },
+      {
+        "t": "00:30",
+        "speaker": "Omar Haddad",
+        "text": "Right? Okay, let's get into it before I have to hop. Jae, let's start with you. What is the status on your side?"
+      },
+      {
+        "t": "00:44",
+        "speaker": "Jae Park",
+        "text": "Yesterday I finished up MOB-105. That is the swipe to approve or reject with undo action. Here is the link to the PR."
+      },
+      {
+        "t": "01:05",
+        "speaker": "Omar Haddad",
+        "text": "Awesome. Love that swipe interaction. What about MOB-103? Are we making progress there?"
+      },
+      {
+        "t": "01:14",
+        "speaker": "Jae Park",
+        "text": "No, MOB-103 is still blocked. The APNs auth key revoked issue is preventing any push testing."
+      },
+      {
+        "t": "01:28",
+        "speaker": "Ravi Iyer",
+        "text": "Oh, that [crosstalk] is painful."
+      },
+      {
+        "t": "01:31",
+        "speaker": "Omar Haddad",
+        "text": "Yeah, that's, like, super annoying. Let's see if we can get that sorted today. Ravi, what's your update?"
+      },
+      {
+        "t": "01:42",
+        "speaker": "Ravi Iyer",
+        "text": "Yeah! So yesterday I spent the entire day working on MOB-102, which is the whole approval inbox screen. It is looking so good, super responsive, I am very excited about it!"
+      },
+      {
+        "t": "02:03",
+        "speaker": "Omar Haddad",
+        "text": "Fantastic. I'm eager to see it in the next flight build. Wait, I think my other meeting is pinging me... oh well. Chloe, how are things going with your tasks?"
+      },
+      {
+        "t": "02:18",
+        "speaker": "Chloe Martin",
+        "text": "So yesterday I was working on MOB-113, the offline receipt capture feature. I actually opened PR #157 for that one, so yeah, it's ready for review."
+      },
+      {
+        "t": "02:37",
+        "speaker": "Jae Park",
+        "text": "I can review #157 later."
+      },
+      {
+        "t": "02:42",
+        "speaker": "Chloe Martin",
+        "text": "Oh, that would be wonderful, Jae! Thank you so much. And then, uh, for today, I'm going to start on MOB-114, which is the local cache sync engine."
+      },
+      {
+        "t": "02:59",
+        "speaker": "Ravi Iyer",
+        "text": "Oh, the sync engine! I can help you with that if you, you know, need an extra set of eyes. I have a bunch of ideas on how to structure the database calls."
+      },
+      {
+        "t": "03:12",
+        "speaker": "Chloe Martin",
+        "text": "That would be awesome, Ravi. I'd love to pair on that if you have some free time today."
+      },
+      {
+        "t": "03:22",
+        "speaker": "Omar Haddad",
+        "text": "Perfect teamwork, guys. I love to see it. Just make sure we don't, um, overcomplicate the sync logic. Let's keep it simple."
+      },
+      {
+        "t": "03:35",
+        "speaker": "Ravi Iyer",
+        "text": "Yeah, definitely. I can definitely help Chloe and still finish all my other stuff too. No [crosstalk] problem at all!"
+      },
+      {
+        "t": "03:42",
+        "speaker": "Omar Haddad",
+        "text": "Awesome. Alright, I think I have to jump to my other call now. Wait, did you say the local cash sink, like, C-A-S-H?"
+      },
+      {
+        "t": "03:52",
+        "speaker": "Chloe Martin",
+        "text": "Oh, no, haha. Local cache, C-A-C-H-E. Not cash."
+      },
+      {
+        "t": "04:01",
+        "speaker": "Omar Haddad",
+        "text": "Ah, got it. My [inaudible] cut out for a second. Cool, well, thanks everyone. Let's sync on Slack if anything else comes up. Have a great day!"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0182",
+          "present": true,
+          "evidence": "Yesterday I finished up MOB-105. That is the swipe to approve or reject with undo action."
+        },
+        {
+          "id": "F-0183",
+          "present": true,
+          "evidence": "MOB-103 is still blocked. The APNs auth key revoked issue is preventing any push testing."
+        },
+        {
+          "id": "F-0184",
+          "present": true,
+          "evidence": "yesterday I spent the entire day working on MOB-102, which is the whole approval inbox screen"
+        },
+        {
+          "id": "F-0185",
+          "present": true,
+          "evidence": "yesterday I was working on MOB-113, the offline receipt capture feature. I actually opened PR #157 for that one"
+        },
+        {
+          "id": "F-0186",
+          "present": true,
+          "evidence": "for today, I'm going to start on MOB-114, which is the local cache sync engine."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0020",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

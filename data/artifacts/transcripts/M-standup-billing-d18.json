@@ -1,0 +1,181 @@
+{
+  "id": "M-standup-billing-d18",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 18,
+  "date": "2026-10-28",
+  "start": "2026-10-28T09:45:00-04:00",
+  "minutes": 15,
+  "title": "Billing daily standup",
+  "attendees": [
+    "grace",
+    "priya",
+    "tom",
+    "kwame",
+    "lucia"
+  ],
+  "organizer": "grace",
+  "team": "billing",
+  "brief_hash": "4d24bfa8c5362795",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:02",
+        "speaker": "Grace Kim",
+        "text": "Morning, everyone. Uh, let's kick off the billing daily standup. Sorry, I'm just finishing up an email real quick. Um, let's start with Priya today."
+      },
+      {
+        "t": "00:21",
+        "speaker": "Priya Raman",
+        "text": "Sure. So, yesterday I spent my time working on BILL-108, which is the backfill historical usage task. It's just, you know, dealing with our flaky infrastructure again, which is always a bit of a headache."
+      },
+      {
+        "t": "00:43",
+        "speaker": "Grace Kim",
+        "text": "Got it. Yeah, that infra can be tough. Thanks, Priya. Who's next? Tom, how about you?"
+      },
+      {
+        "t": "00:54",
+        "speaker": "Tom Becker",
+        "text": "Hey, hey! Yeah, so yesterday I was diving deep into coupon and promo codes under BILL-117. And some good news, I actually managed to merge PR #239. Oh, by the way, did anyone see that wild squirrel outside the office window yesterday? It was literally trying to climb the glass."
+      },
+      {
+        "t": "01:18",
+        "speaker": "Priya Raman",
+        "text": "Wait, really? On the third floor?"
+      },
+      {
+        "t": "01:21",
+        "speaker": "Tom Becker",
+        "text": "Yes! It had like insane grip strength, absolute unit of a squirrel."
+      },
+      {
+        "t": "01:27",
+        "speaker": "Grace Kim",
+        "text": "[crosstalk] Okay, let's keep it focus..."
+      },
+      {
+        "t": "01:28",
+        "speaker": "Grace Kim",
+        "text": "Sorry, let's keep moving. Kwame, what's your update?"
+      },
+      {
+        "t": "01:34",
+        "speaker": "Kwame Asante",
+        "text": "Hello. Yesterday I was focused on BILL-107. That is the one for the usage alert emails. It is going okay, just working through the logic. I do have a quick clarifying question for Lucia on her task when she goes."
+      },
+      {
+        "t": "01:58",
+        "speaker": "Grace Kim",
+        "text": "Perfect. Lucia, why don't you go ahead and give your update, and then we can address Kwame's question."
+      },
+      {
+        "t": "02:07",
+        "speaker": "Lucia Ferreira",
+        "text": "Uh, yes. Hello. So, yesterday I worked on BILL-118, which is the receipt emails task. I was a bit, um, careful with it, but I did manage to merge PR #240. I probably should have asked for help earlier with the template styling, but it is done now."
+      },
+      {
+        "t": "02:35",
+        "speaker": "Kwame Asante",
+        "text": "Nice work on getting that merged, Lucia. My question was—were you using the same email utility module that we, uh, we need for the alerts? I wanted to make sure we don't have duplicate configurations."
+      },
+      {
+        "t": "02:54",
+        "speaker": "Lucia Ferreira",
+        "text": "Oh, yes. I used the standard sender service. It should be [inaudible] in the shared folder."
+      },
+      {
+        "t": "03:04",
+        "speaker": "Tom Becker",
+        "text": "The sender furnace? Or did you say service?"
+      },
+      {
+        "t": "03:08",
+        "speaker": "Lucia Ferreira",
+        "text": "Oh, sorry. Service. Standard sender service."
+      },
+      {
+        "t": "03:13",
+        "speaker": "Kwame Asante",
+        "text": "Okay, excellent. That makes sense. Thank you."
+      },
+      {
+        "t": "03:18",
+        "speaker": "Grace Kim",
+        "text": "[crosstalk] Awesome, thanks both."
+      },
+      {
+        "t": "03:20",
+        "speaker": "Grace Kim",
+        "text": "Great. So yeah, looks like we are making decent progress across the board. I am typing up these notes now. I think we are good to wrap up early today unless anyone else has anything?"
+      },
+      {
+        "t": "03:38",
+        "speaker": "Tom Becker",
+        "text": "All good here! Off to go find that squirrel again."
+      },
+      {
+        "t": "03:42",
+        "speaker": "Grace Kim",
+        "text": "Haha, thanks Tom. Have a good day, everyone."
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 2,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": false,
+        "problems": [
+          "unplanned blocker: with the database connection dropping"
+        ],
+        "warnings": []
+      },
+      {
+        "attempt": 2,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0358",
+          "present": true,
+          "evidence": "yesterday I spent my time working on BILL-108, which is the backfill historical usage task"
+        },
+        {
+          "id": "F-0359",
+          "present": true,
+          "evidence": "yesterday I was diving deep into coupon and promo codes under BILL-117. And some good news, I actually managed to merge PR #239."
+        },
+        {
+          "id": "F-0360",
+          "present": true,
+          "evidence": "Yesterday I was focused on BILL-107. That is the one for the usage alert emails."
+        },
+        {
+          "id": "F-0361",
+          "present": true,
+          "evidence": "yesterday I worked on BILL-118, which is the receipt emails task. I was a bit, um, careful with it, but I did manage to merge PR #240."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0076",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

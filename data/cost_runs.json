@@ -1,0 +1,152 @@
+[
+  {
+    "run_id": "20261219T212658Z-eb038e",
+    "calls": 20,
+    "input_tokens": 26552,
+    "output_tokens": 21248,
+    "thinking_tokens": 19941,
+    "cost_usd": 0.4105,
+    "by_purpose": {
+      "generate:transcript": {
+        "calls": 10,
+        "cost_usd": 0.3129
+      },
+      "validate:transcript": {
+        "calls": 10,
+        "cost_usd": 0.0976
+      }
+    },
+    "pricing": {
+      "input_per_m": 1.5,
+      "output_per_m": 9.0
+    },
+    "command": "text",
+    "passed": 4,
+    "failed": 1,
+    "stopped_for_budget": null,
+    "finished_at": "2026-12-19T21:27:47+00:00"
+  },
+  {
+    "run_id": "20261219T213034Z-250fa0",
+    "calls": 22,
+    "input_tokens": 30919,
+    "output_tokens": 22796,
+    "thinking_tokens": 2040,
+    "cost_usd": 0.2699,
+    "by_purpose": {
+      "generate:transcript": {
+        "calls": 11,
+        "cost_usd": 0.1724
+      },
+      "validate:transcript": {
+        "calls": 11,
+        "cost_usd": 0.0975
+      }
+    },
+    "pricing": {
+      "input_per_m": 1.5,
+      "output_per_m": 9.0
+    },
+    "command": "text",
+    "passed": 10,
+    "failed": 0,
+    "stopped_for_budget": null,
+    "finished_at": "2026-12-19T21:31:08+00:00"
+  },
+  {
+    "run_id": "20261219T213309Z-5061ed",
+    "calls": 352,
+    "input_tokens": 401047,
+    "output_tokens": 207006,
+    "thinking_tokens": 25493,
+    "cost_usd": 2.6941,
+    "by_purpose": {
+      "generate:figma": {
+        "calls": 6,
+        "cost_usd": 0.0271
+      },
+      "generate:slack": {
+        "calls": 57,
+        "cost_usd": 0.2104
+      },
+      "generate:transcript": {
+        "calls": 113,
+        "cost_usd": 1.3683
+      },
+      "validate:figma": {
+        "calls": 6,
+        "cost_usd": 0.031
+      },
+      "validate:slack": {
+        "calls": 57,
+        "cost_usd": 0.2862
+      },
+      "validate:transcript": {
+        "calls": 113,
+        "cost_usd": 0.771
+      }
+    },
+    "pricing": {
+      "input_per_m": 1.5,
+      "output_per_m": 9.0
+    },
+    "command": "text",
+    "passed": 106,
+    "failed": 11,
+    "stopped_for_budget": null,
+    "finished_at": "2026-12-19T21:37:35+00:00"
+  },
+  {
+    "run_id": "20261219T214048Z-3d4057",
+    "calls": 11,
+    "input_tokens": 16493,
+    "output_tokens": 3176,
+    "thinking_tokens": 2195,
+    "cost_usd": 0.0731,
+    "by_purpose": {
+      "validate:slack": {
+        "calls": 3,
+        "cost_usd": 0.0244
+      },
+      "validate:transcript": {
+        "calls": 8,
+        "cost_usd": 0.0486
+      }
+    },
+    "pricing": {
+      "input_per_m": 1.5,
+      "output_per_m": 9.0
+    },
+    "command": "validate",
+    "passed": 10,
+    "failed": 1,
+    "finished_at": "2026-12-19T21:41:12+00:00"
+  },
+  {
+    "run_id": "20261219T214112Z-6340c3",
+    "calls": 2,
+    "input_tokens": 2491,
+    "output_tokens": 1288,
+    "thinking_tokens": 0,
+    "cost_usd": 0.0153,
+    "by_purpose": {
+      "generate:transcript": {
+        "calls": 1,
+        "cost_usd": 0.0097
+      },
+      "validate:transcript": {
+        "calls": 1,
+        "cost_usd": 0.0056
+      }
+    },
+    "pricing": {
+      "input_per_m": 1.5,
+      "output_per_m": 9.0
+    },
+    "command": "text",
+    "passed": 1,
+    "failed": 0,
+    "stopped_for_budget": null,
+    "finished_at": "2026-12-19T21:41:18+00:00"
+  }
+]

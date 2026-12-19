@@ -1,0 +1,203 @@
+{
+  "id": "M-standup-mobile-d16",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 16,
+  "date": "2026-10-26",
+  "start": "2026-10-26T10:00:00-04:00",
+  "minutes": 15,
+  "title": "Mobile daily standup",
+  "attendees": [
+    "omar",
+    "jae",
+    "ravi",
+    "chloe",
+    "nina"
+  ],
+  "organizer": "omar",
+  "team": "mobile",
+  "brief_hash": "8ffe2883f9e17244",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:00",
+        "speaker": "Omar Haddad",
+        "text": "Alright, welcome to Monday everyone. I am actually in another sync, like, simultaneously, but we can do this really quick. Uh, how was everyone's weekend? Did anyone catch that game?"
+      },
+      {
+        "t": "00:20",
+        "speaker": "Ravi Iyer",
+        "text": "Oh, yes! It was absolutely incredible! I actually watched it with my cousins, we were shouting at the TV. So much energy."
+      },
+      {
+        "t": "00:36",
+        "speaker": "Nina Petrova",
+        "text": "Glad to hear that. Um, let's keep us on schedule so Omar can jump back. Jae, do you want to kick things off for us today?"
+      },
+      {
+        "t": "00:48",
+        "speaker": "Jae Park",
+        "text": "Sure. Yesterday, spent time on MOB-107. That is the report detail view. PR #161 is open. Here is the link."
+      },
+      {
+        "t": "01:05",
+        "speaker": "Omar Haddad",
+        "text": "Oh, sweet! Is that ready for review, or..."
+      },
+      {
+        "t": "01:11",
+        "speaker": "Jae Park",
+        "text": "Yes, it is. Moving on to MOB-108 today. That's the biometric confirm for large amounts. Also, MOB-103 is still blocked by the APNs auth key revoked issue. Still no change there."
+      },
+      {
+        "t": "01:34",
+        "speaker": "Nina Petrova",
+        "text": "Got it. I'll note down the blocker on the board. Ravi, how are things on your side?"
+      },
+      {
+        "t": "01:42",
+        "speaker": "Ravi Iyer",
+        "text": "Yes! So, yesterday I was super focused on MOB-106, which is the whole approval API v2 endpoint integration. And I have great news—PR #160 is merged! I can also jump in and help with the APNs stuff or reviews if anyone needs it today, I have tons of capacity!"
+      },
+      {
+        "t": "02:08",
+        "speaker": "Chloe Martin",
+        "text": "Oh, that would [crosstalk] actually be..."
+      },
+      {
+        "t": "02:11",
+        "speaker": "Jae Park",
+        "text": "[crosstalk] Review PR #161 then. Link is in the chat."
+      },
+      {
+        "t": "02:16",
+        "speaker": "Ravi Iyer",
+        "text": "On it! I will review that right after this call."
+      },
+      {
+        "t": "02:21",
+        "speaker": "Nina Petrova",
+        "text": "Awesome. Chloe, what's your update?"
+      },
+      {
+        "t": "02:25",
+        "speaker": "Chloe Martin",
+        "text": "So, yesterday I worked on MOB-118. That's the, uh, in-app polling fallback for approvals. It's coming along. I can absolutely help with testing the biometrics stuff later today too, Jae, if you need a hand with that."
+      },
+      {
+        "t": "02:44",
+        "speaker": "Jae Park",
+        "text": "Thanks. I'll let you know."
+      },
+      {
+        "t": "02:48",
+        "speaker": "Omar Haddad",
+        "text": "Perfect, this is awesome speed. Wait, did someone say MOB-118 is for the polling fallback? I thought we were—oh, never mind, I got confused with another project. I am literally looking at three different screens right now, my bad."
+      },
+      {
+        "t": "03:07",
+        "speaker": "Nina Petrova",
+        "text": "No worries, Omar. Just to confirm, Chloe, you're all set then? No blockers on your end?"
+      },
+      {
+        "t": "03:15",
+        "speaker": "Chloe Martin",
+        "text": "Yeah, no blockers for me. Just putting the finishing touches on the, um, fallback behavior."
+      },
+      {
+        "t": "03:22",
+        "speaker": "Omar Haddad",
+        "text": "Great. I need to run to my other call, but let's keep pushing on these. Thanks everyone!"
+      },
+      {
+        "t": "03:29",
+        "speaker": "Nina Petrova",
+        "text": "Thanks, Omar. I think we are [inaudible] for today. Let's sync up on Slack if anything else comes up."
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 3,
+    "problems": [],
+    "warnings": [
+      "unplanned status: Just putting the finishing touches on the, um, fallback behavior."
+    ],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": false,
+        "problems": [
+          "unplanned ticket: MOB-103"
+        ],
+        "warnings": []
+      },
+      {
+        "attempt": 2,
+        "passed": false,
+        "problems": [
+          "unplanned ticket: MOB-103"
+        ],
+        "warnings": []
+      },
+      {
+        "attempt": 3,
+        "passed": false,
+        "problems": [
+          "unplanned ticket: MOB-103"
+        ],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0335",
+          "present": true,
+          "evidence": "Yesterday, spent time on MOB-107. That is the report detail view. PR #161 is open."
+        },
+        {
+          "id": "F-0336",
+          "present": true,
+          "evidence": "Moving on to MOB-108 today. That's the biometric confirm for large amounts."
+        },
+        {
+          "id": "F-0337",
+          "present": true,
+          "evidence": "MOB-103 is still blocked by the APNs auth key revoked issue."
+        },
+        {
+          "id": "F-0338",
+          "present": true,
+          "evidence": "yesterday I was super focused on MOB-106, which is the whole approval API v2 endpoint integration. And I have great news—PR #160 is merged!"
+        },
+        {
+          "id": "F-0339",
+          "present": true,
+          "evidence": "yesterday I worked on MOB-118. That's the, uh, in-app polling fallback for approvals."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0069",
+          "violated": false,
+          "evidence": ""
+        },
+        {
+          "id": "N-0070",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": [
+        {
+          "kind": "status",
+          "quote": "Just putting the finishing touches on the, um, fallback behavior."
+        }
+      ]
+    }
+  }
+}

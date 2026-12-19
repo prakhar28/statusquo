@@ -1,0 +1,212 @@
+{
+  "id": "M-director_review-d05",
+  "artifact": "transcript",
+  "kind": "director_review",
+  "day": 5,
+  "date": "2026-10-09",
+  "start": "2026-10-09T16:00:00-04:00",
+  "minutes": 45,
+  "title": "Weekly director review",
+  "attendees": [
+    "elena",
+    "marcus",
+    "grace",
+    "omar",
+    "aisha",
+    "dana",
+    "nina"
+  ],
+  "organizer": "elena",
+  "brief_hash": "412a204d33bf5305",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:00",
+        "speaker": "Elena Ruiz",
+        "text": "All right, let's get started. We have a lot of roadmaps to cover today and I want to make sure we stay focused. Marcus, do you want to kick off the platform updates?"
+      },
+      {
+        "t": "00:52",
+        "speaker": "Marcus Chen",
+        "text": "Sure. Thanks, Elena. Um, we're keeping things moving pretty efficiently on the platform engineering side. I'll pass it to Aisha to walk through the specifics on our two main deliverables."
+      },
+      {
+        "t": "01:20",
+        "speaker": "Aisha Bello",
+        "text": "Great, thanks Marcus. So first, for SSO and SCIM provisioning, we are looking solid and completely on track for November 13th. The second item is the audit log export, and we are also on target there for October 28th."
+      },
+      {
+        "t": "02:05",
+        "speaker": "Elena Ruiz",
+        "text": "No surprises there? We absolutely cannot miss the audit log date."
+      },
+      {
+        "t": "02:24",
+        "speaker": "Marcus Chen",
+        "text": "We had a slight bump. Liam O'Connor moved from SSO + SCIM provisioning to Audit log export because of an incident we needed to handle, but both timelines remain secure."
+      },
+      {
+        "t": "03:10",
+        "speaker": "Aisha Bello",
+        "text": "Exactly. Like Marcus said, even with that adjustment, October 28th and November 13th are still our solid commit dates."
+      },
+      {
+        "t": "03:45",
+        "speaker": "Omar Haddad",
+        "text": "Oh, that's awesome news! Hey, by the way, did anyone see that new coffee machine they put on the third floor? It's like a whole touchscreen espresso bar. It is incredibly cool."
+      },
+      {
+        "t": "04:12",
+        "speaker": "Elena Ruiz",
+        "text": "Let's stick to the status review, Omar. Grace, what is the status on billing?"
+      },
+      {
+        "t": "04:30",
+        "speaker": "Grace Kim",
+        "text": "Right, sorry, I was just checking an email. Dana, do you want to give the dates for usage-based and self-serve? I know you've been working closely with the engineers."
+      },
+      {
+        "t": "05:01",
+        "speaker": "Dana Whitfield",
+        "text": "Absolutely! Everything is going incredibly well over here. We are totally on track to launch usage-based billing on November 20th. And the other great news is that self-serve checkout is tracking perfectly for November 13th."
+      },
+      {
+        "t": "05:40",
+        "speaker": "Elena Ruiz",
+        "text": "November 20th for usage-based billing is final? No potential slips?"
+      },
+      {
+        "t": "06:02",
+        "speaker": "Dana Whitfield",
+        "text": "No slips at all! The team is super energized and we are highly confident in that November 20th target. It's all looking wonderful."
+      },
+      {
+        "t": "06:30",
+        "speaker": "Grace Kim",
+        "text": "Yeah, Dana's team has been pushing hard. I've been a bit, um, busy coordinating, but the dates are solid."
+      },
+      {
+        "t": "06:55",
+        "speaker": "Elena Ruiz",
+        "text": "Good to hear. Let's move to mobile. Nina?"
+      },
+      {
+        "t": "07:15",
+        "speaker": "Nina Petrova",
+        "text": "Hi everyone. For our updates, we are currently following the plan exactly as scheduled. Mobile approvals is on track to wrap up by November 6th. And then we have the offline mode, which is also on track for December 4th."
+      },
+      {
+        "t": "07:50",
+        "speaker": "Omar Haddad",
+        "text": "Yes! The mobile team is absolutely crushing it. The offline mode is going to be so huge for our users traveling on planes or, you know, in subway tunnels where they get no cell [inaudible] service."
+      },
+      {
+        "t": "08:18",
+        "speaker": "Elena Ruiz",
+        "text": "Are there any dependencies we need to discuss between mobile and platform?"
+      },
+      {
+        "t": "08:35",
+        "speaker": "Nina Petrova",
+        "text": "No, we have no cross-team roadblocks. Everything aligns perfectly with what Aisha and Marcus just presented."
+      },
+      {
+        "t": "08:52",
+        "speaker": "Omar Haddad",
+        "text": "Yeah, we are good to go! No worries at all on our end."
+      },
+      {
+        "t": "09:08",
+        "speaker": "Elena Ruiz",
+        "text": "Excellent. Well, this was a highly productive meeting. We got through all the updates ahead of schedule. Thank you, everyone. Let's make sure we keep these dates."
+      },
+      {
+        "t": "09:30",
+        "speaker": "Marcus Chen",
+        "text": "Thanks, Elena. I'll make sure the meeting notes reflect all of these confirmed dates. Have a great weekend, everyone."
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 2,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": false,
+        "problems": [
+          "unplanned work: Grace Kim: Yeah, Dana's team has been pushing hard. I've been a bit, um, underwater with some administrative stuff"
+        ],
+        "warnings": []
+      },
+      {
+        "attempt": 2,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0131",
+          "present": true,
+          "evidence": "SSO and SCIM provisioning, we are looking solid and completely on track for November 13th."
+        },
+        {
+          "id": "F-0132",
+          "present": true,
+          "evidence": "the audit log export, and we are also on target there for October 28th."
+        },
+        {
+          "id": "F-0133",
+          "present": true,
+          "evidence": "We are totally on track to launch usage-based billing on November 20th."
+        },
+        {
+          "id": "F-0134",
+          "present": true,
+          "evidence": "self-serve checkout is tracking perfectly for November 13th."
+        },
+        {
+          "id": "F-0135",
+          "present": true,
+          "evidence": "Mobile approvals is on track to wrap up by November 6th."
+        },
+        {
+          "id": "F-0136",
+          "present": true,
+          "evidence": "the offline mode, which is also on track for December 4th."
+        },
+        {
+          "id": "F-0137",
+          "present": true,
+          "evidence": "Liam O'Connor moved from SSO + SCIM provisioning to Audit log export because of an incident we needed to handle"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0009",
+          "violated": false,
+          "evidence": ""
+        },
+        {
+          "id": "N-0010",
+          "violated": false,
+          "evidence": ""
+        },
+        {
+          "id": "N-0011",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

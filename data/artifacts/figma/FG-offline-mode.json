@@ -1,0 +1,123 @@
+{
+  "id": "FG-offline-mode",
+  "artifact": "figma",
+  "feature": "offline-mode",
+  "participants": [
+    "mateo",
+    "nina",
+    "chloe"
+  ],
+  "file": "Kestrel / Offline mode",
+  "brief_hash": "f67ba4f63c10e944",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "threads": [
+      {
+        "index": 0,
+        "comments": [
+          {
+            "user": "Mateo Silva",
+            "text": "Hey Nina and Chloe, I just posted the v1 mocks for the offline mode screens. Let me know what you think of the layouts before we jump into the official review."
+          }
+        ],
+        "date": "2026-10-13"
+      },
+      {
+        "index": 1,
+        "comments": [
+          {
+            "user": "Mateo Silva",
+            "text": "Quick update from the review: the red offline banner at the top of the header felt a bit too alarming. We're going to pivot to a subtle grey status pill next to the profile icon instead."
+          }
+        ],
+        "date": "2026-10-14"
+      },
+      {
+        "index": 2,
+        "comments": [
+          {
+            "user": "Chloe Martin",
+            "text": "Hey Mateo! Quick question on this list screen. What happens if a user tries to pull-to-refresh while they are completely offline? Do we show a cached state or some kind of inline toast?"
+          },
+          {
+            "user": "Mateo Silva",
+            "text": "Let's keep it simple for v1 and just show the last cached state with a small inline toast at the bottom saying 'Connection lost. Showing cached data.'"
+          }
+        ],
+        "date": "2026-10-16"
+      },
+      {
+        "index": 3,
+        "comments": [
+          {
+            "user": "Mateo Silva",
+            "text": "I've updated the frames with the v2 mocks, replacing the red banner with the subtle status pill we discussed."
+          },
+          {
+            "user": "Nina Petrova",
+            "text": "These updated v2 mocks look perfect and match our requirements. Ready to build this version."
+          }
+        ],
+        "date": "2026-10-19"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0486",
+          "present": true,
+          "evidence": "Hey Nina and Chloe, I just posted the v1 mocks for the offline mode screens. Let me know what you think of the layouts before we jump into the official review."
+        },
+        {
+          "id": "F-0487",
+          "present": true,
+          "evidence": "Quick update from the review: the red offline banner at the top of the header felt a bit too alarming. We're going to pivot to a subtle grey status pill next to the profile icon instead."
+        },
+        {
+          "id": "F-0488",
+          "present": true,
+          "evidence": "What happens if a user tries to pull-to-refresh while they are completely offline?"
+        },
+        {
+          "id": "F-0489",
+          "present": true,
+          "evidence": "Let's keep it simple for v1 and just show the last cached state with a small inline toast at the bottom saying 'Connection lost. Showing cached data.'"
+        },
+        {
+          "id": "F-0490",
+          "present": true,
+          "evidence": "I've updated the frames with the v2 mocks, replacing the red banner with the subtle status pill we discussed."
+        },
+        {
+          "id": "F-0491",
+          "present": true,
+          "evidence": "These updated v2 mocks look perfect and match our requirements. Ready to build this version."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0114",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "id": "S-008",
+  "artifact": "slack",
+  "kind": "blocker",
+  "day": 6,
+  "date": "2026-10-12",
+  "start": "2026-10-12T11:21:00-04:00",
+  "channel": "#feat-mobile-approvals",
+  "participants": [
+    "jae",
+    "ravi",
+    "omar"
+  ],
+  "brief_hash": "46d0fd39c6cac27d",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "messages": [
+      {
+        "minute": 0,
+        "user": "Jae Park",
+        "text": "iOS push is broken on staging. APNs auth key was revoked during some Apple Developer account cleanup. Blocks MOB-103. Need a new one but only the account holder in Finance can generate it. <https://developer.apple.com/documentation/usernotifications/establishing_a_token-based_connection_to_apns>",
+        "reactions": [
+          "scream",
+          "sob"
+        ],
+        "ts": "2026-10-12T11:21:00-04:00"
+      },
+      {
+        "minute": 2,
+        "user": "Ravi Iyer",
+        "text": "Oh no!! Can we just use local mock push triggers in the simulator for MOB-103 testing for now? I can whip up a quick custom debug menu override so we don't get blocked at all!",
+        "reactions": [
+          "lightbulb"
+        ],
+        "ts": "2026-10-12T11:23:00-04:00"
+      },
+      {
+        "minute": 4,
+        "user": "Jae Park",
+        "text": "Doesn't test actual APNs delivery or background wake. Need the real key.",
+        "reactions": [
+          "thumbsup"
+        ],
+        "ts": "2026-10-12T11:25:00-04:00"
+      },
+      {
+        "minute": 6,
+        "user": "Omar Haddad",
+        "text": "hey everyone! super energized about mobile approvals progress but yikes on the APNs key revoke. i am double-booked on some zoom calls right now. let me reach out to finance to see who has the main admin access so we can get a new key generated.",
+        "ts": "2026-10-12T11:27:00-04:00"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 3,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": false,
+        "problems": [
+          "unplanned work: let me message finance right now to get that APNs key regenerated. double booked in meetings for the next two hours but i will hunt down the account holder."
+        ],
+        "warnings": []
+      },
+      {
+        "attempt": 2,
+        "passed": false,
+        "problems": [
+          "unplanned work: let me handle the finance sync. i am double-booked on zoom calls right now but i will find out who has the main admin access so we can get a new key generated."
+        ],
+        "warnings": []
+      },
+      {
+        "attempt": 3,
+        "passed": false,
+        "problems": [
+          "unplanned work: let me reach out to finance to see who has the main admin access so we can get a new key generated"
+        ],
+        "warnings": [
+          "unplanned status: mobile approvals progress"
+        ]
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0413",
+          "present": true,
+          "evidence": "iOS push is broken on staging. APNs auth key was revoked during some Apple Developer account cleanup. Blocks MOB-103. Need a new one but only the account holder in Finance can generate it."
+        },
+        {
+          "id": "F-0414",
+          "present": true,
+          "evidence": "Ravi Iyer: Oh no!! Can we just use local mock push triggers in the simulator for MOB-103 testing for now?\n(+4m) Jae Park: Doesn't test actual APNs delivery or background wake."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0102",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

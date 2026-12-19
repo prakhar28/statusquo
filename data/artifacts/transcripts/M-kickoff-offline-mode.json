@@ -1,0 +1,197 @@
+{
+  "id": "M-kickoff-offline-mode",
+  "artifact": "transcript",
+  "kind": "kickoff",
+  "day": 3,
+  "date": "2026-10-07",
+  "start": "2026-10-07T11:00:00-04:00",
+  "minutes": 45,
+  "title": "Kickoff: Offline mode",
+  "attendees": [
+    "omar",
+    "nina",
+    "mateo",
+    "chloe"
+  ],
+  "organizer": "omar",
+  "feature": "offline-mode",
+  "brief_hash": "33cf2e8668177cf5",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:12",
+        "speaker": "Omar Haddad",
+        "text": "Hey everyone, glad we could jump on. Sorry, my calendar is a total disaster today, I am currently double-booked with the infrastructure sync but I wanted to get this kicked off. Let's make it quick! Mateo, did you see that new espresso machine in the lobby?"
+      },
+      {
+        "t": "00:34",
+        "speaker": "Mateo Silva",
+        "text": "Yeah, it's pretty nice. Good espresso keeps us going. Anyway, ready when you all are."
+      },
+      {
+        "t": "01:05",
+        "speaker": "Nina Petrova",
+        "text": "Awesome. Um, let's look at the agenda. I want to make sure we're aligned on the big picture. The main thing we want to achieve with this offline capability is letting our users take photos of their receipts and create draft expense reports even when they don't have internet access, and then those will just upload automatically once they have a connection again."
+      },
+      {
+        "t": "02:15",
+        "speaker": "Omar Haddad",
+        "text": "Perfect, yes! This is huge for business travelers who are, like, on flights or in subways. Nina, do we have a specific target for when we want to ship this?"
+      },
+      {
+        "t": "02:45",
+        "speaker": "Nina Petrova",
+        "text": "Right, so we are aiming to launch this to everyone on December 4. It is on the roadmap for that day, so we want to work backward from there."
+      },
+      {
+        "t": "03:10",
+        "speaker": "Omar Haddad",
+        "text": "December 4, love it. That gives us some solid runway. Mateo, what is the plan for the UI designs?"
+      },
+      {
+        "t": "03:40",
+        "speaker": "Mateo Silva",
+        "text": "I should have the initial mocks ready for us to do a design review on Wednesday, October 14. Keep in mind, we don't need to make this super complicated. A simple, functional UI is perfect for a v1."
+      },
+      {
+        "t": "04:15",
+        "speaker": "Nina Petrova",
+        "text": "That's great, Wednesday October 14 works perfectly. Thank you, Mateo. Now we need to discuss the engineering work. I wrote down five main items we need to handle. The first one is the offline receipt capture."
+      },
+      {
+        "t": "04:50",
+        "speaker": "Chloe Martin",
+        "text": "I can definitely take care of that. So, the offline receipt capture, that'll probably take me about four days to complete. I'm happy to do it."
+      },
+      {
+        "t": "05:15",
+        "speaker": "Omar Haddad",
+        "text": "Awesome. Chloe, you're a lifesaver. What about the local cache sync engine? We need something robust to manage the [inaudible] state."
+      },
+      {
+        "t": "05:32",
+        "speaker": "Chloe Martin",
+        "text": "Oh, yeah, the local cache sync engine is also something I can handle. I think that'll be about seven days of work."
+      },
+      {
+        "t": "06:01",
+        "speaker": "Nina Petrova",
+        "text": "Great. Then we have the conflict resolution rules. You know, when the local data conflicts with what is on the server."
+      },
+      {
+        "t": "06:18",
+        "speaker": "Chloe Martin",
+        "text": "Yep, totally. I will sign up for the conflict resolution rules. I estimate that one will take me roughly six days to get done."
+      },
+      {
+        "t": "06:40",
+        "speaker": "Omar Haddad",
+        "text": "Amazing! [crosstalk] That's super fast."
+      },
+      {
+        "t": "06:44",
+        "speaker": "Nina Petrova",
+        "text": "[crosstalk] Let's make sure..."
+      },
+      {
+        "t": "06:46",
+        "speaker": "Nina Petrova",
+        "text": "Uh, sorry, Omar, go ahead. I was just going to mention the offline indicator and the retry UI."
+      },
+      {
+        "t": "07:10",
+        "speaker": "Chloe Martin",
+        "text": "Actually, I can do that one too. So, the offline indicator and retry UI should take me about three days."
+      },
+      {
+        "t": "07:35",
+        "speaker": "Omar Haddad",
+        "text": "Wow, you are taking everything, Chloe! We also need the background sync scheduler. Who is going to look at... wait, the background sink? No, background sync scheduler."
+      },
+      {
+        "t": "07:55",
+        "speaker": "Chloe Martin",
+        "text": "Haha, yeah, the background sync scheduler. I will take that task as well. That looks like it will take me about five days to build."
+      },
+      {
+        "t": "08:15",
+        "speaker": "Nina Petrova",
+        "text": "Thank you, Chloe. That covers all the main parts of the project. I will make sure our project plan reflects these estimates."
+      },
+      {
+        "t": "08:40",
+        "speaker": "Omar Haddad",
+        "text": "Perfect, this is coming together so well. I actually have to drop now for this other meeting I'm late to. Let's touch base next week. Talk later, everyone!"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0079",
+          "present": true,
+          "evidence": "The main thing we want to achieve with this offline capability is letting our users take photos of their receipts and create draft expense reports even when they don't have internet access, and then those will just upload automatically once they have a connection again."
+        },
+        {
+          "id": "F-0080",
+          "present": true,
+          "evidence": "we are aiming to launch this to everyone on December 4."
+        },
+        {
+          "id": "F-0081",
+          "present": true,
+          "evidence": "I should have the initial mocks ready for us to do a design review on Wednesday, October 14."
+        },
+        {
+          "id": "F-0082",
+          "present": true,
+          "evidence": "the offline receipt capture, that'll probably take me about four days to complete."
+        },
+        {
+          "id": "F-0083",
+          "present": true,
+          "evidence": "the local cache sync engine is also something I can handle. I think that'll be about seven days of work."
+        },
+        {
+          "id": "F-0084",
+          "present": true,
+          "evidence": "I will sign up for the conflict resolution rules. I estimate that one will take me roughly six days to get done."
+        },
+        {
+          "id": "F-0085",
+          "present": true,
+          "evidence": "the offline indicator and retry UI should take me about three days."
+        },
+        {
+          "id": "F-0086",
+          "present": true,
+          "evidence": "the background sync scheduler. I will take that task as well. That looks like it will take me about five days to build."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0006",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

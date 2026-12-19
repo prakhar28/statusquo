@@ -1,0 +1,23 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets and local config
+.env
+config/.env
+*.pem
+*.key
+application_default_credentials.json
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+
+# Generator scratch (generated data under data/ IS committed)
+data/_tmp/

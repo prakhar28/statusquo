@@ -1,0 +1,87 @@
+{
+  "id": "S-004",
+  "artifact": "slack",
+  "kind": "incident",
+  "day": 5,
+  "date": "2026-10-09",
+  "start": "2026-10-09T08:49:00-04:00",
+  "channel": "#incidents",
+  "participants": [
+    "marcus",
+    "liam"
+  ],
+  "brief_hash": "38ea2f3d42662760",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "messages": [
+      {
+        "minute": 0,
+        "user": "Marcus Chen",
+        "text": "opening incident INC-2026-031 as SEV-2. we are seeing audit export requests time out for large workspaces. let's investigate the bottleneck.",
+        "reactions": [
+          "warning",
+          "eyes"
+        ],
+        "ts": "2026-10-09T08:49:00-04:00"
+      },
+      {
+        "minute": 3,
+        "user": "Liam O'Connor",
+        "text": "hey! i can take a look at this one. happy to jump in and grab the ticket.",
+        "reactions": [
+          "thank_you"
+        ],
+        "ts": "2026-10-09T08:52:00-04:00"
+      },
+      {
+        "minute": 4,
+        "user": "Marcus Chen",
+        "text": "thanks liam. assigned to you on the board. let us know here when you find the root cause.",
+        "reactions": [
+          "thumbsup"
+        ],
+        "ts": "2026-10-09T08:53:00-04:00"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 2,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": false,
+        "problems": [
+          "unplanned work: was just looking at some database stuff anyway"
+        ],
+        "warnings": []
+      },
+      {
+        "attempt": 2,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0419",
+          "present": true,
+          "evidence": "Marcus Chen: opening incident INC-2026-031 as SEV-2. we are seeing audit export requests time out for large workspaces."
+        },
+        {
+          "id": "F-0420",
+          "present": true,
+          "evidence": "Liam O'Connor: hey! i can take a look at this one."
+        }
+      ],
+      "forbidden": [],
+      "unplanned": []
+    }
+  }
+}
