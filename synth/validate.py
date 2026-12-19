@@ -11,7 +11,8 @@ import re
 from typing import Any
 
 TICKET_RE = re.compile(r"\b(PLAT|BILL|MOB)-\d{2,4}\b")
-FAIL_UNPLANNED = {"blocker", "date", "ticket", "work"}  # 'risk' and 'status' are warnings only
+# 'ticket' from the checker is a warning: invented keys are already caught deterministically.
+FAIL_UNPLANNED = {"blocker", "date", "work"}  # 'risk' and 'status' are warnings only
 
 VALIDATION_SCHEMA = {
     "type": "object",
@@ -115,7 +116,7 @@ Answer:
    - risk: a vague worry or possibility ("timeline is tight", "might get pulled in", "vendors have quirks").
    - date: a specific calendar date or deadline for work, not one already in a required fact. The meeting's own date ({item.get('date', 'n/a')}) and relative days ("yesterday", "next week") don't count.
    - status: a claim about a feature's or task's progress.
-   - work: a person says they worked on, or will work on, a specific task, component or project that no required fact gives them (e.g. "I'm on the invoice PDF templates"). Generic things like code review, meetings or setup don't count.
+   - work: a person claims to be building a specific engineering task, feature or component that no required fact gives them (e.g. "I'm on the invoice PDF templates"). Follow-up actions do NOT count: writing notes, updating a doc or Figma file, reviewing, pairing or helping a teammate, asking someone, reaching out to another team, setup, meetings.
    - ticket: a Jira ticket key.
    Ignore small talk, filler and pleasantries.
 
