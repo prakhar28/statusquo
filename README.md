@@ -6,13 +6,14 @@ Decisions and rationale: [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## Permission-filtered retrieval
 
-Before anything reaches Gemini, StatusQuo works out what the asker may see and drops the rest. The rules come from `data/world.json`: the director sees every feature, EMs and devs see their team's features, PMs and designers see the features they're assigned to. Meetings that cover several features are split sentence by sentence, so a designer gets their feature's part of the director review and nothing else. Details: [docs/DECISIONS.md](docs/DECISIONS.md#permission-filtered-retrieval-statusquo).
+StatusQuo works out what the asker may see before it reads any evidence, then opens only that. The evidence index (`data/index/`) is split by feature, so a request never loads anything outside the asker's access. The rules come from `data/world.json`: the director sees every feature, EMs and devs see their team's features, PMs and designers see the features they're assigned to. Meetings that cover several features are split sentence by sentence, so a designer gets their feature's part of the director review and nothing else. Details: [docs/DECISIONS.md](docs/DECISIONS.md#permission-filtered-retrieval-statusquo).
 
 ```bash
 python -m statusquo ask --as zoe "Give me a status check on Mobile approvals" --max 10
 python -m statusquo ask --as omar "Is usage-based billing on track?"      # refused, no evidence
 python -m statusquo ask --as mateo "Status of usage-based billing?" --context   # exact text the model would get
 python -m statusquo.evals                                                 # free, no model calls
+python -m statusquo index                                                 # rebuild data/index/ after the data changes
 ```
 
 Measured on the committed dataset (Dec 19, 2026):
@@ -22,7 +23,8 @@ Measured on the committed dataset (Dec 19, 2026):
 | Permission probes (`data/evals/questions.json`) | 23 / 23 pass: 17 refusals with zero evidence and none of the forbidden terms, 6 allowed questions answered in scope |
 | All 52 eval questions | 52 / 52 retrieve in scope, cover the feature asked about, and the leak guard drops nothing |
 | Trap evidence retrieved where the asker may see it | 238 / 240 pointers (the 2 misses are one cross-team Slack thread that only the director may see) |
-| Leak sweep, every person × 8 questions | 0 leaks over 32,282 released items |
+| Leak sweep, every person × 8 questions | 0 leaks over 32,282 released items, and no partition outside the asker's access opened |
+| Refusals | 17 / 17 open zero evidence files |
 
 ## Synthetic data
 

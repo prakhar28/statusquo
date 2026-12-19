@@ -21,7 +21,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from .corpus import Corpus, Evidence, Tagger
+from .corpus import Evidence, Tagger
 
 
 @dataclass(frozen=True)
@@ -33,12 +33,13 @@ class Viewer:
     features: frozenset[str]
 
     @classmethod
-    def of(cls, corpus: Corpus, person_id: str) -> "Viewer":
-        p = next((p for p in corpus.world["people"] if p["id"] == person_id), None)
+    def of(cls, source, person_id: str) -> "Viewer":
+        """source: anything with a .world (Corpus or IndexStore)."""
+        p = next((p for p in source.world["people"] if p["id"] == person_id), None)
         if p is None:  # unknown user: sees nothing
             return cls(person_id, person_id, "unknown", None, frozenset())
         return cls(p["id"], p["name"], p["role"], p.get("team"),
-                   frozenset(corpus.world["access"].get(person_id, [])))
+                   frozenset(source.world["access"].get(person_id, [])))
 
 
 def permit(viewer: Viewer, item: Evidence) -> bool:
@@ -50,8 +51,8 @@ class LeakGuard:
     feature the viewer can't see. Uses the same tagger as the corpus, run fresh on the
     final text, so a bug in scope bookkeeping (segment ids, merges) can't slip through."""
 
-    def __init__(self, corpus: Corpus):
-        self.tagger = Tagger(corpus.world, corpus.ticket_feature)
+    def __init__(self, source):
+        self.tagger = Tagger(source.world, source.ticket_feature)
 
     def check(self, viewer: Viewer, item: Evidence) -> list[str]:
         return [marker for marker, fid in self.tagger.matches(item.title + "\n" + item.text)

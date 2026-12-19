@@ -19,8 +19,14 @@ def main(argv=None) -> int:
     a.add_argument("--json", action="store_true")
     a.add_argument("--context", action="store_true", help="print the exact text that would go to the model")
     sub.add_parser("evals", help="run the retrieval evals (same as python -m statusquo.evals)")
+    sub.add_parser("index", help="rebuild data/index/ from data/ (offline; reads everything once)")
     args = ap.parse_args(argv)
 
+    if args.cmd == "index":
+        from .store import build_index
+        m = build_index()
+        print(f"indexed {m['items']} items into {len(m['partitions'])} partitions under data/index/")
+        return 0
     if args.cmd == "evals":
         from .evals import main as evals_main
         return evals_main([])
