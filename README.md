@@ -4,6 +4,26 @@ The real status, quoted with sources. An AI agent that turns engineering meeting
 
 Decisions and rationale: [docs/DECISIONS.md](docs/DECISIONS.md).
 
+## Permission-filtered retrieval
+
+Before anything reaches Gemini, StatusQuo works out what the asker may see and drops the rest. The rules come from `data/world.json`: the director sees every feature, EMs and devs see their team's features, PMs and designers see the features they're assigned to. Meetings that cover several features are split sentence by sentence, so a designer gets their feature's part of the director review and nothing else. Details: [docs/DECISIONS.md](docs/DECISIONS.md#permission-filtered-retrieval-statusquo).
+
+```bash
+python -m statusquo ask --as zoe "Give me a status check on Mobile approvals" --max 10
+python -m statusquo ask --as omar "Is usage-based billing on track?"      # refused, no evidence
+python -m statusquo ask --as mateo "Status of usage-based billing?" --context   # exact text the model would get
+python -m statusquo.evals                                                 # free, no model calls
+```
+
+Measured on the committed dataset (Dec 19, 2026):
+
+| Check | Result |
+|---|---|
+| Permission probes (`data/evals/questions.json`) | 23 / 23 pass: 17 refusals with zero evidence and none of the forbidden terms, 6 allowed questions answered in scope |
+| All 52 eval questions | 52 / 52 retrieve in scope, cover the feature asked about, and the leak guard drops nothing |
+| Trap evidence retrieved where the asker may see it | 238 / 240 pointers (the 2 misses are one cross-team Slack thread that only the director may see) |
+| Leak sweep, every person × 8 questions | 0 leaks over 32,282 released items |
+
 ## Synthetic data
 
 There's no real company to test against, so StatusQuo ships its own: **Kestrel**, a fake B2B SaaS with 3 teams, 20 people and 6 features, over 4 weeks (Oct 5 – Oct 30, 2026). The answer key is written first, in code, and the messy text is generated from it, so every eval has a known correct answer.
