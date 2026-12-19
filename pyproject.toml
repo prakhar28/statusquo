@@ -16,3 +16,4 @@ include = ["synth*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
