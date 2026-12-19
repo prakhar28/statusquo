@@ -11,7 +11,7 @@ import re
 from typing import Any
 
 TICKET_RE = re.compile(r"\b(PLAT|BILL|MOB)-\d{2,4}\b")
-FAIL_UNPLANNED = {"blocker", "date", "ticket"}  # 'risk' and 'status' are warnings only
+FAIL_UNPLANNED = {"blocker", "date", "ticket", "work"}  # 'risk' and 'status' are warnings only
 
 VALIDATION_SCHEMA = {
     "type": "object",
@@ -23,7 +23,7 @@ VALIDATION_SCHEMA = {
             "id": {"type": "string"}, "violated": {"type": "boolean"}, "evidence": {"type": "string"}},
             "required": ["id", "violated", "evidence"]}},
         "unplanned": {"type": "array", "items": {"type": "object", "properties": {
-            "kind": {"type": "string", "enum": ["blocker", "risk", "date", "status", "ticket"]},
+            "kind": {"type": "string", "enum": ["blocker", "risk", "date", "status", "ticket", "work"]},
             "quote": {"type": "string"}}, "required": ["kind", "quote"]}},
     },
     "required": ["required", "forbidden", "unplanned"],
@@ -115,6 +115,7 @@ Answer:
    - risk: a vague worry or possibility ("timeline is tight", "might get pulled in", "vendors have quirks").
    - date: a specific calendar date or deadline for work, not one already in a required fact. The meeting's own date ({item.get('date', 'n/a')}) and relative days ("yesterday", "next week") don't count.
    - status: a claim about a feature's or task's progress.
+   - work: a person says they worked on, or will work on, a specific task, component or project that no required fact gives them (e.g. "I'm on the invoice PDF templates"). Generic things like code review, meetings or setup don't count.
    - ticket: a Jira ticket key.
    Ignore small talk, filler and pleasantries.
 
