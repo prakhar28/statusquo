@@ -24,6 +24,7 @@ GLOBAL_DONTS = [
     "Personality shows in tone and word choice only. Nobody raises a new problem, concern, risk, escalation, "
     "dependency or timeline worry that isn't in the facts, not even as a joke or an aside.",
     "Don't say today's date or any weekday/date that isn't in the facts.",
+    "Nobody mentions working on any specific task, component or project that isn't in the facts.",
     "Do not state any feature's status, progress percentage, or launch date unless a fact above says so.",
 ]
 

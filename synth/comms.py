@@ -167,6 +167,8 @@ class Planner:
                 out.append(self.fact("reassignment", f"{self.name(dev)} says they're switching to help on "
                                      f"{sim.features[pulled['then']['feature']]['name']} starting today.", dev,
                                      refs=[pulled["id"]]))
+        today = sim.daily.get(day, {}).get(dev)
+        started_today = list(dict.fromkeys(today["started"])) if today else []
         if y and (y["worked"] or y["opened_pr"] or y["merged"]):
             bits = []
             if y["worked"]:
@@ -177,14 +179,21 @@ class Planner:
                 bits.append("merged PR " + ", ".join(f"#{n}" for n in y["merged"]))
             out.append(self.fact("update", f"{self.name(dev)} says yesterday they " + "; ".join(bits) + ".", dev,
                                  tickets=list(dict.fromkeys(y["worked"]))))
-        elif y is not None and day > 3:
+        elif y is not None and started_today and not (y["reviewed"] or y["investigated"]):
+            pass  # first day of work after the kickoff: covered by the "starting today" fact below
+        elif y is not None and day > 1:
             rev = ", ".join(f"#{n}" for n in y["reviewed"])
             what = f"reviewed PR {rev}" if rev else "did code reviews and small cleanup"
-            out.append(self.fact("update", f"{self.name(dev)} says yesterday they {what} and is looking for "
-                                 f"the next work item to pick up.", dev))
-        elif day == 1 or (day <= 3 and not y):
+            out.append(self.fact("update", f"{self.name(dev)} says yesterday they {what}"
+                                 + ("." if started_today else " and is looking for the next work item to pick up."),
+                                 dev))
+        else:
             out.append(self.fact("update", f"{self.name(dev)} says they're waiting on the kickoff and will start "
                                  f"on their first work item after it.", dev))
+        if started_today:
+            out.append(self.fact("plan", f"{self.name(dev)} says they're starting "
+                                 + ", ".join(self.tk(k) for k in started_today) + " today.", dev,
+                                 tickets=started_today))
         # blockers on my tickets
         for b in self.active_blockers(day):
             if b["dev"] != dev:

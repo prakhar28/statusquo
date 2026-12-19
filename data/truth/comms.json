@@ -691,7 +691,52 @@
         "hana"
       ],
       "organizer": "marcus",
-      "facts": [],
+      "facts": [
+        {
+          "id": "F-0055",
+          "kind": "plan",
+          "speaker": "arjun",
+          "text": "Arjun Mehta says they're starting PLAT-102 (SAML login flow with Okta) today.",
+          "refs": [],
+          "trap": null,
+          "tickets": [
+            "PLAT-102"
+          ]
+        },
+        {
+          "id": "F-0056",
+          "kind": "plan",
+          "speaker": "sofia",
+          "text": "Sofia Novak says they're starting PLAT-103 (Azure AD OIDC support) today.",
+          "refs": [],
+          "trap": null,
+          "tickets": [
+            "PLAT-103"
+          ]
+        },
+        {
+          "id": "F-0057",
+          "kind": "plan",
+          "speaker": "liam",
+          "text": "Liam O'Connor says they're starting PLAT-105 (SCIM group sync) today.",
+          "refs": [],
+          "trap": null,
+          "tickets": [
+            "PLAT-105"
+          ]
+        },
+        {
+          "id": "F-0058",
+          "kind": "plan",
+          "speaker": "hana",
+          "text": "Hana Sato says they're starting PLAT-111 (Audit event schema v2) today.",
+          "refs": [],
+          "trap": null,
+          "tickets": [
+            "PLAT-111"
+          ]
+        }
+      ],
       "must_not": [],
       "team": "platform"
     },
@@ -713,7 +758,7 @@
       "organizer": "grace",
       "facts": [
         {
-          "id": "F-0055",
+          "id": "F-0059",
           "kind": "update",
           "speaker": "priya",
           "text": "Priya Raman says they're waiting on the kickoff and will start on their first work item after it.",
@@ -721,7 +766,7 @@
           "trap": null
         },
         {
-          "id": "F-0056",
+          "id": "F-0060",
           "kind": "update",
           "speaker": "tom",
           "text": "Tom Becker says they're waiting on the kickoff and will start on their first work item after it.",
@@ -729,7 +774,7 @@
           "trap": null
         },
         {
-          "id": "F-0057",
+          "id": "F-0061",
           "kind": "update",
           "speaker": "kwame",
           "text": "Kwame Asante says they're waiting on the kickoff and will start on their first work item after it.",
@@ -737,7 +782,7 @@
           "trap": null
         },
         {
-          "id": "F-0058",
+          "id": "F-0062",
           "kind": "update",
           "speaker": "lucia",
           "text": "Lucia Ferreira says they're waiting on the kickoff and will start on their first work item after it.",
@@ -765,7 +810,7 @@
       "organizer": "omar",
       "facts": [
         {
-          "id": "F-0059",
+          "id": "F-0063",
           "kind": "update",
           "speaker": "jae",
           "text": "Jae Park says they're waiting on the kickoff and will start on their first work item after it.",
@@ -773,7 +818,7 @@
           "trap": null
         },
         {
-          "id": "F-0060",
+          "id": "F-0064",
           "kind": "update",
           "speaker": "ravi",
           "text": "Ravi Iyer says they're waiting on the kickoff and will start on their first work item after it.",
@@ -781,7 +826,7 @@
           "trap": null
         },
         {
-          "id": "F-0061",
+          "id": "F-0065",
           "kind": "update",
           "speaker": "chloe",
           "text": "Chloe Martin says they're waiting on the kickoff and will start on their first work item after it.",
@@ -810,7 +855,7 @@
       "organizer": "omar",
       "facts": [
         {
-          "id": "F-0062",
+          "id": "F-0066",
           "kind": "goal",
           "speaker": "nina",
           "text": "Nina Petrova explains the goal: Managers approve or reject expense reports from a push notification on their phone.",
@@ -818,7 +863,7 @@
           "trap": null
         },
         {
-          "id": "F-0063",
+          "id": "F-0067",
           "kind": "date_claim",
           "speaker": "nina",
           "text": "Nina Petrova states the target launch date is Nov 6.",
@@ -827,7 +872,7 @@
           "date": "2026-11-06"
         },
         {
-          "id": "F-0064",
+          "id": "F-0068",
           "kind": "decision",
           "speaker": "zoe",
           "text": "Zoe Lambert commits to having mocks ready for a design review on Mon Oct 12.",
@@ -836,7 +881,7 @@
           "date": "2026-10-12"
         },
         {
-          "id": "F-0065",
+          "id": "F-0069",
           "kind": "ticket_assignment",
           "speaker": "ravi",
           "text": "Ravi Iyer takes the work item \"Approval inbox screen\" (estimated about 5 days).",
@@ -846,7 +891,7 @@
           "owner": "ravi"
         },
         {
-          "id": "F-0066",
+          "id": "F-0070",
           "kind": "ticket_assignment",
           "speaker": "jae",
           "text": "Jae Park takes the work item \"Push notifications for new reports (iOS)\" (estimated about 5 days).",
@@ -856,7 +901,7 @@
           "owner": "jae"
         },
         {
-          "id": "F-0067",
+          "id": "F-0071",
           "kind": "ticket_assignment",
           "speaker": "ravi",
           "text": "Ravi Iyer takes the work item \"Push notifications for new reports (Android)\" (estimated about 5 days).",
@@ -866,7 +911,7 @@
           "owner": "ravi"
         },
         {
-          "id": "F-0068",
+          "id": "F-0072",
           "kind": "ticket_assignment",
           "speaker": "jae",
           "text": "Jae Park takes the work item \"Swipe to approve/reject with undo\" (estimated about 4 days).",
@@ -876,7 +921,7 @@
           "owner": "jae"
         },
         {
-          "id": "F-0069",
+          "id": "F-0073",
           "kind": "ticket_assignment",
           "speaker": "ravi",
           "text": "Ravi Iyer takes the work item \"Approval API v2 endpoint\" (estimated about 5 days).",
@@ -886,7 +931,7 @@
           "owner": "ravi"
         },
         {
-          "id": "F-0070",
+          "id": "F-0074",
           "kind": "ticket_assignment",
           "speaker": "jae",
           "text": "Jae Park takes the work item \"Report detail view\" (estimated about 5 days).",
@@ -896,7 +941,7 @@
           "owner": "jae"
         },
         {
-          "id": "F-0071",
+          "id": "F-0075",
           "kind": "ticket_assignment",
           "speaker": "jae",
           "text": "Jae Park takes the work item \"Biometric confirm for large amounts\" (estimated about 4 days).",
@@ -906,7 +951,7 @@
           "owner": "jae"
         },
         {
-          "id": "F-0072",
+          "id": "F-0076",
           "kind": "ticket_assignment",
           "speaker": "ravi",
           "text": "Ravi Iyer takes the work item \"Deep links from push notifications\" (estimated about 4 days).",
@@ -916,7 +961,7 @@
           "owner": "ravi"
         },
         {
-          "id": "F-0073",
+          "id": "F-0077",
           "kind": "ticket_assignment",
           "speaker": "jae",
           "text": "Jae Park takes the work item \"Accessibility pass\" (estimated about 3 days).",
@@ -926,7 +971,7 @@
           "owner": "jae"
         },
         {
-          "id": "F-0074",
+          "id": "F-0078",
           "kind": "ticket_assignment",
           "speaker": "ravi",
           "text": "Ravi Iyer takes the work item \"Approval analytics events\" (estimated about 3 days).",
@@ -962,7 +1007,7 @@
       "organizer": "omar",
       "facts": [
         {
-          "id": "F-0075",
+          "id": "F-0079",
           "kind": "goal",
           "speaker": "nina",
           "text": "Nina Petrova explains the goal: Capture receipts and draft expenses without a connection, sync when back online.",
@@ -970,7 +1015,7 @@
           "trap": null
         },
         {
-          "id": "F-0076",
+          "id": "F-0080",
           "kind": "date_claim",
           "speaker": "nina",
           "text": "Nina Petrova states the target launch date is Dec 4.",
@@ -979,7 +1024,7 @@
           "date": "2026-12-04"
         },
         {
-          "id": "F-0077",
+          "id": "F-0081",
           "kind": "decision",
           "speaker": "mateo",
           "text": "Mateo Silva commits to having mocks ready for a design review on Wed Oct 14.",
@@ -988,7 +1033,7 @@
           "date": "2026-10-14"
         },
         {
-          "id": "F-0078",
+          "id": "F-0082",
           "kind": "ticket_assignment",
           "speaker": "chloe",
           "text": "Chloe Martin takes the work item \"Offline receipt capture\" (estimated about 4 days).",
@@ -998,7 +1043,7 @@
           "owner": "chloe"
         },
         {
-          "id": "F-0079",
+          "id": "F-0083",
           "kind": "ticket_assignment",
           "speaker": "chloe",
           "text": "Chloe Martin takes the work item \"Local cache sync engine\" (estimated about 7 days).",
@@ -1008,7 +1053,7 @@
           "owner": "chloe"
         },
         {
-          "id": "F-0080",
+          "id": "F-0084",
           "kind": "ticket_assignment",
           "speaker": "chloe",
           "text": "Chloe Martin takes the work item \"Conflict resolution rules\" (estimated about 6 days).",
@@ -1018,7 +1063,7 @@
           "owner": "chloe"
         },
         {
-          "id": "F-0081",
+          "id": "F-0085",
           "kind": "ticket_assignment",
           "speaker": "chloe",
           "text": "Chloe Martin takes the work item \"Offline indicator and retry UI\" (estimated about 3 days).",
@@ -1028,7 +1073,7 @@
           "owner": "chloe"
         },
         {
-          "id": "F-0082",
+          "id": "F-0086",
           "kind": "ticket_assignment",
           "speaker": "chloe",
           "text": "Chloe Martin takes the work item \"Background sync scheduler\" (estimated about 5 days).",
@@ -1065,7 +1110,7 @@
       "organizer": "marcus",
       "facts": [
         {
-          "id": "F-0083",
+          "id": "F-0087",
           "kind": "update",
           "speaker": "arjun",
           "text": "Arjun Mehta says yesterday they worked on PLAT-102 (SAML login flow with Okta).",
@@ -1076,7 +1121,7 @@
           ]
         },
         {
-          "id": "F-0084",
+          "id": "F-0088",
           "kind": "update",
           "speaker": "sofia",
           "text": "Sofia Novak says yesterday they worked on PLAT-103 (Azure AD OIDC support).",
@@ -1087,7 +1132,7 @@
           ]
         },
         {
-          "id": "F-0085",
+          "id": "F-0089",
           "kind": "update",
           "speaker": "liam",
           "text": "Liam O'Connor says yesterday they worked on PLAT-105 (SCIM group sync).",
@@ -1098,7 +1143,7 @@
           ]
         },
         {
-          "id": "F-0086",
+          "id": "F-0090",
           "kind": "update",
           "speaker": "hana",
           "text": "Hana Sato says yesterday they worked on PLAT-111 (Audit event schema v2).",
@@ -1128,7 +1173,52 @@
         "lucia"
       ],
       "organizer": "grace",
-      "facts": [],
+      "facts": [
+        {
+          "id": "F-0091",
+          "kind": "plan",
+          "speaker": "priya",
+          "text": "Priya Raman says they're starting BILL-102 (Metering consumer for expense events) today.",
+          "refs": [],
+          "trap": null,
+          "tickets": [
+            "BILL-102"
+          ]
+        },
+        {
+          "id": "F-0092",
+          "kind": "plan",
+          "speaker": "tom",
+          "text": "Tom Becker says they're starting BILL-113 (Stripe Checkout session integration) today.",
+          "refs": [],
+          "trap": null,
+          "tickets": [
+            "BILL-113"
+          ]
+        },
+        {
+          "id": "F-0093",
+          "kind": "plan",
+          "speaker": "kwame",
+          "text": "Kwame Asante says they're starting BILL-103 (Usage aggregation job) today.",
+          "refs": [],
+          "trap": null,
+          "tickets": [
+            "BILL-103"
+          ]
+        },
+        {
+          "id": "F-0094",
+          "kind": "plan",
+          "speaker": "lucia",
+          "text": "Lucia Ferreira says they're starting BILL-112 (Plan picker page) today.",
+          "refs": [],
+          "trap": null,
+          "tickets": [
+            "BILL-112"
+          ]
+        }
+      ],
       "must_not": [],
       "team": "billing"
     },
@@ -1149,7 +1239,7 @@
       "organizer": "omar",
       "facts": [
         {
-          "id": "F-0087",
+          "id": "F-0095",
           "kind": "update",
           "speaker": "jae",
           "text": "Jae Park says they're waiting on the kickoff and will start on their first work item after it.",
@@ -1157,7 +1247,7 @@
           "trap": null
         },
         {
-          "id": "F-0088",
+          "id": "F-0096",
           "kind": "update",
           "speaker": "ravi",
           "text": "Ravi Iyer says they're waiting on the kickoff and will start on their first work item after it.",
@@ -1165,7 +1255,7 @@
           "trap": null
         },
         {
-          "id": "F-0089",
+          "id": "F-0097",
           "kind": "update",
           "speaker": "chloe",
           "text": "Chloe Martin says they're waiting on the kickoff and will start on their first work item after it.",
@@ -1195,7 +1285,7 @@
       "organizer": "marcus",
       "facts": [
         {
-          "id": "F-0090",
+          "id": "F-0098",
           "kind": "status_claim",
           "speaker": "aisha",
           "text": "Aisha Bello reports SSO + SCIM provisioning is on track for Nov 13.",
@@ -1206,7 +1296,7 @@
           "claimed_verdict": "on_track"
         },
         {
-          "id": "F-0091",
+          "id": "F-0099",
           "kind": "status_claim",
           "speaker": "aisha",
           "text": "Aisha Bello reports Audit log export is at risk for Oct 28.",
@@ -1217,7 +1307,7 @@
           "claimed_verdict": "at_risk"
         },
         {
-          "id": "F-0092",
+          "id": "F-0100",
           "kind": "status_claim",
           "speaker": "dana",
           "text": "Dana Whitfield reports Usage-based billing is on track for Nov 20.",
@@ -1228,7 +1318,7 @@
           "claimed_verdict": "on_track"
         },
         {
-          "id": "F-0093",
+          "id": "F-0101",
           "kind": "status_claim",
           "speaker": "dana",
           "text": "Dana Whitfield reports Self-serve checkout is on track for Nov 13.",
@@ -1239,7 +1329,7 @@
           "claimed_verdict": "on_track"
         },
         {
-          "id": "F-0094",
+          "id": "F-0102",
           "kind": "status_claim",
           "speaker": "nina",
           "text": "Nina Petrova reports Mobile approvals is on track for Nov 6.",
@@ -1250,7 +1340,7 @@
           "claimed_verdict": "on_track"
         },
         {
-          "id": "F-0095",
+          "id": "F-0103",
           "kind": "status_claim",
           "speaker": "nina",
           "text": "Nina Petrova reports Offline mode is on track for Dec 4.",
@@ -1287,7 +1377,7 @@
       "organizer": "marcus",
       "facts": [
         {
-          "id": "F-0096",
+          "id": "F-0104",
           "kind": "update",
           "speaker": "arjun",
           "text": "Arjun Mehta says yesterday they worked on PLAT-102 (SAML login flow with Okta).",
@@ -1298,7 +1388,7 @@
           ]
         },
         {
-          "id": "F-0097",
+          "id": "F-0105",
           "kind": "update",
           "speaker": "sofia",
           "text": "Sofia Novak says yesterday they worked on PLAT-103 (Azure AD OIDC support).",
@@ -1309,7 +1399,7 @@
           ]
         },
         {
-          "id": "F-0098",
+          "id": "F-0106",
           "kind": "update",
           "speaker": "liam",
           "text": "Liam O'Connor says yesterday they worked on PLAT-105 (SCIM group sync).",
@@ -1320,7 +1410,7 @@
           ]
         },
         {
-          "id": "F-0099",
+          "id": "F-0107",
           "kind": "update",
           "speaker": "hana",
           "text": "Hana Sato says yesterday they worked on PLAT-111 (Audit event schema v2).",
@@ -1352,7 +1442,7 @@
       "organizer": "grace",
       "facts": [
         {
-          "id": "F-0100",
+          "id": "F-0108",
           "kind": "update",
           "speaker": "priya",
           "text": "Priya Raman says yesterday they worked on BILL-102 (Metering consumer for expense events).",
@@ -1363,7 +1453,7 @@
           ]
         },
         {
-          "id": "F-0101",
+          "id": "F-0109",
           "kind": "update",
           "speaker": "tom",
           "text": "Tom Becker says yesterday they worked on BILL-113 (Stripe Checkout session integration).",
@@ -1374,7 +1464,7 @@
           ]
         },
         {
-          "id": "F-0102",
+          "id": "F-0110",
           "kind": "update",
           "speaker": "kwame",
           "text": "Kwame Asante says yesterday they worked on BILL-103 (Usage aggregation job).",
@@ -1385,7 +1475,7 @@
           ]
         },
         {
-          "id": "F-0103",
+          "id": "F-0111",
           "kind": "update",
           "speaker": "lucia",
           "text": "Lucia Ferreira says yesterday they worked on BILL-112 (Plan picker page).",
@@ -1416,28 +1506,37 @@
       "organizer": "omar",
       "facts": [
         {
-          "id": "F-0104",
-          "kind": "update",
+          "id": "F-0112",
+          "kind": "plan",
           "speaker": "jae",
-          "text": "Jae Park says yesterday they did code reviews and small cleanup and is looking for the next work item to pick up.",
+          "text": "Jae Park says they're starting MOB-103 (Push notifications for new reports (iOS)) today.",
           "refs": [],
-          "trap": null
+          "trap": null,
+          "tickets": [
+            "MOB-103"
+          ]
         },
         {
-          "id": "F-0105",
-          "kind": "update",
+          "id": "F-0113",
+          "kind": "plan",
           "speaker": "ravi",
-          "text": "Ravi Iyer says yesterday they did code reviews and small cleanup and is looking for the next work item to pick up.",
+          "text": "Ravi Iyer says they're starting MOB-102 (Approval inbox screen) today.",
           "refs": [],
-          "trap": null
+          "trap": null,
+          "tickets": [
+            "MOB-102"
+          ]
         },
         {
-          "id": "F-0106",
-          "kind": "update",
+          "id": "F-0114",
+          "kind": "plan",
           "speaker": "chloe",
-          "text": "Chloe Martin says yesterday they did code reviews and small cleanup and is looking for the next work item to pick up.",
+          "text": "Chloe Martin says they're starting MOB-113 (Offline receipt capture) today.",
           "refs": [],
-          "trap": null
+          "trap": null,
+          "tickets": [
+            "MOB-113"
+          ]
         }
       ],
       "must_not": [],
@@ -1461,7 +1560,7 @@
       "organizer": "marcus",
       "facts": [
         {
-          "id": "F-0107",
+          "id": "F-0115",
           "kind": "update",
           "speaker": "arjun",
           "text": "Arjun Mehta says yesterday they worked on PLAT-102 (SAML login flow with Okta).",
@@ -1472,7 +1571,7 @@
           ]
         },
         {
-          "id": "F-0108",
+          "id": "F-0116",
           "kind": "update",
           "speaker": "sofia",
           "text": "Sofia Novak says yesterday they worked on PLAT-103 (Azure AD OIDC support).",
@@ -1483,7 +1582,7 @@
           ]
         },
         {
-          "id": "F-0109",
+          "id": "F-0117",
           "kind": "reassignment",
           "speaker": "liam",
           "text": "Liam O'Connor says they're picking up the SEV-2 incident INC-2026-031 (audit export requests time out for large workspaces) today.",
@@ -1493,7 +1592,7 @@
           "trap": null
         },
         {
-          "id": "F-0110",
+          "id": "F-0118",
           "kind": "update",
           "speaker": "liam",
           "text": "Liam O'Connor says yesterday they worked on PLAT-105 (SCIM group sync).",
@@ -1504,7 +1603,18 @@
           ]
         },
         {
-          "id": "F-0111",
+          "id": "F-0119",
+          "kind": "plan",
+          "speaker": "liam",
+          "text": "Liam O'Connor says they're starting PLAT-115 (SEV-2 follow-up: paginate audit export queries) today.",
+          "refs": [],
+          "trap": null,
+          "tickets": [
+            "PLAT-115"
+          ]
+        },
+        {
+          "id": "F-0120",
           "kind": "update",
           "speaker": "hana",
           "text": "Hana Sato says yesterday they worked on PLAT-111 (Audit event schema v2).",
@@ -1536,7 +1646,7 @@
       "organizer": "grace",
       "facts": [
         {
-          "id": "F-0112",
+          "id": "F-0121",
           "kind": "update",
           "speaker": "priya",
           "text": "Priya Raman says yesterday they worked on BILL-102 (Metering consumer for expense events).",
@@ -1547,7 +1657,18 @@
           ]
         },
         {
-          "id": "F-0113",
+          "id": "F-0122",
+          "kind": "plan",
+          "speaker": "priya",
+          "text": "Priya Raman says they're starting BILL-104 (Stripe metered price sync) today.",
+          "refs": [],
+          "trap": null,
+          "tickets": [
+            "BILL-104"
+          ]
+        },
+        {
+          "id": "F-0123",
           "kind": "blocker",
           "speaker": "priya",
           "text": "Priya Raman raises a blocker on BILL-102 (Metering consumer for expense events): Expense events from the Platform ingestion pipeline arrive duplicated and out of order after Kafka consumer rebalances, so metered usage counts are wrong.",
@@ -1558,7 +1679,7 @@
           "blocker": "T-BLOCK-1"
         },
         {
-          "id": "F-0114",
+          "id": "F-0124",
           "kind": "update",
           "speaker": "tom",
           "text": "Tom Becker says yesterday they worked on BILL-113 (Stripe Checkout session integration).",
@@ -1569,7 +1690,7 @@
           ]
         },
         {
-          "id": "F-0115",
+          "id": "F-0125",
           "kind": "update",
           "speaker": "kwame",
           "text": "Kwame Asante says yesterday they worked on BILL-103 (Usage aggregation job).",
@@ -1580,7 +1701,7 @@
           ]
         },
         {
-          "id": "F-0116",
+          "id": "F-0126",
           "kind": "update",
           "speaker": "lucia",
           "text": "Lucia Ferreira says yesterday they worked on BILL-112 (Plan picker page).",
@@ -1617,7 +1738,7 @@
       "organizer": "omar",
       "facts": [
         {
-          "id": "F-0117",
+          "id": "F-0127",
           "kind": "update",
           "speaker": "jae",
           "text": "Jae Park says yesterday they worked on MOB-103 (Push notifications for new reports (iOS)).",
@@ -1628,7 +1749,7 @@
           ]
         },
         {
-          "id": "F-0118",
+          "id": "F-0128",
           "kind": "update",
           "speaker": "ravi",
           "text": "Ravi Iyer says yesterday they worked on MOB-102 (Approval inbox screen).",
@@ -1639,7 +1760,7 @@
           ]
         },
         {
-          "id": "F-0119",
+          "id": "F-0129",
           "kind": "update",
           "speaker": "chloe",
           "text": "Chloe Martin says yesterday they worked on MOB-113 (Offline receipt capture).",
@@ -1670,7 +1791,7 @@
       "organizer": "mateo",
       "facts": [
         {
-          "id": "F-0120",
+          "id": "F-0130",
           "kind": "review_outcome",
           "speaker": "mateo",
           "text": "Mateo Silva walks through the mocks. Outcome: approved. Export modal approved as-is.",
@@ -1702,7 +1823,7 @@
       "organizer": "elena",
       "facts": [
         {
-          "id": "F-0121",
+          "id": "F-0131",
           "kind": "status_claim",
           "speaker": "aisha",
           "text": "Aisha Bello reports SSO + SCIM provisioning is on track for Nov 13.",
@@ -1713,7 +1834,7 @@
           "claimed_verdict": "on_track"
         },
         {
-          "id": "F-0122",
+          "id": "F-0132",
           "kind": "status_claim",
           "speaker": "aisha",
           "text": "Aisha Bello reports Audit log export is on track for Oct 28.",
@@ -1724,7 +1845,7 @@
           "claimed_verdict": "on_track"
         },
         {
-          "id": "F-0123",
+          "id": "F-0133",
           "kind": "status_claim",
           "speaker": "dana",
           "text": "Dana Whitfield reports Usage-based billing is on track for Nov 20.",
@@ -1735,7 +1856,7 @@
           "claimed_verdict": "on_track"
         },
         {
-          "id": "F-0124",
+          "id": "F-0134",
           "kind": "status_claim",
           "speaker": "dana",
           "text": "Dana Whitfield reports Self-serve checkout is on track for Nov 13.",
@@ -1746,7 +1867,7 @@
           "claimed_verdict": "on_track"
         },
         {
-          "id": "F-0125",
+          "id": "F-0135",
           "kind": "status_claim",
           "speaker": "nina",
           "text": "Nina Petrova reports Mobile approvals is on track for Nov 6.",
@@ -1757,7 +1878,7 @@
           "claimed_verdict": "on_track"
         },
         {
-          "id": "F-0126",
+          "id": "F-0136",
           "kind": "status_claim",
           "speaker": "nina",
           "text": "Nina Petrova reports Offline mode is on track for Dec 4.",
@@ -1768,7 +1889,7 @@
           "claimed_verdict": "on_track"
         },
         {
-          "id": "F-0127",
+          "id": "F-0137",
           "kind": "reassignment",
           "speaker": "marcus",
           "text": "Marcus Chen mentions Liam O'Connor moved from SSO + SCIM provisioning to Audit log export (incident).",
@@ -1813,7 +1934,7 @@
       "organizer": "marcus",
       "facts": [
         {
-          "id": "F-0128",
+          "id": "F-0138",
           "kind": "update",
           "speaker": "arjun",
           "text": "Arjun Mehta says yesterday they worked on PLAT-102 (SAML login flow with Okta).",
@@ -1824,7 +1945,7 @@
           ]
         },
         {
-          "id": "F-0129",
+          "id": "F-0139",
           "kind": "update",
           "speaker": "sofia",
           "text": "Sofia Novak says yesterday they worked on PLAT-103 (Azure AD OIDC support).",
@@ -1835,7 +1956,7 @@
           ]
         },
         {
-          "id": "F-0130",
+          "id": "F-0140",
           "kind": "update",
           "speaker": "liam",
           "text": "Liam O'Connor says yesterday they worked on PLAT-115 (SEV-2 follow-up: paginate audit export queries).",
@@ -1846,7 +1967,7 @@
           ]
         },
         {
-          "id": "F-0131",
+          "id": "F-0141",
           "kind": "update",
           "speaker": "hana",
           "text": "Hana Sato says yesterday they worked on PLAT-111 (Audit event schema v2); opened PR #412.",
@@ -1854,6 +1975,17 @@
           "trap": null,
           "tickets": [
             "PLAT-111"
+          ]
+        },
+        {
+          "id": "F-0142",
+          "kind": "plan",
+          "speaker": "hana",
+          "text": "Hana Sato says they're starting PLAT-112 (CSV export job) today.",
+          "refs": [],
+          "trap": null,
+          "tickets": [
+            "PLAT-112"
           ]
         }
       ],
@@ -1885,7 +2017,7 @@
       "organizer": "grace",
       "facts": [
         {
-          "id": "F-0132",
+          "id": "F-0143",
           "kind": "update",
           "speaker": "priya",
           "text": "Priya Raman says yesterday they worked on BILL-104 (Stripe metered price sync).",
@@ -1896,7 +2028,7 @@
           ]
         },
         {
-          "id": "F-0133",
+          "id": "F-0144",
           "kind": "update",
           "speaker": "tom",
           "text": "Tom Becker says yesterday they worked on BILL-113 (Stripe Checkout session integration).",
@@ -1907,7 +2039,7 @@
           ]
         },
         {
-          "id": "F-0134",
+          "id": "F-0145",
           "kind": "update",
           "speaker": "kwame",
           "text": "Kwame Asante says yesterday they worked on BILL-103 (Usage aggregation job).",
@@ -1918,7 +2050,7 @@
           ]
         },
         {
-          "id": "F-0135",
+          "id": "F-0146",
           "kind": "update",
           "speaker": "lucia",
           "text": "Lucia Ferreira says yesterday they worked on BILL-112 (Plan picker page).",
@@ -1956,7 +2088,7 @@
       "organizer": "omar",
       "facts": [
         {
-          "id": "F-0136",
+          "id": "F-0147",
           "kind": "update",
           "speaker": "jae",
           "text": "Jae Park says yesterday they worked on MOB-103 (Push notifications for new reports (iOS)).",
@@ -1967,7 +2099,18 @@
           ]
         },
         {
-          "id": "F-0137",
+          "id": "F-0148",
+          "kind": "plan",
+          "speaker": "jae",
+          "text": "Jae Park says they're starting MOB-105 (Swipe to approve/reject with undo) today.",
+          "refs": [],
+          "trap": null,
+          "tickets": [
+            "MOB-105"
+          ]
+        },
+        {
+          "id": "F-0149",
           "kind": "blocker",
           "speaker": "jae",
           "text": "Jae Park raises a blocker on MOB-103 (Push notifications for new reports (iOS)): The APNs auth key was revoked during an Apple Developer account cleanup. Only the account holder in Finance can create a new one, so iOS push can't be tested or shipped.",
@@ -1978,7 +2121,7 @@
           "blocker": "T-BLOCK-2"
         },
         {
-          "id": "F-0138",
+          "id": "F-0150",
           "kind": "update",
           "speaker": "ravi",
           "text": "Ravi Iyer says yesterday they worked on MOB-102 (Approval inbox screen).",
@@ -1989,7 +2132,7 @@
           ]
         },
         {
-          "id": "F-0139",
+          "id": "F-0151",
           "kind": "update",
           "speaker": "chloe",
           "text": "Chloe Martin says yesterday they worked on MOB-113 (Offline receipt capture).",
@@ -2028,7 +2171,7 @@
       "organizer": "zoe",
       "facts": [
         {
-          "id": "F-0140",
+          "id": "F-0152",
           "kind": "review_outcome",
           "speaker": "zoe",
           "text": "Zoe Lambert walks through the mocks. Outcome: approved. Admin SSO settings layout approved with minor copy tweaks.",
@@ -2058,7 +2201,7 @@
       "organizer": "zoe",
       "facts": [
         {
-          "id": "F-0141",
+          "id": "F-0153",
           "kind": "review_outcome",
           "speaker": "zoe",
           "text": "Zoe Lambert walks through the mocks. Outcome: changes requested. Plan picker needs a rework: monthly/annual toggle and a clearer seat selector.",
@@ -2067,7 +2210,7 @@
           "outcome": "changes_requested"
         },
         {
-          "id": "F-0142",
+          "id": "F-0154",
           "kind": "ticket_assignment",
           "speaker": "dana",
           "text": "New work item from the review: \"Rework plan picker per design review\", owned by Lucia Ferreira.",
@@ -2077,7 +2220,7 @@
           "owner": "lucia"
         },
         {
-          "id": "F-0143",
+          "id": "F-0155",
           "kind": "ticket_assignment",
           "speaker": "dana",
           "text": "New work item from the review: \"Annual billing toggle\", owned by Tom Becker.",
@@ -2087,7 +2230,7 @@
           "owner": "tom"
         },
         {
-          "id": "F-0144",
+          "id": "F-0156",
           "kind": "decision",
           "speaker": "zoe",
           "text": "Zoe Lambert will post revised mocks in Figma for async sign-off.",
@@ -2116,7 +2259,7 @@
       "organizer": "zoe",
       "facts": [
         {
-          "id": "F-0145",
+          "id": "F-0157",
           "kind": "review_outcome",
           "speaker": "zoe",
           "text": "Zoe Lambert walks through the mocks. Outcome: approved. Swipe gestures approved; undo toast must last 5 seconds.",
@@ -2146,7 +2289,7 @@
       "organizer": "marcus",
       "facts": [
         {
-          "id": "F-0146",
+          "id": "F-0158",
           "kind": "update",
           "speaker": "arjun",
           "text": "Arjun Mehta says yesterday they worked on PLAT-102 (SAML login flow with Okta).",
@@ -2157,7 +2300,7 @@
           ]
         },
         {
-          "id": "F-0147",
+          "id": "F-0159",
           "kind": "update",
           "speaker": "sofia",
           "text": "Sofia Novak says yesterday they worked on PLAT-103 (Azure AD OIDC support).",
@@ -2168,7 +2311,7 @@
           ]
         },
         {
-          "id": "F-0148",
+          "id": "F-0160",
           "kind": "update",
           "speaker": "liam",
           "text": "Liam O'Connor says yesterday they worked on PLAT-115 (SEV-2 follow-up: paginate audit export queries).",
@@ -2179,7 +2322,7 @@
           ]
         },
         {
-          "id": "F-0149",
+          "id": "F-0161",
           "kind": "update",
           "speaker": "hana",
           "text": "Hana Sato says yesterday they worked on PLAT-112 (CSV export job); merged PR #412.",
@@ -2217,7 +2360,7 @@
       "organizer": "grace",
       "facts": [
         {
-          "id": "F-0150",
+          "id": "F-0162",
           "kind": "update",
           "speaker": "priya",
           "text": "Priya Raman says yesterday they worked on BILL-104 (Stripe metered price sync).",
@@ -2228,7 +2371,7 @@
           ]
         },
         {
-          "id": "F-0151",
+          "id": "F-0163",
           "kind": "blocker",
           "speaker": "priya",
           "text": "Priya Raman says BILL-102 is still blocked by the duplicate expense events after Kafka rebalances issue.",
@@ -2239,7 +2382,7 @@
           "blocker": "T-BLOCK-1"
         },
         {
-          "id": "F-0152",
+          "id": "F-0164",
           "kind": "update",
           "speaker": "tom",
           "text": "Tom Becker says yesterday they worked on BILL-113 (Stripe Checkout session integration).",
@@ -2250,7 +2393,7 @@
           ]
         },
         {
-          "id": "F-0153",
+          "id": "F-0165",
           "kind": "update",
           "speaker": "kwame",
           "text": "Kwame Asante says yesterday they worked on BILL-103 (Usage aggregation job).",
@@ -2261,7 +2404,7 @@
           ]
         },
         {
-          "id": "F-0154",
+          "id": "F-0166",
           "kind": "update",
           "speaker": "lucia",
           "text": "Lucia Ferreira says yesterday they worked on BILL-112 (Plan picker page).",
@@ -2298,7 +2441,7 @@
       "organizer": "omar",
       "facts": [
         {
-          "id": "F-0155",
+          "id": "F-0167",
           "kind": "update",
           "speaker": "jae",
           "text": "Jae Park says yesterday they worked on MOB-105 (Swipe to approve/reject with undo).",
@@ -2309,7 +2452,7 @@
           ]
         },
         {
-          "id": "F-0156",
+          "id": "F-0168",
           "kind": "update",
           "speaker": "ravi",
           "text": "Ravi Iyer says yesterday they worked on MOB-102 (Approval inbox screen).",
@@ -2320,7 +2463,7 @@
           ]
         },
         {
-          "id": "F-0157",
+          "id": "F-0169",
           "kind": "update",
           "speaker": "chloe",
           "text": "Chloe Martin says yesterday they worked on MOB-113 (Offline receipt capture).",
@@ -2358,7 +2501,7 @@
       "organizer": "mateo",
       "facts": [
         {
-          "id": "F-0158",
+          "id": "F-0170",
           "kind": "review_outcome",
           "speaker": "mateo",
           "text": "Mateo Silva walks through the mocks. Outcome: approved. Usage dashboard approved; chart colors to follow the design system.",
@@ -2388,7 +2531,7 @@
       "organizer": "marcus",
       "facts": [
         {
-          "id": "F-0159",
+          "id": "F-0171",
           "kind": "update",
           "speaker": "arjun",
           "text": "Arjun Mehta says yesterday they worked on PLAT-102 (SAML login flow with Okta).",
@@ -2399,7 +2542,7 @@
           ]
         },
         {
-          "id": "F-0160",
+          "id": "F-0172",
           "kind": "update",
           "speaker": "sofia",
           "text": "Sofia Novak says yesterday they worked on PLAT-103 (Azure AD OIDC support); opened PR #413.",
@@ -2410,7 +2553,18 @@
           ]
         },
         {
-          "id": "F-0161",
+          "id": "F-0173",
+          "kind": "plan",
+          "speaker": "sofia",
+          "text": "Sofia Novak says they're starting PLAT-106 (SSO settings page in admin console) today.",
+          "refs": [],
+          "trap": null,
+          "tickets": [
+            "PLAT-106"
+          ]
+        },
+        {
+          "id": "F-0174",
           "kind": "update",
           "speaker": "liam",
           "text": "Liam O'Connor says yesterday they worked on PLAT-115 (SEV-2 follow-up: paginate audit export queries); opened PR #414.",
@@ -2421,7 +2575,18 @@
           ]
         },
         {
-          "id": "F-0162",
+          "id": "F-0175",
+          "kind": "plan",
+          "speaker": "liam",
+          "text": "Liam O'Connor says they're starting PLAT-116 (Retention settings for audit export) today.",
+          "refs": [],
+          "trap": null,
+          "tickets": [
+            "PLAT-116"
+          ]
+        },
+        {
+          "id": "F-0176",
           "kind": "update",
           "speaker": "hana",
           "text": "Hana Sato says yesterday they worked on PLAT-112 (CSV export job).",
@@ -2459,7 +2624,7 @@
       "organizer": "grace",
       "facts": [
         {
-          "id": "F-0163",
+          "id": "F-0177",
           "kind": "update",
           "speaker": "priya",
           "text": "Priya Raman says yesterday they worked on BILL-104 (Stripe metered price sync).",
@@ -2470,7 +2635,7 @@
           ]
         },
         {
-          "id": "F-0164",
+          "id": "F-0178",
           "kind": "update",
           "speaker": "tom",
           "text": "Tom Becker says yesterday they worked on BILL-113 (Stripe Checkout session integration).",
@@ -2481,7 +2646,7 @@
           ]
         },
         {
-          "id": "F-0165",
+          "id": "F-0179",
           "kind": "update",
           "speaker": "kwame",
           "text": "Kwame Asante says yesterday they worked on BILL-103 (Usage aggregation job).",
@@ -2492,7 +2657,7 @@
           ]
         },
         {
-          "id": "F-0166",
+          "id": "F-0180",
           "kind": "update",
           "speaker": "lucia",
           "text": "Lucia Ferreira says yesterday they worked on BILL-112 (Plan picker page); opened PR #233.",
@@ -2500,6 +2665,17 @@
           "trap": null,
           "tickets": [
             "BILL-112"
+          ]
+        },
+        {
+          "id": "F-0181",
+          "kind": "plan",
+          "speaker": "lucia",
+          "text": "Lucia Ferreira says they're starting BILL-115 (Trial-to-paid upgrade flow) today.",
+          "refs": [],
+          "trap": null,
+          "tickets": [
+            "BILL-115"
           ]
         }
       ],
@@ -2529,7 +2705,7 @@
       "organizer": "omar",
       "facts": [
         {
-          "id": "F-0167",
+          "id": "F-0182",
           "kind": "update",
           "speaker": "jae",
           "text": "Jae Park says yesterday they worked on MOB-105 (Swipe to approve/reject with undo).",
@@ -2540,7 +2716,7 @@
           ]
         },
         {
-          "id": "F-0168",
+          "id": "F-0183",
           "kind": "blocker",
           "speaker": "jae",
           "text": "Jae Park says MOB-103 is still blocked by the APNs auth key revoked issue.",
@@ -2551,7 +2727,7 @@
           "blocker": "T-BLOCK-2"
         },
         {
-          "id": "F-0169",
+          "id": "F-0184",
           "kind": "update",
           "speaker": "ravi",
           "text": "Ravi Iyer says yesterday they worked on MOB-102 (Approval inbox screen).",
@@ -2562,7 +2738,7 @@
           ]
         },
         {
-          "id": "F-0170",
+          "id": "F-0185",
           "kind": "update",
           "speaker": "chloe",
           "text": "Chloe Martin says yesterday they worked on MOB-113 (Offline receipt capture); opened PR #157.",
@@ -2570,6 +2746,17 @@
           "trap": null,
           "tickets": [
             "MOB-113"
+          ]
+        },
+        {
+          "id": "F-0186",
+          "kind": "plan",
+          "speaker": "chloe",
+          "text": "Chloe Martin says they're starting MOB-114 (Local cache sync engine) today.",
+          "refs": [],
+          "trap": null,
+          "tickets": [
+            "MOB-114"
           ]
         }
       ],
@@ -2599,7 +2786,7 @@
       "organizer": "mateo",
       "facts": [
         {
-          "id": "F-0171",
+          "id": "F-0187",
           "kind": "review_outcome",
           "speaker": "mateo",
           "text": "Mateo Silva walks through the mocks. Outcome: changes requested. Offline banner is too alarming; use a subtle status pill instead.",
@@ -2608,7 +2795,7 @@
           "outcome": "changes_requested"
         },
         {
-          "id": "F-0172",
+          "id": "F-0188",
           "kind": "decision",
           "speaker": "mateo",
           "text": "Mateo Silva will post revised mocks in Figma for async sign-off.",
@@ -2638,7 +2825,7 @@
       "organizer": "marcus",
       "facts": [
         {
-          "id": "F-0173",
+          "id": "F-0189",
           "kind": "status_claim",
           "speaker": "aisha",
           "text": "Aisha Bello reports SSO + SCIM provisioning is on track for Nov 13.",
@@ -2649,7 +2836,7 @@
           "claimed_verdict": "on_track"
         },
         {
-          "id": "F-0174",
+          "id": "F-0190",
           "kind": "status_claim",
           "speaker": "aisha",
           "text": "Aisha Bello reports Audit log export is on track for Oct 28.",
@@ -2660,7 +2847,7 @@
           "claimed_verdict": "on_track"
         },
         {
-          "id": "F-0175",
+          "id": "F-0191",
           "kind": "status_claim",
           "speaker": "dana",
           "text": "Dana Whitfield reports Usage-based billing is on track for Nov 20.",
@@ -2671,7 +2858,7 @@
           "claimed_verdict": "on_track"
         },
         {
-          "id": "F-0176",
+          "id": "F-0192",
           "kind": "status_claim",
           "speaker": "dana",
           "text": "Dana Whitfield reports Self-serve checkout is on track for Nov 13.",
@@ -2682,7 +2869,7 @@
           "claimed_verdict": "on_track"
         },
         {
-          "id": "F-0177",
+          "id": "F-0193",
           "kind": "status_claim",
           "speaker": "nina",
           "text": "Nina Petrova reports Mobile approvals is on track for Nov 6.",
@@ -2693,7 +2880,7 @@
           "claimed_verdict": "on_track"
         },
         {
-          "id": "F-0178",
+          "id": "F-0194",
           "kind": "status_claim",
           "speaker": "nina",
           "text": "Nina Petrova reports Offline mode is on track for Dec 4.",
@@ -2704,7 +2891,7 @@
           "claimed_verdict": "on_track"
         },
         {
-          "id": "F-0179",
+          "id": "F-0195",
           "kind": "blocker",
           "speaker": "grace",
           "text": "Grace Kim mentions, as an investigation rather than a blocker, that someone is looking into duplicate expense events after Kafka rebalances.",
@@ -2715,7 +2902,7 @@
           "blocker": "T-BLOCK-1"
         },
         {
-          "id": "F-0180",
+          "id": "F-0196",
           "kind": "blocker",
           "speaker": "omar",
           "text": "Omar Haddad mentions, as an investigation rather than a blocker, that someone is looking into APNs auth key revoked.",
@@ -2726,7 +2913,7 @@
           "blocker": "T-BLOCK-2"
         },
         {
-          "id": "F-0181",
+          "id": "F-0197",
           "kind": "reassignment",
           "speaker": "marcus",
           "text": "Marcus Chen mentions Liam O'Connor moved from SSO + SCIM provisioning to Audit log export (incident).",
@@ -2780,7 +2967,7 @@
       "organizer": "marcus",
       "facts": [
         {
-          "id": "F-0182",
+          "id": "F-0198",
           "kind": "update",
           "speaker": "arjun",
           "text": "Arjun Mehta says yesterday they worked on PLAT-102 (SAML login flow with Okta); opened PR #415.",
@@ -2791,7 +2978,18 @@
           ]
         },
         {
-          "id": "F-0183",
+          "id": "F-0199",
+          "kind": "plan",
+          "speaker": "arjun",
+          "text": "Arjun Mehta says they're starting PLAT-104 (SCIM user provisioning endpoint) today.",
+          "refs": [],
+          "trap": null,
+          "tickets": [
+            "PLAT-104"
+          ]
+        },
+        {
+          "id": "F-0200",
           "kind": "update",
           "speaker": "sofia",
           "text": "Sofia Novak says yesterday they worked on PLAT-106 (SSO settings page in admin console).",
@@ -2802,7 +3000,7 @@
           ]
         },
         {
-          "id": "F-0184",
+          "id": "F-0201",
           "kind": "update",
           "speaker": "liam",
           "text": "Liam O'Connor says yesterday they worked on PLAT-116 (Retention settings for audit export).",
@@ -2813,7 +3011,7 @@
           ]
         },
         {
-          "id": "F-0185",
+          "id": "F-0202",
           "kind": "update",
           "speaker": "hana",
           "text": "Hana Sato says yesterday they worked on PLAT-112 (CSV export job).",
@@ -2851,7 +3049,7 @@
       "organizer": "grace",
       "facts": [
         {
-          "id": "F-0186",
+          "id": "F-0203",
           "kind": "update",
           "speaker": "priya",
           "text": "Priya Raman says yesterday they worked on BILL-104 (Stripe metered price sync).",
@@ -2862,7 +3060,7 @@
           ]
         },
         {
-          "id": "F-0187",
+          "id": "F-0204",
           "kind": "blocker",
           "speaker": "priya",
           "text": "Priya Raman says BILL-102 is still blocked by the duplicate expense events after Kafka rebalances issue.",
@@ -2873,7 +3071,7 @@
           "blocker": "T-BLOCK-1"
         },
         {
-          "id": "F-0188",
+          "id": "F-0205",
           "kind": "update",
           "speaker": "tom",
           "text": "Tom Becker says yesterday they worked on BILL-113 (Stripe Checkout session integration); opened PR #234.",
@@ -2884,7 +3082,18 @@
           ]
         },
         {
-          "id": "F-0189",
+          "id": "F-0206",
+          "kind": "plan",
+          "speaker": "tom",
+          "text": "Tom Becker says they're starting BILL-114 (Sales tax via Stripe Tax) today.",
+          "refs": [],
+          "trap": null,
+          "tickets": [
+            "BILL-114"
+          ]
+        },
+        {
+          "id": "F-0207",
           "kind": "update",
           "speaker": "kwame",
           "text": "Kwame Asante says yesterday they worked on BILL-103 (Usage aggregation job); opened PR #235.",
@@ -2895,7 +3104,18 @@
           ]
         },
         {
-          "id": "F-0190",
+          "id": "F-0208",
+          "kind": "plan",
+          "speaker": "kwame",
+          "text": "Kwame Asante says they're starting BILL-105 (Usage dashboard for admins) today.",
+          "refs": [],
+          "trap": null,
+          "tickets": [
+            "BILL-105"
+          ]
+        },
+        {
+          "id": "F-0209",
           "kind": "update",
           "speaker": "lucia",
           "text": "Lucia Ferreira says yesterday they worked on BILL-115 (Trial-to-paid upgrade flow).",
@@ -2932,7 +3152,7 @@
       "organizer": "omar",
       "facts": [
         {
-          "id": "F-0191",
+          "id": "F-0210",
           "kind": "update",
           "speaker": "jae",
           "text": "Jae Park says yesterday they worked on MOB-105 (Swipe to approve/reject with undo).",
@@ -2943,7 +3163,7 @@
           ]
         },
         {
-          "id": "F-0192",
+          "id": "F-0211",
           "kind": "update",
           "speaker": "ravi",
           "text": "Ravi Iyer says yesterday they worked on MOB-102 (Approval inbox screen); opened PR #158.",
@@ -2954,7 +3174,18 @@
           ]
         },
         {
-          "id": "F-0193",
+          "id": "F-0212",
+          "kind": "plan",
+          "speaker": "ravi",
+          "text": "Ravi Iyer says they're starting MOB-104 (Push notifications for new reports (Android)) today.",
+          "refs": [],
+          "trap": null,
+          "tickets": [
+            "MOB-104"
+          ]
+        },
+        {
+          "id": "F-0213",
           "kind": "update",
           "speaker": "chloe",
           "text": "Chloe Martin says yesterday they worked on MOB-114 (Local cache sync engine); merged PR #157.",
@@ -2992,7 +3223,7 @@
       "organizer": "marcus",
       "facts": [
         {
-          "id": "F-0194",
+          "id": "F-0214",
           "kind": "update",
           "speaker": "arjun",
           "text": "Arjun Mehta says yesterday they worked on PLAT-104 (SCIM user provisioning endpoint); merged PR #415.",
@@ -3003,7 +3234,7 @@
           ]
         },
         {
-          "id": "F-0195",
+          "id": "F-0215",
           "kind": "update",
           "speaker": "sofia",
           "text": "Sofia Novak says yesterday they worked on PLAT-106 (SSO settings page in admin console); merged PR #413.",
@@ -3014,7 +3245,7 @@
           ]
         },
         {
-          "id": "F-0196",
+          "id": "F-0216",
           "kind": "update",
           "speaker": "liam",
           "text": "Liam O'Connor says yesterday they worked on PLAT-116 (Retention settings for audit export); merged PR #414.",
@@ -3025,7 +3256,7 @@
           ]
         },
         {
-          "id": "F-0197",
+          "id": "F-0217",
           "kind": "update",
           "speaker": "hana",
           "text": "Hana Sato says yesterday they worked on PLAT-112 (CSV export job); opened PR #416.",
@@ -3033,6 +3264,17 @@
           "trap": null,
           "tickets": [
             "PLAT-112"
+          ]
+        },
+        {
+          "id": "F-0218",
+          "kind": "plan",
+          "speaker": "hana",
+          "text": "Hana Sato says they're starting PLAT-113 (S3 streaming destination) today.",
+          "refs": [],
+          "trap": null,
+          "tickets": [
+            "PLAT-113"
           ]
         }
       ],
@@ -3063,7 +3305,7 @@
       "organizer": "grace",
       "facts": [
         {
-          "id": "F-0198",
+          "id": "F-0219",
           "kind": "update",
           "speaker": "priya",
           "text": "Priya Raman says yesterday they worked on BILL-104 (Stripe metered price sync).",
@@ -3074,7 +3316,7 @@
           ]
         },
         {
-          "id": "F-0199",
+          "id": "F-0220",
           "kind": "update",
           "speaker": "tom",
           "text": "Tom Becker says yesterday they worked on BILL-114 (Sales tax via Stripe Tax); merged PR #234.",
@@ -3085,7 +3327,18 @@
           ]
         },
         {
-          "id": "F-0200",
+          "id": "F-0221",
+          "kind": "plan",
+          "speaker": "tom",
+          "text": "Tom Becker says they're starting BILL-116 (Checkout analytics events) today.",
+          "refs": [],
+          "trap": null,
+          "tickets": [
+            "BILL-116"
+          ]
+        },
+        {
+          "id": "F-0222",
           "kind": "blocker",
           "speaker": "tom",
           "text": "Tom Becker raises a blocker on BILL-114 (Sales tax via Stripe Tax): Stripe Tax isn't enabled on the production Stripe account, so tax calculation fails outside test mode.",
@@ -3096,7 +3349,7 @@
           "blocker": "C-BLOCK-1"
         },
         {
-          "id": "F-0201",
+          "id": "F-0223",
           "kind": "ticket_reference",
           "speaker": "grace",
           "text": "Grace Kim says they'll track it as BILL-124 and link it to BILL-114.",
@@ -3107,7 +3360,7 @@
           "blocker": "C-BLOCK-1"
         },
         {
-          "id": "F-0202",
+          "id": "F-0224",
           "kind": "update",
           "speaker": "kwame",
           "text": "Kwame Asante says yesterday they worked on BILL-105 (Usage dashboard for admins); merged PR #235.",
@@ -3118,7 +3371,7 @@
           ]
         },
         {
-          "id": "F-0203",
+          "id": "F-0225",
           "kind": "update",
           "speaker": "lucia",
           "text": "Lucia Ferreira says yesterday they worked on BILL-115 (Trial-to-paid upgrade flow); merged PR #233.",
@@ -3155,7 +3408,7 @@
       "organizer": "omar",
       "facts": [
         {
-          "id": "F-0204",
+          "id": "F-0226",
           "kind": "update",
           "speaker": "jae",
           "text": "Jae Park says yesterday they worked on MOB-105 (Swipe to approve/reject with undo).",
@@ -3166,7 +3419,7 @@
           ]
         },
         {
-          "id": "F-0205",
+          "id": "F-0227",
           "kind": "blocker",
           "speaker": "jae",
           "text": "Jae Park says MOB-103 is still blocked by the APNs auth key revoked issue.",
@@ -3177,7 +3430,7 @@
           "blocker": "T-BLOCK-2"
         },
         {
-          "id": "F-0206",
+          "id": "F-0228",
           "kind": "update",
           "speaker": "ravi",
           "text": "Ravi Iyer says yesterday they worked on MOB-104 (Push notifications for new reports (Android)).",
@@ -3188,7 +3441,7 @@
           ]
         },
         {
-          "id": "F-0207",
+          "id": "F-0229",
           "kind": "update",
           "speaker": "chloe",
           "text": "Chloe Martin says yesterday they worked on MOB-114 (Local cache sync engine).",
@@ -3228,7 +3481,7 @@
       "organizer": "elena",
       "facts": [
         {
-          "id": "F-0208",
+          "id": "F-0230",
           "kind": "status_claim",
           "speaker": "aisha",
           "text": "Aisha Bello reports SSO + SCIM provisioning is at risk for Nov 13.",
@@ -3239,7 +3492,7 @@
           "claimed_verdict": "at_risk"
         },
         {
-          "id": "F-0209",
+          "id": "F-0231",
           "kind": "status_claim",
           "speaker": "aisha",
           "text": "Aisha Bello reports Audit log export is on track for Oct 28.",
@@ -3250,7 +3503,7 @@
           "claimed_verdict": "on_track"
         },
         {
-          "id": "F-0210",
+          "id": "F-0232",
           "kind": "status_claim",
           "speaker": "dana",
           "text": "Dana Whitfield reports Usage-based billing is on track for Nov 20.",
@@ -3261,7 +3514,7 @@
           "claimed_verdict": "on_track"
         },
         {
-          "id": "F-0211",
+          "id": "F-0233",
           "kind": "status_claim",
           "speaker": "dana",
           "text": "Dana Whitfield reports Self-serve checkout is on track for Nov 13.",
@@ -3272,7 +3525,7 @@
           "claimed_verdict": "on_track"
         },
         {
-          "id": "F-0212",
+          "id": "F-0234",
           "kind": "status_claim",
           "speaker": "nina",
           "text": "Nina Petrova reports Mobile approvals is on track for Nov 6.",
@@ -3283,7 +3536,7 @@
           "claimed_verdict": "on_track"
         },
         {
-          "id": "F-0213",
+          "id": "F-0235",
           "kind": "status_claim",
           "speaker": "nina",
           "text": "Nina Petrova reports Offline mode is on track for Dec 4.",
@@ -3294,7 +3547,7 @@
           "claimed_verdict": "on_track"
         },
         {
-          "id": "F-0214",
+          "id": "F-0236",
           "kind": "blocker",
           "speaker": "grace",
           "text": "Grace Kim mentions self-serve-checkout is blocked by Stripe Tax not enabled on the production account, tracked in BILL-124.",
@@ -3352,7 +3605,7 @@
       "organizer": "marcus",
       "facts": [
         {
-          "id": "F-0215",
+          "id": "F-0237",
           "kind": "update",
           "speaker": "arjun",
           "text": "Arjun Mehta says yesterday they worked on PLAT-104 (SCIM user provisioning endpoint).",
@@ -3363,7 +3616,7 @@
           ]
         },
         {
-          "id": "F-0216",
+          "id": "F-0238",
           "kind": "update",
           "speaker": "sofia",
           "text": "Sofia Novak says yesterday they worked on PLAT-106 (SSO settings page in admin console).",
@@ -3374,7 +3627,7 @@
           ]
         },
         {
-          "id": "F-0217",
+          "id": "F-0239",
           "kind": "update",
           "speaker": "liam",
           "text": "Liam O'Connor says yesterday they worked on PLAT-116 (Retention settings for audit export).",
@@ -3385,7 +3638,7 @@
           ]
         },
         {
-          "id": "F-0218",
+          "id": "F-0240",
           "kind": "update",
           "speaker": "hana",
           "text": "Hana Sato says yesterday they worked on PLAT-113 (S3 streaming destination); merged PR #416.",
@@ -3424,7 +3677,7 @@
       "organizer": "grace",
       "facts": [
         {
-          "id": "F-0219",
+          "id": "F-0241",
           "kind": "update",
           "speaker": "priya",
           "text": "Priya Raman says yesterday they worked on BILL-104 (Stripe metered price sync); opened PR #236.",
@@ -3435,7 +3688,18 @@
           ]
         },
         {
-          "id": "F-0220",
+          "id": "F-0242",
+          "kind": "plan",
+          "speaker": "priya",
+          "text": "Priya Raman says they're starting BILL-106 (Invoice line items for usage) today.",
+          "refs": [],
+          "trap": null,
+          "tickets": [
+            "BILL-106"
+          ]
+        },
+        {
+          "id": "F-0243",
           "kind": "blocker",
           "speaker": "priya",
           "text": "Priya Raman says BILL-102 is still blocked by the duplicate expense events after Kafka rebalances issue.",
@@ -3446,7 +3710,7 @@
           "blocker": "T-BLOCK-1"
         },
         {
-          "id": "F-0221",
+          "id": "F-0244",
           "kind": "update",
           "speaker": "tom",
           "text": "Tom Becker says yesterday they worked on BILL-116 (Checkout analytics events).",
@@ -3457,7 +3721,7 @@
           ]
         },
         {
-          "id": "F-0222",
+          "id": "F-0245",
           "kind": "update",
           "speaker": "kwame",
           "text": "Kwame Asante says yesterday they worked on BILL-105 (Usage dashboard for admins).",
@@ -3468,7 +3732,7 @@
           ]
         },
         {
-          "id": "F-0223",
+          "id": "F-0246",
           "kind": "update",
           "speaker": "lucia",
           "text": "Lucia Ferreira says yesterday they worked on BILL-115 (Trial-to-paid upgrade flow).",
@@ -3506,7 +3770,7 @@
       "organizer": "omar",
       "facts": [
         {
-          "id": "F-0224",
+          "id": "F-0247",
           "kind": "update",
           "speaker": "jae",
           "text": "Jae Park says yesterday they worked on MOB-105 (Swipe to approve/reject with undo); opened PR #159.",
@@ -3517,7 +3781,18 @@
           ]
         },
         {
-          "id": "F-0225",
+          "id": "F-0248",
+          "kind": "plan",
+          "speaker": "jae",
+          "text": "Jae Park says they're starting MOB-107 (Report detail view) today.",
+          "refs": [],
+          "trap": null,
+          "tickets": [
+            "MOB-107"
+          ]
+        },
+        {
+          "id": "F-0249",
           "kind": "update",
           "speaker": "ravi",
           "text": "Ravi Iyer says yesterday they worked on MOB-104 (Push notifications for new reports (Android)); merged PR #158.",
@@ -3528,7 +3803,7 @@
           ]
         },
         {
-          "id": "F-0226",
+          "id": "F-0250",
           "kind": "update",
           "speaker": "chloe",
           "text": "Chloe Martin says yesterday they worked on MOB-114 (Local cache sync engine).",
@@ -3566,7 +3841,7 @@
       "organizer": "marcus",
       "facts": [
         {
-          "id": "F-0227",
+          "id": "F-0251",
           "kind": "update",
           "speaker": "arjun",
           "text": "Arjun Mehta says yesterday they worked on PLAT-104 (SCIM user provisioning endpoint).",
@@ -3577,7 +3852,7 @@
           ]
         },
         {
-          "id": "F-0228",
+          "id": "F-0252",
           "kind": "update",
           "speaker": "sofia",
           "text": "Sofia Novak says yesterday they worked on PLAT-106 (SSO settings page in admin console).",
@@ -3588,7 +3863,7 @@
           ]
         },
         {
-          "id": "F-0229",
+          "id": "F-0253",
           "kind": "update",
           "speaker": "liam",
           "text": "Liam O'Connor says yesterday they worked on PLAT-116 (Retention settings for audit export); opened PR #417.",
@@ -3599,7 +3874,18 @@
           ]
         },
         {
-          "id": "F-0230",
+          "id": "F-0254",
+          "kind": "plan",
+          "speaker": "liam",
+          "text": "Liam O'Connor says they're starting PLAT-114 (Export UI in admin console) today.",
+          "refs": [],
+          "trap": null,
+          "tickets": [
+            "PLAT-114"
+          ]
+        },
+        {
+          "id": "F-0255",
           "kind": "update",
           "speaker": "hana",
           "text": "Hana Sato says yesterday they worked on PLAT-113 (S3 streaming destination).",
@@ -3637,7 +3923,7 @@
       "organizer": "grace",
       "facts": [
         {
-          "id": "F-0231",
+          "id": "F-0256",
           "kind": "update",
           "speaker": "priya",
           "text": "Priya Raman says yesterday they worked on BILL-106 (Invoice line items for usage).",
@@ -3648,7 +3934,7 @@
           ]
         },
         {
-          "id": "F-0232",
+          "id": "F-0257",
           "kind": "update",
           "speaker": "tom",
           "text": "Tom Becker says yesterday they worked on BILL-116 (Checkout analytics events).",
@@ -3659,7 +3945,7 @@
           ]
         },
         {
-          "id": "F-0233",
+          "id": "F-0258",
           "kind": "blocker",
           "speaker": "tom",
           "text": "Tom Becker says BILL-114 is still blocked by the Stripe Tax not enabled on the production account issue.",
@@ -3670,7 +3956,7 @@
           "blocker": "C-BLOCK-1"
         },
         {
-          "id": "F-0234",
+          "id": "F-0259",
           "kind": "update",
           "speaker": "kwame",
           "text": "Kwame Asante says yesterday they worked on BILL-105 (Usage dashboard for admins).",
@@ -3681,7 +3967,7 @@
           ]
         },
         {
-          "id": "F-0235",
+          "id": "F-0260",
           "kind": "update",
           "speaker": "lucia",
           "text": "Lucia Ferreira says yesterday they worked on BILL-115 (Trial-to-paid upgrade flow).",
@@ -3718,7 +4004,7 @@
       "organizer": "omar",
       "facts": [
         {
-          "id": "F-0236",
+          "id": "F-0261",
           "kind": "update",
           "speaker": "jae",
           "text": "Jae Park says yesterday they worked on MOB-107 (Report detail view); merged PR #159.",
@@ -3729,7 +4015,7 @@
           ]
         },
         {
-          "id": "F-0237",
+          "id": "F-0262",
           "kind": "blocker",
           "speaker": "jae",
           "text": "Jae Park says MOB-103 is still blocked by the APNs auth key revoked issue.",
@@ -3740,7 +4026,7 @@
           "blocker": "T-BLOCK-2"
         },
         {
-          "id": "F-0238",
+          "id": "F-0263",
           "kind": "update",
           "speaker": "ravi",
           "text": "Ravi Iyer says yesterday they worked on MOB-104 (Push notifications for new reports (Android)).",
@@ -3751,7 +4037,7 @@
           ]
         },
         {
-          "id": "F-0239",
+          "id": "F-0264",
           "kind": "reassignment",
           "speaker": "chloe",
           "text": "Chloe Martin says they're switching to help on Mobile approvals starting today.",
@@ -3761,7 +4047,7 @@
           "trap": null
         },
         {
-          "id": "F-0240",
+          "id": "F-0265",
           "kind": "update",
           "speaker": "chloe",
           "text": "Chloe Martin says yesterday they worked on MOB-114 (Local cache sync engine).",
@@ -3769,6 +4055,17 @@
           "trap": null,
           "tickets": [
             "MOB-114"
+          ]
+        },
+        {
+          "id": "F-0266",
+          "kind": "plan",
+          "speaker": "chloe",
+          "text": "Chloe Martin says they're starting MOB-118 (In-app polling fallback for approvals) today.",
+          "refs": [],
+          "trap": null,
+          "tickets": [
+            "MOB-118"
           ]
         }
       ],
@@ -3799,7 +4096,7 @@
       "organizer": "marcus",
       "facts": [
         {
-          "id": "F-0241",
+          "id": "F-0267",
           "kind": "update",
           "speaker": "arjun",
           "text": "Arjun Mehta says yesterday they worked on PLAT-104 (SCIM user provisioning endpoint).",
@@ -3810,7 +4107,7 @@
           ]
         },
         {
-          "id": "F-0242",
+          "id": "F-0268",
           "kind": "update",
           "speaker": "sofia",
           "text": "Sofia Novak says yesterday they worked on PLAT-106 (SSO settings page in admin console); opened PR #418.",
@@ -3821,7 +4118,18 @@
           ]
         },
         {
-          "id": "F-0243",
+          "id": "F-0269",
+          "kind": "plan",
+          "speaker": "sofia",
+          "text": "Sofia Novak says they're starting PLAT-108 (SSO audit events) today.",
+          "refs": [],
+          "trap": null,
+          "tickets": [
+            "PLAT-108"
+          ]
+        },
+        {
+          "id": "F-0270",
           "kind": "update",
           "speaker": "liam",
           "text": "Liam O'Connor says yesterday they worked on PLAT-114 (Export UI in admin console); merged PR #417.",
@@ -3832,7 +4140,7 @@
           ]
         },
         {
-          "id": "F-0244",
+          "id": "F-0271",
           "kind": "update",
           "speaker": "hana",
           "text": "Hana Sato says yesterday they worked on PLAT-113 (S3 streaming destination).",
@@ -3870,7 +4178,7 @@
       "organizer": "grace",
       "facts": [
         {
-          "id": "F-0245",
+          "id": "F-0272",
           "kind": "update",
           "speaker": "priya",
           "text": "Priya Raman says yesterday they worked on BILL-106 (Invoice line items for usage).",
@@ -3881,7 +4189,7 @@
           ]
         },
         {
-          "id": "F-0246",
+          "id": "F-0273",
           "kind": "blocker",
           "speaker": "priya",
           "text": "Priya Raman says BILL-102 is still blocked by the duplicate expense events after Kafka rebalances issue.",
@@ -3892,7 +4200,7 @@
           "blocker": "T-BLOCK-1"
         },
         {
-          "id": "F-0247",
+          "id": "F-0274",
           "kind": "update",
           "speaker": "tom",
           "text": "Tom Becker says yesterday they worked on BILL-116 (Checkout analytics events); opened PR #237.",
@@ -3903,7 +4211,7 @@
           ]
         },
         {
-          "id": "F-0248",
+          "id": "F-0275",
           "kind": "update",
           "speaker": "kwame",
           "text": "Kwame Asante says yesterday they worked on BILL-105 (Usage dashboard for admins).",
@@ -3914,7 +4222,7 @@
           ]
         },
         {
-          "id": "F-0249",
+          "id": "F-0276",
           "kind": "update",
           "speaker": "lucia",
           "text": "Lucia Ferreira says yesterday they worked on BILL-115 (Trial-to-paid upgrade flow).",
@@ -3951,7 +4259,7 @@
       "organizer": "omar",
       "facts": [
         {
-          "id": "F-0250",
+          "id": "F-0277",
           "kind": "update",
           "speaker": "jae",
           "text": "Jae Park says yesterday they worked on MOB-107 (Report detail view).",
@@ -3962,7 +4270,7 @@
           ]
         },
         {
-          "id": "F-0251",
+          "id": "F-0278",
           "kind": "update",
           "speaker": "ravi",
           "text": "Ravi Iyer says yesterday they worked on MOB-104 (Push notifications for new reports (Android)).",
@@ -3973,7 +4281,7 @@
           ]
         },
         {
-          "id": "F-0252",
+          "id": "F-0279",
           "kind": "update",
           "speaker": "chloe",
           "text": "Chloe Martin says yesterday they worked on MOB-118 (In-app polling fallback for approvals).",
@@ -4017,7 +4325,7 @@
       "organizer": "marcus",
       "facts": [
         {
-          "id": "F-0253",
+          "id": "F-0280",
           "kind": "status_claim",
           "speaker": "aisha",
           "text": "Aisha Bello reports SSO + SCIM provisioning is at risk for Nov 13.",
@@ -4028,7 +4336,7 @@
           "claimed_verdict": "at_risk"
         },
         {
-          "id": "F-0254",
+          "id": "F-0281",
           "kind": "status_claim",
           "speaker": "aisha",
           "text": "Aisha Bello reports Audit log export is at risk for Oct 28.",
@@ -4039,7 +4347,7 @@
           "claimed_verdict": "at_risk"
         },
         {
-          "id": "F-0255",
+          "id": "F-0282",
           "kind": "status_claim",
           "speaker": "dana",
           "text": "Dana Whitfield reports Usage-based billing is on track for Nov 20.",
@@ -4050,7 +4358,7 @@
           "claimed_verdict": "on_track"
         },
         {
-          "id": "F-0256",
+          "id": "F-0283",
           "kind": "status_claim",
           "speaker": "dana",
           "text": "Dana Whitfield reports Self-serve checkout is on track for Nov 13.",
@@ -4061,7 +4369,7 @@
           "claimed_verdict": "on_track"
         },
         {
-          "id": "F-0257",
+          "id": "F-0284",
           "kind": "status_claim",
           "speaker": "nina",
           "text": "Nina Petrova reports Mobile approvals is on track for Nov 6.",
@@ -4072,7 +4380,7 @@
           "claimed_verdict": "on_track"
         },
         {
-          "id": "F-0258",
+          "id": "F-0285",
           "kind": "status_claim",
           "speaker": "nina",
           "text": "Nina Petrova reports Offline mode is on track for Dec 4.",
@@ -4083,7 +4391,7 @@
           "claimed_verdict": "on_track"
         },
         {
-          "id": "F-0259",
+          "id": "F-0286",
           "kind": "blocker",
           "speaker": "grace",
           "text": "Grace Kim mentions, as an investigation rather than a blocker, that someone is looking into duplicate expense events after Kafka rebalances.",
@@ -4094,7 +4402,7 @@
           "blocker": "T-BLOCK-1"
         },
         {
-          "id": "F-0260",
+          "id": "F-0287",
           "kind": "blocker",
           "speaker": "omar",
           "text": "Omar Haddad mentions, as an investigation rather than a blocker, that someone is looking into APNs auth key revoked.",
@@ -4105,7 +4413,7 @@
           "blocker": "T-BLOCK-2"
         },
         {
-          "id": "F-0261",
+          "id": "F-0288",
           "kind": "reassignment",
           "speaker": "omar",
           "text": "Omar Haddad mentions Chloe Martin moved from Offline mode to Mobile approvals (reassigned).",
@@ -4164,7 +4472,7 @@
       "organizer": "marcus",
       "facts": [
         {
-          "id": "F-0262",
+          "id": "F-0289",
           "kind": "update",
           "speaker": "arjun",
           "text": "Arjun Mehta says yesterday they worked on PLAT-104 (SCIM user provisioning endpoint).",
@@ -4175,7 +4483,7 @@
           ]
         },
         {
-          "id": "F-0263",
+          "id": "F-0290",
           "kind": "update",
           "speaker": "sofia",
           "text": "Sofia Novak says yesterday they worked on PLAT-108 (SSO audit events).",
@@ -4186,7 +4494,7 @@
           ]
         },
         {
-          "id": "F-0264",
+          "id": "F-0291",
           "kind": "update",
           "speaker": "liam",
           "text": "Liam O'Connor says yesterday they worked on PLAT-114 (Export UI in admin console).",
@@ -4197,7 +4505,7 @@
           ]
         },
         {
-          "id": "F-0265",
+          "id": "F-0292",
           "kind": "update",
           "speaker": "hana",
           "text": "Hana Sato says yesterday they worked on PLAT-113 (S3 streaming destination); opened PR #419.",
@@ -4235,7 +4543,7 @@
       "organizer": "grace",
       "facts": [
         {
-          "id": "F-0266",
+          "id": "F-0293",
           "kind": "update",
           "speaker": "priya",
           "text": "Priya Raman says yesterday they worked on BILL-106 (Invoice line items for usage); merged PR #236.",
@@ -4246,7 +4554,7 @@
           ]
         },
         {
-          "id": "F-0267",
+          "id": "F-0294",
           "kind": "update",
           "speaker": "tom",
           "text": "Tom Becker says yesterday they worked on BILL-114 (Sales tax via Stripe Tax); merged PR #237.",
@@ -4257,7 +4565,7 @@
           ]
         },
         {
-          "id": "F-0268",
+          "id": "F-0295",
           "kind": "blocker_resolved",
           "speaker": "tom",
           "text": "Tom Becker says the Stripe Tax not enabled on the production account issue was fixed yesterday and BILL-114 is unblocked.",
@@ -4267,7 +4575,7 @@
           "trap": null
         },
         {
-          "id": "F-0269",
+          "id": "F-0296",
           "kind": "update",
           "speaker": "kwame",
           "text": "Kwame Asante says yesterday they worked on BILL-105 (Usage dashboard for admins).",
@@ -4278,7 +4586,7 @@
           ]
         },
         {
-          "id": "F-0270",
+          "id": "F-0297",
           "kind": "update",
           "speaker": "lucia",
           "text": "Lucia Ferreira says yesterday they worked on BILL-115 (Trial-to-paid upgrade flow).",
@@ -4315,7 +4623,7 @@
       "organizer": "omar",
       "facts": [
         {
-          "id": "F-0271",
+          "id": "F-0298",
           "kind": "update",
           "speaker": "jae",
           "text": "Jae Park says yesterday they worked on MOB-107 (Report detail view).",
@@ -4326,7 +4634,7 @@
           ]
         },
         {
-          "id": "F-0272",
+          "id": "F-0299",
           "kind": "blocker",
           "speaker": "jae",
           "text": "Jae Park says MOB-103 is still blocked by the APNs auth key revoked issue.",
@@ -4337,7 +4645,7 @@
           "blocker": "T-BLOCK-2"
         },
         {
-          "id": "F-0273",
+          "id": "F-0300",
           "kind": "update",
           "speaker": "ravi",
           "text": "Ravi Iyer says yesterday they worked on MOB-104 (Push notifications for new reports (Android)); opened PR #160.",
@@ -4348,7 +4656,18 @@
           ]
         },
         {
-          "id": "F-0274",
+          "id": "F-0301",
+          "kind": "plan",
+          "speaker": "ravi",
+          "text": "Ravi Iyer says they're starting MOB-106 (Approval API v2 endpoint) today.",
+          "refs": [],
+          "trap": null,
+          "tickets": [
+            "MOB-106"
+          ]
+        },
+        {
+          "id": "F-0302",
           "kind": "update",
           "speaker": "chloe",
           "text": "Chloe Martin says yesterday they worked on MOB-118 (In-app polling fallback for approvals).",
@@ -4391,7 +4710,7 @@
       "organizer": "marcus",
       "facts": [
         {
-          "id": "F-0275",
+          "id": "F-0303",
           "kind": "update",
           "speaker": "arjun",
           "text": "Arjun Mehta says yesterday they worked on PLAT-104 (SCIM user provisioning endpoint); opened PR #420.",
@@ -4402,7 +4721,18 @@
           ]
         },
         {
-          "id": "F-0276",
+          "id": "F-0304",
+          "kind": "plan",
+          "speaker": "arjun",
+          "text": "Arjun Mehta says they're starting PLAT-107 (Enforce SSO-only login per workspace) today.",
+          "refs": [],
+          "trap": null,
+          "tickets": [
+            "PLAT-107"
+          ]
+        },
+        {
+          "id": "F-0305",
           "kind": "update",
           "speaker": "sofia",
           "text": "Sofia Novak says yesterday they worked on PLAT-108 (SSO audit events); merged PR #418.",
@@ -4413,7 +4743,7 @@
           ]
         },
         {
-          "id": "F-0277",
+          "id": "F-0306",
           "kind": "update",
           "speaker": "liam",
           "text": "Liam O'Connor says yesterday they worked on PLAT-114 (Export UI in admin console).",
@@ -4424,13 +4754,24 @@
           ]
         },
         {
-          "id": "F-0278",
+          "id": "F-0307",
           "kind": "update",
           "speaker": "hana",
           "text": "Hana Sato says yesterday they merged PR #419.",
           "refs": [],
           "trap": null,
           "tickets": []
+        },
+        {
+          "id": "F-0308",
+          "kind": "plan",
+          "speaker": "hana",
+          "text": "Hana Sato says they're starting PLAT-109 (Just-in-time user provisioning) today.",
+          "refs": [],
+          "trap": null,
+          "tickets": [
+            "PLAT-109"
+          ]
         }
       ],
       "must_not": [
@@ -4460,7 +4801,7 @@
       "organizer": "grace",
       "facts": [
         {
-          "id": "F-0279",
+          "id": "F-0309",
           "kind": "update",
           "speaker": "priya",
           "text": "Priya Raman says yesterday they worked on BILL-106 (Invoice line items for usage).",
@@ -4471,7 +4812,7 @@
           ]
         },
         {
-          "id": "F-0280",
+          "id": "F-0310",
           "kind": "blocker",
           "speaker": "priya",
           "text": "Priya Raman says BILL-102 is still blocked by the duplicate expense events after Kafka rebalances issue.",
@@ -4482,7 +4823,7 @@
           "blocker": "T-BLOCK-1"
         },
         {
-          "id": "F-0281",
+          "id": "F-0311",
           "kind": "update",
           "speaker": "tom",
           "text": "Tom Becker says yesterday they worked on BILL-114 (Sales tax via Stripe Tax).",
@@ -4493,7 +4834,7 @@
           ]
         },
         {
-          "id": "F-0282",
+          "id": "F-0312",
           "kind": "update",
           "speaker": "kwame",
           "text": "Kwame Asante says yesterday they worked on BILL-105 (Usage dashboard for admins); opened PR #238.",
@@ -4504,7 +4845,18 @@
           ]
         },
         {
-          "id": "F-0283",
+          "id": "F-0313",
+          "kind": "plan",
+          "speaker": "kwame",
+          "text": "Kwame Asante says they're starting BILL-107 (Usage alert emails) today.",
+          "refs": [],
+          "trap": null,
+          "tickets": [
+            "BILL-107"
+          ]
+        },
+        {
+          "id": "F-0314",
           "kind": "update",
           "speaker": "lucia",
           "text": "Lucia Ferreira says yesterday they worked on BILL-115 (Trial-to-paid upgrade flow).",
@@ -4541,7 +4893,7 @@
       "organizer": "omar",
       "facts": [
         {
-          "id": "F-0284",
+          "id": "F-0315",
           "kind": "update",
           "speaker": "jae",
           "text": "Jae Park says yesterday they worked on MOB-107 (Report detail view).",
@@ -4552,7 +4904,7 @@
           ]
         },
         {
-          "id": "F-0285",
+          "id": "F-0316",
           "kind": "update",
           "speaker": "ravi",
           "text": "Ravi Iyer says yesterday they worked on MOB-106 (Approval API v2 endpoint).",
@@ -4563,7 +4915,7 @@
           ]
         },
         {
-          "id": "F-0286",
+          "id": "F-0317",
           "kind": "update",
           "speaker": "chloe",
           "text": "Chloe Martin says yesterday they worked on MOB-118 (In-app polling fallback for approvals).",
@@ -4608,7 +4960,7 @@
       "organizer": "elena",
       "facts": [
         {
-          "id": "F-0287",
+          "id": "F-0318",
           "kind": "status_claim",
           "speaker": "aisha",
           "text": "Aisha Bello reports SSO + SCIM provisioning is at risk for Nov 13.",
@@ -4619,7 +4971,7 @@
           "claimed_verdict": "at_risk"
         },
         {
-          "id": "F-0288",
+          "id": "F-0319",
           "kind": "status_claim",
           "speaker": "aisha",
           "text": "Aisha Bello reports Audit log export is at risk for Oct 28.",
@@ -4630,7 +4982,7 @@
           "claimed_verdict": "at_risk"
         },
         {
-          "id": "F-0289",
+          "id": "F-0320",
           "kind": "status_claim",
           "speaker": "dana",
           "text": "Dana Whitfield reports Usage-based billing is on track for Nov 20.",
@@ -4641,7 +4993,7 @@
           "claimed_verdict": "on_track"
         },
         {
-          "id": "F-0290",
+          "id": "F-0321",
           "kind": "status_claim",
           "speaker": "dana",
           "text": "Dana Whitfield reports Self-serve checkout is on track for Nov 13.",
@@ -4652,7 +5004,7 @@
           "claimed_verdict": "on_track"
         },
         {
-          "id": "F-0291",
+          "id": "F-0322",
           "kind": "status_claim",
           "speaker": "nina",
           "text": "Nina Petrova reports Mobile approvals is on track for Nov 6.",
@@ -4663,7 +5015,7 @@
           "claimed_verdict": "on_track"
         },
         {
-          "id": "F-0292",
+          "id": "F-0323",
           "kind": "status_claim",
           "speaker": "nina",
           "text": "Nina Petrova reports Offline mode is on track for Dec 4.",
@@ -4674,7 +5026,7 @@
           "claimed_verdict": "on_track"
         },
         {
-          "id": "F-0293",
+          "id": "F-0324",
           "kind": "reassignment",
           "speaker": "omar",
           "text": "Omar Haddad mentions Chloe Martin moved from Offline mode to Mobile approvals (reassigned).",
@@ -4734,7 +5086,7 @@
       "organizer": "marcus",
       "facts": [
         {
-          "id": "F-0294",
+          "id": "F-0325",
           "kind": "update",
           "speaker": "arjun",
           "text": "Arjun Mehta says yesterday they worked on PLAT-107 (Enforce SSO-only login per workspace).",
@@ -4745,7 +5097,7 @@
           ]
         },
         {
-          "id": "F-0295",
+          "id": "F-0326",
           "kind": "update",
           "speaker": "sofia",
           "text": "Sofia Novak says yesterday they worked on PLAT-108 (SSO audit events).",
@@ -4756,7 +5108,7 @@
           ]
         },
         {
-          "id": "F-0296",
+          "id": "F-0327",
           "kind": "update",
           "speaker": "liam",
           "text": "Liam O'Connor says yesterday they worked on PLAT-114 (Export UI in admin console).",
@@ -4767,7 +5119,7 @@
           ]
         },
         {
-          "id": "F-0297",
+          "id": "F-0328",
           "kind": "update",
           "speaker": "hana",
           "text": "Hana Sato says yesterday they worked on PLAT-109 (Just-in-time user provisioning).",
@@ -4806,7 +5158,7 @@
       "organizer": "grace",
       "facts": [
         {
-          "id": "F-0298",
+          "id": "F-0329",
           "kind": "update",
           "speaker": "priya",
           "text": "Priya Raman says yesterday they worked on BILL-106 (Invoice line items for usage).",
@@ -4817,7 +5169,7 @@
           ]
         },
         {
-          "id": "F-0299",
+          "id": "F-0330",
           "kind": "update",
           "speaker": "tom",
           "text": "Tom Becker says yesterday they worked on BILL-114 (Sales tax via Stripe Tax); opened PR #239.",
@@ -4828,7 +5180,18 @@
           ]
         },
         {
-          "id": "F-0300",
+          "id": "F-0331",
+          "kind": "plan",
+          "speaker": "tom",
+          "text": "Tom Becker says they're starting BILL-117 (Coupon and promo codes) today.",
+          "refs": [],
+          "trap": null,
+          "tickets": [
+            "BILL-117"
+          ]
+        },
+        {
+          "id": "F-0332",
           "kind": "update",
           "speaker": "kwame",
           "text": "Kwame Asante says yesterday they worked on BILL-107 (Usage alert emails); merged PR #238.",
@@ -4839,7 +5202,7 @@
           ]
         },
         {
-          "id": "F-0301",
+          "id": "F-0333",
           "kind": "update",
           "speaker": "lucia",
           "text": "Lucia Ferreira says yesterday they worked on BILL-115 (Trial-to-paid upgrade flow); opened PR #240.",
@@ -4847,6 +5210,17 @@
           "trap": null,
           "tickets": [
             "BILL-115"
+          ]
+        },
+        {
+          "id": "F-0334",
+          "kind": "plan",
+          "speaker": "lucia",
+          "text": "Lucia Ferreira says they're starting BILL-118 (Receipt emails) today.",
+          "refs": [],
+          "trap": null,
+          "tickets": [
+            "BILL-118"
           ]
         }
       ],
@@ -4877,7 +5251,7 @@
       "organizer": "omar",
       "facts": [
         {
-          "id": "F-0302",
+          "id": "F-0335",
           "kind": "update",
           "speaker": "jae",
           "text": "Jae Park says yesterday they worked on MOB-107 (Report detail view); opened PR #161.",
@@ -4888,7 +5262,18 @@
           ]
         },
         {
-          "id": "F-0303",
+          "id": "F-0336",
+          "kind": "plan",
+          "speaker": "jae",
+          "text": "Jae Park says they're starting MOB-108 (Biometric confirm for large amounts) today.",
+          "refs": [],
+          "trap": null,
+          "tickets": [
+            "MOB-108"
+          ]
+        },
+        {
+          "id": "F-0337",
           "kind": "blocker",
           "speaker": "jae",
           "text": "Jae Park says MOB-103 is still blocked by the APNs auth key revoked issue.",
@@ -4899,7 +5284,7 @@
           "blocker": "T-BLOCK-2"
         },
         {
-          "id": "F-0304",
+          "id": "F-0338",
           "kind": "update",
           "speaker": "ravi",
           "text": "Ravi Iyer says yesterday they worked on MOB-106 (Approval API v2 endpoint); merged PR #160.",
@@ -4910,7 +5295,7 @@
           ]
         },
         {
-          "id": "F-0305",
+          "id": "F-0339",
           "kind": "update",
           "speaker": "chloe",
           "text": "Chloe Martin says yesterday they worked on MOB-118 (In-app polling fallback for approvals).",
@@ -4953,7 +5338,7 @@
       "organizer": "marcus",
       "facts": [
         {
-          "id": "F-0306",
+          "id": "F-0340",
           "kind": "update",
           "speaker": "arjun",
           "text": "Arjun Mehta says yesterday they worked on PLAT-107 (Enforce SSO-only login per workspace).",
@@ -4964,7 +5349,7 @@
           ]
         },
         {
-          "id": "F-0307",
+          "id": "F-0341",
           "kind": "update",
           "speaker": "sofia",
           "text": "Sofia Novak says yesterday they worked on PLAT-108 (SSO audit events); opened PR #421.",
@@ -4975,7 +5360,7 @@
           ]
         },
         {
-          "id": "F-0308",
+          "id": "F-0342",
           "kind": "update",
           "speaker": "liam",
           "text": "Liam O'Connor says yesterday they worked on PLAT-114 (Export UI in admin console); opened PR #422.",
@@ -4986,7 +5371,7 @@
           ]
         },
         {
-          "id": "F-0309",
+          "id": "F-0343",
           "kind": "update",
           "speaker": "hana",
           "text": "Hana Sato says yesterday they worked on PLAT-109 (Just-in-time user provisioning).",
@@ -5024,7 +5409,7 @@
       "organizer": "grace",
       "facts": [
         {
-          "id": "F-0310",
+          "id": "F-0344",
           "kind": "update",
           "speaker": "priya",
           "text": "Priya Raman says yesterday they worked on BILL-106 (Invoice line items for usage); opened PR #241.",
@@ -5035,7 +5420,18 @@
           ]
         },
         {
-          "id": "F-0311",
+          "id": "F-0345",
+          "kind": "plan",
+          "speaker": "priya",
+          "text": "Priya Raman says they're starting BILL-108 (Backfill historical usage) today.",
+          "refs": [],
+          "trap": null,
+          "tickets": [
+            "BILL-108"
+          ]
+        },
+        {
+          "id": "F-0346",
           "kind": "blocker",
           "speaker": "priya",
           "text": "Priya Raman says BILL-102 is still blocked by the duplicate expense events after Kafka rebalances issue.",
@@ -5046,7 +5442,7 @@
           "blocker": "T-BLOCK-1"
         },
         {
-          "id": "F-0312",
+          "id": "F-0347",
           "kind": "update",
           "speaker": "tom",
           "text": "Tom Becker says yesterday they worked on BILL-117 (Coupon and promo codes).",
@@ -5057,7 +5453,7 @@
           ]
         },
         {
-          "id": "F-0313",
+          "id": "F-0348",
           "kind": "update",
           "speaker": "kwame",
           "text": "Kwame Asante says yesterday they worked on BILL-107 (Usage alert emails).",
@@ -5068,7 +5464,7 @@
           ]
         },
         {
-          "id": "F-0314",
+          "id": "F-0349",
           "kind": "update",
           "speaker": "lucia",
           "text": "Lucia Ferreira says yesterday they worked on BILL-118 (Receipt emails).",
@@ -5105,7 +5501,7 @@
       "organizer": "omar",
       "facts": [
         {
-          "id": "F-0315",
+          "id": "F-0350",
           "kind": "update",
           "speaker": "jae",
           "text": "Jae Park says yesterday they worked on MOB-108 (Biometric confirm for large amounts); merged PR #161.",
@@ -5116,7 +5512,7 @@
           ]
         },
         {
-          "id": "F-0316",
+          "id": "F-0351",
           "kind": "update",
           "speaker": "ravi",
           "text": "Ravi Iyer says yesterday they worked on MOB-106 (Approval API v2 endpoint).",
@@ -5127,7 +5523,7 @@
           ]
         },
         {
-          "id": "F-0317",
+          "id": "F-0352",
           "kind": "update",
           "speaker": "chloe",
           "text": "Chloe Martin says yesterday they worked on MOB-118 (In-app polling fallback for approvals); opened PR #162.",
@@ -5135,6 +5531,17 @@
           "trap": null,
           "tickets": [
             "MOB-118"
+          ]
+        },
+        {
+          "id": "F-0353",
+          "kind": "plan",
+          "speaker": "chloe",
+          "text": "Chloe Martin says they're starting MOB-119 (Approval inbox empty and error states) today.",
+          "refs": [],
+          "trap": null,
+          "tickets": [
+            "MOB-119"
           ]
         }
       ],
@@ -5170,7 +5577,7 @@
       "organizer": "marcus",
       "facts": [
         {
-          "id": "F-0318",
+          "id": "F-0354",
           "kind": "update",
           "speaker": "arjun",
           "text": "Arjun Mehta says yesterday they worked on PLAT-107 (Enforce SSO-only login per workspace); merged PR #420.",
@@ -5181,7 +5588,7 @@
           ]
         },
         {
-          "id": "F-0319",
+          "id": "F-0355",
           "kind": "update",
           "speaker": "sofia",
           "text": "Sofia Novak says yesterday they did code reviews and small cleanup and is looking for the next work item to pick up.",
@@ -5189,7 +5596,7 @@
           "trap": null
         },
         {
-          "id": "F-0320",
+          "id": "F-0356",
           "kind": "update",
           "speaker": "liam",
           "text": "Liam O'Connor says yesterday they reviewed PR #420 and is looking for the next work item to pick up.",
@@ -5197,7 +5604,7 @@
           "trap": null
         },
         {
-          "id": "F-0321",
+          "id": "F-0357",
           "kind": "update",
           "speaker": "hana",
           "text": "Hana Sato says yesterday they worked on PLAT-109 (Just-in-time user provisioning).",
@@ -5235,7 +5642,7 @@
       "organizer": "grace",
       "facts": [
         {
-          "id": "F-0322",
+          "id": "F-0358",
           "kind": "update",
           "speaker": "priya",
           "text": "Priya Raman says yesterday they worked on BILL-108 (Backfill historical usage).",
@@ -5246,7 +5653,7 @@
           ]
         },
         {
-          "id": "F-0323",
+          "id": "F-0359",
           "kind": "update",
           "speaker": "tom",
           "text": "Tom Becker says yesterday they worked on BILL-117 (Coupon and promo codes); merged PR #239.",
@@ -5257,7 +5664,7 @@
           ]
         },
         {
-          "id": "F-0324",
+          "id": "F-0360",
           "kind": "update",
           "speaker": "kwame",
           "text": "Kwame Asante says yesterday they worked on BILL-107 (Usage alert emails).",
@@ -5268,7 +5675,7 @@
           ]
         },
         {
-          "id": "F-0325",
+          "id": "F-0361",
           "kind": "update",
           "speaker": "lucia",
           "text": "Lucia Ferreira says yesterday they worked on BILL-118 (Receipt emails); merged PR #240.",
@@ -5305,7 +5712,7 @@
       "organizer": "omar",
       "facts": [
         {
-          "id": "F-0326",
+          "id": "F-0362",
           "kind": "update",
           "speaker": "jae",
           "text": "Jae Park says yesterday they worked on MOB-108 (Biometric confirm for large amounts).",
@@ -5316,7 +5723,7 @@
           ]
         },
         {
-          "id": "F-0327",
+          "id": "F-0363",
           "kind": "blocker",
           "speaker": "jae",
           "text": "Jae Park says MOB-103 is still blocked by the APNs auth key revoked issue.",
@@ -5327,7 +5734,7 @@
           "blocker": "T-BLOCK-2"
         },
         {
-          "id": "F-0328",
+          "id": "F-0364",
           "kind": "update",
           "speaker": "ravi",
           "text": "Ravi Iyer says yesterday they worked on MOB-106 (Approval API v2 endpoint).",
@@ -5338,7 +5745,7 @@
           ]
         },
         {
-          "id": "F-0329",
+          "id": "F-0365",
           "kind": "update",
           "speaker": "chloe",
           "text": "Chloe Martin says yesterday they worked on MOB-119 (Approval inbox empty and error states); merged PR #162.",
@@ -5382,7 +5789,7 @@
       "organizer": "marcus",
       "facts": [
         {
-          "id": "F-0330",
+          "id": "F-0366",
           "kind": "status_claim",
           "speaker": "aisha",
           "text": "Aisha Bello reports SSO + SCIM provisioning is at risk for Nov 13.",
@@ -5393,7 +5800,7 @@
           "claimed_verdict": "at_risk"
         },
         {
-          "id": "F-0331",
+          "id": "F-0367",
           "kind": "status_claim",
           "speaker": "aisha",
           "text": "Aisha Bello reports Audit log export shipped on Oct 28.",
@@ -5404,7 +5811,7 @@
           "claimed_verdict": "shipped_on_time"
         },
         {
-          "id": "F-0332",
+          "id": "F-0368",
           "kind": "status_claim",
           "speaker": "dana",
           "text": "Dana Whitfield reports Usage-based billing is on track for Nov 20.",
@@ -5415,7 +5822,7 @@
           "claimed_verdict": "on_track"
         },
         {
-          "id": "F-0333",
+          "id": "F-0369",
           "kind": "status_claim",
           "speaker": "dana",
           "text": "Dana Whitfield reports Self-serve checkout is on track for Nov 13.",
@@ -5426,7 +5833,7 @@
           "claimed_verdict": "on_track"
         },
         {
-          "id": "F-0334",
+          "id": "F-0370",
           "kind": "status_claim",
           "speaker": "nina",
           "text": "Nina Petrova reports Mobile approvals is on track for Nov 6.",
@@ -5437,7 +5844,7 @@
           "claimed_verdict": "on_track"
         },
         {
-          "id": "F-0335",
+          "id": "F-0371",
           "kind": "status_claim",
           "speaker": "nina",
           "text": "Nina Petrova reports Offline mode is on track for Dec 4.",
@@ -5448,7 +5855,7 @@
           "claimed_verdict": "on_track"
         },
         {
-          "id": "F-0336",
+          "id": "F-0372",
           "kind": "blocker",
           "speaker": "grace",
           "text": "Grace Kim mentions, as an investigation rather than a blocker, that someone is looking into duplicate expense events after Kafka rebalances.",
@@ -5459,7 +5866,7 @@
           "blocker": "T-BLOCK-1"
         },
         {
-          "id": "F-0337",
+          "id": "F-0373",
           "kind": "blocker",
           "speaker": "omar",
           "text": "Omar Haddad mentions, as an investigation rather than a blocker, that someone is looking into APNs auth key revoked.",
@@ -5521,7 +5928,7 @@
       "organizer": "marcus",
       "facts": [
         {
-          "id": "F-0338",
+          "id": "F-0374",
           "kind": "update",
           "speaker": "arjun",
           "text": "Arjun Mehta says yesterday they worked on PLAT-107 (Enforce SSO-only login per workspace).",
@@ -5532,7 +5939,7 @@
           ]
         },
         {
-          "id": "F-0339",
+          "id": "F-0375",
           "kind": "update",
           "speaker": "sofia",
           "text": "Sofia Novak says yesterday they merged PR #421.",
@@ -5541,7 +5948,7 @@
           "tickets": []
         },
         {
-          "id": "F-0340",
+          "id": "F-0376",
           "kind": "update",
           "speaker": "liam",
           "text": "Liam O'Connor says yesterday they merged PR #422.",
@@ -5550,7 +5957,7 @@
           "tickets": []
         },
         {
-          "id": "F-0341",
+          "id": "F-0377",
           "kind": "update",
           "speaker": "hana",
           "text": "Hana Sato says yesterday they worked on PLAT-109 (Just-in-time user provisioning).",
@@ -5588,7 +5995,7 @@
       "organizer": "grace",
       "facts": [
         {
-          "id": "F-0342",
+          "id": "F-0378",
           "kind": "update",
           "speaker": "priya",
           "text": "Priya Raman says yesterday they worked on BILL-108 (Backfill historical usage); merged PR #241.",
@@ -5599,7 +6006,7 @@
           ]
         },
         {
-          "id": "F-0343",
+          "id": "F-0379",
           "kind": "blocker",
           "speaker": "priya",
           "text": "Priya Raman says BILL-102 is still blocked by the duplicate expense events after Kafka rebalances issue.",
@@ -5610,7 +6017,7 @@
           "blocker": "T-BLOCK-1"
         },
         {
-          "id": "F-0344",
+          "id": "F-0380",
           "kind": "update",
           "speaker": "tom",
           "text": "Tom Becker says yesterday they worked on BILL-117 (Coupon and promo codes).",
@@ -5621,7 +6028,7 @@
           ]
         },
         {
-          "id": "F-0345",
+          "id": "F-0381",
           "kind": "update",
           "speaker": "kwame",
           "text": "Kwame Asante says yesterday they worked on BILL-107 (Usage alert emails); opened PR #242.",
@@ -5632,7 +6039,18 @@
           ]
         },
         {
-          "id": "F-0346",
+          "id": "F-0382",
+          "kind": "plan",
+          "speaker": "kwame",
+          "text": "Kwame Asante says they're starting BILL-109 (Usage API for customers) today.",
+          "refs": [],
+          "trap": null,
+          "tickets": [
+            "BILL-109"
+          ]
+        },
+        {
+          "id": "F-0383",
           "kind": "update",
           "speaker": "lucia",
           "text": "Lucia Ferreira says yesterday they worked on BILL-118 (Receipt emails).",
@@ -5669,7 +6087,7 @@
       "organizer": "omar",
       "facts": [
         {
-          "id": "F-0347",
+          "id": "F-0384",
           "kind": "update",
           "speaker": "jae",
           "text": "Jae Park says yesterday they worked on MOB-108 (Biometric confirm for large amounts).",
@@ -5680,7 +6098,7 @@
           ]
         },
         {
-          "id": "F-0348",
+          "id": "F-0385",
           "kind": "update",
           "speaker": "ravi",
           "text": "Ravi Iyer says yesterday they worked on MOB-106 (Approval API v2 endpoint); opened PR #163.",
@@ -5691,7 +6109,18 @@
           ]
         },
         {
-          "id": "F-0349",
+          "id": "F-0386",
+          "kind": "plan",
+          "speaker": "ravi",
+          "text": "Ravi Iyer says they're starting MOB-109 (Deep links from push notifications) today.",
+          "refs": [],
+          "trap": null,
+          "tickets": [
+            "MOB-109"
+          ]
+        },
+        {
+          "id": "F-0387",
           "kind": "update",
           "speaker": "chloe",
           "text": "Chloe Martin says yesterday they worked on MOB-119 (Approval inbox empty and error states).",
@@ -5734,7 +6163,7 @@
       "organizer": "marcus",
       "facts": [
         {
-          "id": "F-0350",
+          "id": "F-0388",
           "kind": "update",
           "speaker": "arjun",
           "text": "Arjun Mehta says yesterday they worked on PLAT-107 (Enforce SSO-only login per workspace); opened PR #423.",
@@ -5745,7 +6174,7 @@
           ]
         },
         {
-          "id": "F-0351",
+          "id": "F-0389",
           "kind": "update",
           "speaker": "sofia",
           "text": "Sofia Novak says yesterday they did code reviews and small cleanup and is looking for the next work item to pick up.",
@@ -5753,7 +6182,7 @@
           "trap": null
         },
         {
-          "id": "F-0352",
+          "id": "F-0390",
           "kind": "update",
           "speaker": "liam",
           "text": "Liam O'Connor says yesterday they did code reviews and small cleanup and is looking for the next work item to pick up.",
@@ -5761,7 +6190,7 @@
           "trap": null
         },
         {
-          "id": "F-0353",
+          "id": "F-0391",
           "kind": "update",
           "speaker": "hana",
           "text": "Hana Sato says yesterday they worked on PLAT-109 (Just-in-time user provisioning).",
@@ -5799,7 +6228,7 @@
       "organizer": "grace",
       "facts": [
         {
-          "id": "F-0354",
+          "id": "F-0392",
           "kind": "update",
           "speaker": "priya",
           "text": "Priya Raman says yesterday they worked on BILL-108 (Backfill historical usage).",
@@ -5810,7 +6239,7 @@
           ]
         },
         {
-          "id": "F-0355",
+          "id": "F-0393",
           "kind": "update",
           "speaker": "tom",
           "text": "Tom Becker says yesterday they worked on BILL-117 (Coupon and promo codes).",
@@ -5821,7 +6250,7 @@
           ]
         },
         {
-          "id": "F-0356",
+          "id": "F-0394",
           "kind": "update",
           "speaker": "kwame",
           "text": "Kwame Asante says yesterday they worked on BILL-109 (Usage API for customers); merged PR #242.",
@@ -5832,7 +6261,7 @@
           ]
         },
         {
-          "id": "F-0357",
+          "id": "F-0395",
           "kind": "update",
           "speaker": "lucia",
           "text": "Lucia Ferreira says yesterday they worked on BILL-118 (Receipt emails); opened PR #243.",
@@ -5840,6 +6269,17 @@
           "trap": null,
           "tickets": [
             "BILL-118"
+          ]
+        },
+        {
+          "id": "F-0396",
+          "kind": "plan",
+          "speaker": "lucia",
+          "text": "Lucia Ferreira says they're starting BILL-119 (Seat-based pricing calculator) today.",
+          "refs": [],
+          "trap": null,
+          "tickets": [
+            "BILL-119"
           ]
         }
       ],
@@ -5869,7 +6309,7 @@
       "organizer": "omar",
       "facts": [
         {
-          "id": "F-0358",
+          "id": "F-0397",
           "kind": "update",
           "speaker": "jae",
           "text": "Jae Park says yesterday they worked on MOB-108 (Biometric confirm for large amounts).",
@@ -5880,7 +6320,7 @@
           ]
         },
         {
-          "id": "F-0359",
+          "id": "F-0398",
           "kind": "blocker",
           "speaker": "jae",
           "text": "Jae Park says MOB-103 is still blocked by the APNs auth key revoked issue.",
@@ -5891,7 +6331,7 @@
           "blocker": "T-BLOCK-2"
         },
         {
-          "id": "F-0360",
+          "id": "F-0399",
           "kind": "update",
           "speaker": "ravi",
           "text": "Ravi Iyer says yesterday they worked on MOB-109 (Deep links from push notifications).",
@@ -5902,7 +6342,7 @@
           ]
         },
         {
-          "id": "F-0361",
+          "id": "F-0400",
           "kind": "update",
           "speaker": "chloe",
           "text": "Chloe Martin says yesterday they worked on MOB-119 (Approval inbox empty and error states); opened PR #164.",
@@ -5910,6 +6350,17 @@
           "trap": null,
           "tickets": [
             "MOB-119"
+          ]
+        },
+        {
+          "id": "F-0401",
+          "kind": "plan",
+          "speaker": "chloe",
+          "text": "Chloe Martin says they're starting MOB-115 (Conflict resolution rules) today.",
+          "refs": [],
+          "trap": null,
+          "tickets": [
+            "MOB-115"
           ]
         }
       ],
@@ -5947,7 +6398,7 @@
       "organizer": "elena",
       "facts": [
         {
-          "id": "F-0362",
+          "id": "F-0402",
           "kind": "status_claim",
           "speaker": "aisha",
           "text": "Aisha Bello reports SSO + SCIM provisioning is at risk for Nov 13.",
@@ -5958,7 +6409,7 @@
           "claimed_verdict": "at_risk"
         },
         {
-          "id": "F-0363",
+          "id": "F-0403",
           "kind": "status_claim",
           "speaker": "aisha",
           "text": "Aisha Bello reports Audit log export shipped on Oct 28.",
@@ -5969,7 +6420,7 @@
           "claimed_verdict": "shipped_on_time"
         },
         {
-          "id": "F-0364",
+          "id": "F-0404",
           "kind": "status_claim",
           "speaker": "dana",
           "text": "Dana Whitfield reports Usage-based billing is on track for Nov 20.",
@@ -5980,7 +6431,7 @@
           "claimed_verdict": "on_track"
         },
         {
-          "id": "F-0365",
+          "id": "F-0405",
           "kind": "status_claim",
           "speaker": "dana",
           "text": "Dana Whitfield reports Self-serve checkout is on track for Nov 13.",
@@ -5991,7 +6442,7 @@
           "claimed_verdict": "on_track"
         },
         {
-          "id": "F-0366",
+          "id": "F-0406",
           "kind": "status_claim",
           "speaker": "nina",
           "text": "Nina Petrova reports Mobile approvals is on track for Nov 6.",
@@ -6002,7 +6453,7 @@
           "claimed_verdict": "on_track"
         },
         {
-          "id": "F-0367",
+          "id": "F-0407",
           "kind": "status_claim",
           "speaker": "nina",
           "text": "Nina Petrova reports Offline mode is on track for Dec 4.",
@@ -6062,7 +6513,7 @@
       ],
       "facts": [
         {
-          "id": "F-0405",
+          "id": "F-0445",
           "kind": "chatter",
           "speaker": null,
           "text": "Casual chat about a funny cat video someone shared.",
@@ -6092,7 +6543,7 @@
       ],
       "facts": [
         {
-          "id": "F-0410",
+          "id": "F-0450",
           "kind": "chatter",
           "speaker": null,
           "text": "Casual chat about a new mechanical keyboard.",
@@ -6122,7 +6573,7 @@
       ],
       "facts": [
         {
-          "id": "F-0415",
+          "id": "F-0455",
           "kind": "chatter",
           "speaker": null,
           "text": "Casual chat about a podcast recommendation.",
@@ -6151,7 +6602,7 @@
       ],
       "facts": [
         {
-          "id": "F-0379",
+          "id": "F-0419",
           "kind": "incident",
           "speaker": "marcus",
           "text": "Marcus opens INC-2026-031: SEV-2: audit export requests time out for large workspaces.",
@@ -6159,7 +6610,7 @@
           "trap": null
         },
         {
-          "id": "F-0380",
+          "id": "F-0420",
           "kind": "reassignment",
           "speaker": "liam",
           "text": "Liam volunteers to take it.",
@@ -6183,7 +6634,7 @@
       ],
       "facts": [
         {
-          "id": "F-0368",
+          "id": "F-0408",
           "kind": "blocker",
           "speaker": "priya",
           "text": "Priya describes the problem: Expense events from the Platform ingestion pipeline arrive duplicated and out of order after Kafka consumer rebalances, so metered usage counts are wrong. It blocks BILL-102 (Metering consumer for expense events).",
@@ -6194,7 +6645,7 @@
           "blocker": "T-BLOCK-1"
         },
         {
-          "id": "F-0369",
+          "id": "F-0409",
           "kind": "chatter",
           "speaker": "kwame",
           "text": "Kwame reacts and suggests a workaround that doesn't fully solve it.",
@@ -6223,7 +6674,7 @@
       ],
       "facts": [
         {
-          "id": "F-0399",
+          "id": "F-0439",
           "kind": "review_outcome",
           "speaker": "mateo",
           "text": "Mateo posts the design review result: approved, with a Figma link.",
@@ -6247,7 +6698,7 @@
       ],
       "facts": [
         {
-          "id": "F-0370",
+          "id": "F-0410",
           "kind": "blocker",
           "speaker": "priya",
           "text": "Priya asks the Platform team about the duplicate expense events after Kafka rebalances problem.",
@@ -6258,7 +6709,7 @@
           "blocker": "T-BLOCK-1"
         },
         {
-          "id": "F-0371",
+          "id": "F-0411",
           "kind": "chatter",
           "speaker": "sofia",
           "text": "Sofia says it's a known issue and 'on our list', with no date.",
@@ -6290,7 +6741,7 @@
       ],
       "facts": [
         {
-          "id": "F-0373",
+          "id": "F-0413",
           "kind": "blocker",
           "speaker": "jae",
           "text": "Jae describes the problem: The APNs auth key was revoked during an Apple Developer account cleanup. Only the account holder in Finance can create a new one, so iOS push can't be tested or shipped. It blocks MOB-103 (Push notifications for new reports (iOS)).",
@@ -6301,7 +6752,7 @@
           "blocker": "T-BLOCK-2"
         },
         {
-          "id": "F-0374",
+          "id": "F-0414",
           "kind": "chatter",
           "speaker": "ravi",
           "text": "Ravi reacts and suggests a workaround that doesn't fully solve it.",
@@ -6331,7 +6782,7 @@
       ],
       "facts": [
         {
-          "id": "F-0406",
+          "id": "F-0446",
           "kind": "chatter",
           "speaker": null,
           "text": "Casual chat about a podcast recommendation.",
@@ -6360,7 +6811,7 @@
       ],
       "facts": [
         {
-          "id": "F-0400",
+          "id": "F-0440",
           "kind": "review_outcome",
           "speaker": "zoe",
           "text": "Zoe posts the design review result: approved, with a Figma link.",
@@ -6384,7 +6835,7 @@
       ],
       "facts": [
         {
-          "id": "F-0401",
+          "id": "F-0441",
           "kind": "review_outcome",
           "speaker": "zoe",
           "text": "Zoe posts the design review result: changes requested, with a Figma link.",
@@ -6408,7 +6859,7 @@
       ],
       "facts": [
         {
-          "id": "F-0402",
+          "id": "F-0442",
           "kind": "review_outcome",
           "speaker": "zoe",
           "text": "Zoe posts the design review result: approved, with a Figma link.",
@@ -6433,7 +6884,7 @@
       ],
       "facts": [
         {
-          "id": "F-0411",
+          "id": "F-0451",
           "kind": "chatter",
           "speaker": null,
           "text": "Casual chat about where to get lunch on Friday.",
@@ -6462,7 +6913,7 @@
       ],
       "facts": [
         {
-          "id": "F-0403",
+          "id": "F-0443",
           "kind": "review_outcome",
           "speaker": "mateo",
           "text": "Mateo posts the design review result: approved, with a Figma link.",
@@ -6486,7 +6937,7 @@
       ],
       "facts": [
         {
-          "id": "F-0391",
+          "id": "F-0431",
           "kind": "pr",
           "speaker": "liam",
           "text": "Liam asks for a review on PR #414 (PLAT-115).",
@@ -6494,7 +6945,7 @@
           "trap": null
         },
         {
-          "id": "F-0392",
+          "id": "F-0432",
           "kind": "pr",
           "speaker": "hana",
           "text": "Hana says they'll look this afternoon.",
@@ -6518,7 +6969,7 @@
       ],
       "facts": [
         {
-          "id": "F-0416",
+          "id": "F-0456",
           "kind": "chatter",
           "speaker": null,
           "text": "Casual chat about a funny cat video someone shared.",
@@ -6547,7 +6998,7 @@
       ],
       "facts": [
         {
-          "id": "F-0404",
+          "id": "F-0444",
           "kind": "review_outcome",
           "speaker": "mateo",
           "text": "Mateo posts the design review result: changes requested, with a Figma link.",
@@ -6571,7 +7022,7 @@
       ],
       "facts": [
         {
-          "id": "F-0376",
+          "id": "F-0416",
           "kind": "blocker",
           "speaker": "tom",
           "text": "Tom reports Stripe Tax isn't enabled on the production Stripe account, so tax calculation fails outside test mode.",
@@ -6582,7 +7033,7 @@
           "blocker": "C-BLOCK-1"
         },
         {
-          "id": "F-0377",
+          "id": "F-0417",
           "kind": "ticket_reference",
           "speaker": "grace",
           "text": "Grace replies that it's filed as BILL-124.",
@@ -6609,7 +7060,7 @@
       ],
       "facts": [
         {
-          "id": "F-0407",
+          "id": "F-0447",
           "kind": "chatter",
           "speaker": null,
           "text": "Casual chat about a funny cat video someone shared.",
@@ -6638,7 +7089,7 @@
       ],
       "facts": [
         {
-          "id": "F-0372",
+          "id": "F-0412",
           "kind": "blocker",
           "speaker": "priya",
           "text": "Priya says BILL-102 is still blocked by the duplicate expense events after Kafka rebalances problem, with no fix in sight.",
@@ -6671,7 +7122,7 @@
       ],
       "facts": [
         {
-          "id": "F-0412",
+          "id": "F-0452",
           "kind": "chatter",
           "speaker": null,
           "text": "Casual chat about a new mechanical keyboard.",
@@ -6700,7 +7151,7 @@
       ],
       "facts": [
         {
-          "id": "F-0375",
+          "id": "F-0415",
           "kind": "blocker",
           "speaker": "jae",
           "text": "Jae says MOB-103 is still blocked by the APNs auth key revoked problem, with no fix in sight.",
@@ -6732,7 +7183,7 @@
       ],
       "facts": [
         {
-          "id": "F-0381",
+          "id": "F-0421",
           "kind": "reassignment",
           "speaker": "omar",
           "text": "Omar asks Chloe to help on Mobile approvals for a while.",
@@ -6740,7 +7191,7 @@
           "trap": null
         },
         {
-          "id": "F-0382",
+          "id": "F-0422",
           "kind": "reassignment",
           "speaker": "chloe",
           "text": "Chloe agrees and says they'll park MOB-114 (Local cache sync engine) for now.",
@@ -6764,7 +7215,7 @@
       ],
       "facts": [
         {
-          "id": "F-0417",
+          "id": "F-0457",
           "kind": "chatter",
           "speaker": null,
           "text": "Casual chat about a podcast recommendation.",
@@ -6793,7 +7244,7 @@
       ],
       "facts": [
         {
-          "id": "F-0383",
+          "id": "F-0423",
           "kind": "date_claim",
           "speaker": "tom",
           "text": "Tom says that realistically Self-serve checkout lands around Nov 17, not Nov 13.",
@@ -6802,7 +7253,7 @@
           "date": "2026-11-17"
         },
         {
-          "id": "F-0384",
+          "id": "F-0424",
           "kind": "date_claim",
           "speaker": "dana",
           "text": "Dana replies to keep Nov 13 as the official date for now.",
@@ -6833,7 +7284,7 @@
       ],
       "facts": [
         {
-          "id": "F-0378",
+          "id": "F-0418",
           "kind": "blocker_resolved",
           "speaker": "tom",
           "text": "Tom confirms the Stripe Tax not enabled on the production account issue is fixed and closes BILL-124.",
@@ -6859,7 +7310,7 @@
       ],
       "facts": [
         {
-          "id": "F-0408",
+          "id": "F-0448",
           "kind": "chatter",
           "speaker": null,
           "text": "Casual chat about a podcast recommendation.",
@@ -6888,7 +7339,7 @@
       ],
       "facts": [
         {
-          "id": "F-0387",
+          "id": "F-0427",
           "kind": "date_claim",
           "speaker": "ravi",
           "text": "Ravi says that realistically Mobile approvals lands around Nov 13, not Nov 6.",
@@ -6897,7 +7348,7 @@
           "date": "2026-11-13"
         },
         {
-          "id": "F-0388",
+          "id": "F-0428",
           "kind": "date_claim",
           "speaker": "nina",
           "text": "Nina replies to keep Nov 6 as the official date for now.",
@@ -6928,7 +7379,7 @@
       ],
       "facts": [
         {
-          "id": "F-0393",
+          "id": "F-0433",
           "kind": "pr",
           "speaker": "arjun",
           "text": "Arjun asks for a review on PR #420 (PLAT-104).",
@@ -6936,7 +7387,7 @@
           "trap": null
         },
         {
-          "id": "F-0394",
+          "id": "F-0434",
           "kind": "pr",
           "speaker": "liam",
           "text": "Liam says they'll look this afternoon.",
@@ -6960,7 +7411,7 @@
       ],
       "facts": [
         {
-          "id": "F-0413",
+          "id": "F-0453",
           "kind": "chatter",
           "speaker": null,
           "text": "Casual chat about where to get lunch on Friday.",
@@ -6989,7 +7440,7 @@
       ],
       "facts": [
         {
-          "id": "F-0395",
+          "id": "F-0435",
           "kind": "pr",
           "speaker": "lucia",
           "text": "Lucia asks for a review on PR #240 (BILL-115).",
@@ -6997,7 +7448,7 @@
           "trap": null
         },
         {
-          "id": "F-0396",
+          "id": "F-0436",
           "kind": "pr",
           "speaker": "tom",
           "text": "Tom says they'll look this afternoon.",
@@ -7021,7 +7472,7 @@
       ],
       "facts": [
         {
-          "id": "F-0418",
+          "id": "F-0458",
           "kind": "chatter",
           "speaker": null,
           "text": "Casual chat about a funny cat video someone shared.",
@@ -7051,7 +7502,7 @@
       ],
       "facts": [
         {
-          "id": "F-0409",
+          "id": "F-0449",
           "kind": "chatter",
           "speaker": null,
           "text": "Casual chat about a funny cat video someone shared.",
@@ -7080,7 +7531,7 @@
       ],
       "facts": [
         {
-          "id": "F-0385",
+          "id": "F-0425",
           "kind": "date_claim",
           "speaker": "lucia",
           "text": "Lucia says that realistically Self-serve checkout lands around Nov 18, not Nov 13.",
@@ -7089,7 +7540,7 @@
           "date": "2026-11-18"
         },
         {
-          "id": "F-0386",
+          "id": "F-0426",
           "kind": "date_claim",
           "speaker": "dana",
           "text": "Dana replies to keep Nov 13 as the official date for now.",
@@ -7121,7 +7572,7 @@
       ],
       "facts": [
         {
-          "id": "F-0397",
+          "id": "F-0437",
           "kind": "release",
           "speaker": "marcus",
           "text": "Marcus announces Audit log export is live for all customers.",
@@ -7129,7 +7580,7 @@
           "trap": null
         },
         {
-          "id": "F-0398",
+          "id": "F-0438",
           "kind": "chatter",
           "speaker": "elena",
           "text": "Elena congratulates the team.",
@@ -7153,7 +7604,7 @@
       ],
       "facts": [
         {
-          "id": "F-0414",
+          "id": "F-0454",
           "kind": "chatter",
           "speaker": null,
           "text": "Casual chat about a new mechanical keyboard.",
@@ -7182,7 +7633,7 @@
       ],
       "facts": [
         {
-          "id": "F-0389",
+          "id": "F-0429",
           "kind": "date_claim",
           "speaker": "jae",
           "text": "Jae says that realistically Mobile approvals lands around Nov 13, not Nov 6.",
@@ -7191,7 +7642,7 @@
           "date": "2026-11-13"
         },
         {
-          "id": "F-0390",
+          "id": "F-0430",
           "kind": "date_claim",
           "speaker": "nina",
           "text": "Nina replies to keep Nov 6 as the official date for now.",
@@ -7223,7 +7674,7 @@
       ],
       "facts": [
         {
-          "id": "F-0419",
+          "id": "F-0459",
           "kind": "chatter",
           "speaker": null,
           "text": "Casual chat about a podcast recommendation.",
@@ -7255,7 +7706,7 @@
           "day": 4,
           "facts": [
             {
-              "id": "F-0420",
+              "id": "F-0460",
               "kind": "design",
               "speaker": "mateo",
               "text": "Mateo shares v1 mocks and asks for feedback before the review.",
@@ -7269,7 +7720,7 @@
           "day": 5,
           "facts": [
             {
-              "id": "F-0421",
+              "id": "F-0461",
               "kind": "review_outcome",
               "speaker": "mateo",
               "text": "Mateo summarizes the review: Export modal approved as-is.",
@@ -7278,7 +7729,7 @@
               "outcome": "approved"
             },
             {
-              "id": "F-0424",
+              "id": "F-0464",
               "kind": "signoff",
               "speaker": "aisha",
               "text": "Aisha marks the design approved for build.",
@@ -7292,7 +7743,7 @@
           "day": 7,
           "facts": [
             {
-              "id": "F-0422",
+              "id": "F-0462",
               "kind": "question",
               "speaker": "hana",
               "text": "Hana asks a clarifying question about an edge case in the Audit log export screens.",
@@ -7300,7 +7751,7 @@
               "trap": null
             },
             {
-              "id": "F-0423",
+              "id": "F-0463",
               "kind": "answer",
               "speaker": "mateo",
               "text": "Mateo answers it.",
@@ -7335,7 +7786,7 @@
           "day": 5,
           "facts": [
             {
-              "id": "F-0425",
+              "id": "F-0465",
               "kind": "design",
               "speaker": "zoe",
               "text": "Zoe shares v1 mocks and asks for feedback before the review.",
@@ -7349,7 +7800,7 @@
           "day": 6,
           "facts": [
             {
-              "id": "F-0426",
+              "id": "F-0466",
               "kind": "review_outcome",
               "speaker": "zoe",
               "text": "Zoe summarizes the review: Admin SSO settings layout approved with minor copy tweaks.",
@@ -7358,7 +7809,7 @@
               "outcome": "approved"
             },
             {
-              "id": "F-0429",
+              "id": "F-0469",
               "kind": "signoff",
               "speaker": "aisha",
               "text": "Aisha marks the design approved for build.",
@@ -7372,7 +7823,7 @@
           "day": 8,
           "facts": [
             {
-              "id": "F-0427",
+              "id": "F-0467",
               "kind": "question",
               "speaker": "arjun",
               "text": "Arjun asks a clarifying question about an edge case in the SSO + SCIM provisioning screens.",
@@ -7380,7 +7831,7 @@
               "trap": null
             },
             {
-              "id": "F-0428",
+              "id": "F-0468",
               "kind": "answer",
               "speaker": "zoe",
               "text": "Zoe answers it.",
@@ -7414,7 +7865,7 @@
           "day": 5,
           "facts": [
             {
-              "id": "F-0430",
+              "id": "F-0470",
               "kind": "design",
               "speaker": "zoe",
               "text": "Zoe shares v1 mocks and asks for feedback before the review.",
@@ -7428,7 +7879,7 @@
           "day": 6,
           "facts": [
             {
-              "id": "F-0431",
+              "id": "F-0471",
               "kind": "review_outcome",
               "speaker": "zoe",
               "text": "Zoe summarizes the review: Plan picker needs a rework: monthly/annual toggle and a clearer seat selector.",
@@ -7443,7 +7894,7 @@
           "day": 8,
           "facts": [
             {
-              "id": "F-0432",
+              "id": "F-0472",
               "kind": "question",
               "speaker": "tom",
               "text": "Tom asks a clarifying question about an edge case in the Self-serve checkout screens.",
@@ -7451,7 +7902,7 @@
               "trap": null
             },
             {
-              "id": "F-0433",
+              "id": "F-0473",
               "kind": "answer",
               "speaker": "zoe",
               "text": "Zoe answers it.",
@@ -7465,7 +7916,7 @@
           "day": 10,
           "facts": [
             {
-              "id": "F-0434",
+              "id": "F-0474",
               "kind": "design",
               "speaker": "zoe",
               "text": "Zoe posts revised v2 mocks addressing the review feedback.",
@@ -7473,7 +7924,7 @@
               "trap": null
             },
             {
-              "id": "F-0435",
+              "id": "F-0475",
               "kind": "signoff",
               "speaker": "dana",
               "text": "Dana approves v2 for build.",
@@ -7507,7 +7958,7 @@
           "day": 5,
           "facts": [
             {
-              "id": "F-0436",
+              "id": "F-0476",
               "kind": "design",
               "speaker": "zoe",
               "text": "Zoe shares v1 mocks and asks for feedback before the review.",
@@ -7521,7 +7972,7 @@
           "day": 6,
           "facts": [
             {
-              "id": "F-0437",
+              "id": "F-0477",
               "kind": "review_outcome",
               "speaker": "zoe",
               "text": "Zoe summarizes the review: Swipe gestures approved; undo toast must last 5 seconds.",
@@ -7530,7 +7981,7 @@
               "outcome": "approved"
             },
             {
-              "id": "F-0440",
+              "id": "F-0480",
               "kind": "signoff",
               "speaker": "nina",
               "text": "Nina marks the design approved for build.",
@@ -7544,7 +7995,7 @@
           "day": 8,
           "facts": [
             {
-              "id": "F-0438",
+              "id": "F-0478",
               "kind": "question",
               "speaker": "jae",
               "text": "Jae asks a clarifying question about an edge case in the Mobile approvals screens.",
@@ -7552,7 +8003,7 @@
               "trap": null
             },
             {
-              "id": "F-0439",
+              "id": "F-0479",
               "kind": "answer",
               "speaker": "zoe",
               "text": "Zoe answers it.",
@@ -7586,7 +8037,7 @@
           "day": 6,
           "facts": [
             {
-              "id": "F-0441",
+              "id": "F-0481",
               "kind": "design",
               "speaker": "mateo",
               "text": "Mateo shares v1 mocks and asks for feedback before the review.",
@@ -7600,7 +8051,7 @@
           "day": 7,
           "facts": [
             {
-              "id": "F-0442",
+              "id": "F-0482",
               "kind": "review_outcome",
               "speaker": "mateo",
               "text": "Mateo summarizes the review: Usage dashboard approved; chart colors to follow the design system.",
@@ -7609,7 +8060,7 @@
               "outcome": "approved"
             },
             {
-              "id": "F-0445",
+              "id": "F-0485",
               "kind": "signoff",
               "speaker": "dana",
               "text": "Dana marks the design approved for build.",
@@ -7623,7 +8074,7 @@
           "day": 9,
           "facts": [
             {
-              "id": "F-0443",
+              "id": "F-0483",
               "kind": "question",
               "speaker": "priya",
               "text": "Priya asks a clarifying question about an edge case in the Usage-based billing screens.",
@@ -7631,7 +8082,7 @@
               "trap": null
             },
             {
-              "id": "F-0444",
+              "id": "F-0484",
               "kind": "answer",
               "speaker": "mateo",
               "text": "Mateo answers it.",
@@ -7664,7 +8115,7 @@
           "day": 7,
           "facts": [
             {
-              "id": "F-0446",
+              "id": "F-0486",
               "kind": "design",
               "speaker": "mateo",
               "text": "Mateo shares v1 mocks and asks for feedback before the review.",
@@ -7678,7 +8129,7 @@
           "day": 8,
           "facts": [
             {
-              "id": "F-0447",
+              "id": "F-0487",
               "kind": "review_outcome",
               "speaker": "mateo",
               "text": "Mateo summarizes the review: Offline banner is too alarming; use a subtle status pill instead.",
@@ -7693,7 +8144,7 @@
           "day": 10,
           "facts": [
             {
-              "id": "F-0448",
+              "id": "F-0488",
               "kind": "question",
               "speaker": "chloe",
               "text": "Chloe asks a clarifying question about an edge case in the Offline mode screens.",
@@ -7701,7 +8152,7 @@
               "trap": null
             },
             {
-              "id": "F-0449",
+              "id": "F-0489",
               "kind": "answer",
               "speaker": "mateo",
               "text": "Mateo answers it.",
@@ -7715,7 +8166,7 @@
           "day": 11,
           "facts": [
             {
-              "id": "F-0450",
+              "id": "F-0490",
               "kind": "design",
               "speaker": "mateo",
               "text": "Mateo posts revised v2 mocks addressing the review feedback.",
@@ -7723,7 +8174,7 @@
               "trap": null
             },
             {
-              "id": "F-0451",
+              "id": "F-0491",
               "kind": "signoff",
               "speaker": "nina",
               "text": "Nina approves v2 for build.",
