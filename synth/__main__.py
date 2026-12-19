@@ -9,7 +9,7 @@ Gemini (runs on your Mac with Application Default Credentials):
                --dry-run  estimate tokens and cost, no calls
                --only transcript|slack|figma   --ids M-standup-billing-d05 ...   --limit N
                --force    regenerate even if cached     --workers N (default 4)
-  validate     re-run Layer 4 on cached text without regenerating
+  validate     re-run Layer 4 on cached text that failed, without regenerating (--all for everything)
   cost         totals from data/generation_log.jsonl
   status       what's generated, what passed, what's missing
 """
@@ -129,6 +129,8 @@ def cmd_validate(a) -> None:
         if not p.exists():
             continue
         rec = read_json(p)
+        if rec["validation"].get("passed") and not a.all:
+            continue
         raw = rec["content"]
         probs = V.deterministic_checks(kind, item, raw, world, known)
         warns, report = [], {}
@@ -177,7 +179,7 @@ def cmd_status(_a) -> None:
             counts[kind]["missing"] += 1
             continue
         rec = read_json(p)
-        if rec.get("brief_hash") != T.P.brief_hash(item, kind):
+        if rec.get("brief_hash") not in {T.P.brief_hash(item, kind)} | T.P.legacy_brief_hashes(item, kind):
             counts[kind]["stale_brief"] += 1
         elif rec["validation"]["passed"]:
             counts[kind]["passed"] += 1
@@ -200,6 +202,8 @@ def main(argv: list[str] | None = None) -> None:
         sp.add_argument("--only", nargs="+", choices=["transcript", "slack", "figma"])
         sp.add_argument("--ids", nargs="+")
         sp.set_defaults(fn=fn)
+        if name == "validate":
+            sp.add_argument("--all", action="store_true", help="re-check items that already passed too")
         if name == "text":
             sp.add_argument("--limit", type=int)
             sp.add_argument("--force", action="store_true")
