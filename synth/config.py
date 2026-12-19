@@ -28,7 +28,9 @@ class Settings:
     validator_model: str = os.environ.get(
         "GEMINI_VALIDATOR_MODEL", os.environ.get("GEMINI_MODEL", "gemini-3.5-flash")
     )
-    thinking_level: str = os.environ.get("GEMINI_THINKING_LEVEL", "low")
+    # Thinking tokens bill as output. Writing dialogue needs almost none; the checker needs a little.
+    generation_thinking: str = os.environ.get("GEMINI_GENERATION_THINKING", "minimal")
+    validator_thinking: str = os.environ.get("GEMINI_VALIDATOR_THINKING", "low")
     price_input_per_m: float = _f("PRICE_INPUT_PER_M", "1.50")
     price_output_per_m: float = _f("PRICE_OUTPUT_PER_M", "9.00")
     max_cost_usd: float = _f("MAX_COST_USD", "6.00")

@@ -11,7 +11,7 @@ import re
 from typing import Any
 
 TICKET_RE = re.compile(r"\b(PLAT|BILL|MOB)-\d{2,4}\b")
-FAIL_UNPLANNED = {"blocker", "date", "ticket"}  # 'status' is reported as a warning only
+FAIL_UNPLANNED = {"blocker", "date", "ticket"}  # 'risk' and 'status' are warnings only
 
 VALIDATION_SCHEMA = {
     "type": "object",
@@ -23,7 +23,7 @@ VALIDATION_SCHEMA = {
             "id": {"type": "string"}, "violated": {"type": "boolean"}, "evidence": {"type": "string"}},
             "required": ["id", "violated", "evidence"]}},
         "unplanned": {"type": "array", "items": {"type": "object", "properties": {
-            "kind": {"type": "string", "enum": ["blocker", "date", "status", "ticket"]},
+            "kind": {"type": "string", "enum": ["blocker", "risk", "date", "status", "ticket"]},
             "quote": {"type": "string"}}, "required": ["kind", "quote"]}},
     },
     "required": ["required", "forbidden", "unplanned"],
@@ -110,7 +110,13 @@ TEXT:
 Answer:
 1. For every required fact id: present true/false, with the shortest quote that shows it (or "" if absent).
 2. For every forbidden id: violated true/false, with a quote if violated.
-3. List UNPLANNED claims: statements in the text about a blocker or risk, a date or deadline, a feature's status or progress, or a Jira ticket key, that are NOT covered by any required fact. Ignore small talk, filler and vague pleasantries ("all good", "busy week"). Relative days in a standup ("yesterday", "today") are not dates.
+3. List UNPLANNED claims that are NOT covered by any required fact, each with a kind:
+   - blocker: a concrete problem that is stopping or breaking work right now (an error, an outage, a missing access/key, a dependency that isn't delivered).
+   - risk: a vague worry or possibility ("timeline is tight", "might get pulled in", "vendors have quirks").
+   - date: a specific calendar date or deadline for work, not one already in a required fact. The meeting's own date ({item.get('date', 'n/a')}) and relative days ("yesterday", "next week") don't count.
+   - status: a claim about a feature's or task's progress.
+   - ticket: a Jira ticket key.
+   Ignore small talk, filler and pleasantries.
 
 Return JSON with keys required, forbidden, unplanned."""
 

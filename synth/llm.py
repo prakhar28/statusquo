@@ -103,7 +103,7 @@ class Ledger:
 
 class LLM(Protocol):
     def generate_json(self, prompt: str, schema: dict[str, Any], *, model: str, purpose: str,
-                      artifact: str) -> dict[str, Any]: ...
+                      artifact: str, thinking: str | None = None) -> dict[str, Any]: ...
 
 
 class GeminiClient:
@@ -118,7 +118,7 @@ class GeminiClient:
         self.client = genai.Client(vertexai=True, project=settings.project, location=settings.location)
 
     def generate_json(self, prompt: str, schema: dict[str, Any], *, model: str, purpose: str,
-                      artifact: str) -> dict[str, Any]:
+                      artifact: str, thinking: str | None = None) -> dict[str, Any]:
         from google.genai import types
 
         est = estimate_call_cost(prompt, 1500, self.s)
@@ -127,7 +127,7 @@ class GeminiClient:
             temperature=1.0,
             response_mime_type="application/json",
             response_json_schema=schema,
-            thinking_config=types.ThinkingConfig(thinking_level=self.s.thinking_level.upper()),
+            thinking_config=types.ThinkingConfig(thinking_level=(thinking or self.s.generation_thinking).upper()),
         )
         delay = 4.0
         for attempt in range(5):

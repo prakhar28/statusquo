@@ -40,7 +40,8 @@ def is_fresh(kind: str, item: dict[str, Any], root: Path = OUT) -> bool:
     if not p.exists():
         return False
     rec = read_json(p)
-    return rec.get("brief_hash") == P.brief_hash(item, kind) and rec.get("validation", {}).get("passed")
+    ok_hash = rec.get("brief_hash") in {P.brief_hash(item, kind)} | P.legacy_brief_hashes(item, kind)
+    return ok_hash and bool(rec.get("validation", {}).get("passed"))
 
 
 def select(truth: dict[str, Any], only: list[str] | None, ids: list[str] | None, limit: int | None,
@@ -96,13 +97,14 @@ def generate_one(llm: LLM, world: dict[str, Any], kind: str, item: dict[str, Any
     for attempt in range(1, MAX_ATTEMPTS + 1):
         prompt = BUILDERS[kind](world, item, feedback)
         content = llm.generate_json(prompt, SCHEMAS[kind], model=s.model, purpose=f"generate:{kind}",
-                                    artifact=item["id"])
+                                    artifact=item["id"], thinking=s.generation_thinking)
         problems = V.deterministic_checks(kind, item, content, world, known)
         warnings, report = [], {}
         if not problems:  # only pay for the LLM check when the free checks pass
             vp = V.validation_prompt(kind, item, V.to_text(kind, content))
             report = llm.generate_json(vp, V.VALIDATION_SCHEMA, model=s.validator_model,
-                                       purpose=f"validate:{kind}", artifact=item["id"])
+                                       purpose=f"validate:{kind}", artifact=item["id"],
+                                       thinking=s.validator_thinking)
             passed, problems, warnings = V.judge(kind, item, report)
         else:
             passed = False
@@ -124,13 +126,38 @@ def generate_one(llm: LLM, world: dict[str, Any], kind: str, item: dict[str, Any
     return rec
 
 
+def measured_cost_per_item(log_path: Path | None = None) -> dict[str, dict[str, float]]:
+    """Average real cost per artifact (generation + validation + retries), from the latest run in the log,
+    so a settings change (e.g. thinking level) is reflected after one small batch."""
+    import json
+    from ..llm import LOG_PATH
+    path = log_path or LOG_PATH
+    if not path.exists():
+        return {}
+    rows = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+    if not rows:
+        return {}
+    last = rows[-1]["run_id"]
+    per: dict[str, dict[str, float]] = {}
+    for r in rows:
+        if r["run_id"] != last:
+            continue
+        kind = r["purpose"].split(":", 1)[1]
+        k = per.setdefault(kind, {"cost": 0.0, "items": set()})  # type: ignore[dict-item]
+        k["cost"] += r["cost_usd"]
+        k["items"].add(r["artifact"])  # type: ignore[union-attr]
+    return {kind: {"items": len(v["items"]), "avg_usd": v["cost"] / len(v["items"])}  # type: ignore[arg-type]
+            for kind, v in per.items() if len(v["items"]) >= 3}  # type: ignore[arg-type]
+
+
 def estimate(world: dict[str, Any], sel: list[tuple[str, dict[str, Any]]], s: Settings = SETTINGS,
              retry_factor: float = 1.3) -> dict[str, Any]:
     rows: dict[str, dict[str, float]] = {}
+    measured = measured_cost_per_item()
     for kind, item in sel:
         prompt = BUILDERS[kind](world, item)
         out_toks = P.expected_output_tokens(kind, item)
-        gen = estimate_call_cost(prompt, out_toks, s)
+        gen = estimate_call_cost(prompt, out_toks, s, thinking_ratio=1.0)
         val_prompt_toks = estimate_tokens(prompt) // 2 + out_toks + 400
         val = estimate_call_cost("x" * (val_prompt_toks * 4), 60 * len(V.all_facts(kind, item)) + 150, s)
         r = rows.setdefault(kind, {"items": 0, "input_tokens": 0, "output_tokens": 0, "cost_usd": 0.0})
@@ -138,10 +165,17 @@ def estimate(world: dict[str, Any], sel: list[tuple[str, dict[str, Any]]], s: Se
         r["input_tokens"] += estimate_tokens(prompt) + val_prompt_toks
         r["output_tokens"] += out_toks
         r["cost_usd"] += (gen + val) * retry_factor
+    notes = []
+    for kind, r in rows.items():
+        if kind in measured:  # prefer real numbers once we have them
+            r["cost_usd"] = measured[kind]["avg_usd"] * r["items"]
+            notes.append(f"{kind}: measured ${measured[kind]['avg_usd']:.4f}/item over {measured[kind]['items']} items "
+                         f"in the last run")
+        else:
+            notes.append(f"{kind}: heuristic, thinking ~100% of output, x{retry_factor} retries")
     total = sum(r["cost_usd"] for r in rows.values())
     return {"by_kind": {k: {**v, "cost_usd": round(v["cost_usd"], 3)} for k, v in rows.items()},
-            "total_cost_usd": round(total, 3), "assumes": f"thinking ~50% of output tokens, x{retry_factor} for retries",
-            "max_cost_usd": s.max_cost_usd}
+            "total_cost_usd": round(total, 3), "assumes": "; ".join(notes), "max_cost_usd": s.max_cost_usd}
 
 
 def run(llm: LLM, ledger: Ledger, world: dict[str, Any], truth: dict[str, Any],

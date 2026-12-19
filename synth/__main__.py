@@ -93,7 +93,7 @@ def cmd_text(a) -> None:
         return
     est = T.estimate(world, sel)
     print(f"model={SETTINGS.model} validator={SETTINGS.validator_model} location={SETTINGS.location} "
-          f"thinking={SETTINGS.thinking_level}")
+          f"thinking: generation={SETTINGS.generation_thinking} validator={SETTINGS.validator_thinking}")
     print(f"{len(sel)} artifacts selected. Estimate: ${est['total_cost_usd']:.2f} ({est['assumes']}); "
           f"cap MAX_COST_USD=${SETTINGS.max_cost_usd:.2f}")
     for k, v in est["by_kind"].items():
@@ -134,7 +134,8 @@ def cmd_validate(a) -> None:
         warns, report = [], {}
         if not probs:
             report = client.generate_json(V.validation_prompt(kind, item, V.to_text(kind, raw)), V.VALIDATION_SCHEMA,
-                                          model=SETTINGS.validator_model, purpose=f"validate:{kind}", artifact=item["id"])
+                                          model=SETTINGS.validator_model, purpose=f"validate:{kind}", artifact=item["id"],
+                                          thinking=SETTINGS.validator_thinking)
             ok, probs, warns = V.judge(kind, item, report)
         ok = not probs
         rec["validation"].update({"passed": ok, "problems": probs, "warnings": warns, "report": report})

@@ -116,7 +116,7 @@ class FakeLLM:
         self.names = {p["id"]: p["name"] for p in world["people"]}
         self.ledger = ledger
 
-    def generate_json(self, prompt, schema, *, model, purpose, artifact):
+    def generate_json(self, prompt, schema, *, model, purpose, artifact, thinking=None):
         self.ledger.check_budget(0.001)
         self.ledger.record(purpose, artifact, model, Usage(1000, 500, 200), 0.0)
         if purpose.startswith("validate"):
