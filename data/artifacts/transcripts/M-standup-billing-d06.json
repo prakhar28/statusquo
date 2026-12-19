@@ -1,0 +1,153 @@
+{
+  "id": "M-standup-billing-d06",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 6,
+  "date": "2026-10-12",
+  "start": "2026-10-12T09:45:00-04:00",
+  "minutes": 15,
+  "title": "Billing daily standup",
+  "attendees": [
+    "grace",
+    "priya",
+    "tom",
+    "kwame",
+    "lucia",
+    "dana"
+  ],
+  "organizer": "grace",
+  "team": "billing",
+  "brief_hash": "c5bd1d89fe3b8c4c",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:05",
+        "speaker": "Grace Kim",
+        "text": "Hey everyone, happy Monday. Uh, let's kick off our daily standup. I'm just looking at some emails on the side, but, um, let's start with Priya today."
+      },
+      {
+        "t": "00:32",
+        "speaker": "Priya Raman",
+        "text": "Morning. So yesterday I spent my time working on BILL-104. That's the one for syncing up those metered prices with Stripe. It's, you know, coming along okay."
+      },
+      {
+        "t": "01:05",
+        "speaker": "Grace Kim",
+        "text": "Awesome, thanks. Let's go to Tom next."
+      },
+      {
+        "t": "01:14",
+        "speaker": "Tom Becker",
+        "text": "Hey, hey! So, yesterday I was deep in the weeds with BILL-113. Got the Stripe Checkout session integration stuff going. Also, did anyone see that wild game last night? Absolutely crazy finish, I almost lost my mind [crosstalk] watching that last play."
+      },
+      {
+        "t": "01:42",
+        "speaker": "Dana Whitfield",
+        "text": "[crosstalk] Oh yeah! It was unbelievable, Tom. But let's keep things moving, we're on a tight schedule. Everything looking good on your side?"
+      },
+      {
+        "t": "01:58",
+        "speaker": "Tom Becker",
+        "text": "Oh, yeah, yeah, it's all good. No worries at all."
+      },
+      {
+        "t": "02:11",
+        "speaker": "Grace Kim",
+        "text": "Great. Um, Kwame, what's your update?"
+      },
+      {
+        "t": "02:22",
+        "speaker": "Kwame Asante",
+        "text": "Yesterday, I, uh... I worked on BILL-103. That is the usage aggregation job. I am making progress, though I had a quick question for the group about how we want to handle... actually, let me check the logs first before I ask."
+      },
+      {
+        "t": "02:59",
+        "speaker": "Grace Kim",
+        "text": "Sounds good, keep us posted. Lucia, how are things going with you?"
+      },
+      {
+        "t": "03:12",
+        "speaker": "Lucia Ferreira",
+        "text": "Hi. So yesterday I was working on BILL-112, which is the plan picker page. It's, uh, going fine. I am just making sure everything matches up."
+      },
+      {
+        "t": "03:40",
+        "speaker": "Dana Whitfield",
+        "text": "Fantastic! Love to hear that. I am super optimistic we are on track for all our targets. You guys are doing an amazing job, seriously."
+      },
+      {
+        "t": "03:55",
+        "speaker": "Priya Raman",
+        "text": "Wait, did you say the plan flicker page? Oh, plan picker. Sorry, the audio cut out, it sounded like [inaudible] for a second."
+      },
+      {
+        "t": "04:12",
+        "speaker": "Lucia Ferreira",
+        "text": "Oh, yes, the plan picker page. It is, like, the main interface for that."
+      },
+      {
+        "t": "04:30",
+        "speaker": "Grace Kim",
+        "text": "Perfect. Thanks for the updates, everyone. I'm going to jump back into these product alignment meetings, but let's, you know, sync up on Slack if anything else comes up today. Have a good one!"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 2,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": false,
+        "problems": [
+          "unplanned blocker: flaky infrastructure is really slowing down my testing.",
+          "unplanned blocker: I ran into some CSS layout issues with the pricing cards"
+        ],
+        "warnings": []
+      },
+      {
+        "attempt": 2,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0143",
+          "present": true,
+          "evidence": "Priya Raman: Morning. So yesterday I spent my time working on BILL-104. That's the one for syncing up those metered prices with Stripe."
+        },
+        {
+          "id": "F-0144",
+          "present": true,
+          "evidence": "Tom Becker: Hey, hey! So, yesterday I was deep in the weeds with BILL-113. Got the Stripe Checkout session integration stuff going."
+        },
+        {
+          "id": "F-0145",
+          "present": true,
+          "evidence": "Kwame Asante: Yesterday, I, uh... I worked on BILL-103. That is the usage aggregation job."
+        },
+        {
+          "id": "F-0146",
+          "present": true,
+          "evidence": "Lucia Ferreira: Hi. So yesterday I was working on BILL-112, which is the plan picker page."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0013",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

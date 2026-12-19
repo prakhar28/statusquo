@@ -1,0 +1,213 @@
+{
+  "id": "M-empm_sync-d08",
+  "artifact": "transcript",
+  "kind": "empm_sync",
+  "day": 8,
+  "date": "2026-10-14",
+  "start": "2026-10-14T15:00:00-04:00",
+  "minutes": 30,
+  "title": "Weekly EM/PM sync",
+  "attendees": [
+    "marcus",
+    "grace",
+    "omar",
+    "aisha",
+    "dana",
+    "nina"
+  ],
+  "organizer": "marcus",
+  "brief_hash": "ba3e0f3d12cae011",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:01",
+        "speaker": "Marcus Chen",
+        "text": "All right, let's get started. We've got our thirty minutes for the weekly EM/PM sync. I want to keep us moving efficiently today. Aisha, why don't you start us off with Platform?"
+      },
+      {
+        "t": "00:43",
+        "speaker": "Aisha Bello",
+        "text": "Thanks, Marcus. Um, so yeah, first up is the SSO and SCIM provisioning work. We are completely on track to hit our target date of November thirteenth for that one."
+      },
+      {
+        "t": "01:15",
+        "speaker": "Marcus Chen",
+        "text": "Great. And just a quick note on the team allocation there. I wanted to mention that Liam O'Connor moved from that SSO and SCIM provisioning work over to the Audit log export. We had to shift him due to an incident."
+      },
+      {
+        "t": "01:38",
+        "speaker": "Aisha Bello",
+        "text": "Right, thank you for the context. Regarding the Audit log export itself, everything is moving smoothly, and we are comfortably on track for October twenty-eighth."
+      },
+      {
+        "t": "02:05",
+        "speaker": "Dana Whitfield",
+        "text": "That is so awesome, Aisha! I love seeing those green lights. For Billing, everything is looking super bright too! Our usage-based billing is totally on track for November twentieth."
+      },
+      {
+        "t": "02:30",
+        "speaker": "Grace Kim",
+        "text": "Sorry, I was... uh, just replying to an urgent message. Dana, did you mention the other one too? The, you know, self-serve stuff?"
+      },
+      {
+        "t": "02:45",
+        "speaker": "Dana Whitfield",
+        "text": "Oh, yes! The self-serve checkout is going incredibly well and is absolutely on track for November thirteenth. No worries at all there!"
+      },
+      {
+        "t": "03:10",
+        "speaker": "Grace Kim",
+        "text": "Perfect. On the engineering side for Billing, just as an investigation rather than any kind of blocker, we have someone looking into some duplicate expense events that are happening after Kafka rebalances."
+      },
+      {
+        "t": "03:32",
+        "speaker": "Marcus Chen",
+        "text": "Got it. Let's make sure we track that investigation. Let's move on to Mobile. Nina, do you want to share your updates?"
+      },
+      {
+        "t": "03:49",
+        "speaker": "Nina Petrova",
+        "text": "Yes, absolutely. For Mobile, our plan is solid. The mobile approvals feature is on track to wrap up by November sixth."
+      },
+      {
+        "t": "04:12",
+        "speaker": "Omar Haddad",
+        "text": "Hey everyone, sorry I'm a bit late! I was actually [crosstalk] double-booked with another-"
+      },
+      {
+        "t": "04:19",
+        "speaker": "Marcus Chen",
+        "text": "[crosstalk] No problem, Omar. Nina was just going through the Mobile PM updates."
+      },
+      {
+        "t": "04:26",
+        "speaker": "Nina Petrova",
+        "text": "Yes, and the offline mode is also looking very good, completely on track for December fourth. We are sticking right to our schedule on that."
+      },
+      {
+        "t": "04:48",
+        "speaker": "Omar Haddad",
+        "text": "Awesome job, Nina! Oh, by the way, did you guys see the new office coffee machine? It has like... those fancy espresso pods now. I think I've had three cups already today, which explains why I'm talking so fast!"
+      },
+      {
+        "t": "05:10",
+        "speaker": "Marcus Chen",
+        "text": "That's nice, Omar, but let's stay focused on the status updates. Anything else on Mobile engineering?"
+      },
+      {
+        "t": "05:22",
+        "speaker": "Omar Haddad",
+        "text": "Right, sorry! So, we do have one investigation going on. It's not a blocker, but someone on the team is currently looking into an issue where the APNs auth key... wait, APNs auth key was revoked."
+      },
+      {
+        "t": "05:45",
+        "speaker": "Aisha Bello",
+        "text": "Sorry, my audio cut out briefly. Did you say the APNs auth key [inaudible]?"
+      },
+      {
+        "t": "05:58",
+        "speaker": "Omar Haddad",
+        "text": "Yeah, the APNs auth key revoked. We're investigating it right now."
+      },
+      {
+        "t": "06:12",
+        "speaker": "Marcus Chen",
+        "text": "Thanks for the clarity. It looks like we are in good shape across the board. If there's nothing else, I'll give everyone some time back. Have a great day, all."
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0189",
+          "present": true,
+          "evidence": "Aisha Bello: Thanks, Marcus. Um, so yeah, first up is the SSO and SCIM provisioning work. We are completely on track to hit our target date of November thirteenth for that one."
+        },
+        {
+          "id": "F-0190",
+          "present": true,
+          "evidence": "Aisha Bello: Right, thank you for the context. Regarding the Audit log export itself, everything is moving smoothly, and we are comfortably on track for October twenty-eighth."
+        },
+        {
+          "id": "F-0191",
+          "present": true,
+          "evidence": "Dana Whitfield: Oh, yes! The self-serve checkout is going incredibly well and is absolutely on track for November thirteenth."
+        },
+        {
+          "id": "F-0192",
+          "present": true,
+          "evidence": "Dana Whitfield: Oh, yes! The self-serve checkout is going incredibly well and is absolutely on track for November thirteenth."
+        },
+        {
+          "id": "F-0193",
+          "present": true,
+          "evidence": "Nina Petrova: Yes, absolutely. For Mobile, our plan is solid. The mobile approvals feature is on track to wrap up by November sixth."
+        },
+        {
+          "id": "F-0194",
+          "present": true,
+          "evidence": "Nina Petrova: Yes, and the offline mode is also looking very good, completely on track for December fourth."
+        },
+        {
+          "id": "F-0195",
+          "present": true,
+          "evidence": "Grace Kim: Perfect. On the engineering side for Billing, just as an investigation rather than any kind of blocker, we have someone looking into some duplicate expense events that are happening after Kafka rebalances."
+        },
+        {
+          "id": "F-0196",
+          "present": true,
+          "evidence": "Omar Haddad: So, we do have one investigation going on. It's not a blocker, but someone on the team is currently looking into an issue where the APNs auth key... wait, APNs auth key was revoked."
+        },
+        {
+          "id": "F-0197",
+          "present": true,
+          "evidence": "Marcus Chen: I wanted to mention that Liam O'Connor moved from that SSO and SCIM provisioning work over to the Audit log export. We had to shift him due to an incident."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0021",
+          "violated": false,
+          "evidence": ""
+        },
+        {
+          "id": "N-0022",
+          "violated": false,
+          "evidence": ""
+        },
+        {
+          "id": "N-0023",
+          "violated": false,
+          "evidence": ""
+        },
+        {
+          "id": "N-0024",
+          "violated": false,
+          "evidence": ""
+        },
+        {
+          "id": "N-0025",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

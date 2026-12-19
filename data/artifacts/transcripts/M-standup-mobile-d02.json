@@ -1,0 +1,131 @@
+{
+  "id": "M-standup-mobile-d02",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 2,
+  "date": "2026-10-06",
+  "start": "2026-10-06T10:00:00-04:00",
+  "minutes": 15,
+  "title": "Mobile daily standup",
+  "attendees": [
+    "omar",
+    "jae",
+    "ravi",
+    "chloe"
+  ],
+  "organizer": "omar",
+  "team": "mobile",
+  "brief_hash": "6a435c723040eaf1",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:01",
+        "speaker": "Omar Haddad",
+        "text": "Hey everyone, welcome to Monday! Wait, is it Monday? I think, uh, I'm double-booked right now with the product sync but I wanted to jump in here first. How's everyone doing?"
+      },
+      {
+        "t": "00:23",
+        "speaker": "Ravi Iyer",
+        "text": "Doing great! So energetic today. Ready to crush some code, you know? Just waiting on a few things to get rolling."
+      },
+      {
+        "t": "00:45",
+        "speaker": "Chloe Martin",
+        "text": "Yeah, same here. Oh, by the way, did anyone see that new coffee shop down on the corner? The matcha is actually pretty good, though I think they use too much ice."
+      },
+      {
+        "t": "01:04",
+        "speaker": "Omar Haddad",
+        "text": "Oh, I need to try that. I am literally living on espresso today. Okay, let's do a quick round-robin so I can hop over to this other meeting before they ping me. Jae, you want to start?"
+      },
+      {
+        "t": "01:25",
+        "speaker": "Jae Park",
+        "text": "Sure. Just waiting on the kickoff first. I'll get started on my initial item right after we do that. Dropped a link in slack."
+      },
+      {
+        "t": "01:41",
+        "speaker": "Omar Haddad",
+        "text": "Awesome, thanks Jae. Short and sweet as always. Ravi, what's your side looking like?"
+      },
+      {
+        "t": "01:52",
+        "speaker": "Ravi Iyer",
+        "text": "So, for me, I am basically just waiting on the kickoff meeting to happen, and then right after that, I am going to jump straight into my first task! Super excited to get started on it."
+      },
+      {
+        "t": "02:12",
+        "speaker": "Omar Haddad",
+        "text": "Love the enthusiasm, Ravi! We'll get that scheduled. Chloe, how about you?"
+      },
+      {
+        "t": "02:22",
+        "speaker": "Chloe Martin",
+        "text": "So yeah, I'm in the exact same boat. Just waiting for the kickoff to take place, and then I'll be diving right into my first work item. If anyone needs help [crosstalk] with prep before that, let me know!"
+      },
+      {
+        "t": "02:38",
+        "speaker": "Ravi Iyer",
+        "text": "Oh, thanks Chloe, I might actually take you [crosstalk] up on that!"
+      },
+      {
+        "t": "02:42",
+        "speaker": "Chloe Martin",
+        "text": "Anytime, Ravi."
+      },
+      {
+        "t": "02:49",
+        "speaker": "Omar Haddad",
+        "text": "Perfect. So, wait, did you say we need to prep the deck or... oh, wait, sorry, [inaudible] got a notification. Yes, the kickoff is definitely the next step for everyone. I will make sure we get that on the calendar ASAP."
+      },
+      {
+        "t": "03:08",
+        "speaker": "Jae Park",
+        "text": "Sounds good. Pastebin link is there if needed."
+      },
+      {
+        "t": "03:19",
+        "speaker": "Omar Haddad",
+        "text": "Got it. Alright, I need to run to my other call before they, like, send a search party. Thanks everyone, let's have a great week!"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0063",
+          "present": true,
+          "evidence": "Jae Park: Sure. Just waiting on the kickoff first. I'll get started on my initial item right after we do that."
+        },
+        {
+          "id": "F-0064",
+          "present": true,
+          "evidence": "Ravi Iyer: So, for me, I am basically just waiting on the kickoff meeting to happen, and then right after that, I am going to jump straight into my first task!"
+        },
+        {
+          "id": "F-0065",
+          "present": true,
+          "evidence": "Chloe Martin: So yeah, I'm in the exact same boat. Just waiting for the kickoff to take place, and then I'll be diving right into my first work item."
+        }
+      ],
+      "forbidden": [],
+      "unplanned": []
+    }
+  }
+}

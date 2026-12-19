@@ -1,0 +1,156 @@
+{
+  "id": "M-standup-billing-d03",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 3,
+  "date": "2026-10-07",
+  "start": "2026-10-07T09:45:00-04:00",
+  "minutes": 15,
+  "title": "Billing daily standup",
+  "attendees": [
+    "grace",
+    "priya",
+    "tom",
+    "kwame",
+    "lucia"
+  ],
+  "organizer": "grace",
+  "team": "billing",
+  "brief_hash": "cd05b3d257f6bd68",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:00",
+        "speaker": "Grace Kim",
+        "text": "Hey everyone, happy morning. Um, let me just finish typing this message really quick... okay. Let's do our daily sync-up. Who wants to, uh, kick things off today?"
+      },
+      {
+        "t": "00:23",
+        "speaker": "Tom Becker",
+        "text": "I can jump in! So, yesterday I finally finished that epic coffee mug quest—found the green one behind the microwave. Huge win for the team. But more importantly, for my actual work, I'm kicking off BILL-113 today. Getting that Stripe Checkout session integration sorted out."
+      },
+      {
+        "t": "00:48",
+        "speaker": "Grace Kim",
+        "text": "Awesome, thanks Tom. Glad the mug saga is resolved. Priya, how about you?"
+      },
+      {
+        "t": "00:57",
+        "speaker": "Priya Raman",
+        "text": "Yeah, so yeah, I am officially diving into BILL-102 today. That is the metering consumer for our expense events. Hopefully, the local testing environment doesn't completely fall apart like last week with those weird [inaudible] network timeouts."
+      },
+      {
+        "t": "01:19",
+        "speaker": "Grace Kim",
+        "text": "Great, thanks Priya. Keep us posted if the infrastructure starts acting up again. Kwame, what's on your plate?"
+      },
+      {
+        "t": "01:31",
+        "speaker": "Kwame Asante",
+        "text": "Good morning. I am starting on BILL-103 today. This is the... let me make sure I have the name right... yes, the usage aggregation job."
+      },
+      {
+        "t": "01:52",
+        "speaker": "Priya Raman",
+        "text": "Oh, neat, that one is super critical."
+      },
+      {
+        "t": "01:55",
+        "speaker": "Kwame Asante",
+        "text": "Yes, it is. I had a quick question for the group, just to clarify. For the aggregation intervals, we are still sticking with the hourly database updates, correct?"
+      },
+      {
+        "t": "02:11",
+        "speaker": "Priya Raman",
+        "text": "Yeah, that's right."
+      },
+      {
+        "t": "02:12",
+        "speaker": "Grace Kim",
+        "text": "[crosstalk] Yes, exactly."
+      },
+      {
+        "t": "02:14",
+        "speaker": "Kwame Asante",
+        "text": "Perfect, thank you. That is all for me."
+      },
+      {
+        "t": "02:18",
+        "speaker": "Grace Kim",
+        "text": "Thanks, Kwame. And Lucia, how are you getting on? How can we help?"
+      },
+      {
+        "t": "02:26",
+        "speaker": "Lucia Ferreira",
+        "text": "Hi. Um, so today I'm going to be starting BILL-112. That's the plan, uh, plan picker page. I'll probably spend the morning just getting the boilerplate setup, you know, making sure I have all the components."
+      },
+      {
+        "t": "02:49",
+        "speaker": "Tom Becker",
+        "text": "Oh, the plan picker! Watch out for the CSS on that. It can be like a... [crosstalk] a bit of a puzzle."
+      },
+      {
+        "t": "02:54",
+        "speaker": "Lucia Ferreira",
+        "text": "Right, thank you, Tom. I will definitely ask if I get stuck on the styling."
+      },
+      {
+        "t": "03:02",
+        "speaker": "Grace Kim",
+        "text": "Yeah, don't hesitate to reach out early, Lucia. We're all here to assist. Sounds like we have a really solid plan for today. I'll sync up with product on the tracking. Let's get to it!"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [
+      "unplanned risk: Hopefully, the local testing environment doesn't completely fall apart like last week with those weird [inaudible] network timeouts."
+    ],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": [
+          "unplanned risk: Hopefully, the local testing environment doesn't completely fall apart like last week with those weird [inaudible] network timeouts."
+        ]
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0091",
+          "present": true,
+          "evidence": "Priya Raman: Yeah, so yeah, I am officially diving into BILL-102 today. That is the metering consumer for our expense events."
+        },
+        {
+          "id": "F-0092",
+          "present": true,
+          "evidence": "Tom Becker: I can jump in! So, yesterday I finally finished that epic coffee mug quest—found the green one behind the microwave. Huge win for the team. But more importantly, for my actual work, I'm kicking off BILL-113 today. Getting that Stripe Checkout session integration sorted out."
+        },
+        {
+          "id": "F-0093",
+          "present": true,
+          "evidence": "Kwame Asante: Good morning. I am starting on BILL-103 today. This is the... let me make sure I have the name right... yes, the usage aggregation job."
+        },
+        {
+          "id": "F-0094",
+          "present": true,
+          "evidence": "Lucia Ferreira: Hi. Um, so today I'm going to be starting BILL-112. That's the plan, uh, plan picker page."
+        }
+      ],
+      "forbidden": [],
+      "unplanned": [
+        {
+          "kind": "risk",
+          "quote": "Hopefully, the local testing environment doesn't completely fall apart like last week with those weird [inaudible] network timeouts."
+        }
+      ]
+    }
+  }
+}

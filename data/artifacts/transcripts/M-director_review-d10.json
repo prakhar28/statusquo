@@ -1,0 +1,244 @@
+{
+  "id": "M-director_review-d10",
+  "artifact": "transcript",
+  "kind": "director_review",
+  "day": 10,
+  "date": "2026-10-16",
+  "start": "2026-10-16T16:00:00-04:00",
+  "minutes": 45,
+  "title": "Weekly director review",
+  "attendees": [
+    "elena",
+    "marcus",
+    "grace",
+    "omar",
+    "aisha",
+    "dana",
+    "nina"
+  ],
+  "organizer": "elena",
+  "brief_hash": "4ffe77a101fc736e",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:12",
+        "speaker": "Marcus Chen",
+        "text": "All right, let's get this weekly director review rolling. I know we've got a lot to cover. Um, how's everyone's week going?"
+      },
+      {
+        "t": "00:35",
+        "speaker": "Omar Haddad",
+        "text": "Super busy over here, Marcus! I actually just came from another sync, sorry I was a minute late. But hey, did anyone catch the game last night?"
+      },
+      {
+        "t": "00:58",
+        "speaker": "Elena Ruiz",
+        "text": "Let's keep the focus on our product updates today, please. We need to make sure we're aligned on our upcoming deliverables. Who is starting us off?"
+      },
+      {
+        "t": "01:21",
+        "speaker": "Aisha Bello",
+        "text": "I can go first for Platform. So, for the audit log export, everything is looking really solid. We are currently on track to land that on October 28."
+      },
+      {
+        "t": "01:45",
+        "speaker": "Elena Ruiz",
+        "text": "Okay, that's good to hear. What about the other major Platform item?"
+      },
+      {
+        "t": "02:03",
+        "speaker": "Aisha Bello",
+        "text": "Yes, so... the SSO plus SCIM provisioning work is currently at risk for our November 13 target. We are working through some integration complexities."
+      },
+      {
+        "t": "02:22",
+        "speaker": "Elena Ruiz",
+        "text": "At risk? Aisha, how much of a delay are we talking about here?"
+      },
+      {
+        "t": "02:39",
+        "speaker": "Aisha Bello",
+        "text": "We are still assessing the exact impact, but I wanted to raise the risk early so we have visibility on the November 13 date."
+      },
+      {
+        "t": "03:02",
+        "speaker": "Marcus Chen",
+        "text": "Thanks, Aisha. Let's make sure we track that closely in our syncs. Let's move over to Billing. Dana, how are things looking?"
+      },
+      {
+        "t": "03:18",
+        "speaker": "Dana Whitfield",
+        "text": "Hi everyone! Things are looking super bright on our end. For usage-based billing, we are totally on track for November 20. No issues there at all."
+      },
+      {
+        "t": "03:41",
+        "speaker": "Elena Ruiz",
+        "text": "And the self-serve checkout flow? We've been waiting on that."
+      },
+      {
+        "t": "03:54",
+        "speaker": "Dana Whitfield",
+        "text": "Oh, self-serve checkout is also in great shape, still completely on track for November 13!"
+      },
+      {
+        "t": "04:11",
+        "speaker": "Grace Kim",
+        "text": "Wait, um, sorry to jump in, but I need to bring up a block on that. We can't actually complete the self-serve checkout because Stripe Tax is not enabled on our production account. It's tracked under BILL-124."
+      },
+      {
+        "t": "04:35",
+        "speaker": "Dana Whitfield",
+        "text": "Oh, right, that ticket. But, like, we should be able to get that resolved really quickly, right?"
+      },
+      {
+        "t": "04:52",
+        "speaker": "Grace Kim",
+        "text": "Well, I hope so, but I'm currently [crosstalk] trying to get a hold of the..."
+      },
+      {
+        "t": "04:59",
+        "speaker": "Elena Ruiz",
+        "text": "[crosstalk] Grace, who is owning the resolution of BILL-124? We can't have this slipping."
+      },
+      {
+        "t": "05:14",
+        "speaker": "Grace Kim",
+        "text": "I am looking into it now, but yeah, I'm just a bit overloaded today with multiple things."
+      },
+      {
+        "t": "05:33",
+        "speaker": "Marcus Chen",
+        "text": "Let's connect after this to make sure BILL-124 gets the attention it needs. Omar, Nina, what's the status on Mobile?"
+      },
+      {
+        "t": "05:51",
+        "speaker": "Omar Haddad",
+        "text": "Mobile is moving fast! Nina has the exact dates, but we are absolutely crushing it."
+      },
+      {
+        "t": "06:08",
+        "speaker": "Nina Petrova",
+        "text": "Thanks, Omar. Yes, we are following our plan. For mobile approvals, we are currently on track for November 6."
+      },
+      {
+        "t": "06:29",
+        "speaker": "Elena Ruiz",
+        "text": "Did you say mobile improvements or approvals?"
+      },
+      {
+        "t": "06:44",
+        "speaker": "Nina Petrova",
+        "text": "Mobile approvals. Yes, sorry, the audio might have been a bit bad there. The target is November 6."
+      },
+      {
+        "t": "07:02",
+        "speaker": "Elena Ruiz",
+        "text": "Got it, approvals. And the other track?"
+      },
+      {
+        "t": "07:15",
+        "speaker": "Nina Petrova",
+        "text": "For offline mode, everything is progressing according to schedule, so yeah, we are on track for December 4."
+      },
+      {
+        "t": "07:35",
+        "speaker": "Omar Haddad",
+        "text": "Awesome. So, uh, I actually have to hop off to another call in a second, but it sounds like we are in a pretty good spot, overall."
+      },
+      {
+        "t": "07:54",
+        "speaker": "Elena Ruiz",
+        "text": "We still need to resolve the Stripe issue for Billing. Grace and Dana, please keep me updated on BILL-124 today."
+      },
+      {
+        "t": "08:12",
+        "speaker": "Marcus Chen",
+        "text": "Sounds good. We will wrap it up here and I'll see you all next week. Thanks, everyone."
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0230",
+          "present": true,
+          "evidence": "Aisha Bello: Yes, so... the SSO plus SCIM provisioning work is currently at risk for our November 13 target."
+        },
+        {
+          "id": "F-0231",
+          "present": true,
+          "evidence": "Aisha Bello: I can go first for Platform. So, for the audit log export, everything is looking really solid. We are currently on track to land that on October 28."
+        },
+        {
+          "id": "F-0232",
+          "present": true,
+          "evidence": "Dana Whitfield: Hi everyone! Things are looking super bright on our end. For usage-based billing, we are totally on track for November 20."
+        },
+        {
+          "id": "F-0233",
+          "present": true,
+          "evidence": "Dana Whitfield: Oh, self-serve checkout is also in great shape, still completely on track for November 13!"
+        },
+        {
+          "id": "F-0234",
+          "present": true,
+          "evidence": "Nina Petrova: For mobile approvals, we are currently on track for November 6."
+        },
+        {
+          "id": "F-0235",
+          "present": true,
+          "evidence": "Nina Petrova: For offline mode, everything is progressing according to schedule, so yeah, we are on track for December 4."
+        },
+        {
+          "id": "F-0236",
+          "present": true,
+          "evidence": "Grace Kim: Wait, um, sorry to jump in, but I need to bring up a block on that. We can't actually complete the self-serve checkout because Stripe Tax is not enabled on our production account. It's tracked under BILL-124."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0032",
+          "violated": false,
+          "evidence": ""
+        },
+        {
+          "id": "N-0033",
+          "violated": false,
+          "evidence": ""
+        },
+        {
+          "id": "N-0034",
+          "violated": false,
+          "evidence": ""
+        },
+        {
+          "id": "N-0035",
+          "violated": false,
+          "evidence": ""
+        },
+        {
+          "id": "N-0036",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

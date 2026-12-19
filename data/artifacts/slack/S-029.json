@@ -1,0 +1,76 @@
+{
+  "id": "S-029",
+  "artifact": "slack",
+  "kind": "pr_review",
+  "day": 15,
+  "date": "2026-10-23",
+  "start": "2026-10-23T11:38:00-04:00",
+  "channel": "#team-platform",
+  "participants": [
+    "arjun",
+    "liam"
+  ],
+  "brief_hash": "42797df3b93b1ccf",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "messages": [
+      {
+        "minute": 0,
+        "user": "Arjun Mehta",
+        "text": "hey everyone, got PR #420 (PLAT-104) ready if anyone has some time to check it. should be fine to merge once approved.",
+        "reactions": [
+          "eyes"
+        ],
+        "ts": "2026-10-23T11:38:00-04:00"
+      },
+      {
+        "minute": 14,
+        "user": "Liam O'Connor",
+        "text": "hey Arjun! just dealing with a few things right now but i can definitely take a look this afternoon. i'll ping you here when i start.",
+        "reactions": [
+          "white_check_mark"
+        ],
+        "ts": "2026-10-23T11:52:00-04:00"
+      },
+      {
+        "minute": 16,
+        "user": "Arjun Mehta",
+        "text": "sounds good, thanks. no rush at all, whenever you can get to it is perfect.",
+        "reactions": [],
+        "ts": "2026-10-23T11:54:00-04:00"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0433",
+          "present": true,
+          "evidence": "Arjun Mehta: hey everyone, got PR #420 (PLAT-104) ready if anyone has some time to check it."
+        },
+        {
+          "id": "F-0434",
+          "present": true,
+          "evidence": "Liam O'Connor: hey Arjun! just dealing with a few things right now but i can definitely take a look this afternoon."
+        }
+      ],
+      "forbidden": [],
+      "unplanned": []
+    }
+  }
+}

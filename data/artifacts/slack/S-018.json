@@ -1,0 +1,89 @@
+{
+  "id": "S-018",
+  "artifact": "slack",
+  "kind": "blocker",
+  "day": 10,
+  "date": "2026-10-16",
+  "start": "2026-10-16T11:35:00-04:00",
+  "channel": "#feat-self-serve-checkout",
+  "participants": [
+    "tom",
+    "grace"
+  ],
+  "brief_hash": "2f25fe1eb01f91b6",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "messages": [
+      {
+        "minute": 0,
+        "user": "Tom Becker",
+        "text": "hey @Grace Kim so i was poking around in the self-serve checkout flow on prod and got a weird error... turns out stripe tax isn't actually enabled on our prod stripe account yet, so tax calculation fails outside of test mode. typical! :classic-tom:",
+        "ts": "2026-10-16T11:35:00-04:00"
+      },
+      {
+        "minute": 1,
+        "user": "Tom Becker",
+        "text": "actually maybe we just need a toggle or something, or to tick a box in the stripe dashboard? anyway, i am craving a coffee now lol",
+        "ts": "2026-10-16T11:36:00-04:00"
+      },
+      {
+        "minute": 3,
+        "user": "Grace Kim",
+        "text": "sorry, was in another meeting! yes, i know about that one, it is filed as BILL-124. we are on it",
+        "reactions": [
+          "thumbsup",
+          "raised_hands"
+        ],
+        "ts": "2026-10-16T11:38:00-04:00"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 3,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": false,
+        "problems": [
+          "unplanned work: i will check on getting that enabled for prod ASAP!"
+        ],
+        "warnings": []
+      },
+      {
+        "attempt": 2,
+        "passed": false,
+        "problems": [
+          "unplanned ticket: BILL-124"
+        ],
+        "warnings": []
+      },
+      {
+        "attempt": 3,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0416",
+          "present": true,
+          "evidence": "stripe tax isn't actually enabled on our prod stripe account yet, so tax calculation fails outside of test mode"
+        },
+        {
+          "id": "F-0417",
+          "present": true,
+          "evidence": "yes, i know about that one, it is filed as BILL-124"
+        }
+      ],
+      "forbidden": [],
+      "unplanned": []
+    }
+  }
+}

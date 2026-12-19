@@ -1,0 +1,246 @@
+{
+  "id": "M-empm_sync-d18",
+  "artifact": "transcript",
+  "kind": "empm_sync",
+  "day": 18,
+  "date": "2026-10-28",
+  "start": "2026-10-28T15:00:00-04:00",
+  "minutes": 30,
+  "title": "Weekly EM/PM sync",
+  "attendees": [
+    "marcus",
+    "grace",
+    "omar",
+    "aisha",
+    "dana",
+    "nina"
+  ],
+  "organizer": "marcus",
+  "brief_hash": "8945f603b1ab24f3",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:10",
+        "speaker": "Marcus Chen",
+        "text": "Alright, let's get started. We have a tight thirty minutes as usual for our weekly sync. Um, how's everyone doing? Did anyone catch that game last night?"
+      },
+      {
+        "t": "00:28",
+        "speaker": "Dana Whitfield",
+        "text": "Oh, it was amazing! What a finish. But yeah, ready to dive in. Super excited about our progress this week."
+      },
+      {
+        "t": "00:45",
+        "speaker": "Marcus Chen",
+        "text": "Glad to hear it. Let's go ahead and start with Platform. Aisha, do you want to kick us off with your updates?"
+      },
+      {
+        "t": "01:02",
+        "speaker": "Aisha Bello",
+        "text": "Sure. So, first piece of good news. The audit log export actually shipped today, October 28. The team pushed it out this morning, and everything looks stable."
+      },
+      {
+        "t": "01:25",
+        "speaker": "Marcus Chen",
+        "text": "Excellent. That's a great win. What's the status on the identity work?"
+      },
+      {
+        "t": "01:38",
+        "speaker": "Aisha Bello",
+        "text": "So, that's where we have some concern. The SSO plus SCIM provisioning is currently at risk for our November 13 target. We are running into some integration friction, so I wanted to flag that risk early."
+      },
+      {
+        "t": "02:05",
+        "speaker": "Marcus Chen",
+        "text": "Okay, thanks for raising that, Aisha. We'll keep a close eye on it. Let's move over to Billing. Dana, how are things looking on your side?"
+      },
+      {
+        "t": "02:22",
+        "speaker": "Dana Whitfield",
+        "text": "Things are looking absolutely wonderful! For our usage-based billing, we are totally on track for November 20. No worries there at all."
+      },
+      {
+        "t": "02:44",
+        "speaker": "Grace Kim",
+        "text": "Yeah, the team is working really hard on that. I'm, uh, sorry, I was just replying to an urgent Slack message, but yes, we are pushing forward."
+      },
+      {
+        "t": "03:01",
+        "speaker": "Dana Whitfield",
+        "text": "And the self-serve checkout is also looking great. We are fully on track to hit our November 13 date for that launch."
+      },
+      {
+        "t": "03:19",
+        "speaker": "Grace Kim",
+        "text": "Oh, also, just as a quick mention—not a blocker or anything, just an investigation—we have someone looking into duplicate expense events that are happening after Kafka rebalances. We're just tracing the events to see why they double-trigger."
+      },
+      {
+        "t": "03:45",
+        "speaker": "Marcus Chen",
+        "text": "Got it. Keep us posted on what that investigation turns up. No need for extra process yet. Let's move to Mobile. Nina?"
+      },
+      {
+        "t": "04:02",
+        "speaker": "Nina Petrova",
+        "text": "Thanks, Marcus. For Mobile, everything is proceeding exactly according to our plan. For mobile approvals, we are on track for November 6."
+      },
+      {
+        "t": "04:22",
+        "speaker": "Omar Haddad",
+        "text": "Yeah, the approvals flow is looking super slick! Hey, sorry I was a bit late, I was [crosstalk] double-booked with another call."
+      },
+      {
+        "t": "04:35",
+        "speaker": "Nina Petrova",
+        "text": "No worries, Omar. And just to finish my update, the offline mode is also on track for December 4."
+      },
+      {
+        "t": "04:51",
+        "speaker": "Omar Haddad",
+        "text": "Right, right. Oh, by the way, just like Grace, I have a quick investigation update. Not a blocker, but we have someone looking into why our APNs auth key was revoked. We're just checking the developer portal to get it sorted out."
+      },
+      {
+        "t": "05:15",
+        "speaker": "Marcus Chen",
+        "text": "Okay, sounds like a routine check. Thanks for digging into that, Omar. Did you say APNs, like Apple push notifications?"
+      },
+      {
+        "t": "05:28",
+        "speaker": "Omar Haddad",
+        "text": "Yeah, exactly, the push notification keys. It's probably just a [inaudible] configuration mismatch, so we are just reviewing it."
+      },
+      {
+        "t": "05:42",
+        "speaker": "Marcus Chen",
+        "text": "Perfect. Well, we are making great time today. Aisha, on the SSO and SCIM provisioning risk, do you need any extra support from other teams?"
+      },
+      {
+        "t": "06:01",
+        "speaker": "Aisha Bello",
+        "text": "Not yet, Marcus. I just wanted to make sure the timeline risk was transparent. I'll keep the status updated."
+      },
+      {
+        "t": "06:18",
+        "speaker": "Marcus Chen",
+        "text": "Sounds good. Let's make sure we keep aligning on these dates. If there is nothing else, we can wrap up early and get some time back."
+      },
+      {
+        "t": "06:32",
+        "speaker": "Dana Whitfield",
+        "text": "Awesome. Thanks, everyone! Have a great rest of the day!"
+      },
+      {
+        "t": "06:40",
+        "speaker": "Omar Haddad",
+        "text": "Catch you all [crosstalk] later!"
+      },
+      {
+        "t": "06:45",
+        "speaker": "Marcus Chen",
+        "text": "Thanks, all. Bye."
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 2,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": false,
+        "problems": [
+          "unplanned work: I'll set up a sync today to map out the remaining tasks."
+        ],
+        "warnings": []
+      },
+      {
+        "attempt": 2,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0366",
+          "present": true,
+          "evidence": "The SSO plus SCIM provisioning is currently at risk for our November 13 target."
+        },
+        {
+          "id": "F-0367",
+          "present": true,
+          "evidence": "The audit log export actually shipped today, October 28."
+        },
+        {
+          "id": "F-0368",
+          "present": true,
+          "evidence": "For our usage-based billing, we are totally on track for November 20."
+        },
+        {
+          "id": "F-0369",
+          "present": true,
+          "evidence": "And the self-serve checkout is also looking great. We are fully on track to hit our November 13 date for that launch."
+        },
+        {
+          "id": "F-0370",
+          "present": true,
+          "evidence": "For mobile approvals, we are on track for November 6."
+        },
+        {
+          "id": "F-0371",
+          "present": true,
+          "evidence": "the offline mode is also on track for December 4."
+        },
+        {
+          "id": "F-0372",
+          "present": true,
+          "evidence": "not a blocker or anything, just an investigation—we have someone looking into duplicate expense events that are happening after Kafka rebalances"
+        },
+        {
+          "id": "F-0373",
+          "present": true,
+          "evidence": "Not a blocker, but we have someone looking into why our APNs auth key was revoked."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0079",
+          "violated": false,
+          "evidence": ""
+        },
+        {
+          "id": "N-0080",
+          "violated": false,
+          "evidence": ""
+        },
+        {
+          "id": "N-0081",
+          "violated": false,
+          "evidence": ""
+        },
+        {
+          "id": "N-0082",
+          "violated": false,
+          "evidence": ""
+        },
+        {
+          "id": "N-0083",
+          "violated": false,
+          "evidence": ""
+        },
+        {
+          "id": "N-0084",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

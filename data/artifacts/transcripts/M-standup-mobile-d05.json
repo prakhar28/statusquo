@@ -1,0 +1,121 @@
+{
+  "id": "M-standup-mobile-d05",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 5,
+  "date": "2026-10-09",
+  "start": "2026-10-09T10:00:00-04:00",
+  "minutes": 15,
+  "title": "Mobile daily standup",
+  "attendees": [
+    "omar",
+    "jae",
+    "ravi",
+    "chloe"
+  ],
+  "organizer": "omar",
+  "team": "mobile",
+  "brief_hash": "7e9548b1fb368e42",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:01",
+        "speaker": "Omar Haddad",
+        "text": "Hey everyone, happy Thursday! Uh, wait, is my calendar showing me in two places at once again? Classic. Anyway, let's jump right into our mobile daily standup. Jae, you want to start us off?"
+      },
+      {
+        "t": "00:23",
+        "speaker": "Jae Park",
+        "text": "Yeah. Yesterday I was focused on MOB-103. Got those push notifications for new reports on iOS sorted out. Here is the link to the branch."
+      },
+      {
+        "t": "00:39",
+        "speaker": "Omar Haddad",
+        "text": "Awesome, thanks Jae. Always keeping it brief, love that. Wait, did you see that new coffee machine on the third floor? It has like three different espresso settings. Anyway, Ravi, how about you?"
+      },
+      {
+        "t": "01:02",
+        "speaker": "Ravi Iyer",
+        "text": "Oh my gosh, yes, that machine is incredible! I already had three cups today. So yeah, for my update, yesterday I spent my time working on MOB-102. I was diving deep into the approval inbox screen and making some really cool progress there!"
+      },
+      {
+        "t": "01:25",
+        "speaker": "Omar Haddad",
+        "text": "Nice, the inbox is super critical. We need to [inaudible] soon. Chloe, what's on your plate?"
+      },
+      {
+        "t": "01:34",
+        "speaker": "Chloe Martin",
+        "text": "Yesterday I worked on MOB-113, which is the offline receipt capture. I'm actually happy to help anyone else if they need a hand today, just let me know!"
+      },
+      {
+        "t": "01:49",
+        "speaker": "Ravi Iyer",
+        "text": "Oh, actually, Chloe, could you maybe look at the layout with me? I'm trying to-"
+      },
+      {
+        "t": "01:54",
+        "speaker": "Chloe Martin",
+        "text": "Yes, absolutely! I can totally jump on a call and help you debug that whenever you want, just ping me."
+      },
+      {
+        "t": "02:01",
+        "speaker": "Omar Haddad",
+        "text": "You guys are a dream team. Seriously. Um, so for today, I have to hop to another meeting that I apparently double-booked myself for. Let's make sure we update our tasks. Jae, anything else on your end?"
+      },
+      {
+        "t": "02:18",
+        "speaker": "Jae Park",
+        "text": "Just PR reviews. Send them over."
+      },
+      {
+        "t": "02:22",
+        "speaker": "Ravi Iyer",
+        "text": "I'll send you mine! It's going to be great, I'm going to add some animations and- [crosstalk]"
+      },
+      {
+        "t": "02:28",
+        "speaker": "Omar Haddad",
+        "text": "[crosstalk] Whoa, hold on, let's keep it simple first, Ravi! But I love the enthusiasm. Alright, short and sweet today. Thanks everyone, let's go crush it!"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0127",
+          "present": true,
+          "evidence": "Jae Park: Yeah. Yesterday I was focused on MOB-103. Got those push notifications for new reports on iOS sorted out."
+        },
+        {
+          "id": "F-0128",
+          "present": true,
+          "evidence": "Ravi Iyer: So yeah, for my update, yesterday I spent my time working on MOB-102. I was diving deep into the approval inbox screen"
+        },
+        {
+          "id": "F-0129",
+          "present": true,
+          "evidence": "Chloe Martin: Yesterday I worked on MOB-113, which is the offline receipt capture."
+        }
+      ],
+      "forbidden": [],
+      "unplanned": []
+    }
+  }
+}

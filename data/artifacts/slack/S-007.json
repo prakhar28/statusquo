@@ -1,0 +1,98 @@
+{
+  "id": "S-007",
+  "artifact": "slack",
+  "kind": "blocker",
+  "day": 6,
+  "date": "2026-10-12",
+  "start": "2026-10-12T10:07:00-04:00",
+  "channel": "#team-platform",
+  "participants": [
+    "priya",
+    "sofia"
+  ],
+  "brief_hash": "c988e9b052963b98",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "messages": [
+      {
+        "minute": 0,
+        "user": "Priya Raman",
+        "text": "hey @team-platform, are we doing anything about the duplicate expense events that happen right after kafka rebalances?",
+        "reactions": [
+          "thinking_face"
+        ],
+        "ts": "2026-10-12T10:07:00-04:00"
+      },
+      {
+        "minute": 4,
+        "user": "Sofia Novak",
+        "text": "yeah that is a known issue. it is on our list but there is no date for a fix yet",
+        "reactions": [
+          "thumbsup"
+        ],
+        "ts": "2026-10-12T10:11:00-04:00"
+      },
+      {
+        "minute": 6,
+        "user": "Priya Raman",
+        "text": "got it. would be great to get it resolved eventually, it is quite annoying to deal with",
+        "ts": "2026-10-12T10:13:00-04:00"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 3,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": false,
+        "problems": [
+          "unplanned blocker: it's throwing off billing calculations again and our team is constantly cleaning up the double-charges manually"
+        ],
+        "warnings": []
+      },
+      {
+        "attempt": 2,
+        "passed": false,
+        "problems": [
+          "unplanned blocker: it keeps messing with the ledger stream data",
+          "unplanned blocker: we have to filter these out constantly"
+        ],
+        "warnings": []
+      },
+      {
+        "attempt": 3,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0410",
+          "present": true,
+          "evidence": "Priya Raman: hey @team-platform, are we doing anything about the duplicate expense events that happen right after kafka rebalances?"
+        },
+        {
+          "id": "F-0411",
+          "present": true,
+          "evidence": "Sofia Novak: yeah that is a known issue. it is on our list but there is no date for a fix yet"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0100",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

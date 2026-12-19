@@ -1,0 +1,167 @@
+{
+  "id": "M-standup-mobile-d20",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 20,
+  "date": "2026-10-30",
+  "start": "2026-10-30T10:00:00-04:00",
+  "minutes": 15,
+  "title": "Mobile daily standup",
+  "attendees": [
+    "omar",
+    "jae",
+    "ravi",
+    "chloe"
+  ],
+  "organizer": "omar",
+  "team": "mobile",
+  "brief_hash": "b198e2b4b448b22d",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:01",
+        "speaker": "Omar Haddad",
+        "text": "Hey everyone, welcome, welcome. Uh, happy daily. I am actually in two meetings right now, classic me, so let's make this quick and snappy. Jae, do you want to kickoff?"
+      },
+      {
+        "t": "00:23",
+        "speaker": "Jae Park",
+        "text": "Sure. Yesterday, spent time on MOB-108. Got that biometric confirmation prompt working for high-value transactions."
+      },
+      {
+        "t": "00:44",
+        "speaker": "Omar Haddad",
+        "text": "Oh, love to hear that. Biometrics are huge for security. And what's the, you know, what's the status on the push notifications issue?"
+      },
+      {
+        "t": "01:03",
+        "speaker": "Jae Park",
+        "text": "MOB-103 is still blocked. The APNs auth key got revoked again."
+      },
+      {
+        "t": "01:21",
+        "speaker": "Omar Haddad",
+        "text": "Oof, okay, that APNs key thing is a pain. We will need to sort that out. Next up, Ravi, how is the Android side looking?"
+      },
+      {
+        "t": "01:38",
+        "speaker": "Ravi Iyer",
+        "text": "Yes! Hey guys! So, yesterday I was super focused on MOB-109. Got those deep links working directly from our push notifications, which is going to be so, so cool for the users. I can also help with the APNs stuff if needed, I have so much energy today!"
+      },
+      {
+        "t": "02:08",
+        "speaker": "Chloe Martin",
+        "text": "I can also jump in on that [crosstalk] if you need a hand, Ravi."
+      },
+      {
+        "t": "02:14",
+        "speaker": "Ravi Iyer",
+        "text": "Awesome, thanks Chloe! [crosstalk] You're the best."
+      },
+      {
+        "t": "02:19",
+        "speaker": "Omar Haddad",
+        "text": "Awesome, love the teamwork. Wait, is that a new plant behind you, Ravi? It looks like a, uh, like a fern?"
+      },
+      {
+        "t": "02:35",
+        "speaker": "Ravi Iyer",
+        "text": "Oh, yeah! It's a Boston fern. I bought it yesterday to bring some nature into my home office. It really boosts my productivity!"
+      },
+      {
+        "t": "02:49",
+        "speaker": "Omar Haddad",
+        "text": "Nice, green vibes only. Chloe, let's, uh, hear your updates."
+      },
+      {
+        "t": "03:02",
+        "speaker": "Chloe Martin",
+        "text": "So, yesterday I was working on MOB-119, designing those states for when the approval inbox is totally empty or when it hits an error. I actually opened PR #164 for that last night."
+      },
+      {
+        "t": "03:25",
+        "speaker": "Jae Park",
+        "text": "Nice. Ping me the link, I'll review."
+      },
+      {
+        "t": "03:32",
+        "speaker": "Chloe Martin",
+        "text": "Will do, Jae. And for today, I am starting on MOB-115, which is all about the conflict resolution rules."
+      },
+      {
+        "t": "03:48",
+        "speaker": "Omar Haddad",
+        "text": "Perfect. Conflict resolution is going to be, well, hopefully not too controversial, haha. Wait, did you say you were working on the local cache sync engine or..."
+      },
+      {
+        "t": "04:05",
+        "speaker": "Chloe Martin",
+        "text": "No, no, I am not working on that one. Just the conflict rules in MOB-115."
+      },
+      {
+        "t": "04:15",
+        "speaker": "Omar Haddad",
+        "text": "Got it, got it. Sorry, I [inaudible] for a second. My other meeting is calling my name. Great updates everyone, let's keep pushing on these mobile flows!"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0397",
+          "present": true,
+          "evidence": "Yesterday, spent time on MOB-108. Got that biometric confirmation prompt working for high-value transactions."
+        },
+        {
+          "id": "F-0398",
+          "present": true,
+          "evidence": "MOB-103 is still blocked. The APNs auth key got revoked again."
+        },
+        {
+          "id": "F-0399",
+          "present": true,
+          "evidence": "yesterday I was super focused on MOB-109. Got those deep links working directly from our push notifications"
+        },
+        {
+          "id": "F-0400",
+          "present": true,
+          "evidence": "yesterday I was working on MOB-119, designing those states for when the approval inbox is totally empty or when it hits an error. I actually opened PR #164 for that"
+        },
+        {
+          "id": "F-0401",
+          "present": true,
+          "evidence": "today, I am starting on MOB-115, which is all about the conflict resolution rules."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0091",
+          "violated": false,
+          "evidence": ""
+        },
+        {
+          "id": "N-0092",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

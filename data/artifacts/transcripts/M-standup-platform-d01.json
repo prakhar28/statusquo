@@ -1,0 +1,171 @@
+{
+  "id": "M-standup-platform-d01",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 1,
+  "date": "2026-10-05",
+  "start": "2026-10-05T09:30:00-04:00",
+  "minutes": 15,
+  "title": "Platform daily standup",
+  "attendees": [
+    "marcus",
+    "arjun",
+    "sofia",
+    "liam",
+    "hana",
+    "aisha"
+  ],
+  "organizer": "marcus",
+  "team": "platform",
+  "brief_hash": "4da372d8ddcc60f6",
+  "prompt_version": "v1",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:05",
+        "speaker": "Marcus Chen",
+        "text": "Alright, let's, uh, kick off the platform daily standup. Happy mundane, everyone. Let's go through updates quickly today."
+      },
+      {
+        "t": "00:20",
+        "speaker": "Aisha Bello",
+        "text": "Morning, everyone. Yeah, I'm just making sure our tracking is fully updated for the week. No major blocking items on my end yet."
+      },
+      {
+        "t": "00:38",
+        "speaker": "Marcus Chen",
+        "text": "Thanks, Aisha. Always appreciate the diligence. Arjun, do you want to start us off?"
+      },
+      {
+        "t": "00:51",
+        "speaker": "Arjun Mehta",
+        "text": "Sure. Um, so, on my end, there isn't too much to report yet. I'm basically just waiting on the kickoff."
+      },
+      {
+        "t": "01:04",
+        "speaker": "Marcus Chen",
+        "text": "Okay, and after that?"
+      },
+      {
+        "t": "01:12",
+        "speaker": "Arjun Mehta",
+        "text": "Yeah, I will start on my first work item right after it. It should be fine, honestly."
+      },
+      {
+        "t": "01:25",
+        "speaker": "Marcus Chen",
+        "text": "Got it. Let's move to Sofia."
+      },
+      {
+        "t": "01:34",
+        "speaker": "Sofia Novak",
+        "text": "Pretty simple for me. I'm waiting on the kickoff as well and will start on my first work item after it."
+      },
+      {
+        "t": "01:48",
+        "speaker": "Marcus Chen",
+        "text": "Clear enough. Liam, what's your update?"
+      },
+      {
+        "t": "02:01",
+        "speaker": "Liam O'Connor",
+        "text": "Hey guys! Hope everyone had a good weekend. So, yeah, similar status here, I guess. Just sort of waiting on the kickoff, you know?"
+      },
+      {
+        "t": "02:15",
+        "speaker": "Marcus Chen",
+        "text": "And your next step once that happens?"
+      },
+      {
+        "t": "02:24",
+        "speaker": "Liam O'Connor",
+        "text": "Oh, yeah, definitely. I'll start on my first work item right after it. Just eager to get rolling on that."
+      },
+      {
+        "t": "02:35",
+        "speaker": "Sofia Novak",
+        "text": "Yeah, we're all waiting."
+      },
+      {
+        "t": "02:38",
+        "speaker": "Liam O'Connor",
+        "text": "Haha, yeah, [crosstalk] absolutely. Just wanted to be clear."
+      },
+      {
+        "t": "02:44",
+        "speaker": "Marcus Chen",
+        "text": "[crosstalk] Alright, thanks Liam. Let's hear from Hana."
+      },
+      {
+        "t": "02:55",
+        "speaker": "Hana Sato",
+        "text": "Hi. I am also waiting on the kickoff. I will start on my first work item after it."
+      },
+      {
+        "t": "03:10",
+        "speaker": "Marcus Chen",
+        "text": "Thanks, Hana. Appreciate the focus. Aisha, any final notes on the kickoff session itself?"
+      },
+      {
+        "t": "03:22",
+        "speaker": "Aisha Bello",
+        "text": "Just that I'll document the outcomes as soon as we finish. It's good to see everyone is aligned on starting their first work items right after."
+      },
+      {
+        "t": "03:40",
+        "speaker": "Marcus Chen",
+        "text": "Perfect. We are done in record time today. Thanks, team, speak soon."
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 2,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": false,
+        "problems": [
+          "unplanned blocker: yesterday I got a bit pulled into helping with some local environment issues for someone"
+        ],
+        "warnings": []
+      },
+      {
+        "attempt": 2,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0019",
+          "present": true,
+          "evidence": "Arjun Mehta: Sure. Um, so, on my end, there isn't too much to report yet. I'm basically just waiting on the kickoff.\n[01:04] Marcus Chen: Okay, and after that?\n[01:12] Arjun Mehta: Yeah, I will start on my first work item right after it."
+        },
+        {
+          "id": "F-0020",
+          "present": true,
+          "evidence": "Sofia Novak: Pretty simple for me. I'm waiting on the kickoff as well and will start on my first work item after it."
+        },
+        {
+          "id": "F-0021",
+          "present": true,
+          "evidence": "Liam O'Connor: Hey guys! Hope everyone had a good weekend. So, yeah, similar status here, I guess. Just sort of waiting on the kickoff, you know?\n[02:15] Marcus Chen: And your next step once that happens?\n[02:24] Liam O'Connor: Oh, yeah, definitely. I'll start on my first work item right after it."
+        },
+        {
+          "id": "F-0022",
+          "present": true,
+          "evidence": "Hana Sato: Hi. I am also waiting on the kickoff. I will start on my first work item after it."
+        }
+      ],
+      "forbidden": [],
+      "unplanned": []
+    }
+  }
+}

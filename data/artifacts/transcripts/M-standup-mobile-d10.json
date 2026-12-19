@@ -1,0 +1,188 @@
+{
+  "id": "M-standup-mobile-d10",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 10,
+  "date": "2026-10-16",
+  "start": "2026-10-16T10:00:00-04:00",
+  "minutes": 15,
+  "title": "Mobile daily standup",
+  "attendees": [
+    "omar",
+    "jae",
+    "ravi",
+    "chloe"
+  ],
+  "organizer": "omar",
+  "team": "mobile",
+  "brief_hash": "bdbd71b3ea4a910f",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:01",
+        "speaker": "Omar Haddad",
+        "text": "Alright, hey everyone, welcome to Thursday. Um, I am actually double-booked with the product sync right now, so I might have to hop off early, but let's do a super quick run-around. Uh, how was your evening? Did anyone see that crazy sunset yesterday?"
+      },
+      {
+        "t": "00:21",
+        "speaker": "Ravi Iyer",
+        "text": "Oh, yeah! It was totally pink! I took like five photos of it while walking my dog. Absolutely amazing."
+      },
+      {
+        "t": "00:33",
+        "speaker": "Omar Haddad",
+        "text": "Nice, nice. Okay, let's keep it snappy. Jae, let's start with you. What was on your plate yesterday?"
+      },
+      {
+        "t": "00:41",
+        "speaker": "Jae Park",
+        "text": "Yesterday, worked on MOB-105. Got the swipe to approve and reject working with the undo option. I'll drop the PR link in the chat."
+      },
+      {
+        "t": "01:03",
+        "speaker": "Omar Haddad",
+        "text": "Awesome, love that feature. It's going to make the managers' lives so much easier. What about today, or any blockers?"
+      },
+      {
+        "t": "01:14",
+        "speaker": "Jae Park",
+        "text": "MOB-103 is still blocked. The APNs auth key revoked issue. Still waiting on that."
+      },
+      {
+        "t": "01:29",
+        "speaker": "Ravi Iyer",
+        "text": "Oh, that [crosstalk] is painful."
+      },
+      {
+        "t": "01:31",
+        "speaker": "Chloe Martin",
+        "text": "Yeah, I [crosstalk] remember that happening last time too. I can help test things once that gets sorted out, Jae. Just let me know when you need me to jump in."
+      },
+      {
+        "t": "01:42",
+        "speaker": "Jae Park",
+        "text": "Thanks."
+      },
+      {
+        "t": "01:45",
+        "speaker": "Omar Haddad",
+        "text": "Cool. Yeah, hopefully we get that sorted soon. Ravi, how about you? What did you focus on yesterday?"
+      },
+      {
+        "t": "01:54",
+        "speaker": "Ravi Iyer",
+        "text": "Yes! So, yesterday I was super busy working on MOB-104, which is the push notifications for new reports on Android. It is looking really, really good! I'm so excited about it, and I think we're going to make some awesome progress today on it too. I might even have time to help out with some reviews later!"
+      },
+      {
+        "t": "02:18",
+        "speaker": "Omar Haddad",
+        "text": "Love the energy, Ravi! Keep it up. Uh, Chloe, you're up next. What did you get to yesterday?"
+      },
+      {
+        "t": "02:26",
+        "speaker": "Chloe Martin",
+        "text": "So, yesterday I worked on MOB-114, which is the, you know, the local cache sync engine. It's coming along pretty well, and I'm just polishing up some of the logic now. I'm happy to help anyone else with reviews or debugging today if you need a hand with anything."
+      },
+      {
+        "t": "02:49",
+        "speaker": "Omar Haddad",
+        "text": "Perfect, thanks Chloe. You're always so helpful. Alright, I think that covers everyone. Wait, did we... did we lose Jae? Oh no, he's still here, his camera was just [inaudible] for a second. My screen glitched. Uh, okay, I need to dash to this other meeting. Have a great day, everyone!"
+      },
+      {
+        "t": "03:10",
+        "speaker": "Ravi Iyer",
+        "text": "Thanks, Omar! Bye!"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 3,
+    "problems": [],
+    "warnings": [
+      "unplanned ticket: MOB-105",
+      "unplanned ticket: MOB-103",
+      "unplanned ticket: MOB-104",
+      "unplanned ticket: MOB-114"
+    ],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": false,
+        "problems": [
+          "unplanned ticket: MOB-103"
+        ],
+        "warnings": []
+      },
+      {
+        "attempt": 2,
+        "passed": false,
+        "problems": [
+          "unplanned ticket: MOB-103 is still blocked.",
+          "unplanned work: I can, like, jump in and help look at that later today if you need an extra pair of eyes, Jae."
+        ],
+        "warnings": []
+      },
+      {
+        "attempt": 3,
+        "passed": false,
+        "problems": [
+          "unplanned ticket: MOB-103"
+        ],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0226",
+          "present": true,
+          "evidence": "Yesterday, worked on MOB-105. Got the swipe to approve and reject working with the undo option."
+        },
+        {
+          "id": "F-0227",
+          "present": true,
+          "evidence": "MOB-103 is still blocked. The APNs auth key revoked issue."
+        },
+        {
+          "id": "F-0228",
+          "present": true,
+          "evidence": "yesterday I was super busy working on MOB-104, which is the push notifications for new reports on Android"
+        },
+        {
+          "id": "F-0229",
+          "present": true,
+          "evidence": "yesterday I worked on MOB-114, which is the, you know, the local cache sync engine"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0031",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": [
+        {
+          "kind": "ticket",
+          "quote": "MOB-105"
+        },
+        {
+          "kind": "ticket",
+          "quote": "MOB-103"
+        },
+        {
+          "kind": "ticket",
+          "quote": "MOB-104"
+        },
+        {
+          "kind": "ticket",
+          "quote": "MOB-114"
+        }
+      ]
+    }
+  }
+}

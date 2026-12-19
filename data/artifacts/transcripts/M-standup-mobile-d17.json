@@ -1,0 +1,162 @@
+{
+  "id": "M-standup-mobile-d17",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 17,
+  "date": "2026-10-27",
+  "start": "2026-10-27T10:00:00-04:00",
+  "minutes": 15,
+  "title": "Mobile daily standup",
+  "attendees": [
+    "omar",
+    "jae",
+    "ravi",
+    "chloe"
+  ],
+  "organizer": "omar",
+  "team": "mobile",
+  "brief_hash": "4489857266bc3521",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:05",
+        "speaker": "Omar Haddad",
+        "text": "Hey everyone, happy morning! Hope you're all doing well. Sorry, I'm actually running between two rooms right now because I double-booked this with the leadership sync, but let's do this fast. How is everyone doing?"
+      },
+      {
+        "t": "00:28",
+        "speaker": "Ravi Iyer",
+        "text": "Doing awesome, Omar! Ready to crush some updates today."
+      },
+      {
+        "t": "00:35",
+        "speaker": "Omar Haddad",
+        "text": "Love that energy. Let's start with Jae. What did you get up to yesterday?"
+      },
+      {
+        "t": "00:44",
+        "speaker": "Jae Park",
+        "text": "Yesterday, worked on MOB-108. Got biometric validation working for those high-value transfers. PR #161 is merged."
+      },
+      {
+        "t": "01:03",
+        "speaker": "Omar Haddad",
+        "text": "Awesome, love to hear it. Jae, can you drop that link in the chat? Oh wait, did you already do it? Perfect, love the efficiency. Okay, Ravi, you're up."
+      },
+      {
+        "t": "01:19",
+        "speaker": "Ravi Iyer",
+        "text": "Yeah, absolutely! So, yesterday I was super focused on MOB-106. Basically, I got the whole integration with that new version two approvals API endpoint done. It's looking really, really good, and I'm super excited about how fast it's responding."
+      },
+      {
+        "t": "01:42",
+        "speaker": "Omar Haddad",
+        "text": "Wait, did you say approvals API version two? That's huge. Our backend team is gonna be so happy. Uh, Chloe, how about you? What's on your plate?"
+      },
+      {
+        "t": "01:55",
+        "speaker": "Chloe Martin",
+        "text": "So yeah, yesterday I was working on MOB-118, which is the fallback for when we need to do in-app polling for our approvals. I actually managed to open up PR #162 for review last night."
+      },
+      {
+        "t": "02:14",
+        "speaker": "Ravi Iyer",
+        "text": "Oh, that's amazing, Chloe! I can totally jump in and help you review that if you need another set of eyes on it. I've got plenty of bandwidth today."
+      },
+      {
+        "t": "02:26",
+        "speaker": "Chloe Martin",
+        "text": "Oh, that would be so helpful, Ravi, thank you! I'd love your feedback. And if you need me to help look at any of your stuff today too, just let me know, I can totally make time for it."
+      },
+      {
+        "t": "02:41",
+        "speaker": "Omar Haddad",
+        "text": "This team is just so supportive, I love it. Hey Chloe, what's your plan for today then?"
+      },
+      {
+        "t": "02:50",
+        "speaker": "Chloe Martin",
+        "text": "Today I am starting on MOB-119. Um, basically handling those empty and error states for the approval inbox so it doesn't just look blank [inaudible] when something goes wrong."
+      },
+      {
+        "t": "03:07",
+        "speaker": "Omar Haddad",
+        "text": "Did you say empty dates? Wait, sorry, my connection is [crosstalk] a bit spotty."
+      },
+      {
+        "t": "03:12",
+        "speaker": "Chloe Martin",
+        "text": "[crosstalk] Oh, empty states! Like, when the user has no approvals pending."
+      },
+      {
+        "t": "03:18",
+        "speaker": "Omar Haddad",
+        "text": "Ah, got it, got it. Sorry, my audio cut out for a second there. That sounds super critical. I actually have to run to this other product call right now, but it sounds like we are in a really great place. Keep up the awesome work, everyone, and I'll catch you all later!"
+      },
+      {
+        "t": "03:38",
+        "speaker": "Ravi Iyer",
+        "text": "See ya, Omar! Have fun in your other meeting!"
+      },
+      {
+        "t": "03:44",
+        "speaker": "Jae Park",
+        "text": "Bye."
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0350",
+          "present": true,
+          "evidence": "Yesterday, worked on MOB-108. Got biometric validation working for those high-value transfers. PR #161 is merged."
+        },
+        {
+          "id": "F-0351",
+          "present": true,
+          "evidence": "yesterday I was super focused on MOB-106. Basically, I got the whole integration with that new version two approvals API endpoint done."
+        },
+        {
+          "id": "F-0352",
+          "present": true,
+          "evidence": "yesterday I was working on MOB-118, which is the fallback for when we need to do in-app polling for our approvals. I actually managed to open up PR #162 for review last night."
+        },
+        {
+          "id": "F-0353",
+          "present": true,
+          "evidence": "Today I am starting on MOB-119. Um, basically handling those empty and error states for the approval inbox"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0073",
+          "violated": false,
+          "evidence": ""
+        },
+        {
+          "id": "N-0074",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

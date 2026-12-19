@@ -1,0 +1,162 @@
+{
+  "id": "M-standup-mobile-d19",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 19,
+  "date": "2026-10-29",
+  "start": "2026-10-29T10:00:00-04:00",
+  "minutes": 15,
+  "title": "Mobile daily standup",
+  "attendees": [
+    "omar",
+    "jae",
+    "ravi",
+    "chloe"
+  ],
+  "organizer": "omar",
+  "team": "mobile",
+  "brief_hash": "fb80ab6a3baeb191",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:01",
+        "speaker": "Omar Haddad",
+        "text": "Hey everyone, welcome to the standup. Hope your mornings are going well. I am actually, uh, double-booked with a product alignment meeting in like ten minutes, so we might need to speed-run this one. Who wants to go first?"
+      },
+      {
+        "t": "00:23",
+        "speaker": "Jae Park",
+        "text": "I can. Yesterday did MOB-108. That's the biometric check for those higher-value transactions. Just dropped the PR link in the chat."
+      },
+      {
+        "t": "00:45",
+        "speaker": "Omar Haddad",
+        "text": "Oh, awesome, thank you Jae. That's really critical for the mid-market accounts. Did you catch the game last night by the way?"
+      },
+      {
+        "t": "01:02",
+        "speaker": "Jae Park",
+        "text": "Yeah, great finish."
+      },
+      {
+        "t": "01:11",
+        "speaker": "Omar Haddad",
+        "text": "Right? Okay, sorry, keeping us on track. Ravi, how are things on your end?"
+      },
+      {
+        "t": "01:25",
+        "speaker": "Ravi Iyer",
+        "text": "Hey! Yes, so yesterday I was focusing on MOB-106, which is getting that second version of our approval API endpoint hooked up. I actually got pull request one sixty-three [crosstalk] opened up last night!"
+      },
+      {
+        "t": "01:42",
+        "speaker": "Omar Haddad",
+        "text": "Oh, nice!"
+      },
+      {
+        "t": "01:44",
+        "speaker": "Ravi Iyer",
+        "text": "Yeah, so yeah, definitely check that out. And then today, I am super excited to jump onto MOB-109. That's handling the deep linking whenever users tap on a push notification. It's going to be awesome, I can probably get the core logic done today."
+      },
+      {
+        "t": "02:11",
+        "speaker": "Chloe Martin",
+        "text": "I can review that PR for you, Ravi, after this. I, um, I have some open cycles."
+      },
+      {
+        "t": "02:22",
+        "speaker": "Ravi Iyer",
+        "text": "That would be incredibly helpful, Chloe! Thank you so much."
+      },
+      {
+        "t": "02:30",
+        "speaker": "Omar Haddad",
+        "text": "Perfect teamwork. Chloe, what's your main update?"
+      },
+      {
+        "t": "02:39",
+        "speaker": "Chloe Martin",
+        "text": "So, yesterday I was working on MOB-119. It was all about making sure we have proper error states and empty states showing up in the approval inbox when things don't load or there's nothing there. I got most of those UI layouts finished up."
+      },
+      {
+        "t": "03:01",
+        "speaker": "Omar Haddad",
+        "text": "Wait, did you say approval zip box?"
+      },
+      {
+        "t": "03:06",
+        "speaker": "Chloe Martin",
+        "text": "No, approval inbox, sorry. The, uh, [inaudible] connection must have lagged."
+      },
+      {
+        "t": "03:14",
+        "speaker": "Omar Haddad",
+        "text": "Ah, got it. My bad. Excellent. Well, it sounds like we are making really solid progress across the board. I need to jump to my other [crosstalk] meeting now."
+      },
+      {
+        "t": "03:29",
+        "speaker": "Ravi Iyer",
+        "text": "Go ahead, Omar!"
+      },
+      {
+        "t": "03:32",
+        "speaker": "Omar Haddad",
+        "text": "Thanks guys, see you later!"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0384",
+          "present": true,
+          "evidence": "Jae Park: I can. Yesterday did MOB-108. That's the biometric check for those higher-value transactions."
+        },
+        {
+          "id": "F-0385",
+          "present": true,
+          "evidence": "Ravi Iyer: Hey! Yes, so yesterday I was focusing on MOB-106, which is getting that second version of our approval API endpoint hooked up. I actually got pull request one sixty-three [crosstalk] opened up last night!"
+        },
+        {
+          "id": "F-0386",
+          "present": true,
+          "evidence": "Ravi Iyer: And then today, I am super excited to jump onto MOB-109. That's handling the deep linking whenever users tap on a push notification."
+        },
+        {
+          "id": "F-0387",
+          "present": true,
+          "evidence": "Chloe Martin: So, yesterday I was working on MOB-119. It was all about making sure we have proper error states and empty states showing up in the approval inbox when things don't load or there's nothing there."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0087",
+          "violated": false,
+          "evidence": ""
+        },
+        {
+          "id": "N-0088",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "id": "M-standup-platform-d10",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 10,
+  "date": "2026-10-16",
+  "start": "2026-10-16T09:30:00-04:00",
+  "minutes": 15,
+  "title": "Platform daily standup",
+  "attendees": [
+    "marcus",
+    "arjun",
+    "sofia",
+    "liam",
+    "hana"
+  ],
+  "organizer": "marcus",
+  "team": "platform",
+  "brief_hash": "15aafbb3f51e3606",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:00",
+        "speaker": "Marcus Chen",
+        "text": "Alright, let's get started. 15 minutes on the clock for the Platform standup. Hope everyone had a decent evening. Uh, Sofia, you want to kick us off today?"
+      },
+      {
+        "t": "00:23",
+        "speaker": "Sofia Novak",
+        "text": "Sure. Yesterday I focused on PLAT-106, which is that SSO settings page inside the admin console. Got PR #413 merged, so that's done. Today I'm just reviewing."
+      },
+      {
+        "t": "00:52",
+        "speaker": "Marcus Chen",
+        "text": "Nice, clean and fast as usual. Let's go to Arjun next."
+      },
+      {
+        "t": "01:03",
+        "speaker": "Arjun Mehta",
+        "text": "Hey. So yesterday I was working on PLAT-104. That's the SCIM user provisioning endpoint. I managed to get PR #415 merged. It, uh, had some minor issues but it should be fine now."
+      },
+      {
+        "t": "01:31",
+        "speaker": "Sofia Novak",
+        "text": "Yeah, I saw that. I left a couple of quick comments but the overall structure was solid."
+      },
+      {
+        "t": "01:42",
+        "speaker": "Arjun Mehta",
+        "text": "Right, thanks for the quick look. Today I'll just be monitoring things."
+      },
+      {
+        "t": "01:55",
+        "speaker": "Marcus Chen",
+        "text": "Great. Liam, what's your update?"
+      },
+      {
+        "t": "02:02",
+        "speaker": "Liam O'Connor",
+        "text": "Oh, hey! Um, so yesterday I spent a bunch of time on PLAT-116, you know, dealing with the retention settings for audit export. I actually got PR #414 merged. But then I got, like, a bit sidetracked helping someone with a local environment issue. Oh, by the way, did anyone see that weird bird outside the office window earlier? It looked like a hawk."
+      },
+      {
+        "t": "02:38",
+        "speaker": "Sofia Novak",
+        "text": "Liam, focus. We have ten minutes."
+      },
+      {
+        "t": "02:44",
+        "speaker": "Liam O'Connor",
+        "text": "Right, sorry! Yeah, so yeah, yesterday was mostly PLAT-116. Today I'm just looking at general team support stuff, nothing specific yet."
+      },
+      {
+        "t": "03:01",
+        "speaker": "Marcus Chen",
+        "text": "Sounds good. Let's keep moving. Hana, you're up."
+      },
+      {
+        "t": "03:10",
+        "speaker": "Hana Sato",
+        "text": "Hi. Yesterday I worked on PLAT-112. That's the CSV export job. I opened PR #416 for it. Today I am starting PLAT-113, which is the S3 streaming destination."
+      },
+      {
+        "t": "03:39",
+        "speaker": "Marcus Chen",
+        "text": "Excellent. Short and sweet. So we have PR #416 open, and the S3 stream—"
+      },
+      {
+        "t": "03:48",
+        "speaker": "Arjun Mehta",
+        "text": "[crosstalk] S3 streaming destination."
+      },
+      {
+        "t": "03:51",
+        "speaker": "Marcus Chen",
+        "text": "[crosstalk] Yes, S3 streaming destination. Thanks, Arjun. Sofia, do you think you can take a look at Hana's PR today?"
+      },
+      {
+        "t": "04:02",
+        "speaker": "Sofia Novak",
+        "text": "Already on my list. I'll get to it right after this meeting. I'll check the CSV, uh, the CSV export logic."
+      },
+      {
+        "t": "04:15",
+        "speaker": "Marcus Chen",
+        "text": "Perfect. We are making really good time today. No blockers mentioned, which is great. Any other administrative things we need to cover before we wrap up early?"
+      },
+      {
+        "t": "04:31",
+        "speaker": "Liam O'Connor",
+        "text": "Not from my end. Just going to, like, hang out in the [inaudible] if anyone needs help debugging."
+      },
+      {
+        "t": "04:42",
+        "speaker": "Marcus Chen",
+        "text": "Did you say the dev room?"
+      },
+      {
+        "t": "04:46",
+        "speaker": "Liam O'Connor",
+        "text": "Oh, yeah, the dev team Slack channel."
+      },
+      {
+        "t": "04:52",
+        "speaker": "Marcus Chen",
+        "text": "Got it. Alright, let's call it. Thanks everyone, let's have a productive day."
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0214",
+          "present": true,
+          "evidence": "Arjun Mehta: Hey. So yesterday I was working on PLAT-104. That's the SCIM user provisioning endpoint. I managed to get PR #415 merged."
+        },
+        {
+          "id": "F-0215",
+          "present": true,
+          "evidence": "Sofia Novak: Sure. Yesterday I focused on PLAT-106, which is that SSO settings page inside the admin console. Got PR #413 merged, so that's done."
+        },
+        {
+          "id": "F-0216",
+          "present": true,
+          "evidence": "Liam O'Connor: Oh, hey! Um, so yesterday I spent a bunch of time on PLAT-116, you know, dealing with the retention settings for audit export. I actually got PR #414 merged."
+        },
+        {
+          "id": "F-0217",
+          "present": true,
+          "evidence": "Hana Sato: Hi. Yesterday I worked on PLAT-112. That's the CSV export job. I opened PR #416 for it."
+        },
+        {
+          "id": "F-0218",
+          "present": true,
+          "evidence": "Hana Sato: Today I am starting PLAT-113, which is the S3 streaming destination."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0029",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

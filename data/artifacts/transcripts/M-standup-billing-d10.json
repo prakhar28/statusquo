@@ -1,0 +1,173 @@
+{
+  "id": "M-standup-billing-d10",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 10,
+  "date": "2026-10-16",
+  "start": "2026-10-16T09:45:00-04:00",
+  "minutes": 15,
+  "title": "Billing daily standup",
+  "attendees": [
+    "grace",
+    "priya",
+    "tom",
+    "kwame",
+    "lucia"
+  ],
+  "organizer": "grace",
+  "team": "billing",
+  "brief_hash": "4d04d2863e7b5165",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:05",
+        "speaker": "Grace Kim",
+        "text": "Hey everyone, happy Friday. Let's do a quick run through our billing daily standup. Um, I think Priya, do you want to kick us off today?"
+      },
+      {
+        "t": "00:22",
+        "speaker": "Priya Raman",
+        "text": "Yeah, sure. Yesterday I spent most of the day focused on BILL-104, which is the Stripe metered price sync. The APIs were being a bit flaky, but I got through it. Today, more of the same, just trying to wrap up the tests for that."
+      },
+      {
+        "t": "00:41",
+        "speaker": "Grace Kim",
+        "text": "Awesome. Thanks Priya. Sorry, I'm just responding to this Slack message real quick. Uh, Tom, how about you?"
+      },
+      {
+        "t": "00:53",
+        "speaker": "Tom Becker",
+        "text": "Morning! So, yesterday I was working on BILL-114, getting the sales tax sorted through Stripe Tax. Got PR #234 merged, which was great. Oh, by the way, did anyone see that viral video of the cat on the Roomba? It literally looked like it was steering. Anyway, today I am jumping onto BILL-116 to get those checkout analytics events sorted."
+      },
+      {
+        "t": "01:21",
+        "speaker": "Priya Raman",
+        "text": "Wait, Tom, did you actually test the tax stuff on production?"
+      },
+      {
+        "t": "01:28",
+        "speaker": "Tom Becker",
+        "text": "Ah, yeah, so that's actually a bit of a blocker on BILL-114. It works fine in test mode, but Stripe Tax isn't actually turned on for our production Stripe account, so the calculations fail out there. We need someone with [inaudible] access to flip the switch."
+      },
+      {
+        "t": "01:46",
+        "speaker": "Grace Kim",
+        "text": "Oh, right. Okay, let me write that down. I will track that blocking issue as BILL-124 and I'll link it directly to BILL-114 so we don't lose it. I'll ping the operations team. Kwame, how are things on your side?"
+      },
+      {
+        "t": "02:08",
+        "speaker": "Kwame Asante",
+        "text": "Hello. Yes, so yesterday, I spent my time working on BILL-105. That is the usage dashboard for admins. I managed to finish up the reviews and we merged PR #235. Today, I'll be monitoring it and helping out where needed."
+      },
+      {
+        "t": "02:35",
+        "speaker": "Grace Kim",
+        "text": "Great job on getting that merged, Kwame. That dashboard is huge for us. Lucia, how's everything going with your ticket?"
+      },
+      {
+        "t": "02:47",
+        "speaker": "Lucia Ferreira",
+        "text": "Hi. Um, so yesterday I worked on BILL-115, the trial-to-paid upgrade flow. I was a bit nervous about the edge cases, but I got some help and we actually merged PR #233. I'm really glad that's in."
+      },
+      {
+        "t": "03:10",
+        "speaker": "Tom Becker",
+        "text": "Nice one, Lucia! That flow is super critical. We should get [crosstalk] cake to celebrate."
+      },
+      {
+        "t": "03:15",
+        "speaker": "Priya Raman",
+        "text": "[crosstalk] Yes, great job."
+      },
+      {
+        "t": "03:18",
+        "speaker": "Lucia Ferreira",
+        "text": "Thank you. Yeah, it was, like, definitely a team effort to get it over the line."
+      },
+      {
+        "t": "03:25",
+        "speaker": "Kwame Asante",
+        "text": "I had a quick question, did you say trail-to-paid, or..."
+      },
+      {
+        "t": "03:31",
+        "speaker": "Lucia Ferreira",
+        "text": "Oh, sorry, trial-to-paid, like the free trial upgrade flow."
+      },
+      {
+        "t": "03:38",
+        "speaker": "Kwame Asante",
+        "text": "Ah, trial. I see, thank you. Yes, that makes sense."
+      },
+      {
+        "t": "03:44",
+        "speaker": "Grace Kim",
+        "text": "Alright, so yeah, sounds like we are making solid progress despite the Stripe blocker. I'll get on that BILL-124 issue right now. Thanks everyone, have a good day!"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0219",
+          "present": true,
+          "evidence": "Yesterday I spent most of the day focused on BILL-104, which is the Stripe metered price sync."
+        },
+        {
+          "id": "F-0220",
+          "present": true,
+          "evidence": "yesterday I was working on BILL-114, getting the sales tax sorted through Stripe Tax. Got PR #234 merged"
+        },
+        {
+          "id": "F-0221",
+          "present": true,
+          "evidence": "today I am jumping onto BILL-116 to get those checkout analytics events sorted."
+        },
+        {
+          "id": "F-0222",
+          "present": true,
+          "evidence": "Stripe Tax isn't actually turned on for our production Stripe account, so the calculations fail out there."
+        },
+        {
+          "id": "F-0223",
+          "present": true,
+          "evidence": "I will track that blocking issue as BILL-124 and I'll link it directly to BILL-114"
+        },
+        {
+          "id": "F-0224",
+          "present": true,
+          "evidence": "yesterday, I spent my time working on BILL-105. That is the usage dashboard for admins. I managed to finish up the reviews and we merged PR #235."
+        },
+        {
+          "id": "F-0225",
+          "present": true,
+          "evidence": "yesterday I worked on BILL-115, the trial-to-paid upgrade flow. I was a bit nervous about the edge cases, but I got some help and we actually merged PR #233."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0030",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

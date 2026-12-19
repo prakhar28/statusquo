@@ -1,0 +1,105 @@
+{
+  "id": "S-022",
+  "artifact": "slack",
+  "kind": "blocker",
+  "day": 11,
+  "date": "2026-10-19",
+  "start": "2026-10-19T14:28:00-04:00",
+  "channel": "#feat-mobile-approvals",
+  "participants": [
+    "jae",
+    "omar"
+  ],
+  "brief_hash": "1cab773a29246fd5",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "messages": [
+      {
+        "minute": 0,
+        "user": "Omar Haddad",
+        "text": "hey everyone! super pumped about the progress on the mobile approvals redesign! quick check-in, jae how are we looking on MOB-103? also did anyone see my ping about the marketing sync i totally double-booked myself today haha :upside_down_face:",
+        "reactions": [
+          "sweat_smile"
+        ],
+        "ts": "2026-10-19T14:28:00-04:00"
+      },
+      {
+        "minute": 3,
+        "user": "Jae Park",
+        "text": "MOB-103 is blocked. APNs auth key revoked. no fix in sight. <developer.apple.com/documentation/user_notifications>",
+        "reactions": [
+          "sob",
+          "facepalm"
+        ],
+        "ts": "2026-10-19T14:31:00-04:00"
+      },
+      {
+        "minute": 6,
+        "user": "Omar Haddad",
+        "text": "oh no, the APNs auth key issue is still blocking us? that is a major bummer! fingers crossed we get some clarity soon, let me know if you need me to jump in on anything else. running to my other meeting now! :runner:",
+        "reactions": [
+          "thumbsup"
+        ],
+        "ts": "2026-10-19T14:34:00-04:00"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 3,
+    "problems": [],
+    "warnings": [
+      "unplanned status: progress on the mobile approvals redesign"
+    ],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": false,
+        "problems": [
+          "unplanned ticket: MOB-103"
+        ],
+        "warnings": []
+      },
+      {
+        "attempt": 2,
+        "passed": false,
+        "problems": [
+          "unplanned work: let me see if i can track down who has access to the apple developer account to regenerate that"
+        ],
+        "warnings": []
+      },
+      {
+        "attempt": 3,
+        "passed": true,
+        "problems": [],
+        "warnings": [
+          "unplanned status: progress on the mobile approvals redesign"
+        ]
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0415",
+          "present": true,
+          "evidence": "MOB-103 is blocked. APNs auth key revoked. no fix in sight."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0103",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": [
+        {
+          "kind": "status",
+          "quote": "progress on the mobile approvals redesign"
+        }
+      ]
+    }
+  }
+}

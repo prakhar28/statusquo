@@ -1,0 +1,153 @@
+{
+  "id": "M-standup-mobile-d11",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 11,
+  "date": "2026-10-19",
+  "start": "2026-10-19T10:00:00-04:00",
+  "minutes": 15,
+  "title": "Mobile daily standup",
+  "attendees": [
+    "omar",
+    "jae",
+    "ravi",
+    "chloe",
+    "nina"
+  ],
+  "organizer": "omar",
+  "team": "mobile",
+  "brief_hash": "ab196378c7ec9274",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:01",
+        "speaker": "Omar Haddad",
+        "text": "All right, let's get this mobile daily standup rolling. Good morning everyone. Sorry I'm a minute late, I was actually double-booked with the infrastructure sync, but I'm here now! Let's make this quick. How is the coffee treating everyone today?"
+      },
+      {
+        "t": "00:22",
+        "speaker": "Chloe Martin",
+        "text": "Hey Omar, it's pretty good here. Oh, by the way, did anyone see that cute cat video in the general channel? It totally made my morning."
+      },
+      {
+        "t": "00:34",
+        "speaker": "Nina Petrova",
+        "text": "It was very cute, Chloe, but let's stick to our plan on paper for today's updates so we can keep this within fifteen minutes. Who wants to go first?"
+      },
+      {
+        "t": "00:48",
+        "speaker": "Jae Park",
+        "text": "I can. Yesterday was MOB-105. That's the swipe to approve or reject with the undo banner. Opened PR 159 for it. I just pasted the link in the chat."
+      },
+      {
+        "t": "01:05",
+        "speaker": "Omar Haddad",
+        "text": "Awesome, love the quick progress Jae! And what's on your plate for today?"
+      },
+      {
+        "t": "01:12",
+        "speaker": "Jae Park",
+        "text": "Today I am kicking off MOB-107, which is the report detail view."
+      },
+      {
+        "t": "01:21",
+        "speaker": "Ravi Iyer",
+        "text": "Awesome, Jae! That's super exciting! For my update, yesterday I spent my time working on MOB-104. I got the push notifications for new reports on Android all wrapped up, and I actually merged PR 158! It's so cool to see it working."
+      },
+      {
+        "t": "01:42",
+        "speaker": "Chloe Martin",
+        "text": "Oh, that is huge, Ravi. If you need any help testing that on different devices, let me know, I can totally jump in and help you write some test cases or whatever you need."
+      },
+      {
+        "t": "01:54",
+        "speaker": "Ravi Iyer",
+        "text": "Oh, yes, please! I will absolutely take you up on that, Chloe! You are [crosstalk] literally a lifesaver."
+      },
+      {
+        "t": "01:59",
+        "speaker": "Chloe Martin",
+        "text": "[crosstalk] No problem at all! So, for my own update, yesterday I was working on MOB-114, focusing on the local cache sync engine. Uh, it's coming together nicely, so yeah."
+      },
+      {
+        "t": "02:15",
+        "speaker": "Nina Petrova",
+        "text": "Perfect, thanks Chloe. We are really staying on schedule. Uh, Ravi, did you have anything else you wanted to share about today's tasks?"
+      },
+      {
+        "t": "02:26",
+        "speaker": "Ravi Iyer",
+        "text": "Oh, um, yeah, I'm going to start... well, actually I need to sync up with some people first. I'm totally planning to crush some more tasks today, like, you know, maybe look at some UI polish or help Chloe with the sync engine if she needs me."
+      },
+      {
+        "t": "02:45",
+        "speaker": "Omar Haddad",
+        "text": "Wait, did you say local cash or local cache? Oh, local cache, right, my brain is in finance mode. I actually have to jump to my other meeting now because they are pinging me. Nina, can you wrap this up?"
+      },
+      {
+        "t": "03:01",
+        "speaker": "Nina Petrova",
+        "text": "Yes, I've got it, Omar. Go ahead. So, Chloe, you're all set on your end?"
+      },
+      {
+        "t": "03:09",
+        "speaker": "Chloe Martin",
+        "text": "Yes, completely set. I'm just going to keep pushing on [inaudible] and helping out where I can."
+      },
+      {
+        "t": "03:16",
+        "speaker": "Nina Petrova",
+        "text": "Excellent. Sounds like we are completely aligned and sticking to the plan. Thanks everyone, let's have a great day!"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0247",
+          "present": true,
+          "evidence": "Yesterday was MOB-105. That's the swipe to approve or reject with the undo banner. Opened PR 159 for it."
+        },
+        {
+          "id": "F-0248",
+          "present": true,
+          "evidence": "Today I am kicking off MOB-107, which is the report detail view."
+        },
+        {
+          "id": "F-0249",
+          "present": true,
+          "evidence": "yesterday I spent my time working on MOB-104. I got the push notifications for new reports on Android all wrapped up, and I actually merged PR 158"
+        },
+        {
+          "id": "F-0250",
+          "present": true,
+          "evidence": "yesterday I was working on MOB-114, focusing on the local cache sync engine"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0039",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}
