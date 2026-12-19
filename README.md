@@ -69,4 +69,6 @@ python -m synth cost                     # totals from the generation log
 python -m synth seed-sql                 # refresh the seed with the new text
 ```
 
+Measured cost of the committed dataset (Dec 19, 2026): **$3.46** for 124 artifacts (80 transcripts, 38 Slack threads, 6 Figma files), including validation and retries, over 5 runs. All 124 pass validation. See `data/cost_runs.json`.
+
 A run stops before it would spend more than `MAX_COST_USD` (default $6). Items that fail validation after 3 attempts are saved with `"passed": false`, and the next `text` run retries only those.
