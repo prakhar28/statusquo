@@ -1,0 +1,105 @@
+{
+  "id": "S-038",
+  "artifact": "slack",
+  "kind": "chatter",
+  "day": 20,
+  "date": "2026-10-30",
+  "start": "2026-10-30T12:19:00-04:00",
+  "channel": "#team-mobile",
+  "participants": [
+    "omar",
+    "nina",
+    "jae"
+  ],
+  "brief_hash": "e4c6004d711951a2",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "messages": [
+      {
+        "minute": 0,
+        "user": "Omar Haddad",
+        "text": "hey team! hope everyone is having a good morning. quick question before i run to my next meeting (which i think overlaps with another one oops): did anyone catch that podcast episode about mobile architecture patterns in b2b? the one by the core engineering team at stripe?",
+        "reactions": [
+          "joy"
+        ],
+        "ts": "2026-10-30T12:19:00-04:00"
+      },
+      {
+        "minute": 2,
+        "user": "Jae Park",
+        "text": "<https://example.com/stripe-mobile-podcast-episode-42>",
+        "reactions": [
+          "thumbsup"
+        ],
+        "ts": "2026-10-30T12:21:00-04:00"
+      },
+      {
+        "minute": 3,
+        "user": "Omar Haddad",
+        "text": "yes that one! thanks jae! the host was talking about state machine frameworks and it made me think of our local caching strategies. actually wait i gotta jump to this call. talk later!",
+        "reactions": [],
+        "ts": "2026-10-30T12:22:00-04:00"
+      },
+      {
+        "minute": 5,
+        "user": "Nina Petrova",
+        "text": "i listened to it yesterday during my run! it was highly structured and really easy to follow. i liked how they organized their team domains.",
+        "reactions": [
+          "heart"
+        ],
+        "ts": "2026-10-30T12:24:00-04:00"
+      },
+      {
+        "minute": 7,
+        "user": "Jae Park",
+        "text": "good episode. less talk, more actual code examples in the notes.",
+        "reactions": [
+          "heavy_check_mark"
+        ],
+        "ts": "2026-10-30T12:26:00-04:00"
+      },
+      {
+        "minute": 11,
+        "user": "Nina Petrova",
+        "text": "agreed, very practical. we can discuss it more during our next team coffee chat if everyone is interested!",
+        "reactions": [
+          "raised_hands"
+        ],
+        "ts": "2026-10-30T12:30:00-04:00"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0459",
+          "present": true,
+          "evidence": "did anyone catch that podcast episode about mobile architecture patterns in b2b?"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0108",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

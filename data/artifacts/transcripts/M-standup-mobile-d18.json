@@ -1,0 +1,167 @@
+{
+  "id": "M-standup-mobile-d18",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 18,
+  "date": "2026-10-28",
+  "start": "2026-10-28T10:00:00-04:00",
+  "minutes": 15,
+  "title": "Mobile daily standup",
+  "attendees": [
+    "omar",
+    "jae",
+    "ravi",
+    "chloe"
+  ],
+  "organizer": "omar",
+  "team": "mobile",
+  "brief_hash": "797e746bd40ca3e9",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:01",
+        "speaker": "Omar Haddad",
+        "text": "Morning, morning! Happy Tuesday, everyone. Uh, glad we could jump on. Oh, classic me, I think I actually double-booked myself with the product alignment call at the same time, but they can wait. Let's make this quick. Who wants to, like, kick us off?"
+      },
+      {
+        "t": "00:32",
+        "speaker": "Jae Park",
+        "text": "I can. So, yesterday I spent my time on MOB-108. That's the biometric check for those higher-value transactions. Got some good progress there."
+      },
+      {
+        "t": "00:54",
+        "speaker": "Jae Park",
+        "text": "As for blockers, MOB-103 is completely stuck right now because of the APNs auth key revoked issue. I dropped a link in the Slack channel, so check that out."
+      },
+      {
+        "t": "01:10",
+        "speaker": "Omar Haddad",
+        "text": "Oh, brutal. APNs is always a headache. We should—"
+      },
+      {
+        "t": "01:14",
+        "speaker": "Chloe Martin",
+        "text": "[crosstalk] Yeah, I can look at that with you, Jae, if you need a hand after the standup? I'm free."
+      },
+      {
+        "t": "01:21",
+        "speaker": "Jae Park",
+        "text": "Thanks. That'd be good."
+      },
+      {
+        "t": "01:25",
+        "speaker": "Omar Haddad",
+        "text": "Perfect. Chloe, you're the best. While you've got the mic, or, uh, floor, what's your update?"
+      },
+      {
+        "t": "01:42",
+        "speaker": "Chloe Martin",
+        "text": "So, yesterday I was focusing on MOB-119. I got the designs in place for the approval inbox empty state, and also the error states. I actually managed to get PR #162 merged for that, which is awesome."
+      },
+      {
+        "t": "02:08",
+        "speaker": "Ravi Iyer",
+        "text": "That is so cool, Chloe! Love seeing those empty states look clean."
+      },
+      {
+        "t": "02:15",
+        "speaker": "Chloe Martin",
+        "text": "Thanks! It was super fun to, you know, build out. Today, I'm happy to help anyone with anything. Just ping me!"
+      },
+      {
+        "t": "02:24",
+        "speaker": "Omar Haddad",
+        "text": "Awesome stuff. By the way, did anyone see that new coffee machine on the third floor? It's like a spaceship. I got an espresso and it was, wow."
+      },
+      {
+        "t": "02:35",
+        "speaker": "Ravi Iyer",
+        "text": "Wait, really? I need to try that. I've been living on instant coffee all week, it's [inaudible] pretty bad."
+      },
+      {
+        "t": "02:44",
+        "speaker": "Omar Haddad",
+        "text": "Totally worth the trip down there. Anyway, Ravi, how about you? What's on your plate?"
+      },
+      {
+        "t": "02:51",
+        "speaker": "Ravi Iyer",
+        "text": "Yeah, so, yesterday I was working on MOB-106, which is getting that second version of our approval API endpoint up and running. It's going to be so great, we can support so many cool mobile features with it!"
+      },
+      {
+        "t": "03:12",
+        "speaker": "Omar Haddad",
+        "text": "Nice! Is that for the approval soup? Uh, sorry, approval group?"
+      },
+      {
+        "t": "03:19",
+        "speaker": "Ravi Iyer",
+        "text": "Haha, approval soup. Yeah, the approval API v2. I'm hoping to crush a ton of other tasks today too, maybe even help Jae with the auth key stuff if Chloe is busy. I can, like, definitely do both!"
+      },
+      {
+        "t": "03:34",
+        "speaker": "Omar Haddad",
+        "text": "Let's not overcommit, Ravi, but love the energy. Okay, I think that covers everyone. I need to run to this other meeting I'm late for. Thanks, team!"
+      },
+      {
+        "t": "03:48",
+        "speaker": "Chloe Martin",
+        "text": "[crosstalk] Bye, have fun!"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0362",
+          "present": true,
+          "evidence": "yesterday I spent my time on MOB-108. That's the biometric check for those higher-value transactions."
+        },
+        {
+          "id": "F-0363",
+          "present": true,
+          "evidence": "MOB-103 is completely stuck right now because of the APNs auth key revoked issue."
+        },
+        {
+          "id": "F-0364",
+          "present": true,
+          "evidence": "yesterday I was working on MOB-106, which is getting that second version of our approval API endpoint up and running."
+        },
+        {
+          "id": "F-0365",
+          "present": true,
+          "evidence": "yesterday I was focusing on MOB-119. I got the designs in place for the approval inbox empty state, and also the error states. I actually managed to get PR #162 merged for that"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0077",
+          "violated": false,
+          "evidence": ""
+        },
+        {
+          "id": "N-0078",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

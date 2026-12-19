@@ -1,0 +1,288 @@
+{
+  "id": "M-kickoff-sso-scim",
+  "artifact": "transcript",
+  "kind": "kickoff",
+  "day": 1,
+  "date": "2026-10-05",
+  "start": "2026-10-05T11:00:00-04:00",
+  "minutes": 45,
+  "title": "Kickoff: SSO + SCIM provisioning",
+  "attendees": [
+    "marcus",
+    "aisha",
+    "zoe",
+    "arjun",
+    "sofia",
+    "liam"
+  ],
+  "organizer": "marcus",
+  "feature": "sso-scim",
+  "brief_hash": "f7054280fc2d13a7",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:01",
+        "speaker": "Marcus Chen",
+        "text": "All right, let's get started. Thanks for jumping on, everyone. Happy Monday. I hope everyone had a good weekend. Did anyone see that crazy game yesterday?"
+      },
+      {
+        "t": "00:15",
+        "speaker": "Liam O'Connor",
+        "text": "Oh, totally! That final play in the fourth quarter was just absolutely insane. I couldn't believe they pulled it off, honestly."
+      },
+      {
+        "t": "00:26",
+        "speaker": "Marcus Chen",
+        "text": "Yeah, it was something else. But okay, we have a tight forty-five minutes, so let's dive into the kickoff. We're looking at SSO and SCIM provisioning for this cycle. Aisha, do you want to share the high-level goals?"
+      },
+      {
+        "t": "00:41",
+        "speaker": "Aisha Bello",
+        "text": "Yes, absolutely. So, the main objective here is to enable our enterprise clients to use Okta and Azure AD for single sign-on, and we also need automatic user provisioning set up for them. It's a major request from our sales pipeline."
+      },
+      {
+        "t": "01:03",
+        "speaker": "Zoe Lambert",
+        "text": "Right, and from a user perspective, we really need this to feel seamless. The onboarding flow for a new employee being provisioned should be, you know, completely invisible to them. They just click and they are in."
+      },
+      {
+        "t": "01:17",
+        "speaker": "Aisha Bello",
+        "text": "Exactly. And for the timeline, we are aiming to have this ready for a target launch on November 13."
+      },
+      {
+        "t": "01:29",
+        "speaker": "Sofia Novak",
+        "text": "November 13. Got it. That is a pretty aggressive timeline but we can make it work if we split the backend work early. Who is doing what?"
+      },
+      {
+        "t": "01:42",
+        "speaker": "Marcus Chen",
+        "text": "Let's map out the tasks. Zoe, where are we with the designs and user flows for the admin console side?"
+      },
+      {
+        "t": "01:52",
+        "speaker": "Zoe Lambert",
+        "text": "So, I'm working on the configuration screens now. I commit to having the high-fidelity mocks fully ready for our design review on Monday, October 12."
+      },
+      {
+        "t": "02:07",
+        "speaker": "Marcus Chen",
+        "text": "Awesome. Monday, October 12 is perfect. Now, let's look at the engineering breakdown. Arjun, Sofia, Liam, let's divvy this up. Arjun, can you handle the initial SAML integration?"
+      },
+      {
+        "t": "02:22",
+        "speaker": "Arjun Mehta",
+        "text": "Yeah, I can take the SAML login flow with Okta. I think it should be fine. It will probably take me about 6 days to get that sorted."
+      },
+      {
+        "t": "02:37",
+        "speaker": "Sofia Novak",
+        "text": "I will handle the Azure AD OIDC support on my end. That should take me around 6 days as well. I'll get that set up and integrated."
+      },
+      {
+        "t": "02:51",
+        "speaker": "Marcus Chen",
+        "text": "Perfect. What about the SCIM side? We need the provisioning endpoints and the group syncing. Arjun, do you want to stick with the endpoints?"
+      },
+      {
+        "t": "03:03",
+        "speaker": "Arjun Mehta",
+        "text": "Sure, I'll take the SCIM user provisioning endpoint. Um, that should be fine, probably about 6 days of work there."
+      },
+      {
+        "t": "03:15",
+        "speaker": "Marcus Chen",
+        "text": "Excellent. And Liam, can you pick up the group sync portion of SCIM?"
+      },
+      {
+        "t": "03:22",
+        "speaker": "Liam O'Connor",
+        "text": "Oh, yeah, definitely. I can sign up for the SCIM group sync. I'm thinking that's going to be, like, about 7 days or so on my side to build and test."
+      },
+      {
+        "t": "03:38",
+        "speaker": "Marcus Chen",
+        "text": "Sounds good. Sofia, we have the settings page in the admin console. Zoe's mocks will be ready on the twelfth, so you can build on top of that."
+      },
+      {
+        "t": "03:51",
+        "speaker": "Sofia Novak",
+        "text": "Yes, I'll take the SSO settings page in the admin console. Once Zoe's designs are approved, that will take me about 5 days to implement."
+      },
+      {
+        "t": "04:04",
+        "speaker": "Marcus Chen",
+        "text": "Great. Next up is workspace-level enforcement. If a company wants to force everyone to use SSO, we need that toggle to actually restrict standard logins. Arjun?"
+      },
+      {
+        "t": "04:19",
+        "speaker": "Arjun Mehta",
+        "text": "Yeah, I'll take that. Enforce SSO-only login per workspace. It's mostly backend logic checks, so it should be fine, maybe about 4 days."
+      },
+      {
+        "t": "04:32",
+        "speaker": "Marcus Chen",
+        "text": "We also need audit logs. Security teams always ask for this. Sofia, can you take that?"
+      },
+      {
+        "t": "04:41",
+        "speaker": "Sofia Novak",
+        "text": "Yes, I will take the SSO audit events. We need to track logins, failures, and configuration changes. It should take about 4 days."
+      },
+      {
+        "t": "04:54",
+        "speaker": "Marcus Chen",
+        "text": "And finally, we have JIT provisioning. If a user logs in via SAML but doesn't exist in our DB yet, we create them on the fly. Arjun?"
+      },
+      {
+        "t": "05:07",
+        "speaker": "Arjun Mehta",
+        "text": "Yeah, I can take the just-in-time user provisioning. It's pretty straightforward, [crosstalk] so that should be fine. I'd say about 5 days."
+      },
+      {
+        "t": "05:18",
+        "speaker": "Aisha Bello",
+        "text": "[crosstalk] Perfect, that covers the core requirements."
+      },
+      {
+        "t": "05:22",
+        "speaker": "Aisha Bello",
+        "text": "I'm writing all of this down. So, let me just double-check the overall timeline we have mapped out."
+      },
+      {
+        "t": "05:31",
+        "speaker": "Liam O'Connor",
+        "text": "Wait, did you say we need to support ADFS as well, or is it just... sorry, my [inaudible] cut out for a second."
+      },
+      {
+        "t": "05:40",
+        "speaker": "Aisha Bello",
+        "text": "No, just Okta and Azure AD for this initial release. We want to avoid scope creep so we can hit the date."
+      },
+      {
+        "t": "05:49",
+        "speaker": "Liam O'Connor",
+        "text": "Ah, got it. Perfect. Yeah, that makes a lot of sense."
+      },
+      {
+        "t": "05:55",
+        "speaker": "Marcus Chen",
+        "text": "Great. So, to recap, Zoe is delivering mocks on the twelfth. Arjun has SAML login, SCIM user endpoint, workspace enforcement, and JIT provisioning. Sofia has Azure AD OIDC, the settings page, and audit events. Liam has SCIM group sync."
+      },
+      {
+        "t": "06:17",
+        "speaker": "Zoe Lambert",
+        "text": "Wait, did you say SCIM group sink? Like, S-I-N-K?"
+      },
+      {
+        "t": "06:23",
+        "speaker": "Marcus Chen",
+        "text": "Oh, no, group sync, as in synchronization, S-Y-N-C."
+      },
+      {
+        "t": "06:29",
+        "speaker": "Zoe Lambert",
+        "text": "Ah, okay! Sorry, my brain went straight to a kitchen sink for some reason, haha."
+      },
+      {
+        "t": "06:36",
+        "speaker": "Marcus Chen",
+        "text": "No worries. Okay, we have our plan. I will set up our weekly syncs. Let's make this happen. Thanks, everyone!"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [
+      "unplanned risk: That is a pretty aggressive timeline but we can make it work if we split the backend work early."
+    ],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": [
+          "unplanned risk: That is a pretty aggressive timeline but we can make it work if we split the backend work early."
+        ]
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0001",
+          "present": true,
+          "evidence": "enable our enterprise clients to use Okta and Azure AD for single sign-on, and we also need automatic user provisioning set up for them."
+        },
+        {
+          "id": "F-0002",
+          "present": true,
+          "evidence": "we are aiming to have this ready for a target launch on November 13."
+        },
+        {
+          "id": "F-0003",
+          "present": true,
+          "evidence": "I commit to having the high-fidelity mocks fully ready for our design review on Monday, October 12."
+        },
+        {
+          "id": "F-0004",
+          "present": true,
+          "evidence": "I can take the SAML login flow with Okta. I think it should be fine. It will probably take me about 6 days to get that sorted."
+        },
+        {
+          "id": "F-0005",
+          "present": true,
+          "evidence": "I will handle the Azure AD OIDC support on my end. That should take me around 6 days as well."
+        },
+        {
+          "id": "F-0006",
+          "present": true,
+          "evidence": "I'll take the SCIM user provisioning endpoint. Um, that should be fine, probably about 6 days of work there."
+        },
+        {
+          "id": "F-0007",
+          "present": true,
+          "evidence": "I can sign up for the SCIM group sync. I'm thinking that's going to be, like, about 7 days or so on my side to build and test."
+        },
+        {
+          "id": "F-0008",
+          "present": true,
+          "evidence": "I'll take the SSO settings page in the admin console. Once Zoe's designs are approved, that will take me about 5 days to implement."
+        },
+        {
+          "id": "F-0009",
+          "present": true,
+          "evidence": "I'll take that. Enforce SSO-only login per workspace. It's mostly backend logic checks, so it should be fine, maybe about 4 days."
+        },
+        {
+          "id": "F-0010",
+          "present": true,
+          "evidence": "I will take the SSO audit events. We need to track logins, failures, and configuration changes. It should take about 4 days."
+        },
+        {
+          "id": "F-0011",
+          "present": true,
+          "evidence": "I can take the just-in-time user provisioning. It's pretty straightforward, [crosstalk] so that should be fine. I'd say about 5 days."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0001",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": [
+        {
+          "kind": "risk",
+          "quote": "That is a pretty aggressive timeline but we can make it work if we split the backend work early."
+        }
+      ]
+    }
+  }
+}

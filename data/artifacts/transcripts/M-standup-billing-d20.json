@@ -1,0 +1,169 @@
+{
+  "id": "M-standup-billing-d20",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 20,
+  "date": "2026-10-30",
+  "start": "2026-10-30T09:45:00-04:00",
+  "minutes": 15,
+  "title": "Billing daily standup",
+  "attendees": [
+    "grace",
+    "priya",
+    "tom",
+    "kwame",
+    "lucia"
+  ],
+  "organizer": "grace",
+  "team": "billing",
+  "brief_hash": "275d0461e7f26fc8",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:01",
+        "speaker": "Grace Kim",
+        "text": "Alright, morning everyone. Um, let's kick off the daily sync. I'm just getting my coffee, a bit of multitasking here with some emails, but let's start. Priya, do you want to go first today?"
+      },
+      {
+        "t": "00:23",
+        "speaker": "Priya Raman",
+        "text": "Sure, I can go. So yesterday I spent my time working on BILL-108, which is the backfill for our historical usage data. Still grinding away on that. Our infrastructure setup has been... well, it's just frustrating with these flaky pipelines lately, but we are making progress."
+      },
+      {
+        "t": "00:49",
+        "speaker": "Grace Kim",
+        "text": "Great, thanks Priya. Yeah, infrastructure is always a joy. Tom, how about you? What's on your plate?"
+      },
+      {
+        "t": "01:03",
+        "speaker": "Tom Becker",
+        "text": "Hey, good morning! So yesterday I was dive- bombing into BILL-117, you know, dealing with the whole coupon and promo codes setup. Man, promo codes always sound so easy until you actually look at the logic, right? Reminds me of this retail job I had back in college where people would bring in like fifty coupons and--"
+      },
+      {
+        "t": "01:25",
+        "speaker": "Grace Kim",
+        "text": "[crosstalk] Tom, we might need to keep the college memories for lunch, but thank you for the update. What are you doing today?"
+      },
+      {
+        "t": "01:34",
+        "speaker": "Tom Becker",
+        "text": "[crosstalk] Oh, right, sorry! Yeah, so yeah, I will just keep plugging away on that coupon logic today. No major roadblocks yet."
+      },
+      {
+        "t": "01:45",
+        "speaker": "Grace Kim",
+        "text": "Awesome. Let's move on to Kwame."
+      },
+      {
+        "t": "01:52",
+        "speaker": "Kwame Asante",
+        "text": "Hello, everyone. Yesterday, I focused on BILL-109, which is the usage API for our customers. I managed to get PR #242 merged. I am just... um, I'm reviewing the next steps on my list for today."
+      },
+      {
+        "t": "02:18",
+        "speaker": "Grace Kim",
+        "text": "Perfect, love to see those PRs getting merged. Good job. Uh, Lucia, how are things going on your end?"
+      },
+      {
+        "t": "02:29",
+        "speaker": "Lucia Ferreira",
+        "text": "Hi. So yesterday I worked on BILL-118, which is the receipt emails. I actually opened PR #243 for that yesterday afternoon. And today, I am going to be starting on BILL-119, the seat-based pricing calculator."
+      },
+      {
+        "t": "02:54",
+        "speaker": "Kwame Asante",
+        "text": "Lucia, quick question. On BILL-119, do you need any clarification on the calculator math, or are you good to go?"
+      },
+      {
+        "t": "03:07",
+        "speaker": "Lucia Ferreira",
+        "text": "Um, actually, I think I'm okay for now, but I might reach out later today if I get stuck, since I'm still getting used to our billing modules."
+      },
+      {
+        "t": "03:18",
+        "speaker": "Grace Kim",
+        "text": "Sounds like a solid plan. I think we are... wait, sorry, my browser just froze for a second. Okay, back. I think we are in a good place. Did everyone get a chance to speak? I think we got everyone. [inaudible] looks like we're ahead of schedule today."
+      },
+      {
+        "t": "03:39",
+        "speaker": "Tom Becker",
+        "text": "Hey Grace, did you say we're ahead of schedule or ahead of the level? My audio cut out and it sounded like ahead of the shovel."
+      },
+      {
+        "t": "03:48",
+        "speaker": "Grace Kim",
+        "text": "Ha, no, ahead of schedule. Alright, if there is nothing else, let's wrap this up and get some time back. Have a great day, team!"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 3,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": false,
+        "problems": [
+          "unplanned blocker: the dev environment is so flaky today, it's driving me crazy. I spent half my time waiting for pods to restart."
+        ],
+        "warnings": []
+      },
+      {
+        "attempt": 2,
+        "passed": false,
+        "problems": [
+          "unplanned blocker: Priya Raman: our infrastructure setup is just so incredibly frustrating with these flaky pipelines. It took forever to run."
+        ],
+        "warnings": []
+      },
+      {
+        "attempt": 3,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0392",
+          "present": true,
+          "evidence": "Priya Raman: Sure, I can go. So yesterday I spent my time working on BILL-108, which is the backfill for our historical usage data."
+        },
+        {
+          "id": "F-0393",
+          "present": true,
+          "evidence": "Tom Becker: Hey, good morning! So yesterday I was dive- bombing into BILL-117, you know, dealing with the whole coupon and promo codes setup."
+        },
+        {
+          "id": "F-0394",
+          "present": true,
+          "evidence": "Kwame Asante: Hello, everyone. Yesterday, I focused on BILL-109, which is the usage API for our customers. I managed to get PR #242 merged."
+        },
+        {
+          "id": "F-0395",
+          "present": true,
+          "evidence": "Lucia Ferreira: Hi. So yesterday I worked on BILL-118, which is the receipt emails. I actually opened PR #243 for that yesterday afternoon."
+        },
+        {
+          "id": "F-0396",
+          "present": true,
+          "evidence": "Lucia Ferreira: And today, I am going to be starting on BILL-119, the seat-based pricing calculator."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0090",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

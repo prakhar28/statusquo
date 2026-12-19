@@ -1,0 +1,126 @@
+{
+  "id": "M-standup-mobile-d03",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 3,
+  "date": "2026-10-07",
+  "start": "2026-10-07T10:00:00-04:00",
+  "minutes": 15,
+  "title": "Mobile daily standup",
+  "attendees": [
+    "omar",
+    "jae",
+    "ravi",
+    "chloe"
+  ],
+  "organizer": "omar",
+  "team": "mobile",
+  "brief_hash": "52ea4ac9e7b60b01",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:01",
+        "speaker": "Omar Haddad",
+        "text": "Hey everyone, welcome to Tuesday's standup. Hope you all had a good evening! Sorry, I'm kind of double-booked today with some leadership stuff but I really wanted to hop in quickly and check on where everyone is at. Uh, how is the weather over where you guys are?"
+      },
+      {
+        "t": "00:25",
+        "speaker": "Ravi Iyer",
+        "text": "Hey Omar! Oh, it's so sunny here, absolutely beautiful day. I went for a quick run earlier. Anyway, as for my status, basically I am just waiting on our official kickoff meeting to happen, and as soon as that is done, I will jump right into my first work item on the list. I am super excited to get going on it!"
+      },
+      {
+        "t": "00:52",
+        "speaker": "Omar Haddad",
+        "text": "Awesome, love the energy Ravi! We love to see it. And, wait, did you say you went for a run or a fun? Oh, a run, okay, that makes more sense. My headset is acting up, you know, it's like [inaudible] sometimes. Jae, what's up on your end?"
+      },
+      {
+        "t": "01:14",
+        "speaker": "Jae Park",
+        "text": "Not much. Just waiting on the kickoff. Will start the first work item after that."
+      },
+      {
+        "t": "01:25",
+        "speaker": "Omar Haddad",
+        "text": "Cool, cool. Keeping it brief, I love it. Jae is always so efficient, haha. We have some great stuff coming up. Um, let me just check my calendar because I have to hop to this other call in like, well, actually, let me let Chloe speak first. Chloe, how are things?"
+      },
+      {
+        "t": "01:42",
+        "speaker": "Chloe Martin",
+        "text": "Hey! So yeah, pretty much the same story here. I am also just waiting for the kickoff session to get scheduled and happen, and right after that, I will be starting on my first work item. If anyone needs any help with prepping for that or anything else at all today, I am happy to jump on a call and help out!"
+      },
+      {
+        "t": "02:05",
+        "speaker": "Ravi Iyer",
+        "text": "Oh, that's so nice of you, Chloe! I might actually take you up on that if I get stuck later, but yeah, let's see how the kickoff goes first."
+      },
+      {
+        "t": "02:14",
+        "speaker": "Chloe Martin",
+        "text": "Yeah, of course! Just ping me on Slack whenever."
+      },
+      {
+        "t": "02:18",
+        "speaker": "Omar Haddad",
+        "text": "That is great. I love the teamwork here. So, uh, I think we are all on the same page then. We're basically just waiting for that kickoff before we can dive into the actual execution. I will get that kickoff meeting on our calendars as soon as possible. I have to go, I— actually wait, let me check one more thing. No, yeah, I do have to jump right now."
+      },
+      {
+        "t": "02:41",
+        "speaker": "Jae Park",
+        "text": "Okay. See ya."
+      },
+      {
+        "t": "02:44",
+        "speaker": "Ravi Iyer",
+        "text": "[crosstalk] Bye Omar!"
+      },
+      {
+        "t": "02:45",
+        "speaker": "Chloe Martin",
+        "text": "[crosstalk] Have a good meeting!"
+      },
+      {
+        "t": "02:48",
+        "speaker": "Omar Haddad",
+        "text": "Thanks everyone, talk to you later!"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0095",
+          "present": true,
+          "evidence": "Jae Park: Not much. Just waiting on the kickoff. Will start the first work item after that."
+        },
+        {
+          "id": "F-0096",
+          "present": true,
+          "evidence": "Ravi Iyer: ...as for my status, basically I am just waiting on our official kickoff meeting to happen, and as soon as that is done, I will jump right into my first work item on the list."
+        },
+        {
+          "id": "F-0097",
+          "present": true,
+          "evidence": "Chloe Martin: ...I am also just waiting for the kickoff session to get scheduled and happen, and right after that, I will be starting on my first work item."
+        }
+      ],
+      "forbidden": [],
+      "unplanned": []
+    }
+  }
+}

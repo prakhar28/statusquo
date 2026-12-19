@@ -1,0 +1,93 @@
+{
+  "id": "S-005",
+  "artifact": "slack",
+  "kind": "blocker",
+  "day": 5,
+  "date": "2026-10-09",
+  "start": "2026-10-09T11:00:00-04:00",
+  "channel": "#feat-usage-billing",
+  "participants": [
+    "priya",
+    "kwame",
+    "grace"
+  ],
+  "brief_hash": "4823cee5dae1bbf4",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "messages": [
+      {
+        "minute": 0,
+        "user": "Priya Raman",
+        "text": "hey everyone, heads up that BILL-102 is currently blocked. the expense events coming from the Platform ingestion pipeline are arriving duplicated and completely out of order right after Kafka consumer rebalances. as a result, our metered usage counts are totally wrong.",
+        "reactions": [
+          "cold_sweat",
+          "eyes"
+        ],
+        "ts": "2026-10-09T11:00:00-04:00"
+      },
+      {
+        "minute": 4,
+        "user": "Kwame Asante",
+        "text": "that is tricky. could we maybe add a temporary time-windowed filter on our end to discard duplicates based on the event uuid? it won't fix the out-of-order sequence entirely, but it might reduce the count mismatch for now.",
+        "reactions": [
+          "thinking_face"
+        ],
+        "ts": "2026-10-09T11:04:00-04:00"
+      },
+      {
+        "minute": 7,
+        "user": "Priya Raman",
+        "text": "i thought about that, but since the rebalances can cause pretty long delays, some duplicates arrive way outside any reasonable in-memory deduplication window we can keep. so it doesn't fully solve it unfortunately.",
+        "reactions": [],
+        "ts": "2026-10-09T11:07:00-04:00"
+      },
+      {
+        "minute": 12,
+        "user": "Grace Kim",
+        "text": "thanks for digging into this priya. and thank you for the suggestion kwame. since we need exact billing counts, a partial workaround won't cut it. let's sync on how to handle the rebalance state properly.",
+        "reactions": [
+          "thumbsup"
+        ],
+        "ts": "2026-10-09T11:12:00-04:00"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0408",
+          "present": true,
+          "evidence": "BILL-102 is currently blocked. the expense events coming from the Platform ingestion pipeline are arriving duplicated and completely out of order right after Kafka consumer rebalances. as a result, our metered usage counts are totally wrong"
+        },
+        {
+          "id": "F-0409",
+          "present": true,
+          "evidence": "Kwame Asante: that is tricky. could we maybe add a temporary time-windowed filter on our end to discard duplicates based on the event uuid? it won't fix the out-of-order sequence entirely, but it might reduce the count mismatch for now."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0099",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

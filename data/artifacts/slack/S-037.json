@@ -1,0 +1,85 @@
+{
+  "id": "S-037",
+  "artifact": "slack",
+  "kind": "date_drift",
+  "day": 19,
+  "date": "2026-10-29",
+  "start": "2026-10-29T13:24:00-04:00",
+  "feature": "mobile-approvals",
+  "channel": "#feat-mobile-approvals",
+  "participants": [
+    "jae",
+    "nina"
+  ],
+  "brief_hash": "bb79d38fcd7154ae",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "messages": [
+      {
+        "minute": 0,
+        "user": "Jae Park",
+        "text": "updates on the mobile approvals timeline. realistically we are looking at Nov 13 not Nov 6. <https://kestrel-internal-wiki/mobile-approvals-status>",
+        "reactions": [
+          "eyes"
+        ],
+        "ts": "2026-10-29T13:24:00-04:00"
+      },
+      {
+        "minute": 12,
+        "user": "Nina Petrova",
+        "text": "Thanks for sharing the link Jae! Let's actually keep Nov 6 as the official date for now. I want to keep the momentum going with the team.",
+        "reactions": [
+          "thumbsup"
+        ],
+        "ts": "2026-10-29T13:36:00-04:00"
+      },
+      {
+        "minute": 15,
+        "user": "Jae Park",
+        "text": "k",
+        "reactions": [
+          "white_check_mark"
+        ],
+        "ts": "2026-10-29T13:39:00-04:00"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0429",
+          "present": true,
+          "evidence": "realistically we are looking at Nov 13 not Nov 6."
+        },
+        {
+          "id": "F-0430",
+          "present": true,
+          "evidence": "Let's actually keep Nov 6 as the official date for now."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0107",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

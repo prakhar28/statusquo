@@ -1,0 +1,248 @@
+{
+  "id": "M-kickoff-mobile-approvals",
+  "artifact": "transcript",
+  "kind": "kickoff",
+  "day": 3,
+  "date": "2026-10-07",
+  "start": "2026-10-07T11:00:00-04:00",
+  "minutes": 45,
+  "title": "Kickoff: Mobile approvals",
+  "attendees": [
+    "omar",
+    "nina",
+    "zoe",
+    "jae",
+    "ravi"
+  ],
+  "organizer": "omar",
+  "feature": "mobile-approvals",
+  "brief_hash": "ce27f648f739cb31",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:05",
+        "speaker": "Nina Petrova",
+        "text": "Alright, let's, uh, get this kickoff going. We have forty-five minutes. Thanks for jumping in, everyone."
+      },
+      {
+        "t": "00:32",
+        "speaker": "Omar Haddad",
+        "text": "Hey, sorry I'm late! I was actually double-booked with the infrastructure sync, but I'm here now. Then I have to run to a product alignment at the half-hour mark. What are we eating? Oh, wait, we're not in the office, no free lunch today, haha. What's the main focus?"
+      },
+      {
+        "t": "01:14",
+        "speaker": "Nina Petrova",
+        "text": "So, the core goal for this initiative is to let managers basically approve or reject any expense report directly from a push notification on their mobile devices. It's a huge workflow improvement."
+      },
+      {
+        "t": "01:50",
+        "speaker": "Zoe Lambert",
+        "text": "Yeah, from a UX perspective, we want this to feel incredibly smooth. Not just a standard notification, but something they can quickly act on without even opening the main app unless they need more context."
+      },
+      {
+        "t": "02:15",
+        "speaker": "Nina Petrova",
+        "text": "Exactly. And, uh, for the timeline, we are looking at a target launch date of Nov 6. So we need to plan our scope around that date."
+      },
+      {
+        "t": "02:40",
+        "speaker": "Zoe Lambert",
+        "text": "Right, so regarding the designs, I'm working on the flows right now. I will have the complete interactive mocks ready for us to do a proper design review on Mon Oct 12."
+      },
+      {
+        "t": "03:12",
+        "speaker": "Omar Haddad",
+        "text": "Awesome, Mon Oct 12 sounds perfect. Let's make sure we have engineering eyes on that. Wait, did you see the new cafeteria menu online? Sorry, off-topic. Let's talk about engineering tasks. Who is doing what?"
+      },
+      {
+        "t": "03:45",
+        "speaker": "Ravi Iyer",
+        "text": "I can definitely jump in and take on the main inbox screen for approvals! I think that approval inbox screen should take me about 5 days to build out. Super excited to build that."
+      },
+      {
+        "t": "04:12",
+        "speaker": "Jae Park",
+        "text": "I'll handle the push notifications for new reports on iOS. Probably 5 days of work. Here is the Apple APNS documentation link for reference: developer.apple.com/documentation/usernotifications."
+      },
+      {
+        "t": "04:40",
+        "speaker": "Ravi Iyer",
+        "text": "Nice. I will take the Android version of that then. So, push notifications for new reports on Android, let's budget 5 days for that too."
+      },
+      {
+        "t": "05:05",
+        "speaker": "Jae Park",
+        "text": "I can also do the swipe to approve or reject action, including the undo state. I estimate about 4 days for that swipe gesture work."
+      },
+      {
+        "t": "05:31",
+        "speaker": "Zoe Lambert",
+        "text": "Oh, the swipe to approve with an undo banner is going to look so clean. I love that we are adding [crosstalk] the undo state."
+      },
+      {
+        "t": "05:42",
+        "speaker": "Jae Park",
+        "text": "[crosstalk] It's standard."
+      },
+      {
+        "t": "05:50",
+        "speaker": "Ravi Iyer",
+        "text": "For the backend support, I'll take care of building the approval API v2 endpoint. I estimate that's going to take me about 5 days."
+      },
+      {
+        "t": "06:15",
+        "speaker": "Omar Haddad",
+        "text": "Perfect, v2 is definitely needed. What about the actual, like, detail view? When they tap the notification to see the whole report?"
+      },
+      {
+        "t": "06:40",
+        "speaker": "Jae Park",
+        "text": "I'll take the report detail view. 5 days. Here is the link to the existing shared detail card component we use for web view mirrors."
+      },
+      {
+        "t": "07:05",
+        "speaker": "Zoe Lambert",
+        "text": "Wait, did you say we are using the mirror component, or are you building a native view? I [inaudible] missed that."
+      },
+      {
+        "t": "07:22",
+        "speaker": "Jae Park",
+        "text": "Native wrapper."
+      },
+      {
+        "t": "07:35",
+        "speaker": "Omar Haddad",
+        "text": "Got it, native wrapper. What about security? We talked about doing FaceID or fingerprint stuff for expensive transactions, right? Like, you know, high dollar amounts?"
+      },
+      {
+        "t": "08:02",
+        "speaker": "Jae Park",
+        "text": "Yes, I will take the biometric confirm for large amounts. That should be about 4 days. I'll use the LocalAuthentication framework."
+      },
+      {
+        "t": "08:30",
+        "speaker": "Ravi Iyer",
+        "text": "And I'll handle the deep links from push notifications! We want them to land exactly on the correct screen, so yeah, that deep linking task will take about 4 days on my side."
+      },
+      {
+        "t": "08:58",
+        "speaker": "Nina Petrova",
+        "text": "That's awesome, Ravi. We also need to make sure we don't forget screen readers and general usability standards."
+      },
+      {
+        "t": "09:12",
+        "speaker": "Jae Park",
+        "text": "I'll do the accessibility pass. Put me down for 3 days on that."
+      },
+      {
+        "t": "09:30",
+        "speaker": "Ravi Iyer",
+        "text": "And I can sign up for the analytics tracking! I'll do the approval analytics events, which will take about 3 days to hook up to our data warehouse."
+      },
+      {
+        "t": "09:55",
+        "speaker": "Omar Haddad",
+        "text": "This is great, guys. We have a solid plan. Oh, wait, I just got a notification for my other meeting that started... wait, it started five minutes ago! I have to jump. Nina, you have everything recorded, right?"
+      },
+      {
+        "t": "10:15",
+        "speaker": "Nina Petrova",
+        "text": "Yes, we have all the owners and estimates tracked. We're in good shape for the Mon Oct 12 review. Thanks everyone, see you later!"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0066",
+          "present": true,
+          "evidence": "Nina Petrova: So, the core goal for this initiative is to let managers basically approve or reject any expense report directly from a push notification on their mobile devices."
+        },
+        {
+          "id": "F-0067",
+          "present": true,
+          "evidence": "Nina Petrova: And, uh, for the timeline, we are looking at a target launch date of Nov 6."
+        },
+        {
+          "id": "F-0068",
+          "present": true,
+          "evidence": "Zoe Lambert: Right, so regarding the designs, I'm working on the flows right now. I will have the complete interactive mocks ready for us to do a proper design review on Mon Oct 12."
+        },
+        {
+          "id": "F-0069",
+          "present": true,
+          "evidence": "Ravi Iyer: I can definitely jump in and take on the main inbox screen for approvals! I think that approval inbox screen should take me about 5 days to build out."
+        },
+        {
+          "id": "F-0070",
+          "present": true,
+          "evidence": "Jae Park: I'll handle the push notifications for new reports on iOS. Probably 5 days of work."
+        },
+        {
+          "id": "F-0071",
+          "present": true,
+          "evidence": "Ravi Iyer: Nice. I will take the Android version of that then. So, push notifications for new reports on Android, let's budget 5 days for that too."
+        },
+        {
+          "id": "F-0072",
+          "present": true,
+          "evidence": "Jae Park: I can also do the swipe to approve or reject action, including the undo state. I estimate about 4 days for that swipe gesture work."
+        },
+        {
+          "id": "F-0073",
+          "present": true,
+          "evidence": "Ravi Iyer: For the backend support, I'll take care of building the approval API v2 endpoint. I estimate that's going to take me about 5 days."
+        },
+        {
+          "id": "F-0074",
+          "present": true,
+          "evidence": "Jae Park: I'll take the report detail view. 5 days."
+        },
+        {
+          "id": "F-0075",
+          "present": true,
+          "evidence": "Jae Park: Yes, I will take the biometric confirm for large amounts. That should be about 4 days."
+        },
+        {
+          "id": "F-0076",
+          "present": true,
+          "evidence": "Ravi Iyer: And I'll handle the deep links from push notifications! We want them to land exactly on the correct screen, so yeah, that deep linking task will take about 4 days on my side."
+        },
+        {
+          "id": "F-0077",
+          "present": true,
+          "evidence": "Jae Park: I'll do the accessibility pass. Put me down for 3 days on that."
+        },
+        {
+          "id": "F-0078",
+          "present": true,
+          "evidence": "Ravi Iyer: And I can sign up for the analytics tracking! I'll do the approval analytics events, which will take about 3 days to hook up to our data warehouse."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0005",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

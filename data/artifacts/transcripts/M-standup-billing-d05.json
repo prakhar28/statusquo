@@ -1,0 +1,181 @@
+{
+  "id": "M-standup-billing-d05",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 5,
+  "date": "2026-10-09",
+  "start": "2026-10-09T09:45:00-04:00",
+  "minutes": 15,
+  "title": "Billing daily standup",
+  "attendees": [
+    "grace",
+    "priya",
+    "tom",
+    "kwame",
+    "lucia"
+  ],
+  "organizer": "grace",
+  "team": "billing",
+  "brief_hash": "041d65d28dd089af",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:01",
+        "speaker": "Grace Kim",
+        "text": "Morning everyone, let's get our Friday standup going. I know we're all busy, I'm just looking at the board... who wants to kick us off? Priya, do you want to go first?"
+      },
+      {
+        "t": "00:19",
+        "speaker": "Priya Raman",
+        "text": "Yeah, I can go. So yesterday I was focused on BILL-102, which is the metering consumer for those expense events. And today I am starting on the Stripe metered price sync, that's BILL-104. But I have a pretty major blocker on BILL-102 that I need to bring up."
+      },
+      {
+        "t": "00:44",
+        "speaker": "Grace Kim",
+        "text": "Oh, really? What's going on there? Sorry, I'm just replying to a quick Slack from product... go ahead."
+      },
+      {
+        "t": "00:52",
+        "speaker": "Priya Raman",
+        "text": "Right, so the platform ingestion pipeline is sending expense events that are arriving completely out of order and duplicated whenever we have Kafka consumer rebalances. Because of that, our metered usage counts are totally wrong. It's really frustrating because the infrastructure should handle this."
+      },
+      {
+        "t": "01:14",
+        "speaker": "Kwame Asante",
+        "text": "Uh, sorry, let me make sure I understand. Is this happening only during the rebalances, or is it a general sequencing issue with the ingestion pipeline itself?"
+      },
+      {
+        "t": "01:29",
+        "speaker": "Priya Raman",
+        "text": "It happens after the consumer rebalances. The duplicates and ordering mess up the tracking immediately after that occurs."
+      },
+      {
+        "t": "01:40",
+        "speaker": "Grace Kim",
+        "text": "Okay, that sounds like something we need to loop in the platform team about. Let's take that offline. Tom, how are things on your end?"
+      },
+      {
+        "t": "01:52",
+        "speaker": "Tom Becker",
+        "text": "Hey, morning! Yesterday I was working on BILL-113, getting that Stripe Checkout session integration sorted out. It's super exciting, feels like we are actually building a checkout lane. You know, like at the grocery store where they have those little candy bars right [crosstalk] at the register?"
+      },
+      {
+        "t": "02:11",
+        "speaker": "Priya Raman",
+        "text": "[crosstalk] Tom, we have a short standup, can we keep it to the updates?"
+      },
+      {
+        "t": "02:15",
+        "speaker": "Tom Becker",
+        "text": "Right, right, my bad! No, no candy bars in the checkout session code, I promise. But yeah, that was my main focus yesterday and it's moving along nicely. I'm hoping to get some good review eyes on it soon."
+      },
+      {
+        "t": "02:30",
+        "speaker": "Grace Kim",
+        "text": "Awesome. Thanks, Tom. Kwame, you're up next."
+      },
+      {
+        "t": "02:36",
+        "speaker": "Kwame Asante",
+        "text": "Yes, thank you. Um, let's see. Yesterday I spent my time working on the usage aggregation job, which is under BILL-103. I was focusing on the database queries and, uh, optimizing the throughput. No blockers on my side today."
+      },
+      {
+        "t": "02:59",
+        "speaker": "Grace Kim",
+        "text": "Perfect. Thanks, Kwame. Lucia, how's everything going with you?"
+      },
+      {
+        "t": "03:05",
+        "speaker": "Lucia Ferreira",
+        "text": "Um, hi. So, yesterday I worked on the plan picker page, which is BILL-112. I was mostly... well, I was working on the layout and getting everything connected up. I don't think I have any blockers today, just continuing to work through it."
+      },
+      {
+        "t": "03:26",
+        "speaker": "Grace Kim",
+        "text": "Excellent, glad to hear that. Lucia, let us know if you need any help with anything since you're still getting familiar with that codebase. We can always pair up."
+      },
+      {
+        "t": "03:36",
+        "speaker": "Lucia Ferreira",
+        "text": "Thank you, I will. I might reach out to Kwame later for a quick [inaudible] on how the data flow works there."
+      },
+      {
+        "t": "03:45",
+        "speaker": "Kwame Asante",
+        "text": "Of course, just ping me whenever you are free and we can hop on a call."
+      },
+      {
+        "t": "03:52",
+        "speaker": "Grace Kim",
+        "text": "Great. Well, I think we have our plan. I'll connect with the platform lead about the Kafka rebalance duplicates that Priya mentioned so we can get that unblocked. Have a good day, everyone!"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 2,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": false,
+        "problems": [
+          "unplanned blocker: I'm having a little bit of trouble getting the CSS to align with the new design spec."
+        ],
+        "warnings": []
+      },
+      {
+        "attempt": 2,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0121",
+          "present": true,
+          "evidence": "yesterday I was focused on BILL-102, which is the metering consumer for those expense events"
+        },
+        {
+          "id": "F-0122",
+          "present": true,
+          "evidence": "today I am starting on the Stripe metered price sync, that's BILL-104"
+        },
+        {
+          "id": "F-0123",
+          "present": true,
+          "evidence": "the platform ingestion pipeline is sending expense events that are arriving completely out of order and duplicated whenever we have Kafka consumer rebalances. Because of that, our metered usage counts are totally wrong"
+        },
+        {
+          "id": "F-0124",
+          "present": true,
+          "evidence": "Yesterday I was working on BILL-113, getting that Stripe Checkout session integration sorted out"
+        },
+        {
+          "id": "F-0125",
+          "present": true,
+          "evidence": "Yesterday I spent my time working on the usage aggregation job, which is under BILL-103"
+        },
+        {
+          "id": "F-0126",
+          "present": true,
+          "evidence": "yesterday I worked on the plan picker page, which is BILL-112"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0008",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

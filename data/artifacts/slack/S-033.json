@@ -1,0 +1,90 @@
+{
+  "id": "S-033",
+  "artifact": "slack",
+  "kind": "chatter",
+  "day": 18,
+  "date": "2026-10-28",
+  "start": "2026-10-28T12:09:00-04:00",
+  "channel": "#team-platform",
+  "participants": [
+    "marcus",
+    "aisha",
+    "arjun"
+  ],
+  "brief_hash": "f3b86089761cf089",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "messages": [
+      {
+        "minute": 0,
+        "user": "Marcus Chen",
+        "text": "hey everyone, hope your morning is going well. just wanted to share this video my partner sent me earlier",
+        "reactions": [
+          "joy",
+          "heart_eyes"
+        ],
+        "ts": "2026-10-28T12:09:00-04:00"
+      },
+      {
+        "minute": 1,
+        "user": "Marcus Chen",
+        "text": "<https://youtube.com/shorts/funny-cat-jump-fail> this cat absolutely miscalculated the jump from the counter to the fridge",
+        "reactions": [
+          "cat"
+        ],
+        "ts": "2026-10-28T12:10:00-04:00"
+      },
+      {
+        "minute": 3,
+        "user": "Aisha Bello",
+        "text": "the physics calculation in its head was highly precise, but the execution was lacking. thank you for documenting this, marcus.",
+        "reactions": [
+          "laughing"
+        ],
+        "ts": "2026-10-28T12:12:00-04:00"
+      },
+      {
+        "minute": 4,
+        "user": "Arjun Mehta",
+        "text": "haha. seen that one before. the recovery slide at the end should be fine, he played it off cool",
+        "reactions": [
+          "grin"
+        ],
+        "ts": "2026-10-28T12:13:00-04:00"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0449",
+          "present": true,
+          "evidence": "this cat absolutely miscalculated the jump from the counter to the fridge"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0108",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "id": "M-standup-platform-d09",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 9,
+  "date": "2026-10-15",
+  "start": "2026-10-15T09:30:00-04:00",
+  "minutes": 15,
+  "title": "Platform daily standup",
+  "attendees": [
+    "marcus",
+    "arjun",
+    "sofia",
+    "liam",
+    "hana"
+  ],
+  "organizer": "marcus",
+  "team": "platform",
+  "brief_hash": "a454f36ab69b4828",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:00",
+        "speaker": "Marcus Chen",
+        "text": "All right, let's, uh, kick off the Platform daily standup. Good morning, everyone. Hope you've had a decent morning so far. Let's keep things tight as usual. Arjun, do you want to start us off?"
+      },
+      {
+        "t": "00:21",
+        "speaker": "Arjun Mehta",
+        "text": "Yeah, sure. So, yesterday I spent my time on PLAT-102. That's the SAML login flow specifically with Okta. I managed to get PR #415 opened for that, so it should be fine."
+      },
+      {
+        "t": "00:45",
+        "speaker": "Sofia Novak",
+        "text": "I can look at PR #415 right after this meeting. I'll get you a review fast."
+      },
+      {
+        "t": "00:53",
+        "speaker": "Arjun Mehta",
+        "text": "Oh, thanks Sofia. That's, um, really helpful. And for today, I'm starting on the SCIM user provisioning endpoint. I think that's PLAT-104."
+      },
+      {
+        "t": "01:08",
+        "speaker": "Marcus Chen",
+        "text": "Excellent, thanks Arjun. Sofia, you're up next. What's your status?"
+      },
+      {
+        "t": "01:14",
+        "speaker": "Sofia Novak",
+        "text": "Yesterday I worked on PLAT-106. Got the SSO settings page in the admin console sorted out. It's solid. Today I'm just doing reviews and some cleanup."
+      },
+      {
+        "t": "01:29",
+        "speaker": "Marcus Chen",
+        "text": "Great, appreciate the quick turnaround. Uh, Liam, how are things on your side?"
+      },
+      {
+        "t": "01:36",
+        "speaker": "Liam O'Connor",
+        "text": "Hey! So yeah, yesterday I was, like, looking into PLAT-116, which is all about the retention settings for audit export. I got a bit side—well, I was helping out with some other team's questions, but yeah, made some headway there."
+      },
+      {
+        "t": "01:58",
+        "speaker": "Sofia Novak",
+        "text": "[crosstalk] You need to stop letting other teams drag you into their fires, Liam."
+      },
+      {
+        "t": "02:02",
+        "speaker": "Liam O'Connor",
+        "text": "[crosstalk] Haha, I know, I know. I'm just too nice, I guess! Oh, by the way, did anyone see that new coffee machine they put in the breakroom? It has like fifteen different milk options now."
+      },
+      {
+        "t": "02:18",
+        "speaker": "Marcus Chen",
+        "text": "Let's, uh, keep the coffee talk for Slack. Let's finish updates first. Hana, what did you work on yesterday?"
+      },
+      {
+        "t": "02:26",
+        "speaker": "Hana Sato",
+        "text": "Yesterday I worked on PLAT-112. That is the CSV export job. It is moving along as expected."
+      },
+      {
+        "t": "02:38",
+        "speaker": "Marcus Chen",
+        "text": "Perfect. Short and sweet. Are you [inaudible] today on that or moving to something else?"
+      },
+      {
+        "t": "02:45",
+        "speaker": "Hana Sato",
+        "text": "Still on it today. Just finishing up the remaining test cases."
+      },
+      {
+        "t": "02:51",
+        "speaker": "Marcus Chen",
+        "text": "Sounds good. Well, that covers everyone. We're actually ahead of schedule, which is great. Let's get those PRs, or, wait, those peer reviews done so Arjun can unblock his next tasks."
+      },
+      {
+        "t": "03:07",
+        "speaker": "Arjun Mehta",
+        "text": "Yeah, that should be fine. Thanks, everyone."
+      },
+      {
+        "t": "03:11",
+        "speaker": "Marcus Chen",
+        "text": "All right, thanks team. Have a productive day."
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0198",
+          "present": true,
+          "evidence": "Arjun Mehta: Yeah, sure. So, yesterday I spent my time on PLAT-102. That's the SAML login flow specifically with Okta. I managed to get PR #415 opened for that, so it should be fine."
+        },
+        {
+          "id": "F-0199",
+          "present": true,
+          "evidence": "Arjun Mehta: Oh, thanks Sofia. That's, um, really helpful. And for today, I'm starting on the SCIM user provisioning endpoint. I think that's PLAT-104."
+        },
+        {
+          "id": "F-0200",
+          "present": true,
+          "evidence": "Sofia Novak: Yesterday I worked on PLAT-106. Got the SSO settings page in the admin console sorted out."
+        },
+        {
+          "id": "F-0201",
+          "present": true,
+          "evidence": "Liam O'Connor: Hey! So yeah, yesterday I was, like, looking into PLAT-116, which is all about the retention settings for audit export."
+        },
+        {
+          "id": "F-0202",
+          "present": true,
+          "evidence": "Hana Sato: Yesterday I worked on PLAT-112. That is the CSV export job."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0026",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

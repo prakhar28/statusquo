@@ -1,0 +1,162 @@
+{
+  "id": "M-design-self-serve-checkout",
+  "artifact": "transcript",
+  "kind": "design_review",
+  "day": 6,
+  "date": "2026-10-12",
+  "start": "2026-10-12T14:00:00-04:00",
+  "minutes": 30,
+  "title": "Design review: Self-serve checkout",
+  "attendees": [
+    "zoe",
+    "dana",
+    "grace",
+    "tom",
+    "lucia"
+  ],
+  "organizer": "zoe",
+  "feature": "self-serve-checkout",
+  "brief_hash": "9f2fc1a7639611c2",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:12",
+        "speaker": "Dana Whitfield",
+        "text": "Hey everyone! Thanks for jumping on. I know it's a busy Monday, but I am super excited to look at the self-serve checkout flows today. I think we are in a really great spot to push this forward."
+      },
+      {
+        "t": "00:45",
+        "speaker": "Tom Becker",
+        "text": "Hey, hey! Yeah, happy Monday. Speaking of checkout, did anyone else see that crazy football game yesterday? That last-second field goal was absolutely wild. I almost lost my mind."
+      },
+      {
+        "t": "01:03",
+        "speaker": "Grace Kim",
+        "text": "Oh, sorry, I missed that one, Tom, I was... uh, actually answering a quick Slack thread. But yes, ready to dive in here."
+      },
+      {
+        "t": "01:15",
+        "speaker": "Zoe Lambert",
+        "text": "Awesome. Let me share my screen. Can you all see the Figma? So, I'm walking through the main checkout screen mocks here. I want to highlight how we lay out the plans."
+      },
+      {
+        "t": "01:42",
+        "speaker": "Lucia Ferreira",
+        "text": "Yeah, I can see it. It looks really clean, Zoe."
+      },
+      {
+        "t": "01:58",
+        "speaker": "Zoe Lambert",
+        "text": "Thanks, Lucia. But honestly, looking at it now with fresh eyes, I'm not totally happy with the layout. I think we need some changes here. The plan picker needs a rework, to be frank. Specifically, the way we show the seat selector is a bit confusing, and we really need a clearer monthly and annual toggle."
+      },
+      {
+        "t": "02:30",
+        "speaker": "Dana Whitfield",
+        "text": "Oh, interesting. You think we should adjust the plan picker? I mean, [crosstalk] we can definitely make that look amazing."
+      },
+      {
+        "t": "02:41",
+        "speaker": "Zoe Lambert",
+        "text": "[crosstalk] Yes, absolutely. It's just not quite right yet. It needs to be much more intuitive for a mid-market buyer. So, let me take an action item here. I will post revised mocks directly in Figma for everyone to review and sign off on asynchronously once they are ready."
+      },
+      {
+        "t": "03:10",
+        "speaker": "Grace Kim",
+        "text": "Okay, that sounds like a solid plan, Zoe. I am just multitasking a bit, but I caught that. We should probably track the dev work for these changes. Lucia, since you're working on that area, would you be comfortable taking on a new task to rework the plan picker per this design review?"
+      },
+      {
+        "t": "03:32",
+        "speaker": "Lucia Ferreira",
+        "text": "Um, yeah, yes. I can definitely own that. I'll need a bit of help with the CSS later, maybe, but I can take the item to rework the plan picker based on Zoe's new designs."
+      },
+      {
+        "t": "03:55",
+        "speaker": "Dana Whitfield",
+        "text": "Perfect! That is going to be so great. And what about the annual billing toggle? Tom, do you want to grab that one? It's going to make a huge difference for our contract values."
+      },
+      {
+        "t": "04:12",
+        "speaker": "Tom Becker",
+        "text": "Oh, the annual billing goggles? Wait, did you say goggles? Like swimming?"
+      },
+      {
+        "t": "04:22",
+        "speaker": "Dana Whitfield",
+        "text": "No, haha, the annual billing toggle. The switch for monthly versus yearly payments."
+      },
+      {
+        "t": "04:31",
+        "speaker": "Tom Becker",
+        "text": "Ah, got it! Yes, the toggle. I can totally handle that. So yeah, we can write up a new work item for the annual billing toggle, and I'll own that piece. Easy peasy."
+      },
+      {
+        "t": "04:52",
+        "speaker": "Grace Kim",
+        "text": "Great, so we have Lucia owning the plan picker rework and Tom on the billing toggle. That's, you know, really helpful to get sorted out during the session."
+      },
+      {
+        "t": "05:10",
+        "speaker": "Zoe Lambert",
+        "text": "Perfect. Once I upload the updated designs to Figma, I'll ping the channel. Hopefully, we can do the sign-off there without needing another synchronous meeting."
+      },
+      {
+        "t": "05:28",
+        "speaker": "Lucia Ferreira",
+        "text": "That works for me. I'll watch out for those Figma updates so I can... well, I can start as soon as they are ready."
+      },
+      {
+        "t": "05:42",
+        "speaker": "Tom Becker",
+        "text": "Sounds like we are [inaudible] to go. I can't wait to see the new layout, Zoe."
+      },
+      {
+        "t": "05:55",
+        "speaker": "Dana Whitfield",
+        "text": "Awesome. This was super productive. Thanks, everyone, for the quick alignment today. We are making awesome progress on this checkout flow!"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0153",
+          "present": true,
+          "evidence": "Zoe Lambert: Awesome. Let me share my screen. Can you all see the Figma? So, I'm walking through the main checkout screen mocks here. ... The plan picker needs a rework, to be frank. Specifically, the way we show the seat selector is a bit confusing, and we really need a clearer monthly and annual toggle."
+        },
+        {
+          "id": "F-0154",
+          "present": true,
+          "evidence": "Lucia Ferreira: ... I can take the item to rework the plan picker based on Zoe's new designs."
+        },
+        {
+          "id": "F-0155",
+          "present": true,
+          "evidence": "Tom Becker: ... we can write up a new work item for the annual billing toggle, and I'll own that piece."
+        },
+        {
+          "id": "F-0156",
+          "present": true,
+          "evidence": "Zoe Lambert: ... I will post revised mocks directly in Figma for everyone to review and sign off on asynchronously once they are ready."
+        }
+      ],
+      "forbidden": [],
+      "unplanned": []
+    }
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "id": "M-standup-platform-d12",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 12,
+  "date": "2026-10-20",
+  "start": "2026-10-20T09:30:00-04:00",
+  "minutes": 15,
+  "title": "Platform daily standup",
+  "attendees": [
+    "marcus",
+    "arjun",
+    "sofia",
+    "liam",
+    "hana"
+  ],
+  "organizer": "marcus",
+  "team": "platform",
+  "brief_hash": "040f55ff537ef5d5",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:01",
+        "speaker": "Marcus Chen",
+        "text": "Alright, let's get our daily standup going. Hope everyone's having a good morning. Uh, let's just go in the usual order. Arjun, do you want to kick things off?"
+      },
+      {
+        "t": "00:23",
+        "speaker": "Arjun Mehta",
+        "text": "Yeah, sure. Yesterday I spent my time working on PLAT-104. That's the one for the SCIM user provisioning endpoint. It has some tricky parts, but it should be fine. No real blockers there."
+      },
+      {
+        "t": "00:54",
+        "speaker": "Marcus Chen",
+        "text": "Great, thanks Arjun. Glad to hear it's moving along. Sofia, you're up."
+      },
+      {
+        "t": "01:08",
+        "speaker": "Sofia Novak",
+        "text": "Yesterday I was focused on PLAT-106. Got the SSO settings page in the admin console mostly sorted out. I'll need some reviews on the frontend side today once I push the final commits."
+      },
+      {
+        "t": "01:34",
+        "speaker": "Liam O'Connor",
+        "text": "Oh, hey, I can definitely look at that SSO stuff for you, Sofia. I love working on the admin UI."
+      },
+      {
+        "t": "01:45",
+        "speaker": "Sofia Novak",
+        "text": "Thanks, Liam, but let's keep the focus on our own tickets first. You have plenty on your plate."
+      },
+      {
+        "t": "01:54",
+        "speaker": "Marcus Chen",
+        "text": "Yeah, let's get to Liam's update next then. Liam, what's your status?"
+      },
+      {
+        "t": "02:03",
+        "speaker": "Liam O'Connor",
+        "text": "So, yesterday, um, I was working on PLAT-116. That's the retention settings for audit export. I actually opened PR #417 for it, which is awesome. And, uh, so yeah, today I'm diving into PLAT-114 to start on the export UI in the admin console."
+      },
+      {
+        "t": "02:35",
+        "speaker": "Arjun Mehta",
+        "text": "Nice work on [crosstalk] getting that PR up."
+      },
+      {
+        "t": "02:38",
+        "speaker": "Liam O'Connor",
+        "text": "Oh, thanks! [crosstalk] It was pretty fun."
+      },
+      {
+        "t": "02:41",
+        "speaker": "Marcus Chen",
+        "text": "Perfect. We will get that PR reviewed. Hana, how are things looking on your end?"
+      },
+      {
+        "t": "02:51",
+        "speaker": "Hana Sato",
+        "text": "Yesterday I worked on PLAT-113, the S3 streaming destination. Progress is steady. No blockers."
+      },
+      {
+        "t": "03:12",
+        "speaker": "Marcus Chen",
+        "text": "Short and sweet as always, Hana. Thanks. Uh, before we wrap, did anyone see that new coffee machine they put in the kitchen on the third floor?"
+      },
+      {
+        "t": "03:28",
+        "speaker": "Liam O'Connor",
+        "text": "Oh, yes! It makes those really fancy lattes. I think it even has like oat milk options built-in now."
+      },
+      {
+        "t": "03:42",
+        "speaker": "Sofia Novak",
+        "text": "It's just a coffee maker, Liam. Anyway, Marcus, are we done here? I have a PR to finish."
+      },
+      {
+        "t": "03:55",
+        "speaker": "Marcus Chen",
+        "text": "Yes, we are. Let's head out and get back to it. Thanks everyone, talk to you later."
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0251",
+          "present": true,
+          "evidence": "Arjun Mehta: Yeah, sure. Yesterday I spent my time working on PLAT-104. That's the one for the SCIM user provisioning endpoint."
+        },
+        {
+          "id": "F-0252",
+          "present": true,
+          "evidence": "Sofia Novak: Yesterday I was focused on PLAT-106. Got the SSO settings page in the admin console mostly sorted out."
+        },
+        {
+          "id": "F-0253",
+          "present": true,
+          "evidence": "Liam O'Connor: So, yesterday, um, I was working on PLAT-116. That's the retention settings for audit export. I actually opened PR #417 for it"
+        },
+        {
+          "id": "F-0254",
+          "present": true,
+          "evidence": "today I'm diving into PLAT-114 to start on the export UI in the admin console."
+        },
+        {
+          "id": "F-0255",
+          "present": true,
+          "evidence": "Hana Sato: Yesterday I worked on PLAT-113, the S3 streaming destination."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0040",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

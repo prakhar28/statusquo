@@ -1,0 +1,192 @@
+{
+  "id": "M-standup-mobile-d09",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 9,
+  "date": "2026-10-15",
+  "start": "2026-10-15T10:00:00-04:00",
+  "minutes": 15,
+  "title": "Mobile daily standup",
+  "attendees": [
+    "omar",
+    "jae",
+    "ravi",
+    "chloe"
+  ],
+  "organizer": "omar",
+  "team": "mobile",
+  "brief_hash": "8b1161a31e04f5fb",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:01",
+        "speaker": "Omar Haddad",
+        "text": "Alright, welcome everyone to the mobile daily. Uh, sorry I'm a minute late, I was trying to resolve a calendar conflict for later today, double-booked as usual. How's everyone doing?"
+      },
+      {
+        "t": "00:18",
+        "speaker": "Chloe Martin",
+        "text": "Good morning! Doing great here, just enjoying my morning coffee."
+      },
+      {
+        "t": "00:23",
+        "speaker": "Ravi Iyer",
+        "text": "Hey all! Yeah, doing fantastic, super excited for the progress we are making."
+      },
+      {
+        "t": "00:29",
+        "speaker": "Omar Haddad",
+        "text": "Awesome. Let's kick off with updates. Jae, you want to start us off on the iOS side?"
+      },
+      {
+        "t": "00:36",
+        "speaker": "Jae Park",
+        "text": "Sure. Yesterday, spent time on MOB-105. Got the swipe-to-action gestures working with the undo option. Here is the draft link."
+      },
+      {
+        "t": "00:48",
+        "speaker": "Omar Haddad",
+        "text": "Nice, that's the swipe to approve or reject with the quick undo, right? That is going to look so slick. Is that ready for review, or like, do you need help?"
+      },
+      {
+        "t": "00:59",
+        "speaker": "Jae Park",
+        "text": "Still testing. Will share."
+      },
+      {
+        "t": "01:03",
+        "speaker": "Omar Haddad",
+        "text": "Cool, cool. Chloe, what's your update on the sync engine?"
+      },
+      {
+        "t": "01:08",
+        "speaker": "Chloe Martin",
+        "text": "So yesterday, I was focused on MOB-114, which is the offline local cache sync engine. I successfully got PR #157 merged into main."
+      },
+      {
+        "t": "01:21",
+        "speaker": "Omar Haddad",
+        "text": "Awesome! That is huge for our offline experience. Uh, wait, did we test it with large payloads?"
+      },
+      {
+        "t": "01:28",
+        "speaker": "Chloe Martin",
+        "text": "Yes, basic testing went well. I can actually jump on anything else today if anyone needs a hand, I'm happy to assist with reviews or debugging."
+      },
+      {
+        "t": "01:37",
+        "speaker": "Ravi Iyer",
+        "text": "Oh, actually, Chloe, that would be amazing! I might need a second pair of eyes later."
+      },
+      {
+        "t": "01:42",
+        "speaker": "Chloe Martin",
+        "text": "Sure, just ping me whenever!"
+      },
+      {
+        "t": "01:45",
+        "speaker": "Omar Haddad",
+        "text": "Perfect teamwork. Ravi, how are things looking on your end? You've been juggling a few things."
+      },
+      {
+        "t": "01:52",
+        "speaker": "Ravi Iyer",
+        "text": "Yes! So yesterday, I worked on MOB-102. That's the main approval inbox screen. I got the pull request, PR #158, opened up. It's ready for eyes."
+      },
+      {
+        "t": "02:08",
+        "speaker": "Jae Park",
+        "text": "I'll review."
+      },
+      {
+        "t": "02:10",
+        "speaker": "Ravi Iyer",
+        "text": "Thanks, Jae! And then for today, I am diving right into MOB-104. I'm starting on the push notifications for new expense reports on Android. I'm confident I can get the [inaudible] and the main payload handling done by end of day, plus maybe help clean up some of the main branch tests if needed!"
+      },
+      {
+        "t": "02:30",
+        "speaker": "Omar Haddad",
+        "text": "Whoa, that is a lot of things, Ravi. Don't overcommit yourself! But I love the energy. So, wait, did you say push notifications for new receipts, or..."
+      },
+      {
+        "t": "02:41",
+        "speaker": "Ravi Iyer",
+        "text": "Oh, sorry, no, it's for new reports. New reports on Android."
+      },
+      {
+        "t": "02:46",
+        "speaker": "Omar Haddad",
+        "text": "Right, got it. Awesome. This is looking super solid. We're in a great place. Um, let's see, I think that covers our main updates. Oh, by the way, did anyone see that new coffee machine they installed on the third floor? I think it has like, ten different espresso settings."
+      },
+      {
+        "t": "03:04",
+        "speaker": "Chloe Martin",
+        "text": "Oh really? I'll definitely have to go check that out today."
+      },
+      {
+        "t": "03:08",
+        "speaker": "Ravi Iyer",
+        "text": "Yeah, I heard it makes amazing macchiatos!"
+      },
+      {
+        "t": "03:10",
+        "speaker": "Jae Park",
+        "text": "[crosstalk] Just standard espresso for me."
+      },
+      {
+        "t": "03:12",
+        "speaker": "Omar Haddad",
+        "text": "[crosstalk] Haha, nice. I'm definitely grabbing one before my next meeting. Alright, thanks everyone. Let's keep pushing on these items and I'll catch you all later!"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0210",
+          "present": true,
+          "evidence": "Yesterday, spent time on MOB-105. Got the swipe-to-action gestures working with the undo option."
+        },
+        {
+          "id": "F-0211",
+          "present": true,
+          "evidence": "yesterday, I worked on MOB-102. That's the main approval inbox screen. I got the pull request, PR #158, opened up."
+        },
+        {
+          "id": "F-0212",
+          "present": true,
+          "evidence": "today, I am diving right into MOB-104. I'm starting on the push notifications for new expense reports on Android."
+        },
+        {
+          "id": "F-0213",
+          "present": true,
+          "evidence": "yesterday, I was focused on MOB-114, which is the offline local cache sync engine. I successfully got PR #157 merged into main."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0028",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

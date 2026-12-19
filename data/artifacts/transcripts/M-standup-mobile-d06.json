@@ -1,0 +1,163 @@
+{
+  "id": "M-standup-mobile-d06",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 6,
+  "date": "2026-10-12",
+  "start": "2026-10-12T10:00:00-04:00",
+  "minutes": 15,
+  "title": "Mobile daily standup",
+  "attendees": [
+    "omar",
+    "jae",
+    "ravi",
+    "chloe",
+    "nina"
+  ],
+  "organizer": "omar",
+  "team": "mobile",
+  "brief_hash": "de35093cd06a54fd",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:01",
+        "speaker": "Omar Haddad",
+        "text": "Alright, welcome back everyone. Good morning! Uh, so yeah, let's dive into the mobile daily standup. I have a hard stop because I double-booked myself with a leadership sync, so let's keep it snappy. Did anyone see that crazy storm last night? Like, my backyard is a lake."
+      },
+      {
+        "t": "00:23",
+        "speaker": "Chloe Martin",
+        "text": "Oh, totally. I had to rescue my patio chairs at midnight."
+      },
+      {
+        "t": "00:35",
+        "speaker": "Nina Petrova",
+        "text": "It was pretty wild here too. But let's try to stick to the plan today so Omar can get to his next call on time. Let's start with iOS, Jae?"
+      },
+      {
+        "t": "00:51",
+        "speaker": "Jae Park",
+        "text": "Yesterday was spent on MOB-103. Push notifications for new reports on iOS. Today, starting MOB-105. Swipe to approve, reject, and undo."
+      },
+      {
+        "t": "01:09",
+        "speaker": "Jae Park",
+        "text": "I have a blocker on MOB-103 though. The APNs auth key got revoked. Someone was cleaning up the Apple Developer account. We need a new one, but only the account holder in Finance can make it. So iOS push is stuck, can't test or ship."
+      },
+      {
+        "t": "01:28",
+        "speaker": "Omar Haddad",
+        "text": "Wait, what? Finance has our developer keys? That's, um, wild. Let me—actually, I can ping them later. Let's sync up after this."
+      },
+      {
+        "t": "01:42",
+        "speaker": "Nina Petrova",
+        "text": "Okay, that's not ideal, but we can track that blocker on our end. Let's jump to the Android side. Ravi, how are things going?"
+      },
+      {
+        "t": "01:54",
+        "speaker": "Ravi Iyer",
+        "text": "Hey, morning! So yesterday I was super focused on MOB-102, which is the approval inbox screen. It's looking really awesome, and I am definitely going to wrap up my next set of tasks super fast today. I can probably help out with some testing too!"
+      },
+      {
+        "t": "02:14",
+        "speaker": "Chloe Martin",
+        "text": "I can help [crosstalk] with that too if you need a hand, Ravi."
+      },
+      {
+        "t": "02:18",
+        "speaker": "Ravi Iyer",
+        "text": "Oh, thanks [crosstalk] Chloe! That would be amazing."
+      },
+      {
+        "t": "02:22",
+        "speaker": "Chloe Martin",
+        "text": "No problem at all! For my own update, yesterday I worked on MOB-113, which is the offline receipt capture feature. It's coming along well."
+      },
+      {
+        "t": "02:37",
+        "speaker": "Omar Haddad",
+        "text": "Offline reception capture is so—wait, did you say reception capture or receipt? Ah, my audio cut out."
+      },
+      {
+        "t": "02:44",
+        "speaker": "Chloe Martin",
+        "text": "Receipt capture! Sorry, probably my mic. Like, capturing receipts while offline."
+      },
+      {
+        "t": "02:51",
+        "speaker": "Omar Haddad",
+        "text": "Got it, got it. Awesome. Uh, wait, Nina, did we—did we cover everything on the list for today?"
+      },
+      {
+        "t": "03:00",
+        "speaker": "Nina Petrova",
+        "text": "Yes, we have the updates on MOB-103, MOB-105, MOB-102, and MOB-113. We just need to resolve that APNs key issue with Finance. Jae, can you drop the name of the Finance person in the chat?"
+      },
+      {
+        "t": "03:15",
+        "speaker": "Jae Park",
+        "text": "I will drop a link. It has [inaudible] information."
+      },
+      {
+        "t": "03:22",
+        "speaker": "Omar Haddad",
+        "text": "Perfect. Well, I have to run to my other meeting now. Thanks everyone, let's have a great day!"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0147",
+          "present": true,
+          "evidence": "Yesterday was spent on MOB-103. Push notifications for new reports on iOS."
+        },
+        {
+          "id": "F-0148",
+          "present": true,
+          "evidence": "Today, starting MOB-105. Swipe to approve, reject, and undo."
+        },
+        {
+          "id": "F-0149",
+          "present": true,
+          "evidence": "The APNs auth key got revoked. Someone was cleaning up the Apple Developer account. We need a new one, but only the account holder in Finance can make it. So iOS push is stuck, can't test or ship."
+        },
+        {
+          "id": "F-0150",
+          "present": true,
+          "evidence": "yesterday I was super focused on MOB-102, which is the approval inbox screen."
+        },
+        {
+          "id": "F-0151",
+          "present": true,
+          "evidence": "yesterday I worked on MOB-113, which is the offline receipt capture feature."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0014",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

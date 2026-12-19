@@ -1,0 +1,184 @@
+{
+  "id": "M-standup-billing-d13",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 13,
+  "date": "2026-10-21",
+  "start": "2026-10-21T09:45:00-04:00",
+  "minutes": 15,
+  "title": "Billing daily standup",
+  "attendees": [
+    "grace",
+    "priya",
+    "tom",
+    "kwame",
+    "lucia"
+  ],
+  "organizer": "grace",
+  "team": "billing",
+  "brief_hash": "0463385798265d14",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:00",
+        "speaker": "Grace Kim",
+        "text": "Hey everyone, happy Wednesday, hope we're all doing okay. Let's get our daily standup going. I am just finishing up an email, but let's start with Priya today."
+      },
+      {
+        "t": "00:32",
+        "speaker": "Priya Raman",
+        "text": "Morning. So yesterday I spent my time on BILL-106, which is all about the invoice line items for usage. That part is going fine, but I'm still totally stuck on BILL-102."
+      },
+      {
+        "t": "01:05",
+        "speaker": "Grace Kim",
+        "text": "Oh, right, the duplicate expense events after Kafka rebalances thing? Is that still holding you up?"
+      },
+      {
+        "t": "01:14",
+        "speaker": "Priya Raman",
+        "text": "Yeah, it is absolutely still blocked by that. It's super flaky and frustrating to debug, so no real progress there until we get that Kafka situation sorted out."
+      },
+      {
+        "t": "01:33",
+        "speaker": "Grace Kim",
+        "text": "Ugh, Kafka. Okay, well, we'll keep an eye on it. Um, let's go to Tom next."
+      },
+      {
+        "t": "01:45",
+        "speaker": "Tom Becker",
+        "text": "Yo! What's up, team? So, yesterday I was jamming on BILL-116, you know, getting those checkout analytics events hooked up. And guess what? PR twenty-three... wait, no, actually, it's PR #237 is officially open for review!"
+      },
+      {
+        "t": "02:11",
+        "speaker": "Grace Kim",
+        "text": "Nice, thank you, Tom."
+      },
+      {
+        "t": "02:14",
+        "speaker": "Tom Becker",
+        "text": "Yeah, and also, did anyone see that new coffee machine on the third floor? It has like... [crosstalk] three different kinds of espresso."
+      },
+      {
+        "t": "02:22",
+        "speaker": "Priya Raman",
+        "text": "[crosstalk] I think we should focus on the standup, Tom."
+      },
+      {
+        "t": "02:25",
+        "speaker": "Tom Becker",
+        "text": "Right, right, sorry, my bad! No more coffee rants. I'll pass it over to Kwame."
+      },
+      {
+        "t": "02:32",
+        "speaker": "Kwame Asante",
+        "text": "Thank you, Tom. Yesterday, I was working on the admin side of things... specifically BILL-105, which is the usage dashboard for admins. It's coming along, just working through the main layout."
+      },
+      {
+        "t": "02:58",
+        "speaker": "Grace Kim",
+        "text": "Awesome. Kwame, do you think you'll need any help with the data binding on that one?"
+      },
+      {
+        "t": "03:05",
+        "speaker": "Kwame Asante",
+        "text": "I think I am okay for now, but I will let you know if I hit a wall later today."
+      },
+      {
+        "t": "03:15",
+        "speaker": "Grace Kim",
+        "text": "Perfect. And last but not least, Lucia, how are things going on your end?"
+      },
+      {
+        "t": "03:22",
+        "speaker": "Lucia Ferreira",
+        "text": "Hi. So yesterday I worked on BILL-115, which is the trial-to-paid upgrade flow. Um, it's a bit complex with the different state changes, so yeah, I am just continuing to work through it carefully."
+      },
+      {
+        "t": "03:48",
+        "speaker": "Grace Kim",
+        "text": "Awesome. Glad to hear it. Is there anything else from anyone before we [inaudible] wrap up and get back to it?"
+      },
+      {
+        "t": "03:57",
+        "speaker": "Tom Becker",
+        "text": "Just go check out that espresso machine if you get a chance, it's seriously a game changer for the whole... mailroom... wait, courtroom?"
+      },
+      {
+        "t": "04:06",
+        "speaker": "Grace Kim",
+        "text": "Did you say courtroom, Tom? I think you mean breakroom. Alright, thanks everyone, let's have a good day!"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 3,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": false,
+        "problems": [
+          "unplanned blocker: I hit a bit of a roadblock with how we handle the subscription state transition."
+        ],
+        "warnings": []
+      },
+      {
+        "attempt": 2,
+        "passed": false,
+        "problems": [
+          "unplanned blocker: I got a bit stuck on the, uh, redirect part of the flow."
+        ],
+        "warnings": []
+      },
+      {
+        "attempt": 3,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0272",
+          "present": true,
+          "evidence": "So yesterday I spent my time on BILL-106, which is all about the invoice line items for usage."
+        },
+        {
+          "id": "F-0273",
+          "present": true,
+          "evidence": "Yeah, it is absolutely still blocked by that."
+        },
+        {
+          "id": "F-0274",
+          "present": true,
+          "evidence": "So, yesterday I was jamming on BILL-116, you know, getting those checkout analytics events hooked up. And guess what? PR twenty-three... wait, no, actually, it's PR #237 is officially open for review!"
+        },
+        {
+          "id": "F-0275",
+          "present": true,
+          "evidence": "Yesterday, I was working on the admin side of things... specifically BILL-105, which is the usage dashboard for admins."
+        },
+        {
+          "id": "F-0276",
+          "present": true,
+          "evidence": "So yesterday I worked on BILL-115, which is the trial-to-paid upgrade flow."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0044",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

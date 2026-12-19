@@ -1,0 +1,109 @@
+{
+  "id": "FG-mobile-approvals",
+  "artifact": "figma",
+  "feature": "mobile-approvals",
+  "participants": [
+    "zoe",
+    "nina",
+    "jae",
+    "ravi"
+  ],
+  "file": "Kestrel / Mobile approvals",
+  "brief_hash": "0ae9ab1fb7b9d9ea",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "threads": [
+      {
+        "index": 0,
+        "comments": [
+          {
+            "user": "Zoe Lambert",
+            "text": "Here are the v1 mocks for the mobile approvals flow. I want to make sure we align on the card layout and hierarchy before the formal review. Let me know what you think!"
+          }
+        ],
+        "date": "2026-10-09"
+      },
+      {
+        "index": 1,
+        "comments": [
+          {
+            "user": "Zoe Lambert",
+            "text": "To summarize our design review: the swipe gestures are approved for both approval and rejection actions. We also agreed that the undo toast notification must remain on screen for exactly 5 seconds."
+          },
+          {
+            "user": "Nina Petrova",
+            "text": "Thanks for writing that down, Zoe. The designs look great and are officially approved for build."
+          }
+        ],
+        "date": "2026-10-12"
+      },
+      {
+        "index": 2,
+        "comments": [
+          {
+            "user": "Jae Park",
+            "text": "What happens to the card selection state if a user initiates a swipe but doesn't complete the gesture on these mobile approvals screens?"
+          },
+          {
+            "user": "Zoe Lambert",
+            "text": "The card should spring back to its default centered position, and the selection state should remain inactive unless they drag it past the 50% screen width threshold."
+          }
+        ],
+        "date": "2026-10-14"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0476",
+          "present": true,
+          "evidence": "Here are the v1 mocks for the mobile approvals flow. I want to make sure we align on the card layout and hierarchy before the formal review."
+        },
+        {
+          "id": "F-0477",
+          "present": true,
+          "evidence": "To summarize our design review: the swipe gestures are approved for both approval and rejection actions. We also agreed that the undo toast notification must remain on screen for exactly 5 seconds."
+        },
+        {
+          "id": "F-0480",
+          "present": true,
+          "evidence": "The designs look great and are officially approved for build."
+        },
+        {
+          "id": "F-0478",
+          "present": true,
+          "evidence": "What happens to the card selection state if a user initiates a swipe but doesn't complete the gesture on these mobile approvals screens?"
+        },
+        {
+          "id": "F-0479",
+          "present": true,
+          "evidence": "The card should spring back to its default centered position, and the selection state should remain inactive unless they drag it past the 50% screen width threshold."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0112",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

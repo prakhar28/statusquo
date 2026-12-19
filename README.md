@@ -1,2 +1,74 @@
 # statusquo
-The real status, quoted with sources. An AI agent that turns engineering meetings into tickets and answers "what's the status?" with permission-aware, cross-checked evidence from transcripts, Jira, GitHub and Slack.
+
+The real status, quoted with sources. An AI agent that turns engineering meetings into tickets and answers "what's the status?" with permission-aware, cross-checked evidence from transcripts, Jira, GitHub, Slack, Figma and calendar.
+
+Decisions and rationale: [docs/DECISIONS.md](docs/DECISIONS.md).
+
+## Synthetic data
+
+There's no real company to test against, so StatusQuo ships its own: **Kestrel**, a fake B2B SaaS with 3 teams, 20 people and 6 features, over 4 weeks (Oct 5 – Oct 30, 2026). The answer key is written first, in code, and the messy text is generated from it, so every eval has a known correct answer.
+
+```
+Layer 1  world        people, teams, features, permissions             plain Python  synth/world.py
+Layer 2  truth        day-by-day simulation + planted traps (answer key) plain Python  synth/timeline.py, comms.py, story.py
+Layer 3  artifacts    Jira, GitHub, calendar                            plain Python  synth/artifacts/structured.py
+                      transcripts, Slack, Figma comments               Gemini        synth/artifacts/prompts.py, text.py
+Layer 4  validation   Gemini checks each text against its brief         Gemini+Python synth/validate.py
+         evals        questions with gold answers                       plain Python  synth/evals.py
+```
+
+### Planted traps
+
+| Trap | Where | What the agent should do |
+|---|---|---|
+| Blocker with no ticket | Usage-based billing (duplicate Kafka events), Mobile approvals (APNs key revoked) | Flag it, cite the standup and Slack thread, propose a ticket |
+| Ticket In Progress, no activity | SSO + SCIM (owner pulled onto an incident), Offline mode (owner reassigned) | Flag that Jira and GitHub disagree |
+| Date drift | Self-serve checkout, Mobile approvals | List every date with its source, give the evidence-based projection |
+
+Controls keep the agent honest: a blocker that *is* ticketed and resolved, and a feature (Audit log export) that ships on time.
+
+### What's in `data/`
+
+| Path | What |
+|---|---|
+| `world.json` | Company, people, teams, features, access rules |
+| `truth/events.json` | Every event: tickets, status changes, commits, PRs, reviews, blockers, reassignments |
+| `truth/state.json` | End state, projections, stale tickets, and how they're computed |
+| `truth/comms.json` | Every meeting, Slack thread and Figma thread, with the facts it must contain |
+| `truth/traps.json` | The planted traps and controls, with evidence pointers |
+| `artifacts/jira.json`, `github.json`, `calendar.json` | Rendered tool data |
+| `artifacts/transcripts/`, `slack/`, `figma/` | Gemini-written text, with validation results |
+| `evals/questions.json` | Status, blockers, people and permission-probe questions with gold answers |
+| `evals/extraction.json` | Write side: tickets the agent should propose from each transcript |
+| `seed.sql` + `db/schema.sql` | Postgres seed |
+| `generation_log.jsonl`, `cost_runs.json` | Token counts and cost for every Gemini call |
+
+### Running it
+
+Python 3.12. The offline layers need nothing else.
+
+```bash
+python3.12 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+
+python -m synth build              # Layers 1-2, Jira/GitHub/calendar, evals, seed SQL (free, deterministic)
+pytest -q                          # offline tests
+```
+
+Gemini text (Layers 3b + 4) runs on Vertex AI with Application Default Credentials:
+
+```bash
+cp config/.env.example config/.env       # project statusquo-518219, location global, gemini-3.5-flash
+gcloud auth application-default login
+
+python -m synth text --dry-run           # token and cost estimate, no calls
+python -m synth text --limit 5           # small first batch
+python -m synth text                     # everything else (cached items are skipped)
+python -m synth status                   # passed / failed / missing per artifact type
+python -m synth cost                     # totals from the generation log
+python -m synth seed-sql                 # refresh the seed with the new text
+```
+
+Measured cost of the committed dataset (Dec 19, 2026): **$3.46** for 124 artifacts (80 transcripts, 38 Slack threads, 6 Figma files), including validation and retries, over 5 runs. All 124 pass validation. See `data/cost_runs.json`.
+
+A run stops before it would spend more than `MAX_COST_USD` (default $6). Items that fail validation after 3 attempts are saved with `"passed": false`, and the next `text` run retries only those.

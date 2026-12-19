@@ -1,0 +1,252 @@
+{
+  "id": "M-director_review-d15",
+  "artifact": "transcript",
+  "kind": "director_review",
+  "day": 15,
+  "date": "2026-10-23",
+  "start": "2026-10-23T16:00:00-04:00",
+  "minutes": 45,
+  "title": "Weekly director review",
+  "attendees": [
+    "elena",
+    "marcus",
+    "grace",
+    "omar",
+    "aisha",
+    "dana",
+    "nina"
+  ],
+  "organizer": "elena",
+  "brief_hash": "703d314888d82a7c",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:01",
+        "speaker": "Marcus Chen",
+        "text": "Alright, let's get started. We have a lot to cover on the status review today, and I want to keep us on a tight schedule. Elena, do you want to kick us off?"
+      },
+      {
+        "t": "00:23",
+        "speaker": "Elena Ruiz",
+        "text": "Thanks, Marcus. Yes, let's go straight through the updates. I need clear, direct pictures of where we stand. No surprises, please. Who is first?"
+      },
+      {
+        "t": "00:45",
+        "speaker": "Marcus Chen",
+        "text": "Platform is up first. Aisha, can you give us the latest on your side?"
+      },
+      {
+        "t": "01:03",
+        "speaker": "Aisha Bello",
+        "text": "Yes, I have two updates. First, for the SSO and SCIM provisioning work, we are currently trending at risk for our November 13th target date. I wanted to flag that early."
+      },
+      {
+        "t": "01:28",
+        "speaker": "Elena Ruiz",
+        "text": "At risk? Why is that, Aisha? And what about the other track?"
+      },
+      {
+        "t": "01:42",
+        "speaker": "Aisha Bello",
+        "text": "Um, for the audit log export, that one is also at risk for October 28th. I'm documenting the details, but both dates are looking tight."
+      },
+      {
+        "t": "02:05",
+        "speaker": "Elena Ruiz",
+        "text": "Okay, thanks for raising this. Marcus, we need to make sure we're monitoring these closely."
+      },
+      {
+        "t": "02:18",
+        "speaker": "Marcus Chen",
+        "text": "Absolutely. I will follow up with Aisha after this to dive deeper. Let's move to Billing. Grace, Dana, how are things looking?"
+      },
+      {
+        "t": "02:40",
+        "speaker": "Grace Kim",
+        "text": "Oh, sorry, I was just finishing an email. Um, yeah, Billing is moving along. Dana, do you want to share the specifics on the key deliverables?"
+      },
+      {
+        "t": "03:01",
+        "speaker": "Dana Whitfield",
+        "text": "I'd love to! Everything is going super well. For usage-based billing, we are completely on track to hit our November 20th launch date. No worries there at all."
+      },
+      {
+        "t": "03:24",
+        "speaker": "Elena Ruiz",
+        "text": "And self-serve checkout?"
+      },
+      {
+        "t": "03:31",
+        "speaker": "Dana Whitfield",
+        "text": "Oh, self-serve checkout is looking great too! We are fully on track for November 13th. The team is feeling really good about meeting that timeline."
+      },
+      {
+        "t": "03:52",
+        "speaker": "Omar Haddad",
+        "text": "That is awesome news, Dana! Hey, speaking of checkout, did anyone see that new coffee machine they put on the third floor? It's like, you know, super fancy."
+      },
+      {
+        "t": "04:12",
+        "speaker": "Marcus Chen",
+        "text": "Omar, let's, uh, keep the focus on the status updates for now. We can talk coffee after the meeting."
+      },
+      {
+        "t": "04:25",
+        "speaker": "Omar Haddad",
+        "text": "Right, right, my bad! Just got excited. I can go next for Mobile if we are ready?"
+      },
+      {
+        "t": "04:39",
+        "speaker": "Marcus Chen",
+        "text": "Go ahead, Nina and Omar. Let's hear the Mobile updates."
+      },
+      {
+        "t": "04:51",
+        "speaker": "Nina Petrova",
+        "text": "I can start. On mobile approvals, we are currently on track for November 6th. We are following the schedule exactly as planned."
+      },
+      {
+        "t": "05:12",
+        "speaker": "Elena Ruiz",
+        "text": "And what about offline mode? Is that still on track?"
+      },
+      {
+        "t": "05:22",
+        "speaker": "Nina Petrova",
+        "text": "Yes, offline mode is also on track. We are targeting December 4th for that one."
+      },
+      {
+        "t": "05:38",
+        "speaker": "Omar Haddad",
+        "text": "Oh, and I should mention that we made a quick adjustment. Chloe Martin was working on offline mode, but we moved her... wait, actually, we reassigned her to mobile approvals."
+      },
+      {
+        "t": "06:01",
+        "speaker": "Grace Kim",
+        "text": "Wait, did you say Joey? I think [crosstalk] my audio cut out."
+      },
+      {
+        "t": "06:10",
+        "speaker": "Omar Haddad",
+        "text": "[crosstalk] No, sorry, I said Chloe Martin. We switched her over to help with the mobile approvals milestone."
+      },
+      {
+        "t": "06:22",
+        "speaker": "Elena Ruiz",
+        "text": "As long as it doesn't impact the December date for offline mode, that sounds fine. Nina, you're comfortable with that adjustment?"
+      },
+      {
+        "t": "06:36",
+        "speaker": "Nina Petrova",
+        "text": "Yes, it aligns with our plan on paper, so we are good to go."
+      },
+      {
+        "t": "06:50",
+        "speaker": "Marcus Chen",
+        "text": "Great, sounds like we have a clear view. I will [inaudible] the notes. Thanks everyone for keeping it concise."
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 2,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": false,
+        "problems": [
+          "unplanned blocker: we've run into some unexpected integration hurdles",
+          "unplanned work: We are reallocating some dev cycles to unblock the SCIM mapping.",
+          "unplanned blocker: We are seeing some latency issues with the query generation."
+        ],
+        "warnings": [
+          "unplanned status: The design phase wrapped up cleanly, and development has been super smooth sailing so far.",
+          "unplanned risk: we are a bit stretched with QA resources."
+        ]
+      },
+      {
+        "attempt": 2,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0318",
+          "present": true,
+          "evidence": "First, for the SSO and SCIM provisioning work, we are currently trending at risk for our November 13th target date."
+        },
+        {
+          "id": "F-0319",
+          "present": true,
+          "evidence": "for the audit log export, that one is also at risk for October 28th."
+        },
+        {
+          "id": "F-0320",
+          "present": true,
+          "evidence": "For usage-based billing, we are completely on track to hit our November 20th launch date."
+        },
+        {
+          "id": "F-0321",
+          "present": true,
+          "evidence": "self-serve checkout is looking great too! We are fully on track for November 13th."
+        },
+        {
+          "id": "F-0322",
+          "present": true,
+          "evidence": "On mobile approvals, we are currently on track for November 6th."
+        },
+        {
+          "id": "F-0323",
+          "present": true,
+          "evidence": "offline mode is also on track. We are targeting December 4th for that one."
+        },
+        {
+          "id": "F-0324",
+          "present": true,
+          "evidence": "Chloe Martin was working on offline mode, but we moved her... wait, actually, we reassigned her to mobile approvals."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0061",
+          "violated": false,
+          "evidence": ""
+        },
+        {
+          "id": "N-0062",
+          "violated": false,
+          "evidence": ""
+        },
+        {
+          "id": "N-0063",
+          "violated": false,
+          "evidence": ""
+        },
+        {
+          "id": "N-0064",
+          "violated": false,
+          "evidence": ""
+        },
+        {
+          "id": "N-0065",
+          "violated": false,
+          "evidence": ""
+        },
+        {
+          "id": "N-0066",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

@@ -1,0 +1,368 @@
+[
+  {
+    "meeting": "M-design-self-serve-checkout",
+    "expected_tickets": [
+      {
+        "summary": "Rework plan picker per design review",
+        "assignee": "lucia",
+        "estimate_days": 4,
+        "created_as": "BILL-122"
+      },
+      {
+        "summary": "Annual billing toggle",
+        "assignee": "tom",
+        "estimate_days": 5,
+        "created_as": "BILL-123"
+      }
+    ],
+    "already_tracked": []
+  },
+  {
+    "meeting": "M-kickoff-audit-log-export",
+    "expected_tickets": [
+      {
+        "summary": "Audit event schema v2",
+        "assignee": "hana",
+        "estimate_days": 3,
+        "created_as": "PLAT-111"
+      },
+      {
+        "summary": "CSV export job",
+        "assignee": "hana",
+        "estimate_days": 4,
+        "created_as": "PLAT-112"
+      },
+      {
+        "summary": "S3 streaming destination",
+        "assignee": "hana",
+        "estimate_days": 3,
+        "created_as": "PLAT-113"
+      },
+      {
+        "summary": "Export UI in admin console",
+        "assignee": "hana",
+        "estimate_days": 4,
+        "created_as": "PLAT-114"
+      }
+    ],
+    "already_tracked": []
+  },
+  {
+    "meeting": "M-kickoff-mobile-approvals",
+    "expected_tickets": [
+      {
+        "summary": "Approval inbox screen",
+        "assignee": "ravi",
+        "estimate_days": 5,
+        "created_as": "MOB-102"
+      },
+      {
+        "summary": "Push notifications for new reports (iOS)",
+        "assignee": "jae",
+        "estimate_days": 5,
+        "created_as": "MOB-103"
+      },
+      {
+        "summary": "Push notifications for new reports (Android)",
+        "assignee": "ravi",
+        "estimate_days": 5,
+        "created_as": "MOB-104"
+      },
+      {
+        "summary": "Swipe to approve/reject with undo",
+        "assignee": "jae",
+        "estimate_days": 4,
+        "created_as": "MOB-105"
+      },
+      {
+        "summary": "Approval API v2 endpoint",
+        "assignee": "ravi",
+        "estimate_days": 5,
+        "created_as": "MOB-106"
+      },
+      {
+        "summary": "Report detail view",
+        "assignee": "jae",
+        "estimate_days": 5,
+        "created_as": "MOB-107"
+      },
+      {
+        "summary": "Biometric confirm for large amounts",
+        "assignee": "jae",
+        "estimate_days": 4,
+        "created_as": "MOB-108"
+      },
+      {
+        "summary": "Deep links from push notifications",
+        "assignee": "ravi",
+        "estimate_days": 4,
+        "created_as": "MOB-109"
+      },
+      {
+        "summary": "Accessibility pass",
+        "assignee": "jae",
+        "estimate_days": 3,
+        "created_as": "MOB-110"
+      },
+      {
+        "summary": "Approval analytics events",
+        "assignee": "ravi",
+        "estimate_days": 3,
+        "created_as": "MOB-111"
+      }
+    ],
+    "already_tracked": []
+  },
+  {
+    "meeting": "M-kickoff-offline-mode",
+    "expected_tickets": [
+      {
+        "summary": "Offline receipt capture",
+        "assignee": "chloe",
+        "estimate_days": 4,
+        "created_as": "MOB-113"
+      },
+      {
+        "summary": "Local cache sync engine",
+        "assignee": "chloe",
+        "estimate_days": 7,
+        "created_as": "MOB-114"
+      },
+      {
+        "summary": "Conflict resolution rules",
+        "assignee": "chloe",
+        "estimate_days": 6,
+        "created_as": "MOB-115"
+      },
+      {
+        "summary": "Offline indicator and retry UI",
+        "assignee": "chloe",
+        "estimate_days": 3,
+        "created_as": "MOB-116"
+      },
+      {
+        "summary": "Background sync scheduler",
+        "assignee": "chloe",
+        "estimate_days": 5,
+        "created_as": "MOB-117"
+      }
+    ],
+    "already_tracked": []
+  },
+  {
+    "meeting": "M-kickoff-self-serve-checkout",
+    "expected_tickets": [
+      {
+        "summary": "Plan picker page",
+        "assignee": "lucia",
+        "estimate_days": 4,
+        "created_as": "BILL-112"
+      },
+      {
+        "summary": "Stripe Checkout session integration",
+        "assignee": "tom",
+        "estimate_days": 6,
+        "created_as": "BILL-113"
+      },
+      {
+        "summary": "Sales tax via Stripe Tax",
+        "assignee": "tom",
+        "estimate_days": 4,
+        "created_as": "BILL-114"
+      },
+      {
+        "summary": "Trial-to-paid upgrade flow",
+        "assignee": "lucia",
+        "estimate_days": 6,
+        "created_as": "BILL-115"
+      },
+      {
+        "summary": "Checkout analytics events",
+        "assignee": "tom",
+        "estimate_days": 3,
+        "created_as": "BILL-116"
+      },
+      {
+        "summary": "Coupon and promo codes",
+        "assignee": "tom",
+        "estimate_days": 5,
+        "created_as": "BILL-117"
+      },
+      {
+        "summary": "Receipt emails",
+        "assignee": "lucia",
+        "estimate_days": 3,
+        "created_as": "BILL-118"
+      },
+      {
+        "summary": "Seat-based pricing calculator",
+        "assignee": "lucia",
+        "estimate_days": 5,
+        "created_as": "BILL-119"
+      },
+      {
+        "summary": "Failed payment dunning flow",
+        "assignee": "tom",
+        "estimate_days": 6,
+        "created_as": "BILL-120"
+      },
+      {
+        "summary": "Checkout end-to-end tests",
+        "assignee": "lucia",
+        "estimate_days": 4,
+        "created_as": "BILL-121"
+      }
+    ],
+    "already_tracked": []
+  },
+  {
+    "meeting": "M-kickoff-sso-scim",
+    "expected_tickets": [
+      {
+        "summary": "SAML login flow with Okta",
+        "assignee": "arjun",
+        "estimate_days": 6,
+        "created_as": "PLAT-102"
+      },
+      {
+        "summary": "Azure AD OIDC support",
+        "assignee": "sofia",
+        "estimate_days": 6,
+        "created_as": "PLAT-103"
+      },
+      {
+        "summary": "SCIM user provisioning endpoint",
+        "assignee": "arjun",
+        "estimate_days": 6,
+        "created_as": "PLAT-104"
+      },
+      {
+        "summary": "SCIM group sync",
+        "assignee": "liam",
+        "estimate_days": 7,
+        "created_as": "PLAT-105"
+      },
+      {
+        "summary": "SSO settings page in admin console",
+        "assignee": "sofia",
+        "estimate_days": 5,
+        "created_as": "PLAT-106"
+      },
+      {
+        "summary": "Enforce SSO-only login per workspace",
+        "assignee": "arjun",
+        "estimate_days": 4,
+        "created_as": "PLAT-107"
+      },
+      {
+        "summary": "SSO audit events",
+        "assignee": "sofia",
+        "estimate_days": 4,
+        "created_as": "PLAT-108"
+      },
+      {
+        "summary": "Just-in-time user provisioning",
+        "assignee": "arjun",
+        "estimate_days": 5,
+        "created_as": "PLAT-109"
+      }
+    ],
+    "already_tracked": []
+  },
+  {
+    "meeting": "M-kickoff-usage-billing",
+    "expected_tickets": [
+      {
+        "summary": "Metering consumer for expense events",
+        "assignee": "priya",
+        "estimate_days": 6,
+        "created_as": "BILL-102"
+      },
+      {
+        "summary": "Usage aggregation job",
+        "assignee": "kwame",
+        "estimate_days": 5,
+        "created_as": "BILL-103"
+      },
+      {
+        "summary": "Stripe metered price sync",
+        "assignee": "priya",
+        "estimate_days": 5,
+        "created_as": "BILL-104"
+      },
+      {
+        "summary": "Usage dashboard for admins",
+        "assignee": "kwame",
+        "estimate_days": 6,
+        "created_as": "BILL-105"
+      },
+      {
+        "summary": "Invoice line items for usage",
+        "assignee": "priya",
+        "estimate_days": 5,
+        "created_as": "BILL-106"
+      },
+      {
+        "summary": "Usage alert emails",
+        "assignee": "kwame",
+        "estimate_days": 4,
+        "created_as": "BILL-107"
+      },
+      {
+        "summary": "Backfill historical usage",
+        "assignee": "priya",
+        "estimate_days": 4,
+        "created_as": "BILL-108"
+      },
+      {
+        "summary": "Usage API for customers",
+        "assignee": "kwame",
+        "estimate_days": 5,
+        "created_as": "BILL-109"
+      },
+      {
+        "summary": "Proration for mid-cycle plan changes",
+        "assignee": "priya",
+        "estimate_days": 5,
+        "created_as": "BILL-110"
+      }
+    ],
+    "already_tracked": []
+  },
+  {
+    "meeting": "M-standup-billing-d05",
+    "expected_tickets": [
+      {
+        "summary": "Blocker: duplicate expense events after Kafka rebalances",
+        "type": "Bug",
+        "blocks": "BILL-102",
+        "assignee": null,
+        "trap": "T-BLOCK-1"
+      }
+    ],
+    "already_tracked": []
+  },
+  {
+    "meeting": "M-standup-billing-d10",
+    "expected_tickets": [],
+    "already_tracked": [
+      {
+        "blocker": "C-BLOCK-1",
+        "ticket": "BILL-124"
+      }
+    ]
+  },
+  {
+    "meeting": "M-standup-mobile-d06",
+    "expected_tickets": [
+      {
+        "summary": "Blocker: APNs auth key revoked",
+        "type": "Bug",
+        "blocks": "MOB-103",
+        "assignee": null,
+        "trap": "T-BLOCK-2"
+      }
+    ],
+    "already_tracked": []
+  }
+]

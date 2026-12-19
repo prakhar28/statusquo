@@ -1,0 +1,166 @@
+{
+  "id": "M-standup-platform-d02",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 2,
+  "date": "2026-10-06",
+  "start": "2026-10-06T09:30:00-04:00",
+  "minutes": 15,
+  "title": "Platform daily standup",
+  "attendees": [
+    "marcus",
+    "arjun",
+    "sofia",
+    "liam",
+    "hana"
+  ],
+  "organizer": "marcus",
+  "team": "platform",
+  "brief_hash": "0f344ee1630a8952",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:01",
+        "speaker": "Marcus Chen",
+        "text": "All right, let's get this daily standup rolling. Good morning, everyone. Hope the coffee is kicking in. Let's do a quick round."
+      },
+      {
+        "t": "00:23",
+        "speaker": "Liam O'Connor",
+        "text": "Morning! Oh, did anyone watch that wild game last night? That comeback was just insane, like, absolutely unreal."
+      },
+      {
+        "t": "00:39",
+        "speaker": "Marcus Chen",
+        "text": "Yeah, caught the highlights, but let's keep it moving so we can get back to the board. Arjun, do you want to start us off?"
+      },
+      {
+        "t": "00:48",
+        "speaker": "Arjun Mehta",
+        "text": "Sure, yeah. So, um, today I am kicking off work on PLAT-102. That's the SAML login flow with Okta. It should be fine."
+      },
+      {
+        "t": "01:12",
+        "speaker": "Marcus Chen",
+        "text": "Great, thanks Arjun. Sofia, what is on your plate?"
+      },
+      {
+        "t": "01:21",
+        "speaker": "Sofia Novak",
+        "text": "I am starting PLAT-103 today. That is the Azure AD OIDC support. I expect to have the initial setup done shortly."
+      },
+      {
+        "t": "01:40",
+        "speaker": "Liam O'Connor",
+        "text": "Nice, Sofia. Is that using the new library or, wait, [crosstalk] never mind, we can chat later."
+      },
+      {
+        "t": "01:46",
+        "speaker": "Sofia Novak",
+        "text": "[crosstalk] No, the standard package."
+      },
+      {
+        "t": "01:52",
+        "speaker": "Marcus Chen",
+        "text": "Perfect. Liam, you are up next."
+      },
+      {
+        "t": "01:58",
+        "speaker": "Liam O'Connor",
+        "text": "So, uh, for me, I am getting started on PLAT-105 today. That is the SCIM group sync stuff. I think I might have got pulled into helping with a quick build question earlier, but yeah, I am focused on the group sync now."
+      },
+      {
+        "t": "02:19",
+        "speaker": "Marcus Chen",
+        "text": "Sounds good. Make sure to update the ticket status. Hana?"
+      },
+      {
+        "t": "02:26",
+        "speaker": "Hana Sato",
+        "text": "Yes. Today I am beginning PLAT-111, which is the audit event schema v2. That is my update."
+      },
+      {
+        "t": "02:44",
+        "speaker": "Marcus Chen",
+        "text": "Short and sweet as always, Hana. Did you say audit event schema [inaudible] version two?"
+      },
+      {
+        "t": "02:51",
+        "speaker": "Hana Sato",
+        "text": "Yes, that is correct."
+      },
+      {
+        "t": "02:55",
+        "speaker": "Marcus Chen",
+        "text": "Got it. So, just to recap, we have Arjun on PLAT-102, Sofia on 103, Liam on 105, and Hana on 111. Seems like we are in good shape with these new tracks. Any other topics or did anyone need a review on their PR? Sofia is usually lightning fast with those."
+      },
+      {
+        "t": "03:18",
+        "speaker": "Sofia Novak",
+        "text": "Nothing waiting in my queue right now. Send them over when they are ready."
+      },
+      {
+        "t": "03:26",
+        "speaker": "Arjun Mehta",
+        "text": "I might have something later, but, you know, it should be fine for now."
+      },
+      {
+        "t": "03:34",
+        "speaker": "Marcus Chen",
+        "text": "Excellent. Let's wrap up and get some time back. Thanks, everyone."
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [
+      "unplanned risk: I think I might have got pulled into helping with a quick build question earlier"
+    ],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": [
+          "unplanned risk: I think I might have got pulled into helping with a quick build question earlier"
+        ]
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0055",
+          "present": true,
+          "evidence": "Arjun Mehta: Sure, yeah. So, um, today I am kicking off work on PLAT-102. That's the SAML login flow with Okta."
+        },
+        {
+          "id": "F-0056",
+          "present": true,
+          "evidence": "Sofia Novak: I am starting PLAT-103 today. That is the Azure AD OIDC support."
+        },
+        {
+          "id": "F-0057",
+          "present": true,
+          "evidence": "Liam O'Connor: So, uh, for me, I am getting started on PLAT-105 today. That is the SCIM group sync stuff."
+        },
+        {
+          "id": "F-0058",
+          "present": true,
+          "evidence": "Hana Sato: Yes. Today I am beginning PLAT-111, which is the audit event schema v2."
+        }
+      ],
+      "forbidden": [],
+      "unplanned": [
+        {
+          "kind": "risk",
+          "quote": "I think I might have got pulled into helping with a quick build question earlier"
+        }
+      ]
+    }
+  }
+}

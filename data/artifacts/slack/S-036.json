@@ -1,0 +1,90 @@
+{
+  "id": "S-036",
+  "artifact": "slack",
+  "kind": "chatter",
+  "day": 19,
+  "date": "2026-10-29",
+  "start": "2026-10-29T12:44:00-04:00",
+  "channel": "#team-billing",
+  "participants": [
+    "dana",
+    "priya",
+    "tom"
+  ],
+  "brief_hash": "5ad3431be55cc257",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "messages": [
+      {
+        "minute": 0,
+        "user": "Tom Becker",
+        "text": "it finally arrived! my new custom split mechanical keyboard is here and the clicky blue switches are absolute perfection. my desk sounds like a 1980s newsroom now",
+        "reactions": [
+          "joy",
+          "keyboard"
+        ],
+        "ts": "2026-10-29T12:44:00-04:00"
+      },
+      {
+        "minute": 4,
+        "user": "Dana Whitfield",
+        "text": "oh that sounds super satisfying tom! i bet your typing speed just doubled :rocket:",
+        "reactions": [
+          "grinning"
+        ],
+        "ts": "2026-10-29T12:48:00-04:00"
+      },
+      {
+        "minute": 5,
+        "user": "Priya Raman",
+        "text": "please tell me you are going to use push-to-talk on our zoom calls now... those blue switches are notoriously loud",
+        "reactions": [
+          "laughter"
+        ],
+        "ts": "2026-10-29T12:49:00-04:00"
+      },
+      {
+        "minute": 7,
+        "user": "Tom Becker",
+        "text": "haha no way, i want everyone to hear the sheer power of my refactoring. but fine, i will look into configuring a mute shortcut on one of the thumb keys",
+        "reactions": [
+          "thumbsup"
+        ],
+        "ts": "2026-10-29T12:51:00-04:00"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0454",
+          "present": true,
+          "evidence": "my new custom split mechanical keyboard is here and the clicky blue switches are absolute perfection"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0108",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

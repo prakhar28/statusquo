@@ -1,0 +1,162 @@
+{
+  "id": "M-standup-billing-d16",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 16,
+  "date": "2026-10-26",
+  "start": "2026-10-26T09:45:00-04:00",
+  "minutes": 15,
+  "title": "Billing daily standup",
+  "attendees": [
+    "grace",
+    "priya",
+    "tom",
+    "kwame",
+    "lucia",
+    "dana"
+  ],
+  "organizer": "grace",
+  "team": "billing",
+  "brief_hash": "223f2eb381b5afd2",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:00",
+        "speaker": "Grace Kim",
+        "text": "Alright, morning everyone. Let's, uh, kick off the billing daily standup. I know we're all busy, so let's keep it quick. Who wants to go first?"
+      },
+      {
+        "t": "00:45",
+        "speaker": "Dana Whitfield",
+        "text": "I can jump in! Super excited about the progress we're making this week. Everything is looking really great for our timeline."
+      },
+      {
+        "t": "01:10",
+        "speaker": "Priya Raman",
+        "text": "I can go next. Yesterday I was focused on BILL-106, which is dealing with the invoice line items for usage. Got some good progress there."
+      },
+      {
+        "t": "01:55",
+        "speaker": "Grace Kim",
+        "text": "Awesome. Thanks, Priya. Um, Tom, how about you?"
+      },
+      {
+        "t": "02:15",
+        "speaker": "Tom Becker",
+        "text": "Hey, hey! Yeah, so yesterday I spent my time on BILL-114. That's the Stripe Tax integration for sales tax. I actually opened PR #239 for that one."
+      },
+      {
+        "t": "03:02",
+        "speaker": "Tom Becker",
+        "text": "And, oh, by the way, did anyone see that wild game last night? That last-second shot was just, like, insane. Anyway, today I am kicking off BILL-117, which is all about coupons and promo codes. Should be fun!"
+      },
+      {
+        "t": "04:10",
+        "speaker": "Kwame Asante",
+        "text": "I can go. Yesterday, I worked on BILL-107, the usage alert emails. I successfully merged PR #238 for that. It's all done."
+      },
+      {
+        "t": "05:05",
+        "speaker": "Grace Kim",
+        "text": "Oh, sorry, I was typing something. Great job, Kwame. [crosstalk] Who is next?"
+      },
+      {
+        "t": "05:22",
+        "speaker": "Lucia Ferreira",
+        "text": "[crosstalk] I can go. Um, so yesterday I worked on the trial-to-paid upgrade flow, which is BILL-115, and I opened PR #240. I was a bit unsure on a couple of things, but it's up."
+      },
+      {
+        "t": "06:15",
+        "speaker": "Lucia Ferreira",
+        "text": "And then, so yeah, today I am starting on BILL-118, the receipt emails."
+      },
+      {
+        "t": "07:02",
+        "speaker": "Dana Whitfield",
+        "text": "Fantastic! This is incredible momentum, team. We are, like, really rocking this sprint."
+      },
+      {
+        "t": "07:45",
+        "speaker": "Grace Kim",
+        "text": "Yeah, thanks everyone. Let's make sure we review those open PRs today. Uh, Priya, did you need to sync with Kwame on the... wait, sorry, [inaudible] the line items?"
+      },
+      {
+        "t": "08:20",
+        "speaker": "Priya Raman",
+        "text": "No, I think we're good on that. I just need to get some eyes on my code once I put the draft up later."
+      },
+      {
+        "t": "09:05",
+        "speaker": "Grace Kim",
+        "text": "Perfect. Let's keep moving. Thanks everyone, have a good day!"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 2,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": false,
+        "problems": [
+          "unplanned blocker: The local environment was being totally flaky again with the dev server, which is just incredibly frustrating"
+        ],
+        "warnings": []
+      },
+      {
+        "attempt": 2,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0329",
+          "present": true,
+          "evidence": "Yesterday I was focused on BILL-106, which is dealing with the invoice line items for usage."
+        },
+        {
+          "id": "F-0330",
+          "present": true,
+          "evidence": "yesterday I spent my time on BILL-114. That's the Stripe Tax integration for sales tax. I actually opened PR #239 for that one."
+        },
+        {
+          "id": "F-0331",
+          "present": true,
+          "evidence": "today I am kicking off BILL-117, which is all about coupons and promo codes."
+        },
+        {
+          "id": "F-0332",
+          "present": true,
+          "evidence": "Yesterday, I worked on BILL-107, the usage alert emails. I successfully merged PR #238 for that."
+        },
+        {
+          "id": "F-0333",
+          "present": true,
+          "evidence": "yesterday I worked on the trial-to-paid upgrade flow, which is BILL-115, and I opened PR #240."
+        },
+        {
+          "id": "F-0334",
+          "present": true,
+          "evidence": "today I am starting on BILL-118, the receipt emails."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0068",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

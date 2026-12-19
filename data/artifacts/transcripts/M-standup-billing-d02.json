@@ -1,0 +1,137 @@
+{
+  "id": "M-standup-billing-d02",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 2,
+  "date": "2026-10-06",
+  "start": "2026-10-06T09:45:00-04:00",
+  "minutes": 15,
+  "title": "Billing daily standup",
+  "attendees": [
+    "grace",
+    "priya",
+    "tom",
+    "kwame",
+    "lucia"
+  ],
+  "organizer": "grace",
+  "team": "billing",
+  "brief_hash": "67685dbe7d5bacd3",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:02",
+        "speaker": "Grace Kim",
+        "text": "Hey everyone, morning. Happy Tuesday, I think? I am just uh getting my screen sorted here, sorry, I'm trying to reply to this Slack ping while we start. Who wants to go first today?"
+      },
+      {
+        "t": "00:24",
+        "speaker": "Tom Becker",
+        "text": "I can jump in! So, yesterday I actually tried this new coffee place down the street, and oh my god, they put like cardamon in the espresso. Highly recommend. But anyway, for actual work, I'm basically just waiting on our official kickoff meeting to happen, and then right after that, I'll dive straight into my very first work item."
+      },
+      {
+        "t": "00:51",
+        "speaker": "Grace Kim",
+        "text": "Oh, nice. Cardamon sounds fancy. Let's see, who's next? Priya?"
+      },
+      {
+        "t": "01:03",
+        "speaker": "Priya Raman",
+        "text": "Yeah, I can go. It's pretty much the same status here. Once we have that kickoff call out of the way, I'm going to get started on my first task. It's just pending that, so until then, my hands are kind of tied."
+      },
+      {
+        "t": "01:21",
+        "speaker": "Grace Kim",
+        "text": "Makes sense. Hopefully we get that on the calendar soon, I am working on it. Uh, Kwame, what about you?"
+      },
+      {
+        "t": "01:34",
+        "speaker": "Kwame Asante",
+        "text": "Yes, hello. I am also in the same boat. I am just... well, I am waiting on the kickoff to take place, and then immediately after that, I will begin working on my first item. Grace, do you know when that meeting might be scheduled?"
+      },
+      {
+        "t": "01:58",
+        "speaker": "Grace Kim",
+        "text": "I'm still coordinating with the other teams, so yeah, hopefully later today or maybe tomorrow. I'll send an invite as soon as I can, sorry for the delay."
+      },
+      {
+        "t": "02:11",
+        "speaker": "Lucia Ferreira",
+        "text": "Um, hi. So, yeah, for my update, it's the exact same thing. I'm just waiting for us to do the kickoff, and as soon as that's done, I'll start on my first assigned item. I'm just [inaudible] preparing until then."
+      },
+      {
+        "t": "02:30",
+        "speaker": "Priya Raman",
+        "text": "Wait, did you say preparing or pairing?"
+      },
+      {
+        "t": "02:34",
+        "speaker": "Lucia Ferreira",
+        "text": "Oh, sorry, I meant preparing, like just reading through some of the old docs. Just to be ready."
+      },
+      {
+        "t": "02:42",
+        "speaker": "Tom Becker",
+        "text": "Are we sure we can't just like start coding? Just kidding, I know, we need the kickoff. I'll just drink more of this fancy coffee."
+      },
+      {
+        "t": "02:51",
+        "speaker": "Kwame Asante",
+        "text": "I think it is safer to wait for the official [crosstalk] alignment."
+      },
+      {
+        "t": "02:53",
+        "speaker": "Priya Raman",
+        "text": "[crosstalk] Yeah, definitely."
+      },
+      {
+        "t": "02:55",
+        "speaker": "Grace Kim",
+        "text": "Yeah, let's definitely wait for the kick— I mean, let's wait for the session before we write any code. I'll make sure we get that set up. Alright, sounds like we are all aligned on the next steps. Thanks everyone, talk to you later!"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0059",
+          "present": true,
+          "evidence": "Once we have that kickoff call out of the way, I'm going to get started on my first task."
+        },
+        {
+          "id": "F-0060",
+          "present": true,
+          "evidence": "I'm basically just waiting on our official kickoff meeting to happen, and then right after that, I'll dive straight into my very first work item."
+        },
+        {
+          "id": "F-0061",
+          "present": true,
+          "evidence": "I am waiting on the kickoff to take place, and then immediately after that, I will begin working on my first item."
+        },
+        {
+          "id": "F-0062",
+          "present": true,
+          "evidence": "I'm just waiting for us to do the kickoff, and as soon as that's done, I'll start on my first assigned item."
+        }
+      ],
+      "forbidden": [],
+      "unplanned": []
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "id": "FG-usage-billing",
+  "artifact": "figma",
+  "feature": "usage-billing",
+  "participants": [
+    "mateo",
+    "dana",
+    "priya",
+    "kwame"
+  ],
+  "file": "Kestrel / Usage-based billing",
+  "brief_hash": "30848fd674f7eb7c",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "threads": [
+      {
+        "index": 0,
+        "comments": [
+          {
+            "user": "Mateo Silva",
+            "text": "Hey team, posting the v1 mocks for the usage-based billing dashboard here. Let me know what you think of the layout and the main billing toggle before we head into the review."
+          }
+        ],
+        "date": "2026-10-12"
+      },
+      {
+        "index": 1,
+        "comments": [
+          {
+            "user": "Mateo Silva",
+            "text": "Quick recap from the review: The usage dashboard is approved. I just need to update the chart colors to align with our official design system tokens."
+          },
+          {
+            "user": "Dana Whitfield",
+            "text": "Awesome! This looks super bright and clean. I am marking this design as approved for build!"
+          }
+        ],
+        "date": "2026-10-13"
+      },
+      {
+        "index": 2,
+        "comments": [
+          {
+            "user": "Priya Raman",
+            "text": "What happens in the usage-based billing screens if a customer exceeds their metered limit mid-cycle? Does the bar chart show an overage state, or does it just scale up the y-axis?"
+          },
+          {
+            "user": "Mateo Silva",
+            "text": "Let's keep it simple for v1. The y-axis will just scale up dynamically to fit the new total."
+          }
+        ],
+        "date": "2026-10-15"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0481",
+          "present": true,
+          "evidence": "Mateo Silva: Hey team, posting the v1 mocks for the usage-based billing dashboard here. Let me know what you think of the layout and the main billing toggle before we head into the review."
+        },
+        {
+          "id": "F-0482",
+          "present": true,
+          "evidence": "Mateo Silva: Quick recap from the review: The usage dashboard is approved. I just need to update the chart colors to align with our official design system tokens."
+        },
+        {
+          "id": "F-0485",
+          "present": true,
+          "evidence": "Dana Whitfield: Awesome! This looks super bright and clean. I am marking this design as approved for build!"
+        },
+        {
+          "id": "F-0483",
+          "present": true,
+          "evidence": "Priya Raman: What happens in the usage-based billing screens if a customer exceeds their metered limit mid-cycle? Does the bar chart show an overage state, or does it just scale up the y-axis?"
+        },
+        {
+          "id": "F-0484",
+          "present": true,
+          "evidence": "Mateo Silva: Let's keep it simple for v1. The y-axis will just scale up dynamically to fit the new total."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0113",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

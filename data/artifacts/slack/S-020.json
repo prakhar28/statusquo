@@ -1,0 +1,101 @@
+{
+  "id": "S-020",
+  "artifact": "slack",
+  "kind": "blocker",
+  "day": 10,
+  "date": "2026-10-16",
+  "start": "2026-10-16T14:14:00-04:00",
+  "channel": "#feat-usage-billing",
+  "participants": [
+    "priya",
+    "grace"
+  ],
+  "brief_hash": "dcc112c56a4076fd",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "messages": [
+      {
+        "minute": 0,
+        "user": "Grace Kim",
+        "text": "hey @Priya Raman quick status check on BILL-102? hoping we can unblock that one soon :pray:",
+        "reactions": [
+          "eyes"
+        ],
+        "ts": "2026-10-16T14:14:00-04:00"
+      },
+      {
+        "minute": 4,
+        "user": "Priya Raman",
+        "text": "unfortunately BILL-102 is still blocked by the duplicate expense events after Kafka rebalances problem, with no fix in sight. it is incredibly frustrating dealing with this flaky infra.",
+        "reactions": [
+          "sob",
+          "disappointed"
+        ],
+        "ts": "2026-10-16T14:18:00-04:00"
+      },
+      {
+        "minute": 6,
+        "user": "Grace Kim",
+        "text": "ugh that is so painful, sorry to hear. let me see if i can get some infra eyes on that kafka issue today.",
+        "reactions": [
+          "thank_you"
+        ],
+        "ts": "2026-10-16T14:20:00-04:00"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 3,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": false,
+        "problems": [
+          "unplanned ticket: BILL-102"
+        ],
+        "warnings": [
+          "unplanned status: it's on my radar for the sync today"
+        ]
+      },
+      {
+        "attempt": 2,
+        "passed": false,
+        "problems": [
+          "missing F-0412: Priya says BILL-102 is still blocked by the duplicate expense events after Kafka rebalances problem, with no fix in sight.",
+          "unplanned blocker: we're still blocked by the duplicate expense events after kafka rebalances problem, with no fix in sight"
+        ],
+        "warnings": []
+      },
+      {
+        "attempt": 3,
+        "passed": false,
+        "problems": [
+          "unplanned work: let me see if i can get some infra eyes on that kafka issue today."
+        ],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0412",
+          "present": true,
+          "evidence": "BILL-102 is still blocked by the duplicate expense events after Kafka rebalances problem, with no fix in sight"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0101",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}
