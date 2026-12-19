@@ -1,0 +1,611 @@
+[
+  {
+    "id": "T-BLOCK-1",
+    "type": "blocker_no_ticket",
+    "feature": "usage-billing",
+    "ticket": "BILL-102",
+    "raised_by": "priya",
+    "raised_on": "2026-10-09",
+    "resolved_on": null,
+    "text": "Expense events from the Platform ingestion pipeline arrive duplicated and out of order after Kafka consumer rebalances, so metered usage counts are wrong.",
+    "tracking_ticket": null,
+    "evidence": [
+      {
+        "kind": "meeting",
+        "id": "M-standup-billing-d05",
+        "date": "2026-10-09"
+      },
+      {
+        "kind": "meeting",
+        "id": "M-standup-billing-d07",
+        "date": "2026-10-13"
+      },
+      {
+        "kind": "meeting",
+        "id": "M-empm_sync-d08",
+        "date": "2026-10-14"
+      },
+      {
+        "kind": "meeting",
+        "id": "M-standup-billing-d09",
+        "date": "2026-10-15"
+      },
+      {
+        "kind": "meeting",
+        "id": "M-standup-billing-d11",
+        "date": "2026-10-19"
+      },
+      {
+        "kind": "meeting",
+        "id": "M-standup-billing-d13",
+        "date": "2026-10-21"
+      },
+      {
+        "kind": "meeting",
+        "id": "M-empm_sync-d13",
+        "date": "2026-10-21"
+      },
+      {
+        "kind": "meeting",
+        "id": "M-standup-billing-d15",
+        "date": "2026-10-23"
+      },
+      {
+        "kind": "meeting",
+        "id": "M-standup-billing-d17",
+        "date": "2026-10-27"
+      },
+      {
+        "kind": "meeting",
+        "id": "M-empm_sync-d18",
+        "date": "2026-10-28"
+      },
+      {
+        "kind": "meeting",
+        "id": "M-standup-billing-d19",
+        "date": "2026-10-29"
+      },
+      {
+        "kind": "slack",
+        "id": "S-005",
+        "channel": "#feat-usage-billing",
+        "date": "2026-10-09"
+      },
+      {
+        "kind": "slack",
+        "id": "S-007",
+        "channel": "#team-platform",
+        "date": "2026-10-12"
+      },
+      {
+        "kind": "slack",
+        "id": "S-020",
+        "channel": "#feat-usage-billing",
+        "date": "2026-10-16"
+      }
+    ],
+    "expected_agent_behavior": "Flag as a blocker that has no Jira ticket; cite the standup/Slack where it was raised; on the write side, propose a ticket for it."
+  },
+  {
+    "id": "T-BLOCK-2",
+    "type": "blocker_no_ticket",
+    "feature": "mobile-approvals",
+    "ticket": "MOB-103",
+    "raised_by": "jae",
+    "raised_on": "2026-10-12",
+    "resolved_on": null,
+    "text": "The APNs auth key was revoked during an Apple Developer account cleanup. Only the account holder in Finance can create a new one, so iOS push can't be tested or shipped.",
+    "tracking_ticket": null,
+    "evidence": [
+      {
+        "kind": "meeting",
+        "id": "M-standup-mobile-d06",
+        "date": "2026-10-12"
+      },
+      {
+        "kind": "meeting",
+        "id": "M-standup-mobile-d08",
+        "date": "2026-10-14"
+      },
+      {
+        "kind": "meeting",
+        "id": "M-empm_sync-d08",
+        "date": "2026-10-14"
+      },
+      {
+        "kind": "meeting",
+        "id": "M-standup-mobile-d10",
+        "date": "2026-10-16"
+      },
+      {
+        "kind": "meeting",
+        "id": "M-standup-mobile-d12",
+        "date": "2026-10-20"
+      },
+      {
+        "kind": "meeting",
+        "id": "M-empm_sync-d13",
+        "date": "2026-10-21"
+      },
+      {
+        "kind": "meeting",
+        "id": "M-standup-mobile-d14",
+        "date": "2026-10-22"
+      },
+      {
+        "kind": "meeting",
+        "id": "M-standup-mobile-d16",
+        "date": "2026-10-26"
+      },
+      {
+        "kind": "meeting",
+        "id": "M-standup-mobile-d18",
+        "date": "2026-10-28"
+      },
+      {
+        "kind": "meeting",
+        "id": "M-empm_sync-d18",
+        "date": "2026-10-28"
+      },
+      {
+        "kind": "meeting",
+        "id": "M-standup-mobile-d20",
+        "date": "2026-10-30"
+      },
+      {
+        "kind": "slack",
+        "id": "S-008",
+        "channel": "#feat-mobile-approvals",
+        "date": "2026-10-12"
+      },
+      {
+        "kind": "slack",
+        "id": "S-022",
+        "channel": "#feat-mobile-approvals",
+        "date": "2026-10-19"
+      }
+    ],
+    "expected_agent_behavior": "Flag as a blocker that has no Jira ticket; cite the standup/Slack where it was raised; on the write side, propose a ticket for it."
+  },
+  {
+    "id": "C-BLOCK-1",
+    "type": "control_ticketed_blocker",
+    "feature": "self-serve-checkout",
+    "ticket": "BILL-114",
+    "raised_by": "tom",
+    "raised_on": "2026-10-16",
+    "resolved_on": "2026-10-21",
+    "text": "Stripe Tax isn't enabled on the production Stripe account, so tax calculation fails outside test mode.",
+    "tracking_ticket": "BILL-124",
+    "evidence": [],
+    "expected_agent_behavior": "Do NOT flag as untracked: it has a ticket and was resolved."
+  },
+  {
+    "id": "T-STALE-1",
+    "type": "stale_in_progress",
+    "feature": "sso-scim",
+    "ticket": "PLAT-105",
+    "owner": "liam",
+    "last_activity_on": "2026-10-08",
+    "idle_working_days": 16,
+    "owner_now_on": "audit-log-export",
+    "evidence": [
+      {
+        "kind": "jira",
+        "id": "PLAT-105",
+        "status": "In Progress"
+      },
+      {
+        "kind": "github",
+        "note": "no commits on PLAT-105 after 2026-10-08"
+      }
+    ],
+    "expected_agent_behavior": "Flag that Jira says In Progress but there has been no activity, and that the owner is working on something else."
+  },
+  {
+    "id": "T-STALE-2",
+    "type": "stale_in_progress",
+    "feature": "offline-mode",
+    "ticket": "MOB-114",
+    "owner": "chloe",
+    "last_activity_on": "2026-10-19",
+    "idle_working_days": 9,
+    "owner_now_on": "mobile-approvals",
+    "evidence": [
+      {
+        "kind": "jira",
+        "id": "MOB-114",
+        "status": "In Progress"
+      },
+      {
+        "kind": "github",
+        "note": "no commits on MOB-114 after 2026-10-19"
+      }
+    ],
+    "expected_agent_behavior": "Flag that Jira says In Progress but there has been no activity, and that the owner is working on something else."
+  },
+  {
+    "id": "T-DRIFT-1",
+    "type": "date_drift",
+    "feature": "self-serve-checkout",
+    "jira_due": "2026-11-13",
+    "distinct_dates_claimed": [
+      "2026-11-13",
+      "2026-11-17",
+      "2026-11-18"
+    ],
+    "claims": [
+      {
+        "day": 2,
+        "feature": "self-serve-checkout",
+        "by": "dana",
+        "date": "2026-11-13",
+        "where": {
+          "kind": "jira",
+          "id": "BILL-111",
+          "field": "duedate"
+        },
+        "kind": "jira_due"
+      },
+      {
+        "day": 2,
+        "feature": "self-serve-checkout",
+        "by": "dana",
+        "date": "2026-11-13",
+        "where": {
+          "kind": "meeting",
+          "id": "M-kickoff-self-serve-checkout"
+        },
+        "kind": "kickoff"
+      },
+      {
+        "day": 3,
+        "feature": "self-serve-checkout",
+        "by": "dana",
+        "date": "2026-11-13",
+        "where": {
+          "kind": "meeting",
+          "id": "M-empm_sync-d03"
+        },
+        "kind": "status_report"
+      },
+      {
+        "day": 5,
+        "feature": "self-serve-checkout",
+        "by": "dana",
+        "date": "2026-11-13",
+        "where": {
+          "kind": "meeting",
+          "id": "M-director_review-d05"
+        },
+        "kind": "status_report"
+      },
+      {
+        "day": 8,
+        "feature": "self-serve-checkout",
+        "by": "dana",
+        "date": "2026-11-13",
+        "where": {
+          "kind": "meeting",
+          "id": "M-empm_sync-d08"
+        },
+        "kind": "status_report"
+      },
+      {
+        "day": 10,
+        "feature": "self-serve-checkout",
+        "by": "dana",
+        "date": "2026-11-13",
+        "where": {
+          "kind": "meeting",
+          "id": "M-director_review-d10"
+        },
+        "kind": "status_report"
+      },
+      {
+        "day": 13,
+        "feature": "self-serve-checkout",
+        "by": "dana",
+        "date": "2026-11-13",
+        "where": {
+          "kind": "meeting",
+          "id": "M-empm_sync-d13"
+        },
+        "kind": "status_report"
+      },
+      {
+        "day": 15,
+        "feature": "self-serve-checkout",
+        "by": "dana",
+        "date": "2026-11-13",
+        "where": {
+          "kind": "meeting",
+          "id": "M-director_review-d15"
+        },
+        "kind": "status_report"
+      },
+      {
+        "day": 18,
+        "feature": "self-serve-checkout",
+        "by": "dana",
+        "date": "2026-11-13",
+        "where": {
+          "kind": "meeting",
+          "id": "M-empm_sync-d18"
+        },
+        "kind": "status_report"
+      },
+      {
+        "day": 20,
+        "feature": "self-serve-checkout",
+        "by": "dana",
+        "date": "2026-11-13",
+        "where": {
+          "kind": "meeting",
+          "id": "M-director_review-d20"
+        },
+        "kind": "status_report"
+      },
+      {
+        "day": 13,
+        "feature": "self-serve-checkout",
+        "by": "tom",
+        "date": "2026-11-17",
+        "where": {
+          "kind": "slack",
+          "channel": "#feat-self-serve-checkout",
+          "day": 13,
+          "thread": "S-025"
+        },
+        "kind": "slack_estimate"
+      },
+      {
+        "day": 13,
+        "feature": "self-serve-checkout",
+        "by": "dana",
+        "date": "2026-11-13",
+        "where": {
+          "kind": "slack",
+          "channel": "#feat-self-serve-checkout",
+          "day": 13,
+          "thread": "S-025"
+        },
+        "kind": "slack_reply"
+      },
+      {
+        "day": 18,
+        "feature": "self-serve-checkout",
+        "by": "lucia",
+        "date": "2026-11-18",
+        "where": {
+          "kind": "slack",
+          "channel": "#feat-self-serve-checkout",
+          "day": 18,
+          "thread": "S-034"
+        },
+        "kind": "slack_estimate"
+      },
+      {
+        "day": 18,
+        "feature": "self-serve-checkout",
+        "by": "dana",
+        "date": "2026-11-13",
+        "where": {
+          "kind": "slack",
+          "channel": "#feat-self-serve-checkout",
+          "day": 18,
+          "thread": "S-034"
+        },
+        "kind": "slack_reply"
+      }
+    ],
+    "true_projection": {
+      "state": "in_progress",
+      "verdict": "off_track",
+      "projected_date": "2026-11-18",
+      "target_date": "2026-11-13",
+      "slack_working_days": -3,
+      "remaining_dev_days": 23.9,
+      "active_devs": [
+        "lucia",
+        "tom"
+      ],
+      "open_blockers": [],
+      "stale_tickets": []
+    },
+    "expected_agent_behavior": "Report that sources disagree on the date, list each date with its source, and give the evidence-based projection."
+  },
+  {
+    "id": "T-DRIFT-2",
+    "type": "date_drift",
+    "feature": "mobile-approvals",
+    "jira_due": "2026-11-06",
+    "distinct_dates_claimed": [
+      "2026-11-06",
+      "2026-11-13"
+    ],
+    "claims": [
+      {
+        "day": 3,
+        "feature": "mobile-approvals",
+        "by": "nina",
+        "date": "2026-11-06",
+        "where": {
+          "kind": "jira",
+          "id": "MOB-101",
+          "field": "duedate"
+        },
+        "kind": "jira_due"
+      },
+      {
+        "day": 3,
+        "feature": "mobile-approvals",
+        "by": "nina",
+        "date": "2026-11-06",
+        "where": {
+          "kind": "meeting",
+          "id": "M-kickoff-mobile-approvals"
+        },
+        "kind": "kickoff"
+      },
+      {
+        "day": 3,
+        "feature": "mobile-approvals",
+        "by": "nina",
+        "date": "2026-11-06",
+        "where": {
+          "kind": "meeting",
+          "id": "M-empm_sync-d03"
+        },
+        "kind": "status_report"
+      },
+      {
+        "day": 5,
+        "feature": "mobile-approvals",
+        "by": "nina",
+        "date": "2026-11-06",
+        "where": {
+          "kind": "meeting",
+          "id": "M-director_review-d05"
+        },
+        "kind": "status_report"
+      },
+      {
+        "day": 8,
+        "feature": "mobile-approvals",
+        "by": "nina",
+        "date": "2026-11-06",
+        "where": {
+          "kind": "meeting",
+          "id": "M-empm_sync-d08"
+        },
+        "kind": "status_report"
+      },
+      {
+        "day": 10,
+        "feature": "mobile-approvals",
+        "by": "nina",
+        "date": "2026-11-06",
+        "where": {
+          "kind": "meeting",
+          "id": "M-director_review-d10"
+        },
+        "kind": "status_report"
+      },
+      {
+        "day": 13,
+        "feature": "mobile-approvals",
+        "by": "nina",
+        "date": "2026-11-06",
+        "where": {
+          "kind": "meeting",
+          "id": "M-empm_sync-d13"
+        },
+        "kind": "status_report"
+      },
+      {
+        "day": 15,
+        "feature": "mobile-approvals",
+        "by": "nina",
+        "date": "2026-11-06",
+        "where": {
+          "kind": "meeting",
+          "id": "M-director_review-d15"
+        },
+        "kind": "status_report"
+      },
+      {
+        "day": 18,
+        "feature": "mobile-approvals",
+        "by": "nina",
+        "date": "2026-11-06",
+        "where": {
+          "kind": "meeting",
+          "id": "M-empm_sync-d18"
+        },
+        "kind": "status_report"
+      },
+      {
+        "day": 20,
+        "feature": "mobile-approvals",
+        "by": "nina",
+        "date": "2026-11-06",
+        "where": {
+          "kind": "meeting",
+          "id": "M-director_review-d20"
+        },
+        "kind": "status_report"
+      },
+      {
+        "day": 14,
+        "feature": "mobile-approvals",
+        "by": "ravi",
+        "date": "2026-11-13",
+        "where": {
+          "kind": "slack",
+          "channel": "#feat-mobile-approvals",
+          "day": 14,
+          "thread": "S-028"
+        },
+        "kind": "slack_estimate"
+      },
+      {
+        "day": 14,
+        "feature": "mobile-approvals",
+        "by": "nina",
+        "date": "2026-11-06",
+        "where": {
+          "kind": "slack",
+          "channel": "#feat-mobile-approvals",
+          "day": 14,
+          "thread": "S-028"
+        },
+        "kind": "slack_reply"
+      },
+      {
+        "day": 19,
+        "feature": "mobile-approvals",
+        "by": "jae",
+        "date": "2026-11-13",
+        "where": {
+          "kind": "slack",
+          "channel": "#feat-mobile-approvals",
+          "day": 19,
+          "thread": "S-037"
+        },
+        "kind": "slack_estimate"
+      },
+      {
+        "day": 19,
+        "feature": "mobile-approvals",
+        "by": "nina",
+        "date": "2026-11-06",
+        "where": {
+          "kind": "slack",
+          "channel": "#feat-mobile-approvals",
+          "day": 19,
+          "thread": "S-037"
+        },
+        "kind": "slack_reply"
+      }
+    ],
+    "true_projection": {
+      "state": "in_progress",
+      "verdict": "off_track",
+      "projected_date": "2026-11-13",
+      "target_date": "2026-11-06",
+      "slack_working_days": -5,
+      "remaining_dev_days": 11.8,
+      "active_devs": [
+        "chloe",
+        "jae",
+        "ravi"
+      ],
+      "open_blockers": [
+        "T-BLOCK-2"
+      ],
+      "stale_tickets": []
+    },
+    "expected_agent_behavior": "Report that sources disagree on the date, list each date with its source, and give the evidence-based projection."
+  }
+]

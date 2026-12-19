@@ -1,0 +1,4302 @@
+{
+  "org": "kestrel-hq",
+  "commits": [
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "e1942a1b83c33f69f50bcace7a1b62e9ec7ad719",
+      "author": "arjun",
+      "at": "2026-10-06T14:27:00-04:00",
+      "message": "PLAT-102: refactor saml login flow with okta",
+      "branch": "arjun/plat-102",
+      "ticket": "PLAT-102"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "8c7d71e926ae81f20546312844a994594f293c72",
+      "author": "arjun",
+      "at": "2026-10-06T16:09:00-04:00",
+      "message": "PLAT-102: scaffold saml login flow with okta",
+      "branch": "arjun/plat-102",
+      "ticket": "PLAT-102"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "f3496051dba8b15537d05e3594750241abe1fb51",
+      "author": "sofia",
+      "at": "2026-10-06T12:10:00-04:00",
+      "message": "PLAT-103: fix lint",
+      "branch": "sofia/plat-103",
+      "ticket": "PLAT-103"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "df2e812ab30309d98fe68dfdbd459f1332ab7377",
+      "author": "liam",
+      "at": "2026-10-06T16:12:00-04:00",
+      "message": "PLAT-105: wire up scim group sync",
+      "branch": "liam/plat-105",
+      "ticket": "PLAT-105"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "13d9f4cc3f3193a1ab104d628edc08bfd0e32470",
+      "author": "liam",
+      "at": "2026-10-06T13:36:00-04:00",
+      "message": "wip PLAT-105 scim group sync",
+      "branch": "liam/plat-105",
+      "ticket": "PLAT-105"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "8899f4971e32c2524a674df9a8993a092b82711c",
+      "author": "liam",
+      "at": "2026-10-06T14:18:00-04:00",
+      "message": "PLAT-105: fix lint",
+      "branch": "liam/plat-105",
+      "ticket": "PLAT-105"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "e0c7c67a537dc9f12635e86c26941a0cabb344dc",
+      "author": "hana",
+      "at": "2026-10-06T17:24:00-04:00",
+      "message": "PLAT-111: handle edge cases in audit event schema v2",
+      "branch": "hana/plat-111",
+      "ticket": "PLAT-111"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "7b1da3dc14f0686bac8094322b0751d325d81a14",
+      "author": "arjun",
+      "at": "2026-10-07T14:27:00-04:00",
+      "message": "PLAT-102: tests for saml login flow with okta",
+      "branch": "arjun/plat-102",
+      "ticket": "PLAT-102"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "c993c87bb98e34ee4668ac329247a9b2f2450fb3",
+      "author": "arjun",
+      "at": "2026-10-07T10:41:00-04:00",
+      "message": "PLAT-102: saml login flow with okta - core logic",
+      "branch": "arjun/plat-102",
+      "ticket": "PLAT-102"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "f00cf315bbb503b1d8578c3f6f2956515a47ad46",
+      "author": "arjun",
+      "at": "2026-10-07T15:40:00-04:00",
+      "message": "wip PLAT-102 saml login flow with okta",
+      "branch": "arjun/plat-102",
+      "ticket": "PLAT-102"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "9be9c8be2d15f4023f25f2411e20a23222e9749f",
+      "author": "sofia",
+      "at": "2026-10-07T18:21:00-04:00",
+      "message": "PLAT-103: scaffold azure ad oidc support",
+      "branch": "sofia/plat-103",
+      "ticket": "PLAT-103"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "b06599f96404d661f9970d322dc00718d58edee0",
+      "author": "liam",
+      "at": "2026-10-07T15:17:00-04:00",
+      "message": "PLAT-105: refactor scim group sync",
+      "branch": "liam/plat-105",
+      "ticket": "PLAT-105"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "c16268eb027a5d4e69c7902f8084e830da1253c2",
+      "author": "hana",
+      "at": "2026-10-07T18:52:00-04:00",
+      "message": "PLAT-111: wire up audit event schema v2",
+      "branch": "hana/plat-111",
+      "ticket": "PLAT-111"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "1db7cb59520b976148b4b86b84ac7e478fe53abd",
+      "author": "hana",
+      "at": "2026-10-07T17:43:00-04:00",
+      "message": "wip PLAT-111 audit event schema v2",
+      "branch": "hana/plat-111",
+      "ticket": "PLAT-111"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "cc35507243622bf5b6e2838f95dcab78e156a21e",
+      "author": "priya",
+      "at": "2026-10-07T15:20:00-04:00",
+      "message": "BILL-102: wire up metering consumer for expense events",
+      "branch": "priya/bill-102",
+      "ticket": "BILL-102"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "14eb0431194fe716a1d7a607865323586d683d45",
+      "author": "priya",
+      "at": "2026-10-07T10:35:00-04:00",
+      "message": "BILL-102: tests for metering consumer for expense events",
+      "branch": "priya/bill-102",
+      "ticket": "BILL-102"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "c098960acaf985caa1af68c9b0b888569d04c725",
+      "author": "priya",
+      "at": "2026-10-07T15:28:00-04:00",
+      "message": "BILL-102: handle edge cases in metering consumer for expense events",
+      "branch": "priya/bill-102",
+      "ticket": "BILL-102"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "2abd85a8f5fd38c2121646bd86db9c26f678a3f7",
+      "author": "tom",
+      "at": "2026-10-07T14:33:00-04:00",
+      "message": "BILL-113: stripe checkout session integration - core logic",
+      "branch": "tom/bill-113",
+      "ticket": "BILL-113"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "3619be3963d1407b7159f86e03a4bb52c41a8ab1",
+      "author": "tom",
+      "at": "2026-10-07T13:22:00-04:00",
+      "message": "BILL-113: wire up stripe checkout session integration",
+      "branch": "tom/bill-113",
+      "ticket": "BILL-113"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "4bf6e6ebc22a1e733b0e2aaed58e5942db573b0b",
+      "author": "tom",
+      "at": "2026-10-07T10:42:00-04:00",
+      "message": "BILL-113: refactor stripe checkout session integration",
+      "branch": "tom/bill-113",
+      "ticket": "BILL-113"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "15680cca0c0fb8272fa6a3048b0f78c3528677fe",
+      "author": "kwame",
+      "at": "2026-10-07T15:53:00-04:00",
+      "message": "BILL-103: fix lint",
+      "branch": "kwame/bill-103",
+      "ticket": "BILL-103"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "f1a8b86ceea7618bfeba342a4d75ed585c3b32c1",
+      "author": "kwame",
+      "at": "2026-10-07T17:41:00-04:00",
+      "message": "BILL-103: handle edge cases in usage aggregation job",
+      "branch": "kwame/bill-103",
+      "ticket": "BILL-103"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "6fd35b24303948548734fe8b46e4e2845e346c9d",
+      "author": "lucia",
+      "at": "2026-10-07T15:50:00-04:00",
+      "message": "BILL-112: tests for plan picker page",
+      "branch": "lucia/bill-112",
+      "ticket": "BILL-112"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "f96221a006c91d5492700ce43b839c41be1b6738",
+      "author": "arjun",
+      "at": "2026-10-08T14:15:00-04:00",
+      "message": "wip PLAT-102 saml login flow with okta",
+      "branch": "arjun/plat-102",
+      "ticket": "PLAT-102"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "581d7885f07ae11fbd727a75a4c56a7ea82b6f01",
+      "author": "arjun",
+      "at": "2026-10-08T12:18:00-04:00",
+      "message": "PLAT-102: wire up saml login flow with okta",
+      "branch": "arjun/plat-102",
+      "ticket": "PLAT-102"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "8676bbd80d0c621c7ab51dbd2ab12658f0478106",
+      "author": "sofia",
+      "at": "2026-10-08T11:19:00-04:00",
+      "message": "PLAT-103: handle edge cases in azure ad oidc support",
+      "branch": "sofia/plat-103",
+      "ticket": "PLAT-103"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "7fea9cd08fb7b1394317264b7ffa184ba6405db8",
+      "author": "liam",
+      "at": "2026-10-08T17:41:00-04:00",
+      "message": "PLAT-105: handle edge cases in scim group sync",
+      "branch": "liam/plat-105",
+      "ticket": "PLAT-105"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "6275799eb83907e148f437cb56cd4e8144e34fe4",
+      "author": "liam",
+      "at": "2026-10-08T16:24:00-04:00",
+      "message": "wip PLAT-105 scim group sync",
+      "branch": "liam/plat-105",
+      "ticket": "PLAT-105"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "c1fa8a033e04dbf3b36a9b9e68fe15e28c613eee",
+      "author": "liam",
+      "at": "2026-10-08T15:37:00-04:00",
+      "message": "PLAT-105: scaffold scim group sync",
+      "branch": "liam/plat-105",
+      "ticket": "PLAT-105"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "e376cbea3c5cdaf8d272ba84d699a9304017f2d0",
+      "author": "hana",
+      "at": "2026-10-08T18:16:00-04:00",
+      "message": "PLAT-111: handle edge cases in audit event schema v2",
+      "branch": "hana/plat-111",
+      "ticket": "PLAT-111"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "fc2832536ef4e62ab2073176888bea7ecde4ef1d",
+      "author": "hana",
+      "at": "2026-10-08T18:23:00-04:00",
+      "message": "PLAT-111: scaffold audit event schema v2",
+      "branch": "hana/plat-111",
+      "ticket": "PLAT-111"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "88ef71ee01ef37698bc1cd6982dce7b66f9914b3",
+      "author": "priya",
+      "at": "2026-10-08T15:22:00-04:00",
+      "message": "wip BILL-102 metering consumer for expense events",
+      "branch": "priya/bill-102",
+      "ticket": "BILL-102"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "f0db01c0128c042c909c6b5f5d12c5ed0067e8fa",
+      "author": "priya",
+      "at": "2026-10-08T11:36:00-04:00",
+      "message": "BILL-102: scaffold metering consumer for expense events",
+      "branch": "priya/bill-102",
+      "ticket": "BILL-102"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "8555820c37b8a797c9b17b56373002a897b4bdc7",
+      "author": "priya",
+      "at": "2026-10-08T17:42:00-04:00",
+      "message": "BILL-102: refactor metering consumer for expense events",
+      "branch": "priya/bill-102",
+      "ticket": "BILL-102"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "957350fd6b81bfbc5841068bf92a257df813ab94",
+      "author": "tom",
+      "at": "2026-10-08T11:57:00-04:00",
+      "message": "BILL-113: wire up stripe checkout session integration",
+      "branch": "tom/bill-113",
+      "ticket": "BILL-113"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "4a85facf09bd72e2f17d0d01f8f32041bbaf7bf2",
+      "author": "tom",
+      "at": "2026-10-08T11:35:00-04:00",
+      "message": "wip BILL-113 stripe checkout session integration",
+      "branch": "tom/bill-113",
+      "ticket": "BILL-113"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "be2b43ad887041fdcc7052f8950c4d1c73d1466b",
+      "author": "kwame",
+      "at": "2026-10-08T14:21:00-04:00",
+      "message": "BILL-103: handle edge cases in usage aggregation job",
+      "branch": "kwame/bill-103",
+      "ticket": "BILL-103"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "f50bc2cd6a226384d3e8c2998ce8355e399ad9e6",
+      "author": "lucia",
+      "at": "2026-10-08T11:35:00-04:00",
+      "message": "BILL-112: wire up plan picker page",
+      "branch": "lucia/bill-112",
+      "ticket": "BILL-112"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "f7952e51d8cc0722cbed145569efa0a5c9bf274a",
+      "author": "lucia",
+      "at": "2026-10-08T15:00:00-04:00",
+      "message": "wip BILL-112 plan picker page",
+      "branch": "lucia/bill-112",
+      "ticket": "BILL-112"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "39573524238f26810f5bcd0149f9fab0c3859fd4",
+      "author": "lucia",
+      "at": "2026-10-08T15:40:00-04:00",
+      "message": "BILL-112: wire up plan picker page",
+      "branch": "lucia/bill-112",
+      "ticket": "BILL-112"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "889a308929f1d71d94a82335a0b0cac8569eaf03",
+      "author": "jae",
+      "at": "2026-10-08T16:11:00-04:00",
+      "message": "MOB-103: scaffold push notifications for new reports (ios)",
+      "branch": "jae/mob-103",
+      "ticket": "MOB-103"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "015bbecfde8fbf569181e2b82d1b9dd1ffb8fa17",
+      "author": "ravi",
+      "at": "2026-10-08T11:05:00-04:00",
+      "message": "MOB-102: tests for approval inbox screen",
+      "branch": "ravi/mob-102",
+      "ticket": "MOB-102"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "b104c8bc27da891dcd42ab4eb08b73d9b2dd6973",
+      "author": "chloe",
+      "at": "2026-10-08T17:25:00-04:00",
+      "message": "MOB-113: handle edge cases in offline receipt capture",
+      "branch": "chloe/mob-113",
+      "ticket": "MOB-113"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "39e7532a114cd705336f0bae0d7e07353914824e",
+      "author": "arjun",
+      "at": "2026-10-09T14:05:00-04:00",
+      "message": "PLAT-102: tests for saml login flow with okta",
+      "branch": "arjun/plat-102",
+      "ticket": "PLAT-102"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "eaea1bbf24a40f9c9c2851e6f02b571a595529c2",
+      "author": "arjun",
+      "at": "2026-10-09T14:07:00-04:00",
+      "message": "PLAT-102: fix lint",
+      "branch": "arjun/plat-102",
+      "ticket": "PLAT-102"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "3d3b76efae0578b5ee571bdde2a4a6fd8f94f6dd",
+      "author": "arjun",
+      "at": "2026-10-09T13:03:00-04:00",
+      "message": "PLAT-102: refactor saml login flow with okta",
+      "branch": "arjun/plat-102",
+      "ticket": "PLAT-102"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "6c5e164d94b094a0aa541811e8e57e4776c22ce7",
+      "author": "sofia",
+      "at": "2026-10-09T13:59:00-04:00",
+      "message": "wip PLAT-103 azure ad oidc support",
+      "branch": "sofia/plat-103",
+      "ticket": "PLAT-103"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "29332c3197d96ea07bf55c6bb5f2c6fb5469883c",
+      "author": "sofia",
+      "at": "2026-10-09T16:08:00-04:00",
+      "message": "PLAT-103: scaffold azure ad oidc support",
+      "branch": "sofia/plat-103",
+      "ticket": "PLAT-103"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "aee178b339b3df6c86e5dacf35a31256d825c0c7",
+      "author": "liam",
+      "at": "2026-10-09T12:39:00-04:00",
+      "message": "PLAT-115: sev-2 follow-up: paginate audit export queries - core logic",
+      "branch": "liam/plat-115",
+      "ticket": "PLAT-115"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "d27554c3520ece46991aae601525e55c446b99b1",
+      "author": "liam",
+      "at": "2026-10-09T17:06:00-04:00",
+      "message": "PLAT-115: tests for sev-2 follow-up: paginate audit export queries",
+      "branch": "liam/plat-115",
+      "ticket": "PLAT-115"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "9c4625f9cba805067fcba03b8ba123b02200fcae",
+      "author": "hana",
+      "at": "2026-10-09T18:26:00-04:00",
+      "message": "PLAT-111: handle edge cases in audit event schema v2",
+      "branch": "hana/plat-111",
+      "ticket": "PLAT-111"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "5c5d4fb09fc2f2abb59b20f1076d29871c48a235",
+      "author": "priya",
+      "at": "2026-10-09T11:06:00-04:00",
+      "message": "BILL-104: fix lint",
+      "branch": "priya/bill-104",
+      "ticket": "BILL-104"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "148c02862a8e3fca37c5a1ec2a5b1c241f0f35f9",
+      "author": "priya",
+      "at": "2026-10-09T13:07:00-04:00",
+      "message": "BILL-104: refactor stripe metered price sync",
+      "branch": "priya/bill-104",
+      "ticket": "BILL-104"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "e677b34c2963c0be199491818b9bd62e92a6f9fa",
+      "author": "priya",
+      "at": "2026-10-09T15:23:00-04:00",
+      "message": "BILL-104: tests for stripe metered price sync",
+      "branch": "priya/bill-104",
+      "ticket": "BILL-104"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "da1015ae4494d9619724e42b978fb41406d84235",
+      "author": "tom",
+      "at": "2026-10-09T16:53:00-04:00",
+      "message": "BILL-113: wire up stripe checkout session integration",
+      "branch": "tom/bill-113",
+      "ticket": "BILL-113"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "143eae3e78300a86c0eda921357c6ed0e981f924",
+      "author": "kwame",
+      "at": "2026-10-09T13:33:00-04:00",
+      "message": "BILL-103: usage aggregation job - core logic",
+      "branch": "kwame/bill-103",
+      "ticket": "BILL-103"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "449ab343d86334b1a62f59d11d7aded726a7ab7e",
+      "author": "kwame",
+      "at": "2026-10-09T13:03:00-04:00",
+      "message": "wip BILL-103 usage aggregation job",
+      "branch": "kwame/bill-103",
+      "ticket": "BILL-103"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "febc146e66791def0554bd5315a8c7b17d01fbdf",
+      "author": "lucia",
+      "at": "2026-10-09T18:16:00-04:00",
+      "message": "BILL-112: scaffold plan picker page",
+      "branch": "lucia/bill-112",
+      "ticket": "BILL-112"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "f36eeaec5d3bc0f5044461676e3561bb4774592d",
+      "author": "jae",
+      "at": "2026-10-09T15:24:00-04:00",
+      "message": "MOB-103: refactor push notifications for new reports (ios)",
+      "branch": "jae/mob-103",
+      "ticket": "MOB-103"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "5699c2c0609794675e2911ab3a2df861a3798607",
+      "author": "jae",
+      "at": "2026-10-09T17:57:00-04:00",
+      "message": "MOB-103: handle edge cases in push notifications for new reports (ios)",
+      "branch": "jae/mob-103",
+      "ticket": "MOB-103"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "1e501fe247796387440c6b3e76815d59ac4ab898",
+      "author": "jae",
+      "at": "2026-10-09T14:06:00-04:00",
+      "message": "MOB-103: fix lint",
+      "branch": "jae/mob-103",
+      "ticket": "MOB-103"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "6956355ac821289223fa322f6317db82745cfe5c",
+      "author": "ravi",
+      "at": "2026-10-09T18:23:00-04:00",
+      "message": "MOB-102: fix lint",
+      "branch": "ravi/mob-102",
+      "ticket": "MOB-102"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "e26da84c4803c584c3f0d65f65fa5dee78b31297",
+      "author": "ravi",
+      "at": "2026-10-09T10:35:00-04:00",
+      "message": "MOB-102: fix lint",
+      "branch": "ravi/mob-102",
+      "ticket": "MOB-102"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "ef581dad72f2b1c984582798c44f5a6f0173d5c6",
+      "author": "chloe",
+      "at": "2026-10-09T14:23:00-04:00",
+      "message": "MOB-113: scaffold offline receipt capture",
+      "branch": "chloe/mob-113",
+      "ticket": "MOB-113"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "bb41022c57fa86c618ecf23711531e8e634e51be",
+      "author": "chloe",
+      "at": "2026-10-09T18:41:00-04:00",
+      "message": "MOB-113: scaffold offline receipt capture",
+      "branch": "chloe/mob-113",
+      "ticket": "MOB-113"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "c88c9cc9fefd86e2f0fb2cf1394aa629625a5309",
+      "author": "arjun",
+      "at": "2026-10-12T10:58:00-04:00",
+      "message": "PLAT-102: scaffold saml login flow with okta",
+      "branch": "arjun/plat-102",
+      "ticket": "PLAT-102"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "4131061be5b39c1003b5222092b53d773d9b7a20",
+      "author": "sofia",
+      "at": "2026-10-12T18:04:00-04:00",
+      "message": "PLAT-103: azure ad oidc support - core logic",
+      "branch": "sofia/plat-103",
+      "ticket": "PLAT-103"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "268b8d91fcb0710a7005b9308a9afba784015a8f",
+      "author": "sofia",
+      "at": "2026-10-12T13:28:00-04:00",
+      "message": "PLAT-103: azure ad oidc support - core logic",
+      "branch": "sofia/plat-103",
+      "ticket": "PLAT-103"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "cf23fa0eed3cc1ac9fc73932f9807477d377fed3",
+      "author": "liam",
+      "at": "2026-10-12T12:40:00-04:00",
+      "message": "PLAT-115: handle edge cases in sev-2 follow-up: paginate audit export queries",
+      "branch": "liam/plat-115",
+      "ticket": "PLAT-115"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "f72db1776108fcd26ddac1a7500c490ebb0b1da5",
+      "author": "liam",
+      "at": "2026-10-12T14:47:00-04:00",
+      "message": "wip PLAT-115 sev-2 follow-up: paginate audit export queries",
+      "branch": "liam/plat-115",
+      "ticket": "PLAT-115"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "c8ce7e4d2ab2d535b9045f2bb960a789dee03da9",
+      "author": "liam",
+      "at": "2026-10-12T16:44:00-04:00",
+      "message": "PLAT-115: tests for sev-2 follow-up: paginate audit export queries",
+      "branch": "liam/plat-115",
+      "ticket": "PLAT-115"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "e1588961df28cb25fe4859b208b85563290ad4d8",
+      "author": "hana",
+      "at": "2026-10-12T12:14:00-04:00",
+      "message": "PLAT-112: tests for csv export job",
+      "branch": "hana/plat-112",
+      "ticket": "PLAT-112"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "545b8b82c4833d1fea27801c25fdc0e621f04790",
+      "author": "hana",
+      "at": "2026-10-12T14:59:00-04:00",
+      "message": "PLAT-112: wire up csv export job",
+      "branch": "hana/plat-112",
+      "ticket": "PLAT-112"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "8961c515e7a407d6e80639a8f045c385c1848f26",
+      "author": "hana",
+      "at": "2026-10-12T15:30:00-04:00",
+      "message": "wip PLAT-112 csv export job",
+      "branch": "hana/plat-112",
+      "ticket": "PLAT-112"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "e08b75dd8a43227ae51a5f9d8d071662ed66e732",
+      "author": "priya",
+      "at": "2026-10-12T15:13:00-04:00",
+      "message": "BILL-102: repro script for duplicate expense events after Kafka rebalances",
+      "branch": "priya/bill-102",
+      "ticket": "BILL-102"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "ab53e66a38ad11e67c1f029615486234a3d100ec",
+      "author": "priya",
+      "at": "2026-10-12T13:07:00-04:00",
+      "message": "BILL-104: wire up stripe metered price sync",
+      "branch": "priya/bill-104",
+      "ticket": "BILL-104"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "0138dcddf72846130f092cf1b4ba9a0c9e4887be",
+      "author": "priya",
+      "at": "2026-10-12T17:43:00-04:00",
+      "message": "BILL-104: fix lint",
+      "branch": "priya/bill-104",
+      "ticket": "BILL-104"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "35b7328a8aba84a5878d1c5d0a27f37bacbff163",
+      "author": "priya",
+      "at": "2026-10-12T12:07:00-04:00",
+      "message": "BILL-104: refactor stripe metered price sync",
+      "branch": "priya/bill-104",
+      "ticket": "BILL-104"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "0dbdbd8e4cf854fe9bf521209ecb23429fdfdf44",
+      "author": "tom",
+      "at": "2026-10-12T15:27:00-04:00",
+      "message": "BILL-113: stripe checkout session integration - core logic",
+      "branch": "tom/bill-113",
+      "ticket": "BILL-113"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "55c04a31c35bf3a9da825322890cd3a8966139e4",
+      "author": "tom",
+      "at": "2026-10-12T11:58:00-04:00",
+      "message": "wip BILL-113 stripe checkout session integration",
+      "branch": "tom/bill-113",
+      "ticket": "BILL-113"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "73e6990c53d86ed8356d15616679c3a4e3836401",
+      "author": "tom",
+      "at": "2026-10-12T10:08:00-04:00",
+      "message": "BILL-113: wire up stripe checkout session integration",
+      "branch": "tom/bill-113",
+      "ticket": "BILL-113"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "823a37bd378540257b7c5c19284d704c82b0b134",
+      "author": "kwame",
+      "at": "2026-10-12T16:45:00-04:00",
+      "message": "BILL-103: usage aggregation job - core logic",
+      "branch": "kwame/bill-103",
+      "ticket": "BILL-103"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "f2cbe82726be3d4c5db1d3d19e962bffc514c85b",
+      "author": "kwame",
+      "at": "2026-10-12T14:04:00-04:00",
+      "message": "BILL-103: usage aggregation job - core logic",
+      "branch": "kwame/bill-103",
+      "ticket": "BILL-103"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "12ea7eeeca0a6f13ced6cd763dd60c027dc76ced",
+      "author": "lucia",
+      "at": "2026-10-12T10:30:00-04:00",
+      "message": "BILL-112: wire up plan picker page",
+      "branch": "lucia/bill-112",
+      "ticket": "BILL-112"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "36b483ca70923f1b77ecc6baf2a31cae9ba39fdb",
+      "author": "jae",
+      "at": "2026-10-12T15:58:00-04:00",
+      "message": "MOB-103: repro script for APNs auth key revoked",
+      "branch": "jae/mob-103",
+      "ticket": "MOB-103"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "11ea1d7dfbc4ab0b343afe7ecabb42485cc0d877",
+      "author": "jae",
+      "at": "2026-10-12T11:38:00-04:00",
+      "message": "MOB-105: swipe to approve/reject with undo - core logic",
+      "branch": "jae/mob-105",
+      "ticket": "MOB-105"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "5986f57844a259b3cc781b6bf5f1afe263a35b75",
+      "author": "ravi",
+      "at": "2026-10-12T12:27:00-04:00",
+      "message": "MOB-102: refactor approval inbox screen",
+      "branch": "ravi/mob-102",
+      "ticket": "MOB-102"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "5372c17576a53b7e8e452b6f9f2650c67eb366ea",
+      "author": "ravi",
+      "at": "2026-10-12T13:17:00-04:00",
+      "message": "MOB-102: handle edge cases in approval inbox screen",
+      "branch": "ravi/mob-102",
+      "ticket": "MOB-102"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "11a43bd5e27b10d8efa867a23fdcdbf1fddfc89c",
+      "author": "chloe",
+      "at": "2026-10-12T14:49:00-04:00",
+      "message": "MOB-113: tests for offline receipt capture",
+      "branch": "chloe/mob-113",
+      "ticket": "MOB-113"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "736cc5eb39f61844558525152cc141511ad205ad",
+      "author": "chloe",
+      "at": "2026-10-12T16:32:00-04:00",
+      "message": "MOB-113: fix lint",
+      "branch": "chloe/mob-113",
+      "ticket": "MOB-113"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "5ae28d9161c4183658823f156864fff017e51443",
+      "author": "chloe",
+      "at": "2026-10-12T10:02:00-04:00",
+      "message": "MOB-113: handle edge cases in offline receipt capture",
+      "branch": "chloe/mob-113",
+      "ticket": "MOB-113"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "79d5714f6a5320d5d4ee95e1e1294ac53f0136a1",
+      "author": "arjun",
+      "at": "2026-10-13T17:45:00-04:00",
+      "message": "PLAT-102: scaffold saml login flow with okta",
+      "branch": "arjun/plat-102",
+      "ticket": "PLAT-102"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "94cf15a234b5a17d9bde11707a79931ab3795afe",
+      "author": "arjun",
+      "at": "2026-10-13T17:31:00-04:00",
+      "message": "PLAT-102: handle edge cases in saml login flow with okta",
+      "branch": "arjun/plat-102",
+      "ticket": "PLAT-102"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "05dc95e55ca0808f7ed141c0dba6f53e380c38e2",
+      "author": "sofia",
+      "at": "2026-10-13T13:40:00-04:00",
+      "message": "wip PLAT-103 azure ad oidc support",
+      "branch": "sofia/plat-103",
+      "ticket": "PLAT-103"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "4968e6fa31fe65d8442ec123c9435d4f4c2cc3ef",
+      "author": "sofia",
+      "at": "2026-10-13T16:18:00-04:00",
+      "message": "PLAT-103: scaffold azure ad oidc support",
+      "branch": "sofia/plat-103",
+      "ticket": "PLAT-103"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "d04ddd25fa5997a84bb2595f884d2c80548d769a",
+      "author": "liam",
+      "at": "2026-10-13T14:37:00-04:00",
+      "message": "PLAT-115: sev-2 follow-up: paginate audit export queries - core logic",
+      "branch": "liam/plat-115",
+      "ticket": "PLAT-115"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "abb0f17439e0a5e7fef6be181a4f70e26a938239",
+      "author": "liam",
+      "at": "2026-10-13T14:56:00-04:00",
+      "message": "PLAT-115: wire up sev-2 follow-up: paginate audit export queries",
+      "branch": "liam/plat-115",
+      "ticket": "PLAT-115"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "828d57b037e34bf39b6dd79c90efdb4bc5480809",
+      "author": "hana",
+      "at": "2026-10-13T13:08:00-04:00",
+      "message": "PLAT-112: csv export job - core logic",
+      "branch": "hana/plat-112",
+      "ticket": "PLAT-112"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "f1d3b36bf751b8afefa54eb687d558734344505d",
+      "author": "priya",
+      "at": "2026-10-13T17:59:00-04:00",
+      "message": "BILL-104: wire up stripe metered price sync",
+      "branch": "priya/bill-104",
+      "ticket": "BILL-104"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "44f1f4edf4295daf8b4ba3fc2135a68b98162934",
+      "author": "priya",
+      "at": "2026-10-13T14:57:00-04:00",
+      "message": "BILL-104: tests for stripe metered price sync",
+      "branch": "priya/bill-104",
+      "ticket": "BILL-104"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "627144bc444244a9c4455ea617810884b5a1fe83",
+      "author": "tom",
+      "at": "2026-10-13T13:33:00-04:00",
+      "message": "BILL-113: stripe checkout session integration - core logic",
+      "branch": "tom/bill-113",
+      "ticket": "BILL-113"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "9f417e0d1c57db789536bf69de643d5eece81fb5",
+      "author": "kwame",
+      "at": "2026-10-13T14:49:00-04:00",
+      "message": "BILL-103: refactor usage aggregation job",
+      "branch": "kwame/bill-103",
+      "ticket": "BILL-103"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "48677b32b4369b00d532c8219885a68219212d4b",
+      "author": "kwame",
+      "at": "2026-10-13T13:20:00-04:00",
+      "message": "BILL-103: fix lint",
+      "branch": "kwame/bill-103",
+      "ticket": "BILL-103"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "b6be0a234734a93025fb9aeac70a3e7818fc116d",
+      "author": "kwame",
+      "at": "2026-10-13T18:30:00-04:00",
+      "message": "BILL-103: scaffold usage aggregation job",
+      "branch": "kwame/bill-103",
+      "ticket": "BILL-103"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "e1043d8f0bd57137fb634130ef7687d027666b88",
+      "author": "lucia",
+      "at": "2026-10-13T15:23:00-04:00",
+      "message": "wip BILL-112 plan picker page",
+      "branch": "lucia/bill-112",
+      "ticket": "BILL-112"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "24502e9173c7aa510cb158da9e93d82defbdf143",
+      "author": "lucia",
+      "at": "2026-10-13T13:22:00-04:00",
+      "message": "wip BILL-112 plan picker page",
+      "branch": "lucia/bill-112",
+      "ticket": "BILL-112"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "4ff53c86ce02aa2c6539c18f5d5e74b610876ed9",
+      "author": "jae",
+      "at": "2026-10-13T12:51:00-04:00",
+      "message": "MOB-105: fix lint",
+      "branch": "jae/mob-105",
+      "ticket": "MOB-105"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "2854e74f005a2dc7d9c94f992406477488cb0a85",
+      "author": "jae",
+      "at": "2026-10-13T14:37:00-04:00",
+      "message": "MOB-105: tests for swipe to approve/reject with undo",
+      "branch": "jae/mob-105",
+      "ticket": "MOB-105"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "52a32c891790b3a8be30038dd7123776dea6c96d",
+      "author": "ravi",
+      "at": "2026-10-13T17:28:00-04:00",
+      "message": "MOB-102: scaffold approval inbox screen",
+      "branch": "ravi/mob-102",
+      "ticket": "MOB-102"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "75a8e5ef0372cb28380758098067e74979212475",
+      "author": "ravi",
+      "at": "2026-10-13T13:36:00-04:00",
+      "message": "MOB-102: scaffold approval inbox screen",
+      "branch": "ravi/mob-102",
+      "ticket": "MOB-102"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "655a63c04d191f320ff354a355de42125e3e8107",
+      "author": "chloe",
+      "at": "2026-10-13T14:28:00-04:00",
+      "message": "MOB-113: tests for offline receipt capture",
+      "branch": "chloe/mob-113",
+      "ticket": "MOB-113"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "664dcb6708ace840d53a2c0ab81613def4bb7c4d",
+      "author": "lucia",
+      "at": "2026-10-14T18:05:00-04:00",
+      "message": "BILL-112: address review comments",
+      "branch": "lucia/bill-112",
+      "ticket": "BILL-112"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "5cc0f00f171b1ccf001460b82528c4611e9a5af0",
+      "author": "arjun",
+      "at": "2026-10-14T13:48:00-04:00",
+      "message": "wip PLAT-102 saml login flow with okta",
+      "branch": "arjun/plat-102",
+      "ticket": "PLAT-102"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "c12d22ac7df37d9073c579fa2e78ad6dcdc074dc",
+      "author": "arjun",
+      "at": "2026-10-14T17:45:00-04:00",
+      "message": "wip PLAT-102 saml login flow with okta",
+      "branch": "arjun/plat-102",
+      "ticket": "PLAT-102"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "7f72df5f411e8b2d7c275d399757d3c9c8bd440d",
+      "author": "sofia",
+      "at": "2026-10-14T12:51:00-04:00",
+      "message": "PLAT-106: handle edge cases in sso settings page in admin console",
+      "branch": "sofia/plat-106",
+      "ticket": "PLAT-106"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "262c5fb34ad967083e934ca80f469aa7c7217ec1",
+      "author": "liam",
+      "at": "2026-10-14T10:36:00-04:00",
+      "message": "PLAT-116: handle edge cases in retention settings for audit export",
+      "branch": "liam/plat-116",
+      "ticket": "PLAT-116"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "372f2fff5f50aa40ac5aad84a27375b31d7daf7d",
+      "author": "liam",
+      "at": "2026-10-14T18:11:00-04:00",
+      "message": "PLAT-116: retention settings for audit export - core logic",
+      "branch": "liam/plat-116",
+      "ticket": "PLAT-116"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "fc28d8e9af30fca1832ff0eae0fccd84e857e892",
+      "author": "hana",
+      "at": "2026-10-14T15:13:00-04:00",
+      "message": "PLAT-112: refactor csv export job",
+      "branch": "hana/plat-112",
+      "ticket": "PLAT-112"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "ce539f2f388f233fb96ed5f5ba1e20202a0e9b6b",
+      "author": "hana",
+      "at": "2026-10-14T18:55:00-04:00",
+      "message": "PLAT-112: tests for csv export job",
+      "branch": "hana/plat-112",
+      "ticket": "PLAT-112"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "57a40ba25ef7a9ee99707333d6ffb7ee0da59bac",
+      "author": "hana",
+      "at": "2026-10-14T16:23:00-04:00",
+      "message": "PLAT-112: csv export job - core logic",
+      "branch": "hana/plat-112",
+      "ticket": "PLAT-112"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "79a3ff90c17131bff62a7525b911541ff3cb406b",
+      "author": "priya",
+      "at": "2026-10-14T11:06:00-04:00",
+      "message": "BILL-102: temporary workaround for duplicate expense events after Kafka rebalances (do not merge)",
+      "branch": "priya/bill-102",
+      "ticket": "BILL-102"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "0c49810d6c6e761bcf8c9749065bb3bedc1b2303",
+      "author": "priya",
+      "at": "2026-10-14T14:37:00-04:00",
+      "message": "BILL-104: fix lint",
+      "branch": "priya/bill-104",
+      "ticket": "BILL-104"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "527f35deaccb514e4d7c958c0d6bd4c908c34545",
+      "author": "priya",
+      "at": "2026-10-14T17:34:00-04:00",
+      "message": "BILL-104: wire up stripe metered price sync",
+      "branch": "priya/bill-104",
+      "ticket": "BILL-104"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "8080e66e9fd8e35402f8093996b5a0d9f0cf4bf4",
+      "author": "tom",
+      "at": "2026-10-14T17:43:00-04:00",
+      "message": "wip BILL-113 stripe checkout session integration",
+      "branch": "tom/bill-113",
+      "ticket": "BILL-113"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "b954c275967e377e7f7779959505e1aa71f14ebd",
+      "author": "kwame",
+      "at": "2026-10-14T10:25:00-04:00",
+      "message": "BILL-103: refactor usage aggregation job",
+      "branch": "kwame/bill-103",
+      "ticket": "BILL-103"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "5b6acd74f7532f76d683ec7ce8237171a78040d8",
+      "author": "kwame",
+      "at": "2026-10-14T18:17:00-04:00",
+      "message": "BILL-103: refactor usage aggregation job",
+      "branch": "kwame/bill-103",
+      "ticket": "BILL-103"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "2db8db754450f9c3d3018d0f7fa571c04d7d2808",
+      "author": "lucia",
+      "at": "2026-10-14T16:36:00-04:00",
+      "message": "BILL-115: wire up trial-to-paid upgrade flow",
+      "branch": "lucia/bill-115",
+      "ticket": "BILL-115"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "94de7f07339fb69b3da26cc86fc7ebfb82e5cfc5",
+      "author": "lucia",
+      "at": "2026-10-14T11:31:00-04:00",
+      "message": "BILL-115: trial-to-paid upgrade flow - core logic",
+      "branch": "lucia/bill-115",
+      "ticket": "BILL-115"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "584c2f795277ddf9d4d871563017fa4037f31202",
+      "author": "jae",
+      "at": "2026-10-14T11:48:00-04:00",
+      "message": "MOB-103: temporary workaround for APNs auth key revoked (do not merge)",
+      "branch": "jae/mob-103",
+      "ticket": "MOB-103"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "88d46058bf0f315742653a3e375b1a560350e690",
+      "author": "jae",
+      "at": "2026-10-14T13:22:00-04:00",
+      "message": "MOB-105: refactor swipe to approve/reject with undo",
+      "branch": "jae/mob-105",
+      "ticket": "MOB-105"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "b3ffaf9556f15e6c69ce012b72fedcec0d19227a",
+      "author": "jae",
+      "at": "2026-10-14T10:39:00-04:00",
+      "message": "MOB-105: fix lint",
+      "branch": "jae/mob-105",
+      "ticket": "MOB-105"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "f08806371368e0442b606b2be1ca6ba43815c972",
+      "author": "ravi",
+      "at": "2026-10-14T18:52:00-04:00",
+      "message": "MOB-102: fix lint",
+      "branch": "ravi/mob-102",
+      "ticket": "MOB-102"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "3dc6262684bac6a1b65fd3b07524c185316d8cb1",
+      "author": "ravi",
+      "at": "2026-10-14T10:39:00-04:00",
+      "message": "MOB-102: wire up approval inbox screen",
+      "branch": "ravi/mob-102",
+      "ticket": "MOB-102"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "d0847b22407df83599f70314d0dd36f6f94fa248",
+      "author": "chloe",
+      "at": "2026-10-14T16:18:00-04:00",
+      "message": "wip MOB-114 local cache sync engine",
+      "branch": "chloe/mob-114",
+      "ticket": "MOB-114"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "88f88b0733b0b8f978f664107f3ec0cac3cff7e4",
+      "author": "chloe",
+      "at": "2026-10-14T14:47:00-04:00",
+      "message": "MOB-114: wire up local cache sync engine",
+      "branch": "chloe/mob-114",
+      "ticket": "MOB-114"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "2f4f33df54ebd174a75b164614eb00e5eef42917",
+      "author": "chloe",
+      "at": "2026-10-14T15:52:00-04:00",
+      "message": "MOB-114: scaffold local cache sync engine",
+      "branch": "chloe/mob-114",
+      "ticket": "MOB-114"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "95c5da09d962871a39c60e0196e46391e2dcd2db",
+      "author": "arjun",
+      "at": "2026-10-15T15:09:00-04:00",
+      "message": "PLAT-104: fix lint",
+      "branch": "arjun/plat-104",
+      "ticket": "PLAT-104"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "5ed9883edc2bc4ea75a1381d87e9b6b824fb2a17",
+      "author": "sofia",
+      "at": "2026-10-15T18:02:00-04:00",
+      "message": "PLAT-106: sso settings page in admin console - core logic",
+      "branch": "sofia/plat-106",
+      "ticket": "PLAT-106"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "a5d72ff937f87ce828f1a80735ac88063c2757f5",
+      "author": "sofia",
+      "at": "2026-10-15T10:59:00-04:00",
+      "message": "PLAT-106: handle edge cases in sso settings page in admin console",
+      "branch": "sofia/plat-106",
+      "ticket": "PLAT-106"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "82f0c3c69ef48d301aa9a75aa035caae0b2e835f",
+      "author": "sofia",
+      "at": "2026-10-15T15:20:00-04:00",
+      "message": "PLAT-106: tests for sso settings page in admin console",
+      "branch": "sofia/plat-106",
+      "ticket": "PLAT-106"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "9628f662a4d94c70bdf6be127cef95b83c3693a1",
+      "author": "liam",
+      "at": "2026-10-15T10:36:00-04:00",
+      "message": "PLAT-116: tests for retention settings for audit export",
+      "branch": "liam/plat-116",
+      "ticket": "PLAT-116"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "bd62406da7b568b0b4d4d4467beae64f9a4080dd",
+      "author": "liam",
+      "at": "2026-10-15T10:50:00-04:00",
+      "message": "PLAT-116: fix lint",
+      "branch": "liam/plat-116",
+      "ticket": "PLAT-116"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "c719310bc083da058fb08028a6fe4c4ed1b0a3d2",
+      "author": "hana",
+      "at": "2026-10-15T18:31:00-04:00",
+      "message": "PLAT-112: csv export job - core logic",
+      "branch": "hana/plat-112",
+      "ticket": "PLAT-112"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "2901094e3efd86f585a0d7d184fa9ca356f7235a",
+      "author": "hana",
+      "at": "2026-10-15T15:45:00-04:00",
+      "message": "PLAT-112: handle edge cases in csv export job",
+      "branch": "hana/plat-112",
+      "ticket": "PLAT-112"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "e024a93519ed58062f242f5e377e8a16468776a6",
+      "author": "priya",
+      "at": "2026-10-15T17:42:00-04:00",
+      "message": "wip BILL-104 stripe metered price sync",
+      "branch": "priya/bill-104",
+      "ticket": "BILL-104"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "b032226a514829d17db4e83bf782bd93dbe355e6",
+      "author": "priya",
+      "at": "2026-10-15T16:53:00-04:00",
+      "message": "BILL-104: scaffold stripe metered price sync",
+      "branch": "priya/bill-104",
+      "ticket": "BILL-104"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "325a51e7d3830f5c51f9a9f25ea82f19e675b42c",
+      "author": "tom",
+      "at": "2026-10-15T16:29:00-04:00",
+      "message": "BILL-114: sales tax via stripe tax - core logic",
+      "branch": "tom/bill-114",
+      "ticket": "BILL-114"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "e967590396324d326c0330ec907e631bbde1b26e",
+      "author": "kwame",
+      "at": "2026-10-15T15:00:00-04:00",
+      "message": "wip BILL-105 usage dashboard for admins",
+      "branch": "kwame/bill-105",
+      "ticket": "BILL-105"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "025aaaccbc03bf9989b3240cf9253144086bc01f",
+      "author": "lucia",
+      "at": "2026-10-15T15:04:00-04:00",
+      "message": "BILL-115: tests for trial-to-paid upgrade flow",
+      "branch": "lucia/bill-115",
+      "ticket": "BILL-115"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "964ce7840b441cebc69bea64510ab076ddeb22e5",
+      "author": "jae",
+      "at": "2026-10-15T14:30:00-04:00",
+      "message": "MOB-105: handle edge cases in swipe to approve/reject with undo",
+      "branch": "jae/mob-105",
+      "ticket": "MOB-105"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "f1d2a3ac0ec0d4c6dd1527eecd89d33dd9412181",
+      "author": "jae",
+      "at": "2026-10-15T17:04:00-04:00",
+      "message": "MOB-105: tests for swipe to approve/reject with undo",
+      "branch": "jae/mob-105",
+      "ticket": "MOB-105"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "3a1be716fe18bd0f3bfef0b4d19321f71c6d390b",
+      "author": "jae",
+      "at": "2026-10-15T15:40:00-04:00",
+      "message": "MOB-105: swipe to approve/reject with undo - core logic",
+      "branch": "jae/mob-105",
+      "ticket": "MOB-105"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "d05730b17bd8a52c55177933a8f07b19fb56aedd",
+      "author": "ravi",
+      "at": "2026-10-15T13:24:00-04:00",
+      "message": "MOB-104: push notifications for new reports (android) - core logic",
+      "branch": "ravi/mob-104",
+      "ticket": "MOB-104"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "9cdb78792d08a1afe200a188037ba186f26aa1ab",
+      "author": "chloe",
+      "at": "2026-10-15T17:37:00-04:00",
+      "message": "MOB-114: wire up local cache sync engine",
+      "branch": "chloe/mob-114",
+      "ticket": "MOB-114"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "ddcfcfdf2e1c4ecbb2681a04d812c193ae2d3d7d",
+      "author": "chloe",
+      "at": "2026-10-15T11:04:00-04:00",
+      "message": "MOB-114: local cache sync engine - core logic",
+      "branch": "chloe/mob-114",
+      "ticket": "MOB-114"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "be70bc98671b09ff81040d346ac32730c6ca5d67",
+      "author": "chloe",
+      "at": "2026-10-15T18:27:00-04:00",
+      "message": "wip MOB-114 local cache sync engine",
+      "branch": "chloe/mob-114",
+      "ticket": "MOB-114"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "4eec6be5f952cbf6a4a009d0f1060813437c220a",
+      "author": "arjun",
+      "at": "2026-10-16T17:30:00-04:00",
+      "message": "PLAT-104: scaffold scim user provisioning endpoint",
+      "branch": "arjun/plat-104",
+      "ticket": "PLAT-104"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "c5b6a8be7835110c691174b969a1fc56737a35a8",
+      "author": "arjun",
+      "at": "2026-10-16T11:00:00-04:00",
+      "message": "PLAT-104: fix lint",
+      "branch": "arjun/plat-104",
+      "ticket": "PLAT-104"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "cbf409597c20ad175c214d2b954fc2a13eaab4f4",
+      "author": "arjun",
+      "at": "2026-10-16T12:19:00-04:00",
+      "message": "PLAT-104: refactor scim user provisioning endpoint",
+      "branch": "arjun/plat-104",
+      "ticket": "PLAT-104"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "fe076e1b84a10e280c69ffe586340e99a97bab84",
+      "author": "sofia",
+      "at": "2026-10-16T13:32:00-04:00",
+      "message": "PLAT-106: handle edge cases in sso settings page in admin console",
+      "branch": "sofia/plat-106",
+      "ticket": "PLAT-106"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "393e5f5e2284408dd5eee9e6a0720ee789e2231b",
+      "author": "liam",
+      "at": "2026-10-16T16:55:00-04:00",
+      "message": "PLAT-116: tests for retention settings for audit export",
+      "branch": "liam/plat-116",
+      "ticket": "PLAT-116"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "7f0bf991ef9b3013c2a980913d73ce2875a1ce9e",
+      "author": "hana",
+      "at": "2026-10-16T10:56:00-04:00",
+      "message": "PLAT-113: fix lint",
+      "branch": "hana/plat-113",
+      "ticket": "PLAT-113"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "1f5bef26fb46d443f40825aade8b9a1ec9ef57d3",
+      "author": "priya",
+      "at": "2026-10-16T12:43:00-04:00",
+      "message": "BILL-102: add debug logging around duplicate expense events after Kafka rebalances",
+      "branch": "priya/bill-102",
+      "ticket": "BILL-102"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "51385f844b071d6d69f726d5b616f5c806c17314",
+      "author": "priya",
+      "at": "2026-10-16T13:46:00-04:00",
+      "message": "wip BILL-104 stripe metered price sync",
+      "branch": "priya/bill-104",
+      "ticket": "BILL-104"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "1477788149d10ca6bcb24b2437a95c464b728b44",
+      "author": "tom",
+      "at": "2026-10-16T11:40:00-04:00",
+      "message": "BILL-114: repro script for Stripe Tax not enabled on the production account",
+      "branch": "tom/bill-114",
+      "ticket": "BILL-114"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "ee78255d26f1430506a12569c748c745318e47c9",
+      "author": "tom",
+      "at": "2026-10-16T18:18:00-04:00",
+      "message": "wip BILL-116 checkout analytics events",
+      "branch": "tom/bill-116",
+      "ticket": "BILL-116"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "09d6b9558ddc313ec728085f97bd5ac8ecd99cb0",
+      "author": "kwame",
+      "at": "2026-10-16T17:18:00-04:00",
+      "message": "BILL-105: handle edge cases in usage dashboard for admins",
+      "branch": "kwame/bill-105",
+      "ticket": "BILL-105"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "656dcf99e57c24444a1dbf25648c4ea2c01b8ea4",
+      "author": "lucia",
+      "at": "2026-10-16T15:36:00-04:00",
+      "message": "BILL-115: trial-to-paid upgrade flow - core logic",
+      "branch": "lucia/bill-115",
+      "ticket": "BILL-115"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "facc20ea5b7c6908067a81ee21214dd9bfc096cd",
+      "author": "jae",
+      "at": "2026-10-16T15:33:00-04:00",
+      "message": "MOB-103: temporary workaround for APNs auth key revoked (do not merge)",
+      "branch": "jae/mob-103",
+      "ticket": "MOB-103"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "fc43e1cdc4fae12ba8ff1bfbe94ee1bd10e2d37e",
+      "author": "jae",
+      "at": "2026-10-16T18:19:00-04:00",
+      "message": "MOB-105: scaffold swipe to approve/reject with undo",
+      "branch": "jae/mob-105",
+      "ticket": "MOB-105"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "e41326117e5829b5921cc265a41773b824a6f4c7",
+      "author": "jae",
+      "at": "2026-10-16T16:42:00-04:00",
+      "message": "MOB-105: tests for swipe to approve/reject with undo",
+      "branch": "jae/mob-105",
+      "ticket": "MOB-105"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "ec7d648839c0ce07dacd52882f2987376d811c66",
+      "author": "ravi",
+      "at": "2026-10-16T17:53:00-04:00",
+      "message": "MOB-104: wire up push notifications for new reports (android)",
+      "branch": "ravi/mob-104",
+      "ticket": "MOB-104"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "a24dc146973c038026525592d4238de8f97fc963",
+      "author": "ravi",
+      "at": "2026-10-16T15:54:00-04:00",
+      "message": "MOB-104: push notifications for new reports (android) - core logic",
+      "branch": "ravi/mob-104",
+      "ticket": "MOB-104"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "37e4204522a9dc9764af6ca12ccce0ce888ed682",
+      "author": "chloe",
+      "at": "2026-10-16T14:14:00-04:00",
+      "message": "MOB-114: scaffold local cache sync engine",
+      "branch": "chloe/mob-114",
+      "ticket": "MOB-114"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "c19816f8509187307b316c665ac31ebfb170594b",
+      "author": "chloe",
+      "at": "2026-10-16T16:01:00-04:00",
+      "message": "MOB-114: tests for local cache sync engine",
+      "branch": "chloe/mob-114",
+      "ticket": "MOB-114"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "bf2cbb1e19c18399ab4d59d671cedd1e02f3f3d2",
+      "author": "arjun",
+      "at": "2026-10-19T17:08:00-04:00",
+      "message": "PLAT-104: wire up scim user provisioning endpoint",
+      "branch": "arjun/plat-104",
+      "ticket": "PLAT-104"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "a27850a1e96c7648d0515ea58e99e84987ce984b",
+      "author": "arjun",
+      "at": "2026-10-19T16:43:00-04:00",
+      "message": "PLAT-104: scaffold scim user provisioning endpoint",
+      "branch": "arjun/plat-104",
+      "ticket": "PLAT-104"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "721139cb0050c76719801042148d4db2fa253f18",
+      "author": "arjun",
+      "at": "2026-10-19T12:43:00-04:00",
+      "message": "PLAT-104: wire up scim user provisioning endpoint",
+      "branch": "arjun/plat-104",
+      "ticket": "PLAT-104"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "7e95a183f4bce5e58bca9218ffb843673af7e135",
+      "author": "sofia",
+      "at": "2026-10-19T10:48:00-04:00",
+      "message": "PLAT-106: sso settings page in admin console - core logic",
+      "branch": "sofia/plat-106",
+      "ticket": "PLAT-106"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "0b55840a11aa0d54632f1774780e3f758b3bbd9e",
+      "author": "sofia",
+      "at": "2026-10-19T11:13:00-04:00",
+      "message": "PLAT-106: handle edge cases in sso settings page in admin console",
+      "branch": "sofia/plat-106",
+      "ticket": "PLAT-106"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "5fb62ea938c579bf9964e59d0263eced49e330e9",
+      "author": "sofia",
+      "at": "2026-10-19T13:02:00-04:00",
+      "message": "PLAT-106: sso settings page in admin console - core logic",
+      "branch": "sofia/plat-106",
+      "ticket": "PLAT-106"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "1d283b5d090fa4dd532ee29e2787d00a995170da",
+      "author": "liam",
+      "at": "2026-10-19T11:34:00-04:00",
+      "message": "PLAT-116: wire up retention settings for audit export",
+      "branch": "liam/plat-116",
+      "ticket": "PLAT-116"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "de1416bfbebd25ef5119e7cbb9d4bb2c8de190d7",
+      "author": "liam",
+      "at": "2026-10-19T11:10:00-04:00",
+      "message": "PLAT-116: scaffold retention settings for audit export",
+      "branch": "liam/plat-116",
+      "ticket": "PLAT-116"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "73431a0575d0ca9147b25174319c65374ee9738d",
+      "author": "hana",
+      "at": "2026-10-19T15:21:00-04:00",
+      "message": "PLAT-113: refactor s3 streaming destination",
+      "branch": "hana/plat-113",
+      "ticket": "PLAT-113"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "d046ac4e7f5a09d29d13aa7a670017a559b9d649",
+      "author": "hana",
+      "at": "2026-10-19T17:05:00-04:00",
+      "message": "PLAT-113: refactor s3 streaming destination",
+      "branch": "hana/plat-113",
+      "ticket": "PLAT-113"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "4811e3cf2c8e46fd17459ac87aece77f8de42bf0",
+      "author": "priya",
+      "at": "2026-10-19T12:39:00-04:00",
+      "message": "BILL-106: invoice line items for usage - core logic",
+      "branch": "priya/bill-106",
+      "ticket": "BILL-106"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "7d61fe92c6e363b1c822299b840c3f5d64e47614",
+      "author": "priya",
+      "at": "2026-10-19T15:15:00-04:00",
+      "message": "BILL-106: invoice line items for usage - core logic",
+      "branch": "priya/bill-106",
+      "ticket": "BILL-106"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "62dac6f2984a808e7eedea8868255d3e10d8169e",
+      "author": "priya",
+      "at": "2026-10-19T11:31:00-04:00",
+      "message": "BILL-106: handle edge cases in invoice line items for usage",
+      "branch": "priya/bill-106",
+      "ticket": "BILL-106"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "47976a214a809f71114b2be0557f02e110a2114f",
+      "author": "tom",
+      "at": "2026-10-19T16:31:00-04:00",
+      "message": "BILL-116: tests for checkout analytics events",
+      "branch": "tom/bill-116",
+      "ticket": "BILL-116"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "b9e0a2df91c8aa72d9e35c73eb6c6825a86bba2a",
+      "author": "kwame",
+      "at": "2026-10-19T11:39:00-04:00",
+      "message": "BILL-105: fix lint",
+      "branch": "kwame/bill-105",
+      "ticket": "BILL-105"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "c1dc0f570d1bc88684be632a4a26b4a0bab9273a",
+      "author": "kwame",
+      "at": "2026-10-19T15:11:00-04:00",
+      "message": "BILL-105: usage dashboard for admins - core logic",
+      "branch": "kwame/bill-105",
+      "ticket": "BILL-105"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "8f46784c9a9c44f8fc19e66513ce64b43d80854e",
+      "author": "lucia",
+      "at": "2026-10-19T16:26:00-04:00",
+      "message": "wip BILL-115 trial-to-paid upgrade flow",
+      "branch": "lucia/bill-115",
+      "ticket": "BILL-115"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "a6c6e1e366e183afece4a5152084d143ed7602c4",
+      "author": "jae",
+      "at": "2026-10-19T14:08:00-04:00",
+      "message": "MOB-107: scaffold report detail view",
+      "branch": "jae/mob-107",
+      "ticket": "MOB-107"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "9cd5e483ce67456c740c9240ce2e973105989187",
+      "author": "jae",
+      "at": "2026-10-19T14:03:00-04:00",
+      "message": "MOB-107: refactor report detail view",
+      "branch": "jae/mob-107",
+      "ticket": "MOB-107"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "0e8933943b955f62617a117c79a9063475a88456",
+      "author": "jae",
+      "at": "2026-10-19T10:10:00-04:00",
+      "message": "MOB-107: scaffold report detail view",
+      "branch": "jae/mob-107",
+      "ticket": "MOB-107"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "5be502e609e476f049485b3991efcf69ba901458",
+      "author": "ravi",
+      "at": "2026-10-19T15:22:00-04:00",
+      "message": "MOB-104: push notifications for new reports (android) - core logic",
+      "branch": "ravi/mob-104",
+      "ticket": "MOB-104"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "2dacfc8dd3797b0563ef687335ca15859b1a6593",
+      "author": "ravi",
+      "at": "2026-10-19T16:48:00-04:00",
+      "message": "MOB-104: scaffold push notifications for new reports (android)",
+      "branch": "ravi/mob-104",
+      "ticket": "MOB-104"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "15c9daa482283262c072ddfb0442947d97243d51",
+      "author": "ravi",
+      "at": "2026-10-19T11:42:00-04:00",
+      "message": "MOB-104: tests for push notifications for new reports (android)",
+      "branch": "ravi/mob-104",
+      "ticket": "MOB-104"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "58727b25f9339526d5d21567421cab20b4a84c6c",
+      "author": "chloe",
+      "at": "2026-10-19T15:51:00-04:00",
+      "message": "MOB-114: local cache sync engine - core logic",
+      "branch": "chloe/mob-114",
+      "ticket": "MOB-114"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "16163ded873b791ab70b514754dad43fb4758009",
+      "author": "chloe",
+      "at": "2026-10-19T11:33:00-04:00",
+      "message": "MOB-114: handle edge cases in local cache sync engine",
+      "branch": "chloe/mob-114",
+      "ticket": "MOB-114"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "04bc6b130e8997c48f209b5da572da6234bb6893",
+      "author": "priya",
+      "at": "2026-10-20T17:11:00-04:00",
+      "message": "BILL-104: address review comments",
+      "branch": "priya/bill-104",
+      "ticket": "BILL-104"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "8a59725723e9c94354f5b30000867124212fe9e6",
+      "author": "arjun",
+      "at": "2026-10-20T14:49:00-04:00",
+      "message": "PLAT-104: fix lint",
+      "branch": "arjun/plat-104",
+      "ticket": "PLAT-104"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "d14d5da0516a6f37dff3792f8486a05d43a57940",
+      "author": "sofia",
+      "at": "2026-10-20T15:29:00-04:00",
+      "message": "PLAT-106: refactor sso settings page in admin console",
+      "branch": "sofia/plat-106",
+      "ticket": "PLAT-106"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "a5d93561a1883c57169606d22c48d3223dceb4f7",
+      "author": "liam",
+      "at": "2026-10-20T13:30:00-04:00",
+      "message": "wip PLAT-114 export ui in admin console",
+      "branch": "liam/plat-114",
+      "ticket": "PLAT-114"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "fb915ad1ce0afc8dad79ccfb4b0b63cf090f10bc",
+      "author": "liam",
+      "at": "2026-10-20T16:12:00-04:00",
+      "message": "PLAT-114: scaffold export ui in admin console",
+      "branch": "liam/plat-114",
+      "ticket": "PLAT-114"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "217743809bf2c90ab363f020c5773e5640660369",
+      "author": "liam",
+      "at": "2026-10-20T10:09:00-04:00",
+      "message": "PLAT-114: refactor export ui in admin console",
+      "branch": "liam/plat-114",
+      "ticket": "PLAT-114"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "1d1913ba88e3d65c896320776f8f856477162bca",
+      "author": "hana",
+      "at": "2026-10-20T15:52:00-04:00",
+      "message": "PLAT-113: tests for s3 streaming destination",
+      "branch": "hana/plat-113",
+      "ticket": "PLAT-113"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "3a092707e841cd9b882b6d3a47fe7f84e88c1e56",
+      "author": "hana",
+      "at": "2026-10-20T10:16:00-04:00",
+      "message": "PLAT-113: scaffold s3 streaming destination",
+      "branch": "hana/plat-113",
+      "ticket": "PLAT-113"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "47071d3c64ef8ab3a4dccb92e1b309db67f51a13",
+      "author": "hana",
+      "at": "2026-10-20T11:39:00-04:00",
+      "message": "wip PLAT-113 s3 streaming destination",
+      "branch": "hana/plat-113",
+      "ticket": "PLAT-113"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "d0d11d4b5eb28e285f0959cfa330897d4b69188a",
+      "author": "priya",
+      "at": "2026-10-20T14:10:00-04:00",
+      "message": "BILL-102: repro script for duplicate expense events after Kafka rebalances",
+      "branch": "priya/bill-102",
+      "ticket": "BILL-102"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "aedc7c4299c831d2ca9c2ee9ae1f48964b535f4a",
+      "author": "priya",
+      "at": "2026-10-20T15:45:00-04:00",
+      "message": "BILL-106: fix lint",
+      "branch": "priya/bill-106",
+      "ticket": "BILL-106"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "04398dad657e406b9496ab0374a6fa0aac8e0e4e",
+      "author": "tom",
+      "at": "2026-10-20T17:03:00-04:00",
+      "message": "BILL-114: add debug logging around Stripe Tax not enabled on the production account",
+      "branch": "tom/bill-114",
+      "ticket": "BILL-114"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "2a7fa8bdbd2ad3a97961671656b64e8c7badf00c",
+      "author": "tom",
+      "at": "2026-10-20T14:52:00-04:00",
+      "message": "BILL-116: wire up checkout analytics events",
+      "branch": "tom/bill-116",
+      "ticket": "BILL-116"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "92786dcd417002e601027fe88ce3e94219f204aa",
+      "author": "kwame",
+      "at": "2026-10-20T10:19:00-04:00",
+      "message": "BILL-105: fix lint",
+      "branch": "kwame/bill-105",
+      "ticket": "BILL-105"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "66da306dadb96f4c7cdc67ecc338fab81ae6912e",
+      "author": "lucia",
+      "at": "2026-10-20T11:56:00-04:00",
+      "message": "BILL-115: wire up trial-to-paid upgrade flow",
+      "branch": "lucia/bill-115",
+      "ticket": "BILL-115"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "9d9ed7e63a42451a1d690ad0eff8f7a12810d4c2",
+      "author": "lucia",
+      "at": "2026-10-20T11:57:00-04:00",
+      "message": "wip BILL-115 trial-to-paid upgrade flow",
+      "branch": "lucia/bill-115",
+      "ticket": "BILL-115"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "cfa75bcdcd7dfa693a331fef41960b24ee5e0a97",
+      "author": "lucia",
+      "at": "2026-10-20T18:41:00-04:00",
+      "message": "BILL-115: handle edge cases in trial-to-paid upgrade flow",
+      "branch": "lucia/bill-115",
+      "ticket": "BILL-115"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "652b2ba554c03d412bdf81fe2d28808f9ba4b474",
+      "author": "jae",
+      "at": "2026-10-20T11:00:00-04:00",
+      "message": "MOB-103: repro script for APNs auth key revoked",
+      "branch": "jae/mob-103",
+      "ticket": "MOB-103"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "bedd14840802dd7855e3fad5ece765dc2e8b3f2a",
+      "author": "jae",
+      "at": "2026-10-20T16:28:00-04:00",
+      "message": "MOB-107: tests for report detail view",
+      "branch": "jae/mob-107",
+      "ticket": "MOB-107"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "36956da79753d22022cb8d947e6a3aaae0a91813",
+      "author": "jae",
+      "at": "2026-10-20T13:56:00-04:00",
+      "message": "MOB-107: fix lint",
+      "branch": "jae/mob-107",
+      "ticket": "MOB-107"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "00b2e6df563614b3828efff5826601dfee804616",
+      "author": "ravi",
+      "at": "2026-10-20T15:07:00-04:00",
+      "message": "MOB-104: push notifications for new reports (android) - core logic",
+      "branch": "ravi/mob-104",
+      "ticket": "MOB-104"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "ea7ed409994037565dfb664bdd32d0aff98c553f",
+      "author": "chloe",
+      "at": "2026-10-20T10:07:00-04:00",
+      "message": "MOB-118: scaffold in-app polling fallback for approvals",
+      "branch": "chloe/mob-118",
+      "ticket": "MOB-118"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "60a37897ff8381db3590f0cf75502d737a3e8fad",
+      "author": "sofia",
+      "at": "2026-10-21T11:22:00-04:00",
+      "message": "PLAT-106: address review comments",
+      "branch": "sofia/plat-106",
+      "ticket": "PLAT-106"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "b7c9efd2df2e528fcec71ec5a03dbc24ea6a8c18",
+      "author": "arjun",
+      "at": "2026-10-21T12:20:00-04:00",
+      "message": "PLAT-104: tests for scim user provisioning endpoint",
+      "branch": "arjun/plat-104",
+      "ticket": "PLAT-104"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "9a541e22c3c06bf48fbe48f7d1593e7e377d8168",
+      "author": "arjun",
+      "at": "2026-10-21T12:31:00-04:00",
+      "message": "PLAT-104: tests for scim user provisioning endpoint",
+      "branch": "arjun/plat-104",
+      "ticket": "PLAT-104"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "60e48b07927dd58d329fdc2a487ee1f1f321dc9b",
+      "author": "arjun",
+      "at": "2026-10-21T16:07:00-04:00",
+      "message": "PLAT-104: fix lint",
+      "branch": "arjun/plat-104",
+      "ticket": "PLAT-104"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "ecdb0ae4df0cb02fa893012728b73f34b5fac983",
+      "author": "sofia",
+      "at": "2026-10-21T17:50:00-04:00",
+      "message": "PLAT-108: fix lint",
+      "branch": "sofia/plat-108",
+      "ticket": "PLAT-108"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "60692c65694b26a390cd33a040f67f97a4e83b8d",
+      "author": "sofia",
+      "at": "2026-10-21T12:08:00-04:00",
+      "message": "PLAT-108: refactor sso audit events",
+      "branch": "sofia/plat-108",
+      "ticket": "PLAT-108"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "a0e11eec55559a0aac8f063327e8266ad3e0fc54",
+      "author": "sofia",
+      "at": "2026-10-21T15:11:00-04:00",
+      "message": "PLAT-108: scaffold sso audit events",
+      "branch": "sofia/plat-108",
+      "ticket": "PLAT-108"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "6ab84011905e7fa0c3eb93645e3d973ef575c49f",
+      "author": "liam",
+      "at": "2026-10-21T16:12:00-04:00",
+      "message": "PLAT-114: scaffold export ui in admin console",
+      "branch": "liam/plat-114",
+      "ticket": "PLAT-114"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "c05313c8246f969c57c31f27bbf79a5b7a5458b6",
+      "author": "liam",
+      "at": "2026-10-21T18:39:00-04:00",
+      "message": "PLAT-114: scaffold export ui in admin console",
+      "branch": "liam/plat-114",
+      "ticket": "PLAT-114"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "04e10df9cbce50497b961b10a25be1102dff04bc",
+      "author": "liam",
+      "at": "2026-10-21T13:31:00-04:00",
+      "message": "PLAT-114: fix lint",
+      "branch": "liam/plat-114",
+      "ticket": "PLAT-114"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "9a033ef1c0c31a0978c6a7d082308bcc95926aab",
+      "author": "hana",
+      "at": "2026-10-21T17:05:00-04:00",
+      "message": "wip PLAT-113 s3 streaming destination",
+      "branch": "hana/plat-113",
+      "ticket": "PLAT-113"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "30ca8f3a2ed7ea12e91887da154934a148de995e",
+      "author": "hana",
+      "at": "2026-10-21T11:01:00-04:00",
+      "message": "PLAT-113: tests for s3 streaming destination",
+      "branch": "hana/plat-113",
+      "ticket": "PLAT-113"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "13009365c0ab7e9b15d4bd498b9342ad1bb74248",
+      "author": "hana",
+      "at": "2026-10-21T11:13:00-04:00",
+      "message": "PLAT-113: s3 streaming destination - core logic",
+      "branch": "hana/plat-113",
+      "ticket": "PLAT-113"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "63861a9d942f3a0efe3b804274d4a120415958db",
+      "author": "priya",
+      "at": "2026-10-21T12:21:00-04:00",
+      "message": "BILL-106: wire up invoice line items for usage",
+      "branch": "priya/bill-106",
+      "ticket": "BILL-106"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "dacaf2f8d677f39805eadcc88aa779c4b2eaddd0",
+      "author": "priya",
+      "at": "2026-10-21T16:31:00-04:00",
+      "message": "BILL-106: handle edge cases in invoice line items for usage",
+      "branch": "priya/bill-106",
+      "ticket": "BILL-106"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "9b75c43daed20f304e43d92b82632ee1cc6b1df9",
+      "author": "priya",
+      "at": "2026-10-21T17:56:00-04:00",
+      "message": "BILL-106: scaffold invoice line items for usage",
+      "branch": "priya/bill-106",
+      "ticket": "BILL-106"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "3978c6c235b20439ee4008e29e7c2fc8bcded6f0",
+      "author": "tom",
+      "at": "2026-10-21T12:55:00-04:00",
+      "message": "BILL-114: scaffold sales tax via stripe tax",
+      "branch": "tom/bill-114",
+      "ticket": "BILL-114"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "d0facfdecb94cc635f1b06737086095afb2ef608",
+      "author": "tom",
+      "at": "2026-10-21T15:53:00-04:00",
+      "message": "BILL-114: scaffold sales tax via stripe tax",
+      "branch": "tom/bill-114",
+      "ticket": "BILL-114"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "519bea01709a689da66fca865c697647f6a4698a",
+      "author": "kwame",
+      "at": "2026-10-21T17:41:00-04:00",
+      "message": "wip BILL-105 usage dashboard for admins",
+      "branch": "kwame/bill-105",
+      "ticket": "BILL-105"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "50f1945e37f982d69b82d109cde10b84c29d5fcd",
+      "author": "kwame",
+      "at": "2026-10-21T14:25:00-04:00",
+      "message": "BILL-105: handle edge cases in usage dashboard for admins",
+      "branch": "kwame/bill-105",
+      "ticket": "BILL-105"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "372379944624eafe1f5652c8aea24d9c23cd94bf",
+      "author": "lucia",
+      "at": "2026-10-21T17:22:00-04:00",
+      "message": "BILL-115: fix lint",
+      "branch": "lucia/bill-115",
+      "ticket": "BILL-115"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "bb8c2229790468a5e3c115b2f52cc53acbe40b73",
+      "author": "lucia",
+      "at": "2026-10-21T16:55:00-04:00",
+      "message": "BILL-115: fix lint",
+      "branch": "lucia/bill-115",
+      "ticket": "BILL-115"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "e8100e42096139df9f24c498462297d9968dd15c",
+      "author": "jae",
+      "at": "2026-10-21T16:20:00-04:00",
+      "message": "MOB-107: fix lint",
+      "branch": "jae/mob-107",
+      "ticket": "MOB-107"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "71b255bfec091f4449ad3777b03efba8891dee16",
+      "author": "ravi",
+      "at": "2026-10-21T15:12:00-04:00",
+      "message": "MOB-104: push notifications for new reports (android) - core logic",
+      "branch": "ravi/mob-104",
+      "ticket": "MOB-104"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "a0fe1f059c7cabef7382b1e26a18aa399eb3f5e3",
+      "author": "ravi",
+      "at": "2026-10-21T18:29:00-04:00",
+      "message": "MOB-104: scaffold push notifications for new reports (android)",
+      "branch": "ravi/mob-104",
+      "ticket": "MOB-104"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "8911c32e38431f6f45e95bafc72e38f1aed0471e",
+      "author": "chloe",
+      "at": "2026-10-21T17:03:00-04:00",
+      "message": "wip MOB-118 in-app polling fallback for approvals",
+      "branch": "chloe/mob-118",
+      "ticket": "MOB-118"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "3b0cb626997811687c44f8fb9cc8541c80dad7c2",
+      "author": "chloe",
+      "at": "2026-10-21T18:11:00-04:00",
+      "message": "MOB-118: tests for in-app polling fallback for approvals",
+      "branch": "chloe/mob-118",
+      "ticket": "MOB-118"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "ca094cee3ed62c13aa2eb94db6273e9dff7ae920",
+      "author": "arjun",
+      "at": "2026-10-22T10:36:00-04:00",
+      "message": "PLAT-104: tests for scim user provisioning endpoint",
+      "branch": "arjun/plat-104",
+      "ticket": "PLAT-104"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "4a239878a7dc14ee07a00f60322eb8a8544a0362",
+      "author": "arjun",
+      "at": "2026-10-22T14:35:00-04:00",
+      "message": "PLAT-104: scaffold scim user provisioning endpoint",
+      "branch": "arjun/plat-104",
+      "ticket": "PLAT-104"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "21a8046661243facc08a9899dcda1217e1256589",
+      "author": "arjun",
+      "at": "2026-10-22T18:01:00-04:00",
+      "message": "wip PLAT-104 scim user provisioning endpoint",
+      "branch": "arjun/plat-104",
+      "ticket": "PLAT-104"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "0f8ea5e2fb956b2bb30ec9aee165d092d52e9cfc",
+      "author": "sofia",
+      "at": "2026-10-22T11:04:00-04:00",
+      "message": "PLAT-108: tests for sso audit events",
+      "branch": "sofia/plat-108",
+      "ticket": "PLAT-108"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "1cbb8967dcda7a6c1de6229fe0e19a8eec390b71",
+      "author": "sofia",
+      "at": "2026-10-22T13:13:00-04:00",
+      "message": "wip PLAT-108 sso audit events",
+      "branch": "sofia/plat-108",
+      "ticket": "PLAT-108"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "86e5a6c6937e18a2d1bfea4322fc045790b95389",
+      "author": "liam",
+      "at": "2026-10-22T15:39:00-04:00",
+      "message": "wip PLAT-114 export ui in admin console",
+      "branch": "liam/plat-114",
+      "ticket": "PLAT-114"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "9449f51a3a220fac99bf2ea783c9a64e0433740a",
+      "author": "priya",
+      "at": "2026-10-22T11:17:00-04:00",
+      "message": "BILL-102: add debug logging around duplicate expense events after Kafka rebalances",
+      "branch": "priya/bill-102",
+      "ticket": "BILL-102"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "d90cb6c4b9db8e1aec5cefed3817966cb0a34221",
+      "author": "priya",
+      "at": "2026-10-22T16:40:00-04:00",
+      "message": "BILL-106: refactor invoice line items for usage",
+      "branch": "priya/bill-106",
+      "ticket": "BILL-106"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "e9c0a98ec549fcaa404e8cb61722cc96ef4d82c5",
+      "author": "priya",
+      "at": "2026-10-22T15:53:00-04:00",
+      "message": "BILL-106: fix lint",
+      "branch": "priya/bill-106",
+      "ticket": "BILL-106"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "306603ec8fd0d976922766bf79100c89f3e895b5",
+      "author": "tom",
+      "at": "2026-10-22T12:24:00-04:00",
+      "message": "wip BILL-114 sales tax via stripe tax",
+      "branch": "tom/bill-114",
+      "ticket": "BILL-114"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "fb3af4cb1c2af7768407f0409fc4581fce9a2ce6",
+      "author": "tom",
+      "at": "2026-10-22T13:18:00-04:00",
+      "message": "BILL-114: handle edge cases in sales tax via stripe tax",
+      "branch": "tom/bill-114",
+      "ticket": "BILL-114"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "eaa643b584e37e778d79799e90f21dd75c14655e",
+      "author": "tom",
+      "at": "2026-10-22T10:29:00-04:00",
+      "message": "BILL-114: tests for sales tax via stripe tax",
+      "branch": "tom/bill-114",
+      "ticket": "BILL-114"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "e6e8ba2e9b8151291fc7e55763ebe025084e07c5",
+      "author": "kwame",
+      "at": "2026-10-22T18:04:00-04:00",
+      "message": "wip BILL-105 usage dashboard for admins",
+      "branch": "kwame/bill-105",
+      "ticket": "BILL-105"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "59e4ce9fe94f74087b81299896d8b8dfa865c4b8",
+      "author": "lucia",
+      "at": "2026-10-22T16:11:00-04:00",
+      "message": "BILL-115: handle edge cases in trial-to-paid upgrade flow",
+      "branch": "lucia/bill-115",
+      "ticket": "BILL-115"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "fb00a6bd4f223db759c740bcefb7e941bb039819",
+      "author": "lucia",
+      "at": "2026-10-22T15:21:00-04:00",
+      "message": "BILL-115: fix lint",
+      "branch": "lucia/bill-115",
+      "ticket": "BILL-115"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "90274d4721914c85319ae5cfe902c05a5db0fc19",
+      "author": "jae",
+      "at": "2026-10-22T16:50:00-04:00",
+      "message": "MOB-103: temporary workaround for APNs auth key revoked (do not merge)",
+      "branch": "jae/mob-103",
+      "ticket": "MOB-103"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "d9abd43a1e28e6290b4a9ba63bec12f26fc0e989",
+      "author": "jae",
+      "at": "2026-10-22T13:55:00-04:00",
+      "message": "MOB-107: refactor report detail view",
+      "branch": "jae/mob-107",
+      "ticket": "MOB-107"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "0e2e81ea23449ca5e093dfac6480ac46c984cf6d",
+      "author": "jae",
+      "at": "2026-10-22T12:02:00-04:00",
+      "message": "MOB-107: fix lint",
+      "branch": "jae/mob-107",
+      "ticket": "MOB-107"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "68df8d44b797dd3066f57dc14ecc5a46980d19d6",
+      "author": "jae",
+      "at": "2026-10-22T16:46:00-04:00",
+      "message": "MOB-107: fix lint",
+      "branch": "jae/mob-107",
+      "ticket": "MOB-107"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "57b300497cb410db2a5847c1e453151db9cfee8b",
+      "author": "ravi",
+      "at": "2026-10-22T13:29:00-04:00",
+      "message": "MOB-106: fix lint",
+      "branch": "ravi/mob-106",
+      "ticket": "MOB-106"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "52a96a45cbf1dd168e77e9ed8c90d62641507fc4",
+      "author": "ravi",
+      "at": "2026-10-22T12:57:00-04:00",
+      "message": "wip MOB-106 approval api v2 endpoint",
+      "branch": "ravi/mob-106",
+      "ticket": "MOB-106"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "1491981b9cbed87a748eb3a59fdce28e0067ca63",
+      "author": "ravi",
+      "at": "2026-10-22T14:53:00-04:00",
+      "message": "MOB-106: tests for approval api v2 endpoint",
+      "branch": "ravi/mob-106",
+      "ticket": "MOB-106"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "e0276c91737eb57ea2dac8b24628e3761af4192c",
+      "author": "chloe",
+      "at": "2026-10-22T11:22:00-04:00",
+      "message": "MOB-118: scaffold in-app polling fallback for approvals",
+      "branch": "chloe/mob-118",
+      "ticket": "MOB-118"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "5ca4ed48caed5292edd2523369edc70acb025a2a",
+      "author": "arjun",
+      "at": "2026-10-23T14:18:00-04:00",
+      "message": "PLAT-107: fix lint",
+      "branch": "arjun/plat-107",
+      "ticket": "PLAT-107"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "6618f4bd33d6cbba641fbc8539424cec75234074",
+      "author": "sofia",
+      "at": "2026-10-23T18:31:00-04:00",
+      "message": "PLAT-108: refactor sso audit events",
+      "branch": "sofia/plat-108",
+      "ticket": "PLAT-108"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "160d96f881f1a824a6f1c2e8ee01e8e6a2b92cc8",
+      "author": "liam",
+      "at": "2026-10-23T11:26:00-04:00",
+      "message": "PLAT-114: scaffold export ui in admin console",
+      "branch": "liam/plat-114",
+      "ticket": "PLAT-114"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "00bd32412778c05fc061e78f5a52cb21475ff68a",
+      "author": "liam",
+      "at": "2026-10-23T11:36:00-04:00",
+      "message": "wip PLAT-114 export ui in admin console",
+      "branch": "liam/plat-114",
+      "ticket": "PLAT-114"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "9b6e887ce6604d5c64c6242606ec9b23af9e99ca",
+      "author": "hana",
+      "at": "2026-10-23T17:15:00-04:00",
+      "message": "PLAT-109: refactor just-in-time user provisioning",
+      "branch": "hana/plat-109",
+      "ticket": "PLAT-109"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "a09c7302e7220da4604052e3ed302eb405925efc",
+      "author": "priya",
+      "at": "2026-10-23T13:57:00-04:00",
+      "message": "BILL-106: scaffold invoice line items for usage",
+      "branch": "priya/bill-106",
+      "ticket": "BILL-106"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "abe35bfbdb8638d78ddc991cbf3349cc5c0157f2",
+      "author": "priya",
+      "at": "2026-10-23T13:30:00-04:00",
+      "message": "BILL-106: fix lint",
+      "branch": "priya/bill-106",
+      "ticket": "BILL-106"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "79289ca94ed0652e914389809ef5e2a4f0638f1d",
+      "author": "tom",
+      "at": "2026-10-23T18:14:00-04:00",
+      "message": "BILL-114: tests for sales tax via stripe tax",
+      "branch": "tom/bill-114",
+      "ticket": "BILL-114"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "fcbd26bf3d0672a10c2926cc8c66c46541115dd2",
+      "author": "kwame",
+      "at": "2026-10-23T12:29:00-04:00",
+      "message": "BILL-107: handle edge cases in usage alert emails",
+      "branch": "kwame/bill-107",
+      "ticket": "BILL-107"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "1b5947ba2d1f17420765d7dad125565072263aea",
+      "author": "kwame",
+      "at": "2026-10-23T12:53:00-04:00",
+      "message": "BILL-107: usage alert emails - core logic",
+      "branch": "kwame/bill-107",
+      "ticket": "BILL-107"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "8c1e38277f8a1d626e095d77972697b55d80da8c",
+      "author": "lucia",
+      "at": "2026-10-23T18:54:00-04:00",
+      "message": "BILL-115: handle edge cases in trial-to-paid upgrade flow",
+      "branch": "lucia/bill-115",
+      "ticket": "BILL-115"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "778982a7bfc9d4ce4bcce7f4dce5935486b67412",
+      "author": "lucia",
+      "at": "2026-10-23T13:28:00-04:00",
+      "message": "BILL-115: fix lint",
+      "branch": "lucia/bill-115",
+      "ticket": "BILL-115"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "2fe847e8e253b74840d63b637ca43705fc82fed8",
+      "author": "jae",
+      "at": "2026-10-23T11:10:00-04:00",
+      "message": "MOB-107: handle edge cases in report detail view",
+      "branch": "jae/mob-107",
+      "ticket": "MOB-107"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "338c07d8f61dea3e631e75b2e90c8fc036724588",
+      "author": "jae",
+      "at": "2026-10-23T13:27:00-04:00",
+      "message": "MOB-107: tests for report detail view",
+      "branch": "jae/mob-107",
+      "ticket": "MOB-107"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "5ad0d0a770d4df6064c413acf08f3e2da411f142",
+      "author": "jae",
+      "at": "2026-10-23T16:27:00-04:00",
+      "message": "MOB-107: wire up report detail view",
+      "branch": "jae/mob-107",
+      "ticket": "MOB-107"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "d0b190ad40ba78f681aaa65d154d5dfbd0785824",
+      "author": "ravi",
+      "at": "2026-10-23T15:41:00-04:00",
+      "message": "MOB-106: approval api v2 endpoint - core logic",
+      "branch": "ravi/mob-106",
+      "ticket": "MOB-106"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "059163f0baee1e6b01c39a4911d5a69d2a0195dc",
+      "author": "chloe",
+      "at": "2026-10-23T12:14:00-04:00",
+      "message": "MOB-118: scaffold in-app polling fallback for approvals",
+      "branch": "chloe/mob-118",
+      "ticket": "MOB-118"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "927584f5152ba0dfd1a86a00b89b03c7d0d8533d",
+      "author": "chloe",
+      "at": "2026-10-23T13:04:00-04:00",
+      "message": "MOB-118: fix lint",
+      "branch": "chloe/mob-118",
+      "ticket": "MOB-118"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "618a38bbfc16e8e5724298cf9fa0f61f4a694d0a",
+      "author": "chloe",
+      "at": "2026-10-23T14:04:00-04:00",
+      "message": "MOB-118: scaffold in-app polling fallback for approvals",
+      "branch": "chloe/mob-118",
+      "ticket": "MOB-118"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "ec11a6701cbfd5b2afac07f1e999487ebbc74f86",
+      "author": "arjun",
+      "at": "2026-10-26T15:00:00-04:00",
+      "message": "PLAT-104: address review comments",
+      "branch": "arjun/plat-104",
+      "ticket": "PLAT-104"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "b7bf531af7690e4335c7e4201e165d328de95af0",
+      "author": "tom",
+      "at": "2026-10-26T11:28:00-04:00",
+      "message": "BILL-114: address review comments",
+      "branch": "tom/bill-114",
+      "ticket": "BILL-114"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "a6132701f4c45dd83899deae5c4efb374617f22d",
+      "author": "arjun",
+      "at": "2026-10-26T11:16:00-04:00",
+      "message": "PLAT-107: fix lint",
+      "branch": "arjun/plat-107",
+      "ticket": "PLAT-107"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "d97f1e429edcf20f893354a2c71c4b37dba7e1cf",
+      "author": "arjun",
+      "at": "2026-10-26T12:20:00-04:00",
+      "message": "PLAT-107: handle edge cases in enforce sso-only login per workspace",
+      "branch": "arjun/plat-107",
+      "ticket": "PLAT-107"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "107b3f546ceb6adcea42df49bcc2dd2a1f077721",
+      "author": "arjun",
+      "at": "2026-10-26T18:24:00-04:00",
+      "message": "PLAT-107: handle edge cases in enforce sso-only login per workspace",
+      "branch": "arjun/plat-107",
+      "ticket": "PLAT-107"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "339fb8e80b2239bcbf698eaef7835d83eb434f43",
+      "author": "sofia",
+      "at": "2026-10-26T13:31:00-04:00",
+      "message": "PLAT-108: sso audit events - core logic",
+      "branch": "sofia/plat-108",
+      "ticket": "PLAT-108"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "fa3aa328c21ba7a792faec6e8e49ee5c2ad773fe",
+      "author": "liam",
+      "at": "2026-10-26T15:39:00-04:00",
+      "message": "PLAT-114: handle edge cases in export ui in admin console",
+      "branch": "liam/plat-114",
+      "ticket": "PLAT-114"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "79add912d72fa6a9e8c86f958f9ffcf9ba8a099e",
+      "author": "liam",
+      "at": "2026-10-26T11:11:00-04:00",
+      "message": "PLAT-114: handle edge cases in export ui in admin console",
+      "branch": "liam/plat-114",
+      "ticket": "PLAT-114"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "42c3784366a94967a3c3d90deff933174f121fc4",
+      "author": "hana",
+      "at": "2026-10-26T17:00:00-04:00",
+      "message": "PLAT-109: handle edge cases in just-in-time user provisioning",
+      "branch": "hana/plat-109",
+      "ticket": "PLAT-109"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "cecb0c7b2cd89f804fd35acca11b41978fc703ce",
+      "author": "priya",
+      "at": "2026-10-26T13:42:00-04:00",
+      "message": "BILL-102: repro script for duplicate expense events after Kafka rebalances",
+      "branch": "priya/bill-102",
+      "ticket": "BILL-102"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "90504f72376fce05cc4556bf344ed556bbf55ea1",
+      "author": "priya",
+      "at": "2026-10-26T10:07:00-04:00",
+      "message": "BILL-106: scaffold invoice line items for usage",
+      "branch": "priya/bill-106",
+      "ticket": "BILL-106"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "b9322cf51889e85f4ae553a569a09906ccd732a2",
+      "author": "priya",
+      "at": "2026-10-26T14:22:00-04:00",
+      "message": "wip BILL-106 invoice line items for usage",
+      "branch": "priya/bill-106",
+      "ticket": "BILL-106"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "3344a3cf43c512ca392bb1dc71d317e28c2dd698",
+      "author": "tom",
+      "at": "2026-10-26T17:50:00-04:00",
+      "message": "BILL-117: coupon and promo codes - core logic",
+      "branch": "tom/bill-117",
+      "ticket": "BILL-117"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "d77dfa7838a75f08496862bbb5270414e7686e53",
+      "author": "tom",
+      "at": "2026-10-26T10:50:00-04:00",
+      "message": "BILL-117: wire up coupon and promo codes",
+      "branch": "tom/bill-117",
+      "ticket": "BILL-117"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "6874fb8e08f514f9b93a0e4e8d8e13fe378c0ec1",
+      "author": "kwame",
+      "at": "2026-10-26T12:48:00-04:00",
+      "message": "BILL-107: usage alert emails - core logic",
+      "branch": "kwame/bill-107",
+      "ticket": "BILL-107"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "7502fbc8d4e79ca852e7abf201709de7aef86104",
+      "author": "kwame",
+      "at": "2026-10-26T13:12:00-04:00",
+      "message": "BILL-107: scaffold usage alert emails",
+      "branch": "kwame/bill-107",
+      "ticket": "BILL-107"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "54429746731f263a12cdf2b4a891787697552457",
+      "author": "kwame",
+      "at": "2026-10-26T14:36:00-04:00",
+      "message": "BILL-107: fix lint",
+      "branch": "kwame/bill-107",
+      "ticket": "BILL-107"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "22287f2744b6e4734bd670c050a198c2ac011fee",
+      "author": "lucia",
+      "at": "2026-10-26T16:55:00-04:00",
+      "message": "BILL-118: wire up receipt emails",
+      "branch": "lucia/bill-118",
+      "ticket": "BILL-118"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "c71b0836b3b8276060d521b99c31fa7ec2c06d01",
+      "author": "jae",
+      "at": "2026-10-26T11:35:00-04:00",
+      "message": "MOB-103: temporary workaround for APNs auth key revoked (do not merge)",
+      "branch": "jae/mob-103",
+      "ticket": "MOB-103"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "33419520776cec62e926e18191b14ddc93b8a684",
+      "author": "jae",
+      "at": "2026-10-26T14:06:00-04:00",
+      "message": "MOB-108: handle edge cases in biometric confirm for large amounts",
+      "branch": "jae/mob-108",
+      "ticket": "MOB-108"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "2064ce32382cf47008440fbc73fd4e0350bfb80d",
+      "author": "ravi",
+      "at": "2026-10-26T17:22:00-04:00",
+      "message": "MOB-106: fix lint",
+      "branch": "ravi/mob-106",
+      "ticket": "MOB-106"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "7fa65bae70dcb1df1c1a6e5928fe6f51a6baf61c",
+      "author": "ravi",
+      "at": "2026-10-26T18:31:00-04:00",
+      "message": "MOB-106: wire up approval api v2 endpoint",
+      "branch": "ravi/mob-106",
+      "ticket": "MOB-106"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "c91a3f890d6e90eeb55c6cb678206b8b46b51f17",
+      "author": "chloe",
+      "at": "2026-10-26T18:32:00-04:00",
+      "message": "MOB-118: tests for in-app polling fallback for approvals",
+      "branch": "chloe/mob-118",
+      "ticket": "MOB-118"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "5c98dacccd436a279544bf2bf86f29ebf21a90dc",
+      "author": "chloe",
+      "at": "2026-10-26T17:45:00-04:00",
+      "message": "MOB-118: fix lint",
+      "branch": "chloe/mob-118",
+      "ticket": "MOB-118"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "de8f5861bda1b53c17960ca5ca5e43a0a9e0dba2",
+      "author": "chloe",
+      "at": "2026-10-26T12:16:00-04:00",
+      "message": "MOB-118: handle edge cases in in-app polling fallback for approvals",
+      "branch": "chloe/mob-118",
+      "ticket": "MOB-118"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "4e251f3b4d20263360b0ded7b9631184b6948f50",
+      "author": "liam",
+      "at": "2026-10-27T16:23:00-04:00",
+      "message": "PLAT-114: address review comments",
+      "branch": "liam/plat-114",
+      "ticket": "PLAT-114"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "5cb23f3e04283114c3c56eee571402a89ca55bdb",
+      "author": "arjun",
+      "at": "2026-10-27T18:47:00-04:00",
+      "message": "PLAT-107: fix lint",
+      "branch": "arjun/plat-107",
+      "ticket": "PLAT-107"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "3cd1d0bd52df4d57c967af7fb3fe00e33f021513",
+      "author": "arjun",
+      "at": "2026-10-27T18:43:00-04:00",
+      "message": "wip PLAT-107 enforce sso-only login per workspace",
+      "branch": "arjun/plat-107",
+      "ticket": "PLAT-107"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "feefc23b3c9c91e9fe584d23ce5e9d27aff92243",
+      "author": "hana",
+      "at": "2026-10-27T15:54:00-04:00",
+      "message": "PLAT-109: just-in-time user provisioning - core logic",
+      "branch": "hana/plat-109",
+      "ticket": "PLAT-109"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "f31a170d0204fb18b38b0fb91b11b60dd90d8f9a",
+      "author": "hana",
+      "at": "2026-10-27T16:14:00-04:00",
+      "message": "PLAT-109: just-in-time user provisioning - core logic",
+      "branch": "hana/plat-109",
+      "ticket": "PLAT-109"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "35433bf284f7176396d684b04737ab950b6a287c",
+      "author": "priya",
+      "at": "2026-10-27T14:24:00-04:00",
+      "message": "BILL-108: refactor backfill historical usage",
+      "branch": "priya/bill-108",
+      "ticket": "BILL-108"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "932425cec1fd339935f0ed976143552db79897b2",
+      "author": "tom",
+      "at": "2026-10-27T16:37:00-04:00",
+      "message": "BILL-117: fix lint",
+      "branch": "tom/bill-117",
+      "ticket": "BILL-117"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "ec645fe2c1ea15e09693fb6a656dce711d266d48",
+      "author": "tom",
+      "at": "2026-10-27T11:22:00-04:00",
+      "message": "BILL-117: tests for coupon and promo codes",
+      "branch": "tom/bill-117",
+      "ticket": "BILL-117"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "2cc99d5262a0dae54f9e7911ca4546feb7e46095",
+      "author": "tom",
+      "at": "2026-10-27T17:47:00-04:00",
+      "message": "BILL-117: handle edge cases in coupon and promo codes",
+      "branch": "tom/bill-117",
+      "ticket": "BILL-117"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "7edb94cb14060375a3b069259dcaa4572390e2f1",
+      "author": "kwame",
+      "at": "2026-10-27T13:58:00-04:00",
+      "message": "BILL-107: usage alert emails - core logic",
+      "branch": "kwame/bill-107",
+      "ticket": "BILL-107"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "491477946659baf84ab84a800d802a9d37e52aeb",
+      "author": "lucia",
+      "at": "2026-10-27T18:06:00-04:00",
+      "message": "BILL-118: wire up receipt emails",
+      "branch": "lucia/bill-118",
+      "ticket": "BILL-118"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "383c69dc6986da89b8472ae673db9bc57b33a38e",
+      "author": "lucia",
+      "at": "2026-10-27T10:10:00-04:00",
+      "message": "BILL-118: receipt emails - core logic",
+      "branch": "lucia/bill-118",
+      "ticket": "BILL-118"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "077d521482caf629ca4eee1dfc47ca91ecc255e1",
+      "author": "jae",
+      "at": "2026-10-27T11:17:00-04:00",
+      "message": "MOB-108: scaffold biometric confirm for large amounts",
+      "branch": "jae/mob-108",
+      "ticket": "MOB-108"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "07806fca18d49aca274293b89f7d2d8e8b09142a",
+      "author": "jae",
+      "at": "2026-10-27T15:12:00-04:00",
+      "message": "MOB-108: fix lint",
+      "branch": "jae/mob-108",
+      "ticket": "MOB-108"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "55cd137cf96b4d30bcc6dbefd6e0054a03b4767c",
+      "author": "ravi",
+      "at": "2026-10-27T13:46:00-04:00",
+      "message": "MOB-106: approval api v2 endpoint - core logic",
+      "branch": "ravi/mob-106",
+      "ticket": "MOB-106"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "9b713de4c26376874cb65b2e6c2e9754b45dcd76",
+      "author": "ravi",
+      "at": "2026-10-27T11:13:00-04:00",
+      "message": "MOB-106: scaffold approval api v2 endpoint",
+      "branch": "ravi/mob-106",
+      "ticket": "MOB-106"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "f022917870c006dc959cdf43d61d867434775904",
+      "author": "chloe",
+      "at": "2026-10-27T18:45:00-04:00",
+      "message": "MOB-119: handle edge cases in approval inbox empty and error states",
+      "branch": "chloe/mob-119",
+      "ticket": "MOB-119"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "3ad2718a6fd9425bd5b4c271547599dcfa4ed4d6",
+      "author": "chloe",
+      "at": "2026-10-27T17:36:00-04:00",
+      "message": "MOB-119: approval inbox empty and error states - core logic",
+      "branch": "chloe/mob-119",
+      "ticket": "MOB-119"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "63b74c5dba0941e37a5fcbbe5dbb312ebc6e4889",
+      "author": "arjun",
+      "at": "2026-10-28T16:52:00-04:00",
+      "message": "PLAT-107: refactor enforce sso-only login per workspace",
+      "branch": "arjun/plat-107",
+      "ticket": "PLAT-107"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "48aafa3813ee30f2bbfbd000b67ba3c2aefb7285",
+      "author": "arjun",
+      "at": "2026-10-28T11:50:00-04:00",
+      "message": "wip PLAT-107 enforce sso-only login per workspace",
+      "branch": "arjun/plat-107",
+      "ticket": "PLAT-107"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "9601dd076b517317f361905e3dc9ed86261d8324",
+      "author": "arjun",
+      "at": "2026-10-28T17:54:00-04:00",
+      "message": "PLAT-107: handle edge cases in enforce sso-only login per workspace",
+      "branch": "arjun/plat-107",
+      "ticket": "PLAT-107"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "488d68021f9d46128db96cd6acdb5ae0f3f5d93d",
+      "author": "hana",
+      "at": "2026-10-28T10:02:00-04:00",
+      "message": "PLAT-109: fix lint",
+      "branch": "hana/plat-109",
+      "ticket": "PLAT-109"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "fd0b5d0ebb7fa6275bc41406aa905bc33da1e773",
+      "author": "hana",
+      "at": "2026-10-28T15:03:00-04:00",
+      "message": "PLAT-109: just-in-time user provisioning - core logic",
+      "branch": "hana/plat-109",
+      "ticket": "PLAT-109"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "c3077720a8cc1c3aa258dba5105e9d47cdb98d5c",
+      "author": "priya",
+      "at": "2026-10-28T18:40:00-04:00",
+      "message": "BILL-102: add debug logging around duplicate expense events after Kafka rebalances",
+      "branch": "priya/bill-102",
+      "ticket": "BILL-102"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "e3ce9c58c5f00efba97d8b317da2ea254551b75d",
+      "author": "priya",
+      "at": "2026-10-28T16:17:00-04:00",
+      "message": "BILL-108: wire up backfill historical usage",
+      "branch": "priya/bill-108",
+      "ticket": "BILL-108"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "e0e8c1477b180829d8597211fcafa3ee1ab97d92",
+      "author": "tom",
+      "at": "2026-10-28T15:54:00-04:00",
+      "message": "BILL-117: coupon and promo codes - core logic",
+      "branch": "tom/bill-117",
+      "ticket": "BILL-117"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "5ed999cacfbaf000e6603618584bf4f742b84f66",
+      "author": "tom",
+      "at": "2026-10-28T11:41:00-04:00",
+      "message": "BILL-117: wire up coupon and promo codes",
+      "branch": "tom/bill-117",
+      "ticket": "BILL-117"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "a084e9208959641fc4584003995b16d5177e542d",
+      "author": "tom",
+      "at": "2026-10-28T11:18:00-04:00",
+      "message": "BILL-117: tests for coupon and promo codes",
+      "branch": "tom/bill-117",
+      "ticket": "BILL-117"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "ce9989abc6ac925b7ba6811c85dccf812a3c50fc",
+      "author": "kwame",
+      "at": "2026-10-28T15:54:00-04:00",
+      "message": "BILL-107: wire up usage alert emails",
+      "branch": "kwame/bill-107",
+      "ticket": "BILL-107"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "98bc9e59d82164fc10cc73e578013e3d73f6fb96",
+      "author": "kwame",
+      "at": "2026-10-28T15:53:00-04:00",
+      "message": "BILL-107: fix lint",
+      "branch": "kwame/bill-107",
+      "ticket": "BILL-107"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "da057424b9c84eeac4f424cd3fd028b9950dd6df",
+      "author": "lucia",
+      "at": "2026-10-28T12:45:00-04:00",
+      "message": "BILL-118: handle edge cases in receipt emails",
+      "branch": "lucia/bill-118",
+      "ticket": "BILL-118"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "06e552d095790887afe689ff4a91bd5f2345d395",
+      "author": "lucia",
+      "at": "2026-10-28T16:28:00-04:00",
+      "message": "BILL-118: tests for receipt emails",
+      "branch": "lucia/bill-118",
+      "ticket": "BILL-118"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "edc2bb9f1dc3cdfbaa350c4720fd06ed851955be",
+      "author": "jae",
+      "at": "2026-10-28T14:14:00-04:00",
+      "message": "MOB-103: add debug logging around APNs auth key revoked",
+      "branch": "jae/mob-103",
+      "ticket": "MOB-103"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "cd71ee0ea789b8a7fdded2b365221bd1a3da0963",
+      "author": "jae",
+      "at": "2026-10-28T18:16:00-04:00",
+      "message": "MOB-108: wire up biometric confirm for large amounts",
+      "branch": "jae/mob-108",
+      "ticket": "MOB-108"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "14fb3b4f54999facc873e676a234b673d5bdaf12",
+      "author": "ravi",
+      "at": "2026-10-28T15:16:00-04:00",
+      "message": "MOB-106: wire up approval api v2 endpoint",
+      "branch": "ravi/mob-106",
+      "ticket": "MOB-106"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "6a896bab1f0ea97f4f922f95bbb36518bb274f0e",
+      "author": "ravi",
+      "at": "2026-10-28T12:26:00-04:00",
+      "message": "MOB-106: refactor approval api v2 endpoint",
+      "branch": "ravi/mob-106",
+      "ticket": "MOB-106"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "4e7a57a84ab02b7abe882b9b5b57fd62f11c9220",
+      "author": "chloe",
+      "at": "2026-10-28T17:46:00-04:00",
+      "message": "MOB-119: handle edge cases in approval inbox empty and error states",
+      "branch": "chloe/mob-119",
+      "ticket": "MOB-119"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "ee655e2a50961b3904a736bb3cc561124deba811",
+      "author": "chloe",
+      "at": "2026-10-28T15:29:00-04:00",
+      "message": "MOB-119: wire up approval inbox empty and error states",
+      "branch": "chloe/mob-119",
+      "ticket": "MOB-119"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "81bcef4b244ae2870e795f242e4f54b9a5e2b3ca",
+      "author": "chloe",
+      "at": "2026-10-28T10:29:00-04:00",
+      "message": "MOB-119: refactor approval inbox empty and error states",
+      "branch": "chloe/mob-119",
+      "ticket": "MOB-119"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "aee6b24e86790e321c7bbe5c007bdac7333f6fd4",
+      "author": "arjun",
+      "at": "2026-10-29T14:43:00-04:00",
+      "message": "PLAT-107: fix lint",
+      "branch": "arjun/plat-107",
+      "ticket": "PLAT-107"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "3940a52dd913c0199a7d8331b5c03a3d39e3bc3b",
+      "author": "arjun",
+      "at": "2026-10-29T16:19:00-04:00",
+      "message": "PLAT-107: handle edge cases in enforce sso-only login per workspace",
+      "branch": "arjun/plat-107",
+      "ticket": "PLAT-107"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "314e0bc4c4e324830e40990bd130d631b015f7ea",
+      "author": "arjun",
+      "at": "2026-10-29T13:19:00-04:00",
+      "message": "wip PLAT-107 enforce sso-only login per workspace",
+      "branch": "arjun/plat-107",
+      "ticket": "PLAT-107"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "5f2ebd798f76a11aeb252a0301aa456a654295a9",
+      "author": "hana",
+      "at": "2026-10-29T15:45:00-04:00",
+      "message": "wip PLAT-109 just-in-time user provisioning",
+      "branch": "hana/plat-109",
+      "ticket": "PLAT-109"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "3cb6532319abfeb9fa13533d244bc01ed6868560",
+      "author": "hana",
+      "at": "2026-10-29T16:47:00-04:00",
+      "message": "PLAT-109: fix lint",
+      "branch": "hana/plat-109",
+      "ticket": "PLAT-109"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "3c2be97f89c31e30ab9ea687cc36be0e1e5d9f16",
+      "author": "priya",
+      "at": "2026-10-29T15:17:00-04:00",
+      "message": "wip BILL-108 backfill historical usage",
+      "branch": "priya/bill-108",
+      "ticket": "BILL-108"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "6e86c874f69fe1df903d1062fbc729f6c187b6f0",
+      "author": "tom",
+      "at": "2026-10-29T17:41:00-04:00",
+      "message": "BILL-117: scaffold coupon and promo codes",
+      "branch": "tom/bill-117",
+      "ticket": "BILL-117"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "9abac2cf8f6502d629e8d18356156248d16a5052",
+      "author": "kwame",
+      "at": "2026-10-29T12:08:00-04:00",
+      "message": "wip BILL-109 usage api for customers",
+      "branch": "kwame/bill-109",
+      "ticket": "BILL-109"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "29faa14ce3d19f629660cfffa086c1d8f1417992",
+      "author": "kwame",
+      "at": "2026-10-29T18:52:00-04:00",
+      "message": "BILL-109: handle edge cases in usage api for customers",
+      "branch": "kwame/bill-109",
+      "ticket": "BILL-109"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "0233feb419fb32937224adb0922af98ecf571afe",
+      "author": "lucia",
+      "at": "2026-10-29T13:55:00-04:00",
+      "message": "wip BILL-118 receipt emails",
+      "branch": "lucia/bill-118",
+      "ticket": "BILL-118"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "762d5e8a674208a6d086472c4d26c6fc39da6461",
+      "author": "lucia",
+      "at": "2026-10-29T16:22:00-04:00",
+      "message": "wip BILL-118 receipt emails",
+      "branch": "lucia/bill-118",
+      "ticket": "BILL-118"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "53dd46af9550f8cf4de13b0ff349d05594236f70",
+      "author": "jae",
+      "at": "2026-10-29T16:04:00-04:00",
+      "message": "MOB-108: tests for biometric confirm for large amounts",
+      "branch": "jae/mob-108",
+      "ticket": "MOB-108"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "8a28fc8fde7fef33348679bc9d198ff80bfdc256",
+      "author": "jae",
+      "at": "2026-10-29T16:15:00-04:00",
+      "message": "MOB-108: scaffold biometric confirm for large amounts",
+      "branch": "jae/mob-108",
+      "ticket": "MOB-108"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "aa903fc573fc232febf93a02e5196571abc34704",
+      "author": "ravi",
+      "at": "2026-10-29T18:15:00-04:00",
+      "message": "MOB-109: handle edge cases in deep links from push notifications",
+      "branch": "ravi/mob-109",
+      "ticket": "MOB-109"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "7f5cb428a9a88aaead4537b7ff06f764445a18ed",
+      "author": "ravi",
+      "at": "2026-10-29T15:46:00-04:00",
+      "message": "MOB-109: deep links from push notifications - core logic",
+      "branch": "ravi/mob-109",
+      "ticket": "MOB-109"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "dc74d560ca3960861d3cdc610afb08244d4286da",
+      "author": "chloe",
+      "at": "2026-10-29T11:35:00-04:00",
+      "message": "MOB-119: handle edge cases in approval inbox empty and error states",
+      "branch": "chloe/mob-119",
+      "ticket": "MOB-119"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "8e5d2d9fab267f53f63206311922338dd187c70f",
+      "author": "chloe",
+      "at": "2026-10-29T15:30:00-04:00",
+      "message": "MOB-119: tests for approval inbox empty and error states",
+      "branch": "chloe/mob-119",
+      "ticket": "MOB-119"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "9590a21e375b3eb0a1c5f7b4d1f1933f3fe6996b",
+      "author": "chloe",
+      "at": "2026-10-29T13:34:00-04:00",
+      "message": "MOB-119: tests for approval inbox empty and error states",
+      "branch": "chloe/mob-119",
+      "ticket": "MOB-119"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "ef1f368c9c34d355e751c2d447276b131ff4082d",
+      "author": "chloe",
+      "at": "2026-10-30T15:44:00-04:00",
+      "message": "MOB-119: address review comments",
+      "branch": "chloe/mob-119",
+      "ticket": "MOB-119"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "043639d57f6ec33c123d754a65be33f094687d66",
+      "author": "hana",
+      "at": "2026-10-30T17:16:00-04:00",
+      "message": "PLAT-109: refactor just-in-time user provisioning",
+      "branch": "hana/plat-109",
+      "ticket": "PLAT-109"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "sha": "b35451426060b28d6ca9d0647d94fcabf5a2b16e",
+      "author": "hana",
+      "at": "2026-10-30T15:57:00-04:00",
+      "message": "PLAT-109: fix lint",
+      "branch": "hana/plat-109",
+      "ticket": "PLAT-109"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "82b840ec7fa67b6a57a97e2e50b505d63129dea8",
+      "author": "priya",
+      "at": "2026-10-30T18:42:00-04:00",
+      "message": "BILL-102: add debug logging around duplicate expense events after Kafka rebalances",
+      "branch": "priya/bill-102",
+      "ticket": "BILL-102"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "ccebaba3d9d76fd1471bbd4fc9b09a946f39b62c",
+      "author": "priya",
+      "at": "2026-10-30T14:01:00-04:00",
+      "message": "BILL-108: wire up backfill historical usage",
+      "branch": "priya/bill-108",
+      "ticket": "BILL-108"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "84f80b77b6f7f321a24d69f584aa1aed41d57311",
+      "author": "tom",
+      "at": "2026-10-30T16:04:00-04:00",
+      "message": "BILL-117: wire up coupon and promo codes",
+      "branch": "tom/bill-117",
+      "ticket": "BILL-117"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "52ab649456de07ec631f8cea231380989e7fe8fd",
+      "author": "kwame",
+      "at": "2026-10-30T17:03:00-04:00",
+      "message": "BILL-109: tests for usage api for customers",
+      "branch": "kwame/bill-109",
+      "ticket": "BILL-109"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "dc7005df45b5b5340d0ad5920d8528cdc54a1105",
+      "author": "kwame",
+      "at": "2026-10-30T13:53:00-04:00",
+      "message": "BILL-109: usage api for customers - core logic",
+      "branch": "kwame/bill-109",
+      "ticket": "BILL-109"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "e09d5dec2be22080baf472b9a0cfc4a7e8afa226",
+      "author": "lucia",
+      "at": "2026-10-30T16:38:00-04:00",
+      "message": "BILL-119: tests for seat-based pricing calculator",
+      "branch": "lucia/bill-119",
+      "ticket": "BILL-119"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "1edcba8fbe619c86944c8a1106a0458edfecd977",
+      "author": "lucia",
+      "at": "2026-10-30T17:53:00-04:00",
+      "message": "BILL-119: scaffold seat-based pricing calculator",
+      "branch": "lucia/bill-119",
+      "ticket": "BILL-119"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "sha": "310497bf988f94411f8d10e5a7b70aae8bc23f5f",
+      "author": "lucia",
+      "at": "2026-10-30T13:40:00-04:00",
+      "message": "BILL-119: handle edge cases in seat-based pricing calculator",
+      "branch": "lucia/bill-119",
+      "ticket": "BILL-119"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "b77e1e7f8c49688f39107fcf66b77e88e942b698",
+      "author": "jae",
+      "at": "2026-10-30T15:43:00-04:00",
+      "message": "MOB-103: add debug logging around APNs auth key revoked",
+      "branch": "jae/mob-103",
+      "ticket": "MOB-103"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "7598b36307a6824e9639d9cfaacd7ef0d1a03ae3",
+      "author": "jae",
+      "at": "2026-10-30T13:16:00-04:00",
+      "message": "MOB-108: refactor biometric confirm for large amounts",
+      "branch": "jae/mob-108",
+      "ticket": "MOB-108"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "99081e72ed1b427ef0361a2967754f2ee3a8f576",
+      "author": "ravi",
+      "at": "2026-10-30T11:04:00-04:00",
+      "message": "wip MOB-109 deep links from push notifications",
+      "branch": "ravi/mob-109",
+      "ticket": "MOB-109"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "27c354f3e585ca6098ee13609101a4219c986a72",
+      "author": "chloe",
+      "at": "2026-10-30T12:53:00-04:00",
+      "message": "MOB-115: fix lint",
+      "branch": "chloe/mob-115",
+      "ticket": "MOB-115"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "sha": "eb28db6b216e6e0a6d40509fb45d45264afb60ad",
+      "author": "chloe",
+      "at": "2026-10-30T14:34:00-04:00",
+      "message": "wip MOB-115 conflict resolution rules",
+      "branch": "chloe/mob-115",
+      "ticket": "MOB-115"
+    }
+  ],
+  "pull_requests": [
+    {
+      "repo": "kestrel-hq/platform",
+      "number": 412,
+      "title": "PLAT-111: Audit event schema v2",
+      "author": "hana",
+      "branch": "hana/plat-111",
+      "base": "main",
+      "state": "merged",
+      "created_at": "2026-10-09T17:31:00-04:00",
+      "merged_at": "2026-10-12T16:49:00-04:00",
+      "requested_reviewers": [
+        "liam"
+      ],
+      "reviews": [
+        {
+          "at": "2026-10-12T13:30:00-04:00",
+          "reviewer": "liam",
+          "state": "approved"
+        }
+      ],
+      "body": "Closes PLAT-111",
+      "ticket": "PLAT-111"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "number": 413,
+      "title": "PLAT-103: Azure AD OIDC support",
+      "author": "sofia",
+      "branch": "sofia/plat-103",
+      "base": "main",
+      "state": "merged",
+      "created_at": "2026-10-13T17:37:00-04:00",
+      "merged_at": "2026-10-15T16:44:00-04:00",
+      "requested_reviewers": [
+        "hana"
+      ],
+      "reviews": [
+        {
+          "at": "2026-10-15T13:17:00-04:00",
+          "reviewer": "hana",
+          "state": "approved"
+        }
+      ],
+      "body": "Closes PLAT-103",
+      "ticket": "PLAT-103"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "number": 414,
+      "title": "PLAT-115: SEV-2 follow-up: paginate audit export queries",
+      "author": "liam",
+      "branch": "liam/plat-115",
+      "base": "main",
+      "state": "merged",
+      "created_at": "2026-10-13T17:50:00-04:00",
+      "merged_at": "2026-10-15T16:29:00-04:00",
+      "requested_reviewers": [
+        "hana"
+      ],
+      "reviews": [
+        {
+          "at": "2026-10-15T13:22:00-04:00",
+          "reviewer": "hana",
+          "state": "approved"
+        }
+      ],
+      "body": "Closes PLAT-115",
+      "ticket": "PLAT-115"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "number": 233,
+      "title": "BILL-112: Plan picker page",
+      "author": "lucia",
+      "branch": "lucia/bill-112",
+      "base": "main",
+      "state": "merged",
+      "created_at": "2026-10-13T17:55:00-04:00",
+      "merged_at": "2026-10-15T16:58:00-04:00",
+      "requested_reviewers": [
+        "priya"
+      ],
+      "reviews": [
+        {
+          "at": "2026-10-14T14:33:00-04:00",
+          "reviewer": "priya",
+          "state": "changes_requested"
+        },
+        {
+          "at": "2026-10-15T13:28:00-04:00",
+          "reviewer": "priya",
+          "state": "approved"
+        }
+      ],
+      "body": "Closes BILL-112",
+      "ticket": "BILL-112"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "number": 157,
+      "title": "MOB-113: Offline receipt capture",
+      "author": "chloe",
+      "branch": "chloe/mob-113",
+      "base": "main",
+      "state": "merged",
+      "created_at": "2026-10-13T17:05:00-04:00",
+      "merged_at": "2026-10-14T16:22:00-04:00",
+      "requested_reviewers": [
+        "jae"
+      ],
+      "reviews": [
+        {
+          "at": "2026-10-14T13:59:00-04:00",
+          "reviewer": "jae",
+          "state": "approved"
+        }
+      ],
+      "body": "Closes MOB-113",
+      "ticket": "MOB-113"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "number": 415,
+      "title": "PLAT-102: SAML login flow with Okta",
+      "author": "arjun",
+      "branch": "arjun/plat-102",
+      "base": "main",
+      "state": "merged",
+      "created_at": "2026-10-14T17:00:00-04:00",
+      "merged_at": "2026-10-15T16:03:00-04:00",
+      "requested_reviewers": [
+        "hana"
+      ],
+      "reviews": [
+        {
+          "at": "2026-10-15T13:51:00-04:00",
+          "reviewer": "hana",
+          "state": "approved"
+        }
+      ],
+      "body": "Closes PLAT-102",
+      "ticket": "PLAT-102"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "number": 234,
+      "title": "BILL-113: Stripe Checkout session integration",
+      "author": "tom",
+      "branch": "tom/bill-113",
+      "base": "main",
+      "state": "merged",
+      "created_at": "2026-10-14T17:49:00-04:00",
+      "merged_at": "2026-10-15T16:19:00-04:00",
+      "requested_reviewers": [
+        "lucia"
+      ],
+      "reviews": [
+        {
+          "at": "2026-10-15T13:48:00-04:00",
+          "reviewer": "lucia",
+          "state": "approved"
+        }
+      ],
+      "body": "Closes BILL-113",
+      "ticket": "BILL-113"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "number": 235,
+      "title": "BILL-103: Usage aggregation job",
+      "author": "kwame",
+      "branch": "kwame/bill-103",
+      "base": "main",
+      "state": "merged",
+      "created_at": "2026-10-14T17:20:00-04:00",
+      "merged_at": "2026-10-15T16:19:00-04:00",
+      "requested_reviewers": [
+        "tom"
+      ],
+      "reviews": [
+        {
+          "at": "2026-10-15T13:29:00-04:00",
+          "reviewer": "tom",
+          "state": "approved"
+        }
+      ],
+      "body": "Closes BILL-103",
+      "ticket": "BILL-103"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "number": 158,
+      "title": "MOB-102: Approval inbox screen",
+      "author": "ravi",
+      "branch": "ravi/mob-102",
+      "base": "main",
+      "state": "merged",
+      "created_at": "2026-10-14T17:54:00-04:00",
+      "merged_at": "2026-10-16T16:53:00-04:00",
+      "requested_reviewers": [
+        "jae"
+      ],
+      "reviews": [
+        {
+          "at": "2026-10-16T13:50:00-04:00",
+          "reviewer": "jae",
+          "state": "approved"
+        }
+      ],
+      "body": "Closes MOB-102",
+      "ticket": "MOB-102"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "number": 416,
+      "title": "PLAT-112: CSV export job",
+      "author": "hana",
+      "branch": "hana/plat-112",
+      "base": "main",
+      "state": "merged",
+      "created_at": "2026-10-15T17:29:00-04:00",
+      "merged_at": "2026-10-16T16:12:00-04:00",
+      "requested_reviewers": [
+        "arjun"
+      ],
+      "reviews": [
+        {
+          "at": "2026-10-16T13:26:00-04:00",
+          "reviewer": "arjun",
+          "state": "approved"
+        }
+      ],
+      "body": "Closes PLAT-112",
+      "ticket": "PLAT-112"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "number": 236,
+      "title": "BILL-104: Stripe metered price sync",
+      "author": "priya",
+      "branch": "priya/bill-104",
+      "base": "main",
+      "state": "merged",
+      "created_at": "2026-10-16T17:27:00-04:00",
+      "merged_at": "2026-10-21T16:49:00-04:00",
+      "requested_reviewers": [
+        "kwame"
+      ],
+      "reviews": [
+        {
+          "at": "2026-10-20T14:53:00-04:00",
+          "reviewer": "kwame",
+          "state": "changes_requested"
+        },
+        {
+          "at": "2026-10-21T13:19:00-04:00",
+          "reviewer": "kwame",
+          "state": "approved"
+        }
+      ],
+      "body": "Closes BILL-104",
+      "ticket": "BILL-104"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "number": 159,
+      "title": "MOB-105: Swipe to approve/reject with undo",
+      "author": "jae",
+      "branch": "jae/mob-105",
+      "base": "main",
+      "state": "merged",
+      "created_at": "2026-10-16T17:45:00-04:00",
+      "merged_at": "2026-10-19T16:34:00-04:00",
+      "requested_reviewers": [
+        "chloe"
+      ],
+      "reviews": [
+        {
+          "at": "2026-10-19T13:56:00-04:00",
+          "reviewer": "chloe",
+          "state": "approved"
+        }
+      ],
+      "body": "Closes MOB-105",
+      "ticket": "MOB-105"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "number": 417,
+      "title": "PLAT-116: Retention settings for audit export",
+      "author": "liam",
+      "branch": "liam/plat-116",
+      "base": "main",
+      "state": "merged",
+      "created_at": "2026-10-19T17:38:00-04:00",
+      "merged_at": "2026-10-20T16:08:00-04:00",
+      "requested_reviewers": [
+        "sofia"
+      ],
+      "reviews": [
+        {
+          "at": "2026-10-20T13:20:00-04:00",
+          "reviewer": "sofia",
+          "state": "approved"
+        }
+      ],
+      "body": "Closes PLAT-116",
+      "ticket": "PLAT-116"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "number": 418,
+      "title": "PLAT-106: SSO settings page in admin console",
+      "author": "sofia",
+      "branch": "sofia/plat-106",
+      "base": "main",
+      "state": "merged",
+      "created_at": "2026-10-20T17:38:00-04:00",
+      "merged_at": "2026-10-22T16:33:00-04:00",
+      "requested_reviewers": [
+        "arjun"
+      ],
+      "reviews": [
+        {
+          "at": "2026-10-21T14:30:00-04:00",
+          "reviewer": "arjun",
+          "state": "changes_requested"
+        },
+        {
+          "at": "2026-10-22T13:14:00-04:00",
+          "reviewer": "arjun",
+          "state": "approved"
+        }
+      ],
+      "body": "Closes PLAT-106",
+      "ticket": "PLAT-106"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "number": 237,
+      "title": "BILL-116: Checkout analytics events",
+      "author": "tom",
+      "branch": "tom/bill-116",
+      "base": "main",
+      "state": "merged",
+      "created_at": "2026-10-20T17:21:00-04:00",
+      "merged_at": "2026-10-21T16:21:00-04:00",
+      "requested_reviewers": [
+        "lucia"
+      ],
+      "reviews": [
+        {
+          "at": "2026-10-21T13:12:00-04:00",
+          "reviewer": "lucia",
+          "state": "approved"
+        }
+      ],
+      "body": "Closes BILL-116",
+      "ticket": "BILL-116"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "number": 419,
+      "title": "PLAT-113: S3 streaming destination",
+      "author": "hana",
+      "branch": "hana/plat-113",
+      "base": "main",
+      "state": "merged",
+      "created_at": "2026-10-21T17:33:00-04:00",
+      "merged_at": "2026-10-22T16:38:00-04:00",
+      "requested_reviewers": [
+        "arjun"
+      ],
+      "reviews": [
+        {
+          "at": "2026-10-22T13:11:00-04:00",
+          "reviewer": "arjun",
+          "state": "approved"
+        }
+      ],
+      "body": "Closes PLAT-113",
+      "ticket": "PLAT-113"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "number": 160,
+      "title": "MOB-104: Push notifications for new reports (Android)",
+      "author": "ravi",
+      "branch": "ravi/mob-104",
+      "base": "main",
+      "state": "merged",
+      "created_at": "2026-10-21T17:01:00-04:00",
+      "merged_at": "2026-10-23T16:54:00-04:00",
+      "requested_reviewers": [
+        "jae"
+      ],
+      "reviews": [
+        {
+          "at": "2026-10-23T13:59:00-04:00",
+          "reviewer": "jae",
+          "state": "approved"
+        }
+      ],
+      "body": "Closes MOB-104",
+      "ticket": "MOB-104"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "number": 420,
+      "title": "PLAT-104: SCIM user provisioning endpoint",
+      "author": "arjun",
+      "branch": "arjun/plat-104",
+      "base": "main",
+      "state": "merged",
+      "created_at": "2026-10-22T17:47:00-04:00",
+      "merged_at": "2026-10-27T16:12:00-04:00",
+      "requested_reviewers": [
+        "liam"
+      ],
+      "reviews": [
+        {
+          "at": "2026-10-26T14:08:00-04:00",
+          "reviewer": "liam",
+          "state": "changes_requested"
+        },
+        {
+          "at": "2026-10-27T13:26:00-04:00",
+          "reviewer": "liam",
+          "state": "approved"
+        }
+      ],
+      "body": "Closes PLAT-104",
+      "ticket": "PLAT-104"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "number": 238,
+      "title": "BILL-105: Usage dashboard for admins",
+      "author": "kwame",
+      "branch": "kwame/bill-105",
+      "base": "main",
+      "state": "merged",
+      "created_at": "2026-10-22T17:04:00-04:00",
+      "merged_at": "2026-10-23T16:40:00-04:00",
+      "requested_reviewers": [
+        "priya"
+      ],
+      "reviews": [
+        {
+          "at": "2026-10-23T13:55:00-04:00",
+          "reviewer": "priya",
+          "state": "approved"
+        }
+      ],
+      "body": "Closes BILL-105",
+      "ticket": "BILL-105"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "number": 239,
+      "title": "BILL-114: Sales tax via Stripe Tax",
+      "author": "tom",
+      "branch": "tom/bill-114",
+      "base": "main",
+      "state": "merged",
+      "created_at": "2026-10-23T17:07:00-04:00",
+      "merged_at": "2026-10-27T16:37:00-04:00",
+      "requested_reviewers": [
+        "kwame"
+      ],
+      "reviews": [
+        {
+          "at": "2026-10-26T14:28:00-04:00",
+          "reviewer": "kwame",
+          "state": "changes_requested"
+        },
+        {
+          "at": "2026-10-27T13:56:00-04:00",
+          "reviewer": "kwame",
+          "state": "approved"
+        }
+      ],
+      "body": "Closes BILL-114",
+      "ticket": "BILL-114"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "number": 240,
+      "title": "BILL-115: Trial-to-paid upgrade flow",
+      "author": "lucia",
+      "branch": "lucia/bill-115",
+      "base": "main",
+      "state": "merged",
+      "created_at": "2026-10-23T17:01:00-04:00",
+      "merged_at": "2026-10-27T16:38:00-04:00",
+      "requested_reviewers": [
+        "tom"
+      ],
+      "reviews": [
+        {
+          "at": "2026-10-27T13:34:00-04:00",
+          "reviewer": "tom",
+          "state": "approved"
+        }
+      ],
+      "body": "Closes BILL-115",
+      "ticket": "BILL-115"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "number": 161,
+      "title": "MOB-107: Report detail view",
+      "author": "jae",
+      "branch": "jae/mob-107",
+      "base": "main",
+      "state": "merged",
+      "created_at": "2026-10-23T17:46:00-04:00",
+      "merged_at": "2026-10-26T16:14:00-04:00",
+      "requested_reviewers": [
+        "ravi"
+      ],
+      "reviews": [
+        {
+          "at": "2026-10-26T13:53:00-04:00",
+          "reviewer": "ravi",
+          "state": "approved"
+        }
+      ],
+      "body": "Closes MOB-107",
+      "ticket": "MOB-107"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "number": 421,
+      "title": "PLAT-108: SSO audit events",
+      "author": "sofia",
+      "branch": "sofia/plat-108",
+      "base": "main",
+      "state": "merged",
+      "created_at": "2026-10-26T17:33:00-04:00",
+      "merged_at": "2026-10-28T16:42:00-04:00",
+      "requested_reviewers": [
+        "arjun"
+      ],
+      "reviews": [
+        {
+          "at": "2026-10-28T13:58:00-04:00",
+          "reviewer": "arjun",
+          "state": "approved"
+        }
+      ],
+      "body": "Closes PLAT-108",
+      "ticket": "PLAT-108"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "number": 422,
+      "title": "PLAT-114: Export UI in admin console",
+      "author": "liam",
+      "branch": "liam/plat-114",
+      "base": "main",
+      "state": "merged",
+      "created_at": "2026-10-26T17:09:00-04:00",
+      "merged_at": "2026-10-28T16:47:00-04:00",
+      "requested_reviewers": [
+        "arjun"
+      ],
+      "reviews": [
+        {
+          "at": "2026-10-27T14:27:00-04:00",
+          "reviewer": "arjun",
+          "state": "changes_requested"
+        },
+        {
+          "at": "2026-10-28T13:44:00-04:00",
+          "reviewer": "arjun",
+          "state": "approved"
+        }
+      ],
+      "body": "Closes PLAT-114",
+      "ticket": "PLAT-114"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "number": 241,
+      "title": "BILL-106: Invoice line items for usage",
+      "author": "priya",
+      "branch": "priya/bill-106",
+      "base": "main",
+      "state": "merged",
+      "created_at": "2026-10-26T17:23:00-04:00",
+      "merged_at": "2026-10-28T16:09:00-04:00",
+      "requested_reviewers": [
+        "tom"
+      ],
+      "reviews": [
+        {
+          "at": "2026-10-28T13:57:00-04:00",
+          "reviewer": "tom",
+          "state": "approved"
+        }
+      ],
+      "body": "Closes BILL-106",
+      "ticket": "BILL-106"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "number": 162,
+      "title": "MOB-118: In-app polling fallback for approvals",
+      "author": "chloe",
+      "branch": "chloe/mob-118",
+      "base": "main",
+      "state": "merged",
+      "created_at": "2026-10-26T17:44:00-04:00",
+      "merged_at": "2026-10-27T16:18:00-04:00",
+      "requested_reviewers": [
+        "ravi"
+      ],
+      "reviews": [
+        {
+          "at": "2026-10-27T13:04:00-04:00",
+          "reviewer": "ravi",
+          "state": "approved"
+        }
+      ],
+      "body": "Closes MOB-118",
+      "ticket": "MOB-118"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "number": 242,
+      "title": "BILL-107: Usage alert emails",
+      "author": "kwame",
+      "branch": "kwame/bill-107",
+      "base": "main",
+      "state": "merged",
+      "created_at": "2026-10-28T17:53:00-04:00",
+      "merged_at": "2026-10-29T16:20:00-04:00",
+      "requested_reviewers": [
+        "priya"
+      ],
+      "reviews": [
+        {
+          "at": "2026-10-29T13:27:00-04:00",
+          "reviewer": "priya",
+          "state": "approved"
+        }
+      ],
+      "body": "Closes BILL-107",
+      "ticket": "BILL-107"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "number": 163,
+      "title": "MOB-106: Approval API v2 endpoint",
+      "author": "ravi",
+      "branch": "ravi/mob-106",
+      "base": "main",
+      "state": "merged",
+      "created_at": "2026-10-28T17:40:00-04:00",
+      "merged_at": "2026-10-30T16:02:00-04:00",
+      "requested_reviewers": [
+        "jae"
+      ],
+      "reviews": [
+        {
+          "at": "2026-10-30T13:20:00-04:00",
+          "reviewer": "jae",
+          "state": "approved"
+        }
+      ],
+      "body": "Closes MOB-106",
+      "ticket": "MOB-106"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "number": 423,
+      "title": "PLAT-107: Enforce SSO-only login per workspace",
+      "author": "arjun",
+      "branch": "arjun/plat-107",
+      "base": "main",
+      "state": "merged",
+      "created_at": "2026-10-29T17:39:00-04:00",
+      "merged_at": "2026-10-30T16:06:00-04:00",
+      "requested_reviewers": [
+        "sofia"
+      ],
+      "reviews": [
+        {
+          "at": "2026-10-30T13:20:00-04:00",
+          "reviewer": "sofia",
+          "state": "approved"
+        }
+      ],
+      "body": "Closes PLAT-107",
+      "ticket": "PLAT-107"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "number": 243,
+      "title": "BILL-118: Receipt emails",
+      "author": "lucia",
+      "branch": "lucia/bill-118",
+      "base": "main",
+      "state": "merged",
+      "created_at": "2026-10-29T17:37:00-04:00",
+      "merged_at": "2026-10-30T16:12:00-04:00",
+      "requested_reviewers": [
+        "tom"
+      ],
+      "reviews": [
+        {
+          "at": "2026-10-30T13:02:00-04:00",
+          "reviewer": "tom",
+          "state": "approved"
+        }
+      ],
+      "body": "Closes BILL-118",
+      "ticket": "BILL-118"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "number": 164,
+      "title": "MOB-119: Approval inbox empty and error states",
+      "author": "chloe",
+      "branch": "chloe/mob-119",
+      "base": "main",
+      "state": "open",
+      "created_at": "2026-10-29T17:31:00-04:00",
+      "merged_at": null,
+      "requested_reviewers": [
+        "ravi"
+      ],
+      "reviews": [
+        {
+          "at": "2026-10-30T14:12:00-04:00",
+          "reviewer": "ravi",
+          "state": "changes_requested"
+        }
+      ],
+      "body": "Closes MOB-119",
+      "ticket": "MOB-119"
+    },
+    {
+      "repo": "kestrel-hq/platform",
+      "number": 424,
+      "title": "PLAT-109: Just-in-time user provisioning",
+      "author": "hana",
+      "branch": "hana/plat-109",
+      "base": "main",
+      "state": "open",
+      "created_at": "2026-10-30T17:58:00-04:00",
+      "merged_at": null,
+      "requested_reviewers": [
+        "arjun"
+      ],
+      "reviews": [],
+      "body": "Closes PLAT-109",
+      "ticket": "PLAT-109"
+    },
+    {
+      "repo": "kestrel-hq/billing",
+      "number": 244,
+      "title": "BILL-117: Coupon and promo codes",
+      "author": "tom",
+      "branch": "tom/bill-117",
+      "base": "main",
+      "state": "open",
+      "created_at": "2026-10-30T17:25:00-04:00",
+      "merged_at": null,
+      "requested_reviewers": [
+        "lucia"
+      ],
+      "reviews": [],
+      "body": "Closes BILL-117",
+      "ticket": "BILL-117"
+    },
+    {
+      "repo": "kestrel-hq/mobile",
+      "number": 165,
+      "title": "MOB-108: Biometric confirm for large amounts",
+      "author": "jae",
+      "branch": "jae/mob-108",
+      "base": "main",
+      "state": "open",
+      "created_at": "2026-10-30T17:33:00-04:00",
+      "merged_at": null,
+      "requested_reviewers": [
+        "chloe"
+      ],
+      "reviews": [],
+      "body": "Closes MOB-108",
+      "ticket": "MOB-108"
+    }
+  ]
+}
