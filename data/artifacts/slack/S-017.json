@@ -1,0 +1,102 @@
+{
+  "id": "S-017",
+  "artifact": "slack",
+  "kind": "design",
+  "day": 8,
+  "date": "2026-10-14",
+  "start": "2026-10-14T15:34:00-04:00",
+  "channel": "#feat-offline-mode",
+  "participants": [
+    "mateo",
+    "nina"
+  ],
+  "brief_hash": "49cbd1079dc54d86",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "messages": [
+      {
+        "minute": 0,
+        "user": "Mateo Silva",
+        "text": "hey @Nina Petrova, wrapped up the design review for the offline sync states. got a few changes requested to make the queueing easier to understand. here is the figma link: <https://figma.com/file/kestrel-offline-mode-v1>",
+        "reactions": [
+          "eyes",
+          "thumbsup"
+        ],
+        "ts": "2026-10-14T15:34:00-04:00"
+      },
+      {
+        "minute": 4,
+        "user": "Nina Petrova",
+        "text": "thanks mateo! i will take a look at the figma file right now to see the requested changes.",
+        "reactions": [
+          "white_check_mark"
+        ],
+        "ts": "2026-10-14T15:38:00-04:00"
+      },
+      {
+        "minute": 12,
+        "user": "Mateo Silva",
+        "text": "sounds good. honestly think these adjustments are totally good enough for v1, keeps it pretty simple for the devs to implement without overcomplicating the offline queue UI.",
+        "reactions": [
+          "raised_hands"
+        ],
+        "ts": "2026-10-14T15:46:00-04:00"
+      },
+      {
+        "minute": 15,
+        "user": "Nina Petrova",
+        "text": "agreed, keeping v1 simple and sticking to the original scope is the best way forward. let me review and i'll add comments directly in the figma file.",
+        "reactions": [
+          "lightbulb"
+        ],
+        "ts": "2026-10-14T15:49:00-04:00"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 3,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": false,
+        "problems": [
+          "unplanned work: i will take a look at the requested changes right away and make sure we align the specs to match this"
+        ],
+        "warnings": []
+      },
+      {
+        "attempt": 2,
+        "passed": false,
+        "problems": [
+          "unplanned work: i will review these updates against our product requirements document to keep everything aligned."
+        ],
+        "warnings": []
+      },
+      {
+        "attempt": 3,
+        "passed": false,
+        "problems": [
+          "unplanned work: i will take a look at the figma file right now to see the requested changes.",
+          "unplanned work: let me review and i'll add comments directly in the figma file."
+        ],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0444",
+          "present": true,
+          "evidence": "hey @Nina Petrova, wrapped up the design review for the offline sync states. got a few changes requested to make the queueing easier to understand. here is the figma link: <https://figma.com/file/kestrel-offline-mode-v1>"
+        }
+      ],
+      "forbidden": [],
+      "unplanned": []
+    }
+  }
+}

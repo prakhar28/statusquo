@@ -1,0 +1,189 @@
+{
+  "id": "M-standup-platform-d06",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 6,
+  "date": "2026-10-12",
+  "start": "2026-10-12T09:30:00-04:00",
+  "minutes": 15,
+  "title": "Platform daily standup",
+  "attendees": [
+    "marcus",
+    "arjun",
+    "sofia",
+    "liam",
+    "hana",
+    "aisha"
+  ],
+  "organizer": "marcus",
+  "team": "platform",
+  "brief_hash": "b00e7529b724dc9d",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:01",
+        "speaker": "Marcus Chen",
+        "text": "All right, let's kick off the daily. Hope everyone had a decent evening. Uh, we have a tight fifteen minutes as usual. Let's start with you, Arjun. What was your focus yesterday?"
+      },
+      {
+        "t": "00:25",
+        "speaker": "Arjun Mehta",
+        "text": "Yeah, so, yesterday I spent most of my time on PLAT-102. That's the SAML login flow specifically with Okta. Had a few quirks but it should be fine."
+      },
+      {
+        "t": "00:48",
+        "speaker": "Marcus Chen",
+        "text": "Sounds good. And what about today, Arjun? Still on that?"
+      },
+      {
+        "t": "00:59",
+        "speaker": "Arjun Mehta",
+        "text": "Yeah, just wrapping up some final bits there. No blockers, should be fine."
+      },
+      {
+        "t": "01:10",
+        "speaker": "Marcus Chen",
+        "text": "Perfect. Sofia, you're next."
+      },
+      {
+        "t": "01:15",
+        "speaker": "Sofia Novak",
+        "text": "Yesterday I worked on PLAT-103. Got the Azure AD OIDC support mostly sorted out. I'll need reviews on the PR once it's up, so don't let it sit."
+      },
+      {
+        "t": "01:35",
+        "speaker": "Marcus Chen",
+        "text": "Thanks, Sofia. We will jump on those reviews. Liam, how are things on your end?"
+      },
+      {
+        "t": "01:46",
+        "speaker": "Liam O'Connor",
+        "text": "Oh, hey! Um, so yesterday I was working on, wait, what was it... Oh yeah, PLAT-115. It's the SEV-2 follow-up where we need to paginate audit export queries. Got a bit sidetracked helping out with some team questions, but yeah."
+      },
+      {
+        "t": "02:11",
+        "speaker": "Aisha Bello",
+        "text": "Wait, did you say pagination of audit export queries?"
+      },
+      {
+        "t": "02:15",
+        "speaker": "Liam O'Connor",
+        "text": "Yeah, [crosstalk] exactly."
+      },
+      {
+        "t": "02:16",
+        "speaker": "Aisha Bello",
+        "text": "[crosstalk] Okay, great, just making sure I have that captured correctly in my tracking notes."
+      },
+      {
+        "t": "02:24",
+        "speaker": "Liam O'Connor",
+        "text": "Yeah, it's coming along. Oh, did anyone see that wild rainstorm last night? My deck was completely flooded."
+      },
+      {
+        "t": "02:35",
+        "speaker": "Sofia Novak",
+        "text": "Yeah, it was loud, but let's keep moving."
+      },
+      {
+        "t": "02:40",
+        "speaker": "Marcus Chen",
+        "text": "Right, thanks Sofia. Let's go to Hana next."
+      },
+      {
+        "t": "02:45",
+        "speaker": "Hana Sato",
+        "text": "Yesterday I worked on PLAT-111, which is the Audit event schema v2. I opened PR #412 for that."
+      },
+      {
+        "t": "03:02",
+        "speaker": "Marcus Chen",
+        "text": "Excellent, PR #412 is ready for review. What's on your plate for today, Hana?"
+      },
+      {
+        "t": "03:10",
+        "speaker": "Hana Sato",
+        "text": "Today I am starting PLAT-112, the CSV export job."
+      },
+      {
+        "t": "03:21",
+        "speaker": "Marcus Chen",
+        "text": "Short and sweet, love it. Aisha, do you have any PM updates or questions for the group?"
+      },
+      {
+        "t": "03:30",
+        "speaker": "Aisha Bello",
+        "text": "No major updates, just keeping an eye on the SEV-2 remediation items. I see Liam is on that pagination ticket, which is great. I think we are in a good spot. I'm just [inaudible] writing all this down to make sure our timeline stays clear."
+      },
+      {
+        "t": "03:52",
+        "speaker": "Marcus Chen",
+        "text": "Wait, did you say timeline stays clear or clean?"
+      },
+      {
+        "t": "03:57",
+        "speaker": "Aisha Bello",
+        "text": "Oh, clear. Just keeping the documentation updated."
+      },
+      {
+        "t": "04:02",
+        "speaker": "Marcus Chen",
+        "text": "Awesome. Thanks everyone, we got through that in record time. Let's get back to it."
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0138",
+          "present": true,
+          "evidence": "Arjun Mehta: Yeah, so, yesterday I spent most of my time on PLAT-102. That's the SAML login flow specifically with Okta."
+        },
+        {
+          "id": "F-0139",
+          "present": true,
+          "evidence": "Sofia Novak: Yesterday I worked on PLAT-103. Got the Azure AD OIDC support mostly sorted out."
+        },
+        {
+          "id": "F-0140",
+          "present": true,
+          "evidence": "Liam O'Connor: Oh yeah, PLAT-115. It's the SEV-2 follow-up where we need to paginate audit export queries."
+        },
+        {
+          "id": "F-0141",
+          "present": true,
+          "evidence": "Hana Sato: Yesterday I worked on PLAT-111, which is the Audit event schema v2. I opened PR #412 for that."
+        },
+        {
+          "id": "F-0142",
+          "present": true,
+          "evidence": "Hana Sato: Today I am starting PLAT-112, the CSV export job."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0012",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

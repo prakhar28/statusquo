@@ -1,0 +1,90 @@
+{
+  "id": "S-032",
+  "artifact": "slack",
+  "kind": "chatter",
+  "day": 16,
+  "date": "2026-10-26",
+  "start": "2026-10-26T12:12:00-04:00",
+  "channel": "#team-mobile",
+  "participants": [
+    "nina",
+    "jae",
+    "ravi"
+  ],
+  "brief_hash": "b4d7dc418d145996",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "messages": [
+      {
+        "minute": 0,
+        "user": "Ravi Iyer",
+        "text": "hey team! did anyone see that clip of the kitten trying to swipe at the printer paper? i literally can't stop laughing",
+        "reactions": [
+          "joy",
+          "laughing"
+        ],
+        "ts": "2026-10-26T12:12:00-04:00"
+      },
+      {
+        "minute": 3,
+        "user": "Jae Park",
+        "text": "<https://example.com/videos/cat-vs-printer-funny>",
+        "reactions": [
+          "thumbsup"
+        ],
+        "ts": "2026-10-26T12:15:00-04:00"
+      },
+      {
+        "minute": 4,
+        "user": "Ravi Iyer",
+        "text": "yes!!! that one! the way it flips backwards at the end is pure gold. i tried to show my dog but he just stared at me haha",
+        "reactions": [
+          "smile"
+        ],
+        "ts": "2026-10-26T12:16:00-04:00"
+      },
+      {
+        "minute": 8,
+        "user": "Nina Petrova",
+        "text": "That is very cute! It definitely brightens up the morning slack feed.",
+        "reactions": [
+          "heart"
+        ],
+        "ts": "2026-10-26T12:20:00-04:00"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0458",
+          "present": true,
+          "evidence": "hey team! did anyone see that clip of the kitten trying to swipe at the printer paper? i literally can't stop laughing"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0108",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "id": "M-design-usage-billing",
+  "artifact": "transcript",
+  "kind": "design_review",
+  "day": 7,
+  "date": "2026-10-13",
+  "start": "2026-10-13T14:00:00-04:00",
+  "minutes": 30,
+  "title": "Design review: Usage-based billing",
+  "attendees": [
+    "mateo",
+    "dana",
+    "grace",
+    "priya",
+    "kwame"
+  ],
+  "organizer": "mateo",
+  "feature": "usage-billing",
+  "brief_hash": "d8cb933f22607528",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:12",
+        "speaker": "Dana Whitfield",
+        "text": "Alright, happy Tuesday everyone! Thanks for jumping on. Um, I think we have a super exciting agenda today looking at the new usage-based billing flows. Mateo, how are we looking on those mocks?"
+      },
+      {
+        "t": "00:45",
+        "speaker": "Mateo Silva",
+        "text": "Yeah, so yeah, I have the latest Figma prototypes pulled up here. Let me just share my screen. Can you guys see the main usage dashboard?"
+      },
+      {
+        "t": "01:03",
+        "speaker": "Grace Kim",
+        "text": "Yep, we can see it. Sorry, I was just finishing up an email, but I am here now. Looks really clean, Mateo."
+      },
+      {
+        "t": "01:25",
+        "speaker": "Mateo Silva",
+        "text": "Cool. So, you know, the main idea is to show customers exactly how much data they are consuming before the billing cycle ends. It's pretty straightforward, pretty much good enough for v1 in my opinion. No need to overcomplicate it yet."
+      },
+      {
+        "t": "02:10",
+        "speaker": "Kwame Asante",
+        "text": "I have a quick clarifying question on the data refresh rate. Are we showing real-time info here, or is it batch processed?"
+      },
+      {
+        "t": "02:35",
+        "speaker": "Priya Raman",
+        "text": "We cannot do real-time with our current database pipeline because it is just too flaky during peak hours. It has to be hourly or daily. Let's make sure the UI reflects that."
+      },
+      {
+        "t": "03:02",
+        "speaker": "Mateo Silva",
+        "text": "Right, I actually added a little last updated timestamp right at the top right of the chart. Is that cool?"
+      },
+      {
+        "t": "03:18",
+        "speaker": "Priya Raman",
+        "text": "Yes, that is perfect. That saves us a lot of back-end headaches. What about the colors on the bar charts? Are those custom?"
+      },
+      {
+        "t": "03:44",
+        "speaker": "Mateo Silva",
+        "text": "Uh, no, actually, the chart colors are going to follow our standard design system. I made sure to map them directly to our existing tokens so nobody has to write custom CSS for the color palette."
+      },
+      {
+        "t": "04:12",
+        "speaker": "Dana Whitfield",
+        "text": "Oh, that is amazing. I love when we can just reuse things. This is going to look so great for our clients! By the way, did anyone see that cute dog outside the office lobby earlier? It looked like a little cloud."
+      },
+      {
+        "t": "04:40",
+        "speaker": "Grace Kim",
+        "text": "Oh, wait, a Samoyed? I think I saw [inaudible] as well. Super fluffy."
+      },
+      {
+        "t": "04:55",
+        "speaker": "Priya Raman",
+        "text": "Wait, what did you say? A salmon?"
+      },
+      {
+        "t": "05:11",
+        "speaker": "Grace Kim",
+        "text": "No, a Samoyed dog, sorry! [crosstalk] It was outside."
+      },
+      {
+        "t": "05:15",
+        "speaker": "Dana Whitfield",
+        "text": "[crosstalk] Yeah, it was adorable! Anyway, back to business, I think we have a solid consensus on this design. Right?"
+      },
+      {
+        "t": "05:32",
+        "speaker": "Kwame Asante",
+        "text": "Yes, I think this works well. So, we are officially approving these mocks, then?"
+      },
+      {
+        "t": "05:58",
+        "speaker": "Dana Whitfield",
+        "text": "Definitely. I am happy to sign off on this. Everything looks wonderful and the timeline is looking very bright!"
+      },
+      {
+        "t": "06:15",
+        "speaker": "Mateo Silva",
+        "text": "Awesome. So, to wrap up, the usage dashboard is approved, and I will make sure the developer handoff has those design system colors clearly marked for Priya and Kwame."
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 2,
+    "problems": [],
+    "warnings": [
+      "unplanned risk: We cannot do real-time with our current database pipeline because it is just too flaky during peak hours."
+    ],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": false,
+        "problems": [
+          "unplanned work: I'll apply those tokens today."
+        ],
+        "warnings": [
+          "unplanned risk: our current database infrastructure is so flaky for real-time aggregation, so I really hope we are caching this on a daily basis at least."
+        ]
+      },
+      {
+        "attempt": 2,
+        "passed": true,
+        "problems": [],
+        "warnings": [
+          "unplanned risk: We cannot do real-time with our current database pipeline because it is just too flaky during peak hours."
+        ]
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0170",
+          "present": true,
+          "evidence": "Mateo Silva: Awesome. So, to wrap up, the usage dashboard is approved, and I will make sure the developer handoff has those design system colors clearly marked for Priya and Kwame."
+        }
+      ],
+      "forbidden": [],
+      "unplanned": [
+        {
+          "kind": "risk",
+          "quote": "We cannot do real-time with our current database pipeline because it is just too flaky during peak hours."
+        }
+      ]
+    }
+  }
+}

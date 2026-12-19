@@ -1,0 +1,124 @@
+{
+  "id": "FG-self-serve-checkout",
+  "artifact": "figma",
+  "feature": "self-serve-checkout",
+  "participants": [
+    "zoe",
+    "dana",
+    "tom",
+    "lucia"
+  ],
+  "file": "Kestrel / Self-serve checkout",
+  "brief_hash": "50353ca08d2b47b9",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "threads": [
+      {
+        "index": 0,
+        "comments": [
+          {
+            "user": "Zoe Lambert",
+            "text": "Hey team, here are the v1 mocks for the new checkout flow. I've placed the payment form right next to the order summary. Please take a look and drop your feedback here before our official design review!"
+          }
+        ],
+        "date": "2026-10-09"
+      },
+      {
+        "index": 1,
+        "comments": [
+          {
+            "user": "Zoe Lambert",
+            "text": "Quick summary from our review session: we need to rework the plan picker frame. I'm going to add a clean monthly/annual toggle at the top and design a much clearer seat selector component so users know exactly what they are purchasing."
+          }
+        ],
+        "date": "2026-10-12"
+      },
+      {
+        "index": 2,
+        "comments": [
+          {
+            "user": "Tom Becker",
+            "text": "Quick question on this step of the self-serve checkout screen! What happens if a user inputs a negative number or a bunch of letters in the seat selector field? Do we show an inline validation error message or just disable the checkout button altogether? Haha, knowing our users, someone will try to buy minus five seats!"
+          },
+          {
+            "user": "Zoe Lambert",
+            "text": "We will use an inline validation error state right below the seat input field. The text should read 'Please enter a valid number of seats' and the checkout button will be disabled until it is corrected."
+          }
+        ],
+        "date": "2026-10-14"
+      },
+      {
+        "index": 3,
+        "comments": [
+          {
+            "user": "Zoe Lambert",
+            "text": "I have updated the mocks to v2! You can see the new toggle for monthly/annual billing and the redesigned seat selector with the inline validation state in place."
+          },
+          {
+            "user": "Dana Whitfield",
+            "text": "These look absolutely amazing, Zoe! The monthly/annual toggle is super clear and the seat selector UX is so smooth. I am happy to officially approve v2 for the build!"
+          }
+        ],
+        "date": "2026-10-16"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0470",
+          "present": true,
+          "evidence": "Zoe Lambert: Hey team, here are the v1 mocks for the new checkout flow. I've placed the payment form right next to the order summary. Please take a look and drop your feedback here before our official design review!"
+        },
+        {
+          "id": "F-0471",
+          "present": true,
+          "evidence": "Zoe Lambert: Quick summary from our review session: we need to rework the plan picker frame. I'm going to add a clean monthly/annual toggle at the top and design a much clearer seat selector component"
+        },
+        {
+          "id": "F-0472",
+          "present": true,
+          "evidence": "Tom Becker: Quick question on this step of the self-serve checkout screen! What happens if a user inputs a negative number or a bunch of letters in the seat selector field?"
+        },
+        {
+          "id": "F-0473",
+          "present": true,
+          "evidence": "Zoe Lambert: We will use an inline validation error state right below the seat input field. The text should read 'Please enter a valid number of seats' and the checkout button will be disabled until it is corrected."
+        },
+        {
+          "id": "F-0474",
+          "present": true,
+          "evidence": "Zoe Lambert: I have updated the mocks to v2! You can see the new toggle for monthly/annual billing and the redesigned seat selector"
+        },
+        {
+          "id": "F-0475",
+          "present": true,
+          "evidence": "Dana Whitfield: These look absolutely amazing, Zoe! The monthly/annual toggle is super clear and the seat selector UX is so smooth. I am happy to officially approve v2 for the build!"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0111",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

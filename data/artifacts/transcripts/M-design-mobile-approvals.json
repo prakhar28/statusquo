@@ -1,0 +1,135 @@
+{
+  "id": "M-design-mobile-approvals",
+  "artifact": "transcript",
+  "kind": "design_review",
+  "day": 6,
+  "date": "2026-10-12",
+  "start": "2026-10-12T14:00:00-04:00",
+  "minutes": 30,
+  "title": "Design review: Mobile approvals",
+  "attendees": [
+    "zoe",
+    "nina",
+    "omar",
+    "jae",
+    "ravi"
+  ],
+  "organizer": "zoe",
+  "feature": "mobile-approvals",
+  "brief_hash": "59721d595484927a",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:03",
+        "speaker": "Omar Haddad",
+        "text": "Hey everyone, sorry I'm a minute late, I was actually in another call that ran over. Classic me, always double-booking. Did we get the coffee order sorted for the office tomorrow?"
+      },
+      {
+        "t": "00:15",
+        "speaker": "Nina Petrova",
+        "text": "Oh, um, I think we have enough espresso pods, Omar. Let's focus on the agenda today. We are here to review the mobile approvals design with Zoe. Zoe, do you want to share your screen?"
+      },
+      {
+        "t": "00:32",
+        "speaker": "Zoe Lambert",
+        "text": "Yeah, let me grab the window. Okay, you should see the Figma. So, I wanted to walk through the mocks for the new spend approvals on mobile. I really want us to have a super clean, intuitive layout here."
+      },
+      {
+        "t": "00:58",
+        "speaker": "Omar Haddad",
+        "text": "Wow, those cards look incredibly sleek. The gradient is really nice. Wait, is that a peach background?"
+      },
+      {
+        "t": "01:05",
+        "speaker": "Zoe Lambert",
+        "text": "It's actually a warm sand tone, not peach, Omar. I spent a lot of time on the visual hierarchy because managers need to see the vendor and the dollar amount instantly without squinting. So yeah, I'm proposing swipe gestures here."
+      },
+      {
+        "t": "01:21",
+        "speaker": "Jae Park",
+        "text": "Looks good. https://figma.com/file/kestrel-mobile-approvals-v4"
+      },
+      {
+        "t": "01:35",
+        "speaker": "Nina Petrova",
+        "text": "Thanks, Jae. So, Zoe, walking through this flow, a user swipes right to approve and left to reject, right?"
+      },
+      {
+        "t": "01:47",
+        "speaker": "Zoe Lambert",
+        "text": "Exactly. Swiping right does the approval, and swiping left rejects it. But since swiping can sometimes be accidental, we need an undo toast. It absolutely must last for five seconds so users have enough time to tap it if they made a mistake."
+      },
+      {
+        "t": "02:08",
+        "speaker": "Ravi Iyer",
+        "text": "Oh, that makes total sense! I love the swipe feel. It's so modern for a B2B app. The five-second delay on the toast is perfect too."
+      },
+      {
+        "t": "02:19",
+        "speaker": "Jae Park",
+        "text": "Gestures are fine. iOS APIs support this easily."
+      },
+      {
+        "t": "02:25",
+        "speaker": "Nina Petrova",
+        "text": "Excellent. So, are we all in agreement? The designs look complete and we are ready to approve them. Omar, what do you think?"
+      },
+      {
+        "t": "02:37",
+        "speaker": "Omar Haddad",
+        "text": "I think it is great. I love the swipe... wait, did you say [inaudible] or swipe? Oh, swipe, yeah, my audio cut out. I totally approve these mocks. They look amazing."
+      },
+      {
+        "t": "02:51",
+        "speaker": "Ravi Iyer",
+        "text": "Yeah, I am totally on board with this too. This is going to look great on both Android and our React Native builds."
+      },
+      {
+        "t": "03:03",
+        "speaker": "Zoe Lambert",
+        "text": "Awesome, so the mocks are officially approved then. Just make sure the undo toast, like, actually stays on screen for that full five seconds. That's a critical detail for the UX."
+      },
+      {
+        "t": "03:15",
+        "speaker": "Nina Petrova",
+        "text": "Perfect, we have our alignment. The swipe gestures and the five-second undo toast are approved. I'll update the plan. Thanks, everyone!"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 2,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": false,
+        "problems": [
+          "unplanned work: Ravi Iyer: Implementing the swipe gesture on Android and React Native is going to be super fun. I can definitely handle both platforms and make sure it is incre"
+        ],
+        "warnings": []
+      },
+      {
+        "attempt": 2,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0157",
+          "present": true,
+          "evidence": "Zoe Lambert: Awesome, so the mocks are officially approved then. Just make sure the undo toast, like, actually stays on screen for that full five seconds. That's a critical detail for the UX."
+        }
+      ],
+      "forbidden": [],
+      "unplanned": []
+    }
+  }
+}

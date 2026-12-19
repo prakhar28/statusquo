@@ -1,0 +1,158 @@
+{
+  "id": "M-standup-platform-d03",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 3,
+  "date": "2026-10-07",
+  "start": "2026-10-07T09:30:00-04:00",
+  "minutes": 15,
+  "title": "Platform daily standup",
+  "attendees": [
+    "marcus",
+    "arjun",
+    "sofia",
+    "liam",
+    "hana"
+  ],
+  "organizer": "marcus",
+  "team": "platform",
+  "brief_hash": "876a542d8132cd0f",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:00",
+        "speaker": "Marcus Chen",
+        "text": "Alright, let's get started with our daily platform standup. Keeping it tight as usual. Uh, who wants to kick us off? Maybe Arjun?"
+      },
+      {
+        "t": "00:15",
+        "speaker": "Arjun Mehta",
+        "text": "Yeah, sure. So, yesterday I spent my time working through PLAT-102, which is the SAML login flow with Okta. I hit some configuration stuff, but it should be fine."
+      },
+      {
+        "t": "00:34",
+        "speaker": "Sofia Novak",
+        "text": "Did you get that PR up yet? I can review it now if it's ready."
+      },
+      {
+        "t": "00:41",
+        "speaker": "Arjun Mehta",
+        "text": "Not quite, still tweaking the callback [inaudible] but like I said, it should be fine. I'll ping you."
+      },
+      {
+        "t": "00:52",
+        "speaker": "Sofia Novak",
+        "text": "Okay, cool. For my update, yesterday I worked on PLAT-103, which is the Azure AD OIDC support. Got the initial handshake working."
+      },
+      {
+        "t": "01:08",
+        "speaker": "Marcus Chen",
+        "text": "Great, thanks Sofia. Keeping us moving. Liam, how are things on your end?"
+      },
+      {
+        "t": "01:15",
+        "speaker": "Liam O'Connor",
+        "text": "Hey, morning. So yeah, yesterday I was working on PLAT-105, doing the SCIM group sync stuff. Oh, and by the way, did anyone see that new coffee machine they put on the third floor? It has like three different espresso settings."
+      },
+      {
+        "t": "01:31",
+        "speaker": "Sofia Novak",
+        "text": "[crosstalk] Let's stick to the ticket updates, Liam."
+      },
+      {
+        "t": "01:34",
+        "speaker": "Liam O'Connor",
+        "text": "[crosstalk] Oh, sorry, yes. So, um, I got a bit sidetracked helping someone with a local build issue, but yeah, mostly worked on that SCIM group sync."
+      },
+      {
+        "t": "01:46",
+        "speaker": "Marcus Chen",
+        "text": "Okay, let's keep the focus. Hana, you're up."
+      },
+      {
+        "t": "01:51",
+        "speaker": "Hana Sato",
+        "text": "Yesterday I worked on PLAT-111, which is the new audit event schema v2. Making good progress on the database models."
+      },
+      {
+        "t": "02:04",
+        "speaker": "Marcus Chen",
+        "text": "Awesome. Did you say audit event stream, or... wait, my audio glitched."
+      },
+      {
+        "t": "02:11",
+        "speaker": "Hana Sato",
+        "text": "Schema v2. The audit event schema v2."
+      },
+      {
+        "t": "02:16",
+        "speaker": "Marcus Chen",
+        "text": "Ah, got it. Schema, not stream. Perfect. Well, that covers everyone for yesterday's updates. Thanks all, let's keep pushing on these platform tickets."
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [
+      "unplanned status: Not quite, still tweaking the callback",
+      "unplanned status: Got the initial handshake working.",
+      "unplanned status: Making good progress on the database models."
+    ],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": [
+          "unplanned status: Not quite, still tweaking the callback",
+          "unplanned status: Got the initial handshake working.",
+          "unplanned status: Making good progress on the database models."
+        ]
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0087",
+          "present": true,
+          "evidence": "yesterday I spent my time working through PLAT-102, which is the SAML login flow with Okta"
+        },
+        {
+          "id": "F-0088",
+          "present": true,
+          "evidence": "yesterday I worked on PLAT-103, which is the Azure AD OIDC support"
+        },
+        {
+          "id": "F-0089",
+          "present": true,
+          "evidence": "yesterday I was working on PLAT-105, doing the SCIM group sync stuff"
+        },
+        {
+          "id": "F-0090",
+          "present": true,
+          "evidence": "Yesterday I worked on PLAT-111, which is the new audit event schema v2"
+        }
+      ],
+      "forbidden": [],
+      "unplanned": [
+        {
+          "kind": "status",
+          "quote": "Not quite, still tweaking the callback"
+        },
+        {
+          "kind": "status",
+          "quote": "Got the initial handshake working."
+        },
+        {
+          "kind": "status",
+          "quote": "Making good progress on the database models."
+        }
+      ]
+    }
+  }
+}

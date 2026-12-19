@@ -1,0 +1,181 @@
+{
+  "id": "M-design-sso-scim",
+  "artifact": "transcript",
+  "kind": "design_review",
+  "day": 6,
+  "date": "2026-10-12",
+  "start": "2026-10-12T14:00:00-04:00",
+  "minutes": 30,
+  "title": "Design review: SSO + SCIM provisioning",
+  "attendees": [
+    "zoe",
+    "aisha",
+    "marcus",
+    "arjun",
+    "sofia",
+    "liam"
+  ],
+  "organizer": "zoe",
+  "feature": "sso-scim",
+  "brief_hash": "fb5d06dd3829bb0e",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:10",
+        "speaker": "Marcus Chen",
+        "text": "Alright, let's get started. We have a pretty tight thirty minutes today to go through the SSO and SCIM provisioning designs. Zoe, do you want to share your screen?"
+      },
+      {
+        "t": "00:42",
+        "speaker": "Zoe Lambert",
+        "text": "Yeah, let me just... um, can everyone see my Figma? It should be loading now. So, yeah, this is the main dashboard for the enterprise admin settings."
+      },
+      {
+        "t": "01:15",
+        "speaker": "Liam O'Connor",
+        "text": "Oh, that looks really clean. Hey, did anyone see the new coffee machine they put on the third floor by the way? It has like three different espresso options."
+      },
+      {
+        "t": "01:32",
+        "speaker": "Sofia Novak",
+        "text": "Liam, let's focus on the layout first. We can talk about coffee later."
+      },
+      {
+        "t": "01:45",
+        "speaker": "Liam O'Connor",
+        "text": "Right, sorry! Just got excited. Go ahead, Zoe."
+      },
+      {
+        "t": "01:58",
+        "speaker": "Zoe Lambert",
+        "text": "No worries. So, what I'm showing here is the new Admin SSO settings layout. I wanted to make sure the SAML configuration and the OIDC flows feel really distinct but live under the same tab so the admin doesn't get lost."
+      },
+      {
+        "t": "02:30",
+        "speaker": "Aisha Bello",
+        "text": "I like the separation. I am writing down the copy though. Under the identity provider metadata upload section, that helper text feels a bit wordy. We should probably simplify that."
+      },
+      {
+        "t": "02:52",
+        "speaker": "Zoe Lambert",
+        "text": "That's fair. We can change 'Please upload your XML file that you obtained from your provider' to just 'Upload your XML metadata file'. How does that sound?"
+      },
+      {
+        "t": "03:10",
+        "speaker": "Aisha Bello",
+        "text": "Yes, perfect. I've noted that down. What about the SCIM section?"
+      },
+      {
+        "t": "03:22",
+        "speaker": "Zoe Lambert",
+        "text": "If you scroll down here, the directory sync toggle is right below. Once they enable it, the bearer token and tenant URL are generated instantly with a quick copy button."
+      },
+      {
+        "t": "03:45",
+        "speaker": "Arjun Mehta",
+        "text": "That should be fine. The token generation is straightforward on our end."
+      },
+      {
+        "t": "04:02",
+        "speaker": "Sofia Novak",
+        "text": "The copy button needs to have a clear success state. We don't want users clicking it five times because they aren't sure if it actually copied to their clipboard."
+      },
+      {
+        "t": "04:21",
+        "speaker": "Zoe Lambert",
+        "text": "Absolutely. It changes to a green checkmark with a 'Copied' tooltip for two seconds. You can see that behavior in the micro-interaction frame right here."
+      },
+      {
+        "t": "04:40",
+        "speaker": "Sofia Novak",
+        "text": "Good. That works."
+      },
+      {
+        "t": "04:55",
+        "speaker": "Marcus Chen",
+        "text": "Okay, so just to be clear, are we all good with this overall layout? Are there any other concerns or can we consider this approved?"
+      },
+      {
+        "t": "05:12",
+        "speaker": "Aisha Bello",
+        "text": "With the minor copy tweaks we discussed, yes, I'm completely satisfied with this layout."
+      },
+      {
+        "t": "05:28",
+        "speaker": "Arjun Mehta",
+        "text": "Looks good [crosstalk] to me."
+      },
+      {
+        "t": "05:30",
+        "speaker": "Liam O'Connor",
+        "text": "[crosstalk] Yeah, I think it looks great."
+      },
+      {
+        "t": "05:35",
+        "speaker": "Marcus Chen",
+        "text": "Awesome. So the Admin SSO settings layout is officially approved with those minor copy changes. Zoe, thanks for walking us through these mocks."
+      },
+      {
+        "t": "05:58",
+        "speaker": "Zoe Lambert",
+        "text": "Great! I'll update the Figma file with the copy changes today."
+      },
+      {
+        "t": "06:12",
+        "speaker": "Marcus Chen",
+        "text": "Perfect. Since we completed this design review ahead of schedule, I'll give everyone some [inaudible] back. Thanks, team."
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 3,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": false,
+        "problems": [
+          "unplanned work: I did get totally pulled into helping the billing team with their database lock issue this morning.",
+          "unplanned work: I can probably reuse most of our existing validation schemas for this.",
+          "unplanned work: I'll update the Figma files right after this call so the team has the final versions."
+        ],
+        "warnings": []
+      },
+      {
+        "attempt": 2,
+        "passed": false,
+        "problems": [
+          "unplanned work: We'll start looking at the frontend implementation now."
+        ],
+        "warnings": [
+          "unplanned status: The endpoints are ready.",
+          "unplanned status: the backend is mostly there"
+        ]
+      },
+      {
+        "attempt": 3,
+        "passed": false,
+        "problems": [
+          "unplanned work: Zoe Lambert: I'll update the Figma file with the copy changes today."
+        ],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0152",
+          "present": true,
+          "evidence": "Marcus Chen: Awesome. So the Admin SSO settings layout is officially approved with those minor copy changes. Zoe, thanks for walking us through these mocks."
+        }
+      ],
+      "forbidden": [],
+      "unplanned": []
+    }
+  }
+}

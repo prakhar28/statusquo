@@ -1,0 +1,168 @@
+{
+  "id": "M-standup-platform-d07",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 7,
+  "date": "2026-10-13",
+  "start": "2026-10-13T09:30:00-04:00",
+  "minutes": 15,
+  "title": "Platform daily standup",
+  "attendees": [
+    "marcus",
+    "arjun",
+    "sofia",
+    "liam",
+    "hana"
+  ],
+  "organizer": "marcus",
+  "team": "platform",
+  "brief_hash": "38fd7ce6422ee0ed",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:01",
+        "speaker": "Marcus Chen",
+        "text": "All right, let's, uh, kick off the daily standup. Good morning, everyone. Hope you all had a decent evening. Let's go in the usual order today, starting with Arjun."
+      },
+      {
+        "t": "00:23",
+        "speaker": "Arjun Mehta",
+        "text": "Hey. So, yesterday I spent my time working through PLAT-102. That's the SAML login flow for Okta integration. It, uh, had a few quirks but it should be fine."
+      },
+      {
+        "t": "00:45",
+        "speaker": "Marcus Chen",
+        "text": "Awesome. Any issues with the Okta APIs, or are we good?"
+      },
+      {
+        "t": "00:52",
+        "speaker": "Arjun Mehta",
+        "text": "No, it's under control. It should be fine."
+      },
+      {
+        "t": "01:03",
+        "speaker": "Marcus Chen",
+        "text": "Perfect. Sofia, you're up."
+      },
+      {
+        "t": "01:08",
+        "speaker": "Sofia Novak",
+        "text": "Yesterday I was focused on PLAT-103. Got the Azure AD OIDC support mostly sorted out. I'm ready to move to the next thing once the reviews are in. I also looked at a couple of open PRs."
+      },
+      {
+        "t": "01:31",
+        "speaker": "Marcus Chen",
+        "text": "Great, thanks for the quick reviews, Sofia. Liam, what's your update?"
+      },
+      {
+        "t": "01:38",
+        "speaker": "Liam O'Connor",
+        "text": "Hey, morning. So yesterday I was, like, totally buried in PLAT-115. That is the follow-up from that SEV-2 incident we had, basically paginating the audit export queries so we don't blow up the database again. I got a bit sidetracked helping someone with a local Docker issue, but, you know, made some headway."
+      },
+      {
+        "t": "02:08",
+        "speaker": "Marcus Chen",
+        "text": "Wait, did you say you were helping with [inaudible] or was it the export queries?"
+      },
+      {
+        "t": "02:15",
+        "speaker": "Liam O'Connor",
+        "text": "Oh, no, I was working on the audit export queries, the pagination stuff. The Docker thing was just a quick side distraction."
+      },
+      {
+        "t": "02:26",
+        "speaker": "Sofia Novak",
+        "text": "Make sure you put that PR up today, Liam. We need to unblock those database changes."
+      },
+      {
+        "t": "02:34",
+        "speaker": "Liam O'Connor",
+        "text": "[crosstalk] Yeah, definitely."
+      },
+      {
+        "t": "02:35",
+        "speaker": "Marcus Chen",
+        "text": "[crosstalk] Let's keep"
+      },
+      {
+        "t": "02:37",
+        "speaker": "Marcus Chen",
+        "text": "Let's keep the focus on finishing that SEV-2 follow-up today. Hana, let's hear from you."
+      },
+      {
+        "t": "02:44",
+        "speaker": "Hana Sato",
+        "text": "Yesterday I worked on PLAT-112, which is the CSV export job. I got pull request #412 merged. That's all from me."
+      },
+      {
+        "t": "03:02",
+        "speaker": "Marcus Chen",
+        "text": "Nice, steady progress as always. By the way, did anyone see that new coffee maker they put in the breakroom? It has like fifteen different settings."
+      },
+      {
+        "t": "03:15",
+        "speaker": "Liam O'Connor",
+        "text": "Oh yeah! I tried the espresso option, but it tasted a bit like hot water. I think we need to adjust the grind size or something."
+      },
+      {
+        "t": "03:28",
+        "speaker": "Sofia Novak",
+        "text": "It's a fancy machine, but we are here to ship code, not discuss barista skills."
+      },
+      {
+        "t": "03:36",
+        "speaker": "Marcus Chen",
+        "text": "Fair point, Sofia. Let's keep us on track. So, to recap, we have PLAT-102 and PLAT-103 moving along. Liam is on the pagination task, and Hana's CSV work is merged. Sounds like we are in good shape for the day. Thanks everyone, let's get back to it."
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0158",
+          "present": true,
+          "evidence": "yesterday I spent my time working through PLAT-102. That's the SAML login flow for Okta integration."
+        },
+        {
+          "id": "F-0159",
+          "present": true,
+          "evidence": "Yesterday I was focused on PLAT-103. Got the Azure AD OIDC support mostly sorted out."
+        },
+        {
+          "id": "F-0160",
+          "present": true,
+          "evidence": "yesterday I was, like, totally buried in PLAT-115. That is the follow-up from that SEV-2 incident we had, basically paginating the audit export queries"
+        },
+        {
+          "id": "F-0161",
+          "present": true,
+          "evidence": "Yesterday I worked on PLAT-112, which is the CSV export job. I got pull request #412 merged."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0015",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

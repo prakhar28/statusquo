@@ -1,0 +1,169 @@
+{
+  "id": "M-standup-billing-d17",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 17,
+  "date": "2026-10-27",
+  "start": "2026-10-27T09:45:00-04:00",
+  "minutes": 15,
+  "title": "Billing daily standup",
+  "attendees": [
+    "grace",
+    "priya",
+    "tom",
+    "kwame",
+    "lucia"
+  ],
+  "organizer": "grace",
+  "team": "billing",
+  "brief_hash": "3a4b9d638042f096",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:03",
+        "speaker": "Grace Kim",
+        "text": "Alright, morning everyone. Um, let's kick off our daily standup. Happy Tuesday. I think I'm still waiting on my first cup of coffee to kick in, so forgive me if I'm a bit slow on the uptake today. Who wants to go first?"
+      },
+      {
+        "t": "00:25",
+        "speaker": "Priya Raman",
+        "text": "I can jump in. So, uh, yesterday I was focusing on usage line items for our invoices under BILL-106, and I managed to get PR #241 opened up for review, so please take a look at that when you can. Today I'm going to start on BILL-108, which is the backfill of that historical usage data."
+      },
+      {
+        "t": "00:51",
+        "speaker": "Kwame Asante",
+        "text": "Nice progress, Priya. Did you make any headway on BILL-102?"
+      },
+      {
+        "t": "01:03",
+        "speaker": "Priya Raman",
+        "text": "Honestly, no. BILL-102 is completely stuck. We're still getting those duplicate expense events every single time Kafka rebalances. It's incredibly frustrating, and we can't move forward on it until that whole pipeline is stabilized."
+      },
+      {
+        "t": "01:21",
+        "speaker": "Grace Kim",
+        "text": "Got it, thanks for the update on the rebalancing issue. Sorry, I was just replying to a ping from marketing. Who is next?"
+      },
+      {
+        "t": "01:34",
+        "speaker": "Tom Becker",
+        "text": "I'll go! So yesterday I was super deep in the weeds on BILL-117. That's the promo and coupon codes feature. I've got to say, setting up these discount logic trees makes me feel like a cashier at a grocery store, like, 'no, sorry, you can't combine this 10% off with the double coupon day!' [crosstalk] It's kind of wild."
+      },
+      {
+        "t": "01:54",
+        "speaker": "Grace Kim",
+        "text": "[crosstalk] That sounds... complex, Tom."
+      },
+      {
+        "t": "01:57",
+        "speaker": "Tom Becker",
+        "text": "Oh, it is! But yeah, making good headway there. Did anyone see that crazy soccer match last night by the way? No? Just me? Alright, anyway, that's my update."
+      },
+      {
+        "t": "02:12",
+        "speaker": "Kwame Asante",
+        "text": "I can share next. Um, yesterday I spent my time working on BILL-107, which is the usage alert emails. It is going well. I do have a quick clarifying question on the copy, but I'll ping you about that offline, Grace, when you have a moment."
+      },
+      {
+        "t": "02:35",
+        "speaker": "Grace Kim",
+        "text": "Perfect, thank you. Yeah, shoot me a DM and we'll resolve it. Lucia, how are things going on your end?"
+      },
+      {
+        "t": "02:44",
+        "speaker": "Lucia Ferreira",
+        "text": "Um, so yesterday I was working on receipt emails under, uh, BILL-118. I'm just getting everything structured correctly in the template."
+      },
+      {
+        "t": "02:59",
+        "speaker": "Kwame Asante",
+        "text": "Are you referring to the billing receipt emails or the [inaudible]?"
+      },
+      {
+        "t": "03:04",
+        "speaker": "Lucia Ferreira",
+        "text": "Yeah, the billing receipt emails. Just the standard post-payment notifications."
+      },
+      {
+        "t": "03:11",
+        "speaker": "Grace Kim",
+        "text": "Awesome. Glad to hear it. Well, it sounds like we are making solid progress despite the Kafka headaches. Thanks everyone for keeping us on track. Let's, um, let's sync up on Slack if anything else comes up today. Have a good rest of your morning!"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 3,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": false,
+        "problems": [
+          "unplanned work: I think I might need some help with the CSS styling for the mobile view later today"
+        ],
+        "warnings": []
+      },
+      {
+        "attempt": 2,
+        "passed": false,
+        "problems": [
+          "unplanned blocker: I was running into a few questions about the formatting. I probably should have raised my hand sooner"
+        ],
+        "warnings": []
+      },
+      {
+        "attempt": 3,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0344",
+          "present": true,
+          "evidence": "yesterday I was focusing on usage line items for our invoices under BILL-106, and I managed to get PR #241 opened up for review"
+        },
+        {
+          "id": "F-0345",
+          "present": true,
+          "evidence": "Today I'm going to start on BILL-108, which is the backfill of that historical usage data."
+        },
+        {
+          "id": "F-0346",
+          "present": true,
+          "evidence": "BILL-102 is completely stuck. We're still getting those duplicate expense events every single time Kafka rebalances."
+        },
+        {
+          "id": "F-0347",
+          "present": true,
+          "evidence": "yesterday I was super deep in the weeds on BILL-117. That's the promo and coupon codes feature."
+        },
+        {
+          "id": "F-0348",
+          "present": true,
+          "evidence": "yesterday I spent my time working on BILL-107, which is the usage alert emails."
+        },
+        {
+          "id": "F-0349",
+          "present": true,
+          "evidence": "yesterday I was working on receipt emails under, uh, BILL-118."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0072",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "id": "M-standup-mobile-d01",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 1,
+  "date": "2026-10-05",
+  "start": "2026-10-05T10:00:00-04:00",
+  "minutes": 15,
+  "title": "Mobile daily standup",
+  "attendees": [
+    "omar",
+    "jae",
+    "ravi",
+    "chloe",
+    "nina"
+  ],
+  "organizer": "omar",
+  "team": "mobile",
+  "brief_hash": "fd5474e835ac075a",
+  "prompt_version": "v1",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:02",
+        "speaker": "Omar Haddad",
+        "text": "Hey everyone, morning, afternoon, wherever you are. Uh, sorry I'm a bit rushed, I have another thing overlapping in ten minutes, standard Omar scheduling disaster, right? Anyway, let's, let's dive into the mobile daily. Nina, you want to steer?"
+      },
+      {
+        "t": "00:15",
+        "speaker": "Nina Petrova",
+        "text": "Thanks, Omar. Yeah, let's keep it quick and stick to our plan for today. Uh, we have a few things on the board. Let's start with Jae?"
+      },
+      {
+        "t": "00:26",
+        "speaker": "Jae Park",
+        "text": "Hey. No real updates yet."
+      },
+      {
+        "t": "00:30",
+        "speaker": "Jae Park",
+        "text": "I'm basically waiting on the kickoff. I will start on my first work item right after it. Here is the link."
+      },
+      {
+        "t": "00:41",
+        "speaker": "Nina Petrova",
+        "text": "Perfect, thank you, Jae. That's on track on the board. Ravi, how about you?"
+      },
+      {
+        "t": "00:50",
+        "speaker": "Ravi Iyer",
+        "text": "Oh, hey! Yes, super excited for this sprint!"
+      },
+      {
+        "t": "00:55",
+        "speaker": "Ravi Iyer",
+        "text": "So, yeah, same here, I'm just waiting on the kickoff and will start on my first work item after it."
+      },
+      {
+        "t": "01:05",
+        "speaker": "Ravi Iyer",
+        "text": "But I can also help with any of the environment setup or if we need to do some prep, I can take that on!"
+      },
+      {
+        "t": "01:12",
+        "speaker": "Chloe Martin",
+        "text": "Oh, Ravi, if you need help with setting up the environment, I can absolutely jump on a call and help you with that!"
+      },
+      {
+        "t": "01:21",
+        "speaker": "Ravi Iyer",
+        "text": "Oh, awesome, Chloe! That would be amazing, let's definitely do that."
+      },
+      {
+        "t": "01:28",
+        "speaker": "Nina Petrova",
+        "text": "Wait, let's make sure we stick to our scheduled updates first. Chloe, what is your status?"
+      },
+      {
+        "t": "01:37",
+        "speaker": "Chloe Martin",
+        "text": "Oh, right, sorry, my bad! Yes, so for my update, I am also waiting on the kickoff and will start on my first work item right after it."
+      },
+      {
+        "t": "01:49",
+        "speaker": "Chloe Martin",
+        "text": "But like I said, I'm happy to help anyone with anything else before or after that."
+      },
+      {
+        "t": "01:56",
+        "speaker": "Omar Haddad",
+        "text": "Awesome, love the team spirit here. Hey, did anyone see that post about the new cafeteria menu? It looks like... [crosstalk]"
+      },
+      {
+        "t": "02:05",
+        "speaker": "Nina Petrova",
+        "text": "[crosstalk] Omar, sorry, let's... let's maybe focus on the sprint items first? We have a hard stop."
+      },
+      {
+        "t": "02:13",
+        "speaker": "Omar Haddad",
+        "text": "Oh, right, right! Sorry, my brain is in three places. I actually have to run to this other client thing in a minute."
+      },
+      {
+        "t": "02:22",
+        "speaker": "Omar Haddad",
+        "text": "Nina, is the board looking clean?"
+      },
+      {
+        "t": "02:27",
+        "speaker": "Nina Petrova",
+        "text": "Yes, on paper everything is aligned. No other issues, we just need that kickoff."
+      },
+      {
+        "t": "02:35",
+        "speaker": "Jae Park",
+        "text": "link in chat."
+      },
+      {
+        "t": "02:39",
+        "speaker": "Ravi Iyer",
+        "text": "Sounds like a plan! I'm ready to go."
+      },
+      {
+        "t": "02:44",
+        "speaker": "Chloe Martin",
+        "text": "Same here, let's do this!"
+      },
+      {
+        "t": "02:48",
+        "speaker": "Nina Petrova",
+        "text": "Great. Thanks everyone, let's talk after the kickoff."
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0027",
+          "present": true,
+          "evidence": "I'm basically waiting on the kickoff. I will start on my first work item right after it."
+        },
+        {
+          "id": "F-0028",
+          "present": true,
+          "evidence": "I'm just waiting on the kickoff and will start on my first work item after it."
+        },
+        {
+          "id": "F-0029",
+          "present": true,
+          "evidence": "I am also waiting on the kickoff and will start on my first work item right after it."
+        }
+      ],
+      "forbidden": [],
+      "unplanned": []
+    }
+  }
+}

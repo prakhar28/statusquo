@@ -1,0 +1,98 @@
+{
+  "id": "S-013",
+  "artifact": "slack",
+  "kind": "chatter",
+  "day": 7,
+  "date": "2026-10-13",
+  "start": "2026-10-13T12:23:00-04:00",
+  "channel": "#team-billing",
+  "participants": [
+    "dana",
+    "priya",
+    "tom"
+  ],
+  "brief_hash": "c85f1710d7fd7305",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "messages": [
+      {
+        "minute": 0,
+        "user": "Tom Becker",
+        "text": "hey gang, starting the important mental prep for the week... where are we getting lunch on Friday? i'm already dreaming of those spicy noodles down the street :drool:",
+        "reactions": [
+          "rolling_on_the_floor_laughing"
+        ],
+        "ts": "2026-10-13T12:23:00-04:00"
+      },
+      {
+        "minute": 3,
+        "user": "Priya Raman",
+        "text": "if you mean the place with the incredibly slow service that messes up my order every single time, i might pass haha. can we do the taco truck instead? their salsa is actually consistent.",
+        "reactions": [
+          "thumbsup"
+        ],
+        "ts": "2026-10-13T12:26:00-04:00"
+      },
+      {
+        "minute": 4,
+        "user": "Dana Whitfield",
+        "text": "oh both sound amazing! i'm totally up for the taco truck, they have those awesome grilled quesadillas too! :taco: it'll be super fun to get everyone together!",
+        "reactions": [
+          "heart"
+        ],
+        "ts": "2026-10-13T12:27:00-04:00"
+      },
+      {
+        "minute": 7,
+        "user": "Tom Becker",
+        "text": "tacos are a solid backup but hear me out: the noodle place upgraded their ordering system! no more lost tickets. although knowing our luck with APIs, who knows lol",
+        "reactions": [
+          "stuck_out_the_tongue_winking_eye"
+        ],
+        "ts": "2026-10-13T12:30:00-04:00"
+      },
+      {
+        "minute": 9,
+        "user": "Priya Raman",
+        "text": "exactly, i don't trust their local setup. taco truck is tried and true. let's lock that in!",
+        "reactions": [
+          "raised_hands"
+        ],
+        "ts": "2026-10-13T12:32:00-04:00"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0451",
+          "present": true,
+          "evidence": "where are we getting lunch on Friday?"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0108",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

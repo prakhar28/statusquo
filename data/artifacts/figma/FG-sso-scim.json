@@ -1,0 +1,110 @@
+{
+  "id": "FG-sso-scim",
+  "artifact": "figma",
+  "feature": "sso-scim",
+  "participants": [
+    "zoe",
+    "aisha",
+    "arjun",
+    "sofia",
+    "liam"
+  ],
+  "file": "Kestrel / SSO + SCIM provisioning",
+  "brief_hash": "bfe1fd7ed31d2dcb",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "threads": [
+      {
+        "index": 0,
+        "comments": [
+          {
+            "user": "Zoe Lambert",
+            "text": "Here are the v1 mocks for the SSO + SCIM provisioning flow. I'd love to get some feedback on the toggle states and the layout of the identity provider configuration cards before we go into the formal review."
+          }
+        ],
+        "date": "2026-10-09"
+      },
+      {
+        "index": 1,
+        "comments": [
+          {
+            "user": "Zoe Lambert",
+            "text": "Summarizing the review outcomes here: the Admin SSO settings layout is approved. We just need to make a few minor copy tweaks to the helper text under the 'Entity ID' input field."
+          },
+          {
+            "user": "Aisha Bello",
+            "text": "I have documented these updates. Marking this design as approved for build."
+          }
+        ],
+        "date": "2026-10-12"
+      },
+      {
+        "index": 2,
+        "comments": [
+          {
+            "user": "Arjun Mehta",
+            "text": "On the SCIM provisioning screen, what should the UI display if a user is deactivated in the IdP but we fail to sync the status change immediately?"
+          },
+          {
+            "user": "Zoe Lambert",
+            "text": "We should show a warning banner at the top of the provisioning list indicating a sync delay, and keep the user's local status as active but with a pending sync indicator next to their name."
+          }
+        ],
+        "date": "2026-10-14"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0465",
+          "present": true,
+          "evidence": "Here are the v1 mocks for the SSO + SCIM provisioning flow. I'd love to get some feedback on the toggle states and the layout of the identity provider configuration cards before we go into the formal review."
+        },
+        {
+          "id": "F-0466",
+          "present": true,
+          "evidence": "Summarizing the review outcomes here: the Admin SSO settings layout is approved. We just need to make a few minor copy tweaks"
+        },
+        {
+          "id": "F-0469",
+          "present": true,
+          "evidence": "Marking this design as approved for build."
+        },
+        {
+          "id": "F-0467",
+          "present": true,
+          "evidence": "On the SCIM provisioning screen, what should the UI display if a user is deactivated in the IdP but we fail to sync the status change immediately?"
+        },
+        {
+          "id": "F-0468",
+          "present": true,
+          "evidence": "We should show a warning banner at the top of the provisioning list indicating a sync delay, and keep the user's local status as active but with a pending sync indicator next to their name."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0110",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "S-028",
+  "artifact": "slack",
+  "kind": "date_drift",
+  "day": 14,
+  "date": "2026-10-22",
+  "start": "2026-10-22T13:17:00-04:00",
+  "feature": "mobile-approvals",
+  "channel": "#feat-mobile-approvals",
+  "participants": [
+    "ravi",
+    "nina"
+  ],
+  "brief_hash": "518dce6226375c0c",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "messages": [
+      {
+        "minute": 0,
+        "user": "Ravi Iyer",
+        "text": "hey @Nina Petrova! looking at the timeline for mobile approvals. i know we want to push fast, but realistically i think it lands around Nov 13, not Nov 6. just want to be transparent!",
+        "reactions": [
+          "sweat_smile"
+        ],
+        "ts": "2026-10-22T13:17:00-04:00"
+      },
+      {
+        "minute": 12,
+        "user": "Nina Petrova",
+        "text": "Thanks for the heads up, Ravi. Let's keep Nov 6 as the official date for now though.",
+        "reactions": [
+          "thumbsup"
+        ],
+        "ts": "2026-10-22T13:29:00-04:00"
+      },
+      {
+        "minute": 14,
+        "user": "Ravi Iyer",
+        "text": "sounds good! i will keep pushing as hard as i can to get it done! :rocket:",
+        "reactions": [
+          "raised_hands"
+        ],
+        "ts": "2026-10-22T13:31:00-04:00"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 2,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": false,
+        "problems": [
+          "unplanned work: was looking at the react native build and the android edge cases today."
+        ],
+        "warnings": []
+      },
+      {
+        "attempt": 2,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0427",
+          "present": true,
+          "evidence": "realistically i think it lands around Nov 13, not Nov 6."
+        },
+        {
+          "id": "F-0428",
+          "present": true,
+          "evidence": "Let's keep Nov 6 as the official date for now though."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0106",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

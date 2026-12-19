@@ -1,0 +1,186 @@
+{
+  "id": "M-standup-billing-d14",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 14,
+  "date": "2026-10-22",
+  "start": "2026-10-22T09:45:00-04:00",
+  "minutes": 15,
+  "title": "Billing daily standup",
+  "attendees": [
+    "grace",
+    "priya",
+    "tom",
+    "kwame",
+    "lucia"
+  ],
+  "organizer": "grace",
+  "team": "billing",
+  "brief_hash": "4f9f7449b57bf32e",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:00",
+        "speaker": "Grace Kim",
+        "text": "Alright, let's get going. I know we're all busy, and, um, I'm currently trying to close out some budget approvals while we talk, but let's do our quick billing standup. Who wants to start today?"
+      },
+      {
+        "t": "00:19",
+        "speaker": "Tom Becker",
+        "text": "I can jump in! So, yesterday I was looking at BILL-114. That's the one for sales tax using Stripe Tax. Good news, you guys—yesterday we got PR #237 merged. So that is in!"
+      },
+      {
+        "t": "00:36",
+        "speaker": "Grace Kim",
+        "text": "Oh, awesome. Did we resolve that whole Stripe Tax account issue?"
+      },
+      {
+        "t": "00:41",
+        "speaker": "Tom Becker",
+        "text": "Yeah, exactly! The problem where Stripe Tax wasn't enabled on our production account got sorted out yesterday, so BILL-114 is completely unblocked now. Oh, by the way, did anyone see that wild squirrel outside the office window yesterday? It was literally trying to eat a coffee cup."
+      },
+      {
+        "t": "00:59",
+        "speaker": "Priya Raman",
+        "text": "Tom, we have a tight schedule. Let's stay on track."
+      },
+      {
+        "t": "01:03",
+        "speaker": "Tom Becker",
+        "text": "Right, right, sorry. [crosstalk] Just a funny squirrel."
+      },
+      {
+        "t": "01:05",
+        "speaker": "Priya Raman",
+        "text": "[crosstalk] So, for my update. Yesterday I spent my time working on BILL-106, which handles invoice line items for usage. I got PR #236 merged. So, yeah, that is done on my end."
+      },
+      {
+        "t": "01:21",
+        "speaker": "Grace Kim",
+        "text": "Perfect. Thanks, Priya. Kwame, what's your status?"
+      },
+      {
+        "t": "01:25",
+        "speaker": "Kwame Asante",
+        "text": "Yes, hello. Yesterday, my focus was on BILL-105, which is the usage dashboard for admins. I made some decent progress there, just steadily working through the front-end components."
+      },
+      {
+        "t": "01:44",
+        "speaker": "Grace Kim",
+        "text": "Great. Um, let me just send this quick Slack... okay, sorry. Kwame, do you need any eyes on that today?"
+      },
+      {
+        "t": "01:52",
+        "speaker": "Kwame Asante",
+        "text": "No, I think I am okay for now. I will let you know if I need a review later."
+      },
+      {
+        "t": "01:59",
+        "speaker": "Grace Kim",
+        "text": "Sounds good. Lucia, how are things going on your side?"
+      },
+      {
+        "t": "02:03",
+        "speaker": "Lucia Ferreira",
+        "text": "Hi. Um, yesterday I worked on BILL-115, which is the trial-to-paid upgrade flow. I... well, I am still working through the state machine. It is a bit complex, and I might need some help looking at it later today if anyone has time."
+      },
+      {
+        "t": "02:22",
+        "speaker": "Priya Raman",
+        "text": "I can help you with the state machine, Lucia. We can sync right after this meeting and peer program on it."
+      },
+      {
+        "t": "02:30",
+        "speaker": "Lucia Ferreira",
+        "text": "Oh, thank you, Priya. That would be, like, really helpful because I want to make sure I don't break the registration flow."
+      },
+      {
+        "t": "02:38",
+        "speaker": "Grace Kim",
+        "text": "Awesome collaboration. I love to see it. Is there anything else from anyone, or can we all get some time back? I know I have a [inaudible] stack of emails to get through."
+      },
+      {
+        "t": "02:51",
+        "speaker": "Tom Becker",
+        "text": "Wait, did you say a stack of emails or a pack of weasels? Because honestly, some mornings it feels like the same thing!"
+      },
+      {
+        "t": "03:00",
+        "speaker": "Grace Kim",
+        "text": "Haha, definitely feels like weasels today, Tom. Alright, if there is nothing else, let's wrap this up. Thanks, everyone!"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 3,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": false,
+        "problems": [
+          "unplanned work: today I might need a quick, uh, pairing session on the webhook stuff"
+        ],
+        "warnings": []
+      },
+      {
+        "attempt": 2,
+        "passed": false,
+        "problems": [
+          "unplanned blocker: I'm just so tired of our flaky test environment though, it took three retries to green the build. It's really frustrating when the infrastructure is this unstab"
+        ],
+        "warnings": []
+      },
+      {
+        "attempt": 3,
+        "passed": false,
+        "problems": [
+          "unplanned work: Priya Raman: I can help you with the state machine, Lucia. We can sync right after this meeting and peer program on it."
+        ],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0293",
+          "present": true,
+          "evidence": "Priya Raman: [crosstalk] So, for my update. Yesterday I spent my time working on BILL-106, which handles invoice line items for usage. I got PR #236 merged."
+        },
+        {
+          "id": "F-0294",
+          "present": true,
+          "evidence": "Tom Becker: I can jump in! So, yesterday I was looking at BILL-114. That's the one for sales tax using Stripe Tax. Good news, you guys—yesterday we got PR #237 merged."
+        },
+        {
+          "id": "F-0295",
+          "present": true,
+          "evidence": "Tom Becker: Yeah, exactly! The problem where Stripe Tax wasn't enabled on our production account got sorted out yesterday, so BILL-114 is completely unblocked now."
+        },
+        {
+          "id": "F-0296",
+          "present": true,
+          "evidence": "Kwame Asante: Yes, hello. Yesterday, my focus was on BILL-105, which is the usage dashboard for admins."
+        },
+        {
+          "id": "F-0297",
+          "present": true,
+          "evidence": "Lucia Ferreira: Hi. Um, yesterday I worked on BILL-115, which is the trial-to-paid upgrade flow."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0054",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "S-019",
+  "artifact": "slack",
+  "kind": "chatter",
+  "day": 10,
+  "date": "2026-10-16",
+  "start": "2026-10-16T12:55:00-04:00",
+  "channel": "#team-platform",
+  "participants": [
+    "liam",
+    "hana",
+    "marcus"
+  ],
+  "brief_hash": "6902f84c441341f0",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "messages": [
+      {
+        "minute": 0,
+        "user": "Liam O'Connor",
+        "text": "hey did anyone see that video of the cat trying to jump onto the fridge and just sliding all the way down? i have been laughing for ten minutes straight",
+        "reactions": [
+          "joy",
+          "laughing"
+        ],
+        "ts": "2026-10-16T12:55:00-04:00"
+      },
+      {
+        "minute": 2,
+        "user": "Hana Sato",
+        "text": "yes. the paws sliding in slow motion was very good.",
+        "reactions": [
+          "thump_up"
+        ],
+        "ts": "2026-10-16T12:57:00-04:00"
+      },
+      {
+        "minute": 5,
+        "user": "Marcus Chen",
+        "text": "That one is a classic. Good way to start the morning.",
+        "reactions": [
+          "smile"
+        ],
+        "ts": "2026-10-16T13:00:00-04:00"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0447",
+          "present": true,
+          "evidence": "hey did anyone see that video of the cat trying to jump onto the fridge and just sliding all the way down?"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0108",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

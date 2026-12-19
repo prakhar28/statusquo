@@ -1,0 +1,171 @@
+{
+  "id": "M-standup-billing-d12",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 12,
+  "date": "2026-10-20",
+  "start": "2026-10-20T09:45:00-04:00",
+  "minutes": 15,
+  "title": "Billing daily standup",
+  "attendees": [
+    "grace",
+    "priya",
+    "tom",
+    "kwame",
+    "lucia"
+  ],
+  "organizer": "grace",
+  "team": "billing",
+  "brief_hash": "66cfdfd5a3f31cc6",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:00",
+        "speaker": "Grace Kim",
+        "text": "Alright, hey everyone. Happy Tuesday, I think it is. Let's get our billing daily standup going. I'm just looking at the board, trying to multitask a bit with some planning emails, but let's start with Priya today."
+      },
+      {
+        "t": "00:21",
+        "speaker": "Priya Raman",
+        "text": "Sure. So, um, yesterday I spent my time working on BILL-106, which is all about the invoice line items for usage. That's, you know, moving along. But I have to say, the local environment was doing that weird thing again, like some flaky behavior, but I'm pushing through it."
+      },
+      {
+        "t": "00:46",
+        "speaker": "Grace Kim",
+        "text": "Awesome. Glad it is moving along despite the infra quirks. Tom, you're up."
+      },
+      {
+        "t": "00:54",
+        "speaker": "Tom Becker",
+        "text": "Morning! So, let's see. Yesterday I was, uh, hanging out in the codebase working on BILL-116. Got those checkout analytics events sorted out. Oh, by the way, did anyone see that wild squirrel outside the office window yesterday? It was literally doing backflips on the ledge. I was so distracted."
+      },
+      {
+        "t": "01:18",
+        "speaker": "Grace Kim",
+        "text": "[crosstalk] Wait, really? A squirrel?"
+      },
+      {
+        "t": "01:21",
+        "speaker": "Tom Becker",
+        "text": "[crosstalk] Yeah, like a total acrobat! Anyway, back to business. For BILL-114, that one is still blocked because we don't have Stripe Tax enabled on the production account yet. So yeah, just waiting on that activation."
+      },
+      {
+        "t": "01:43",
+        "speaker": "Grace Kim",
+        "text": "Right, the Stripe Tax thing. I'll follow up on that. Thanks for the reminder, Tom. Kwame, how are things on your end?"
+      },
+      {
+        "t": "01:53",
+        "speaker": "Kwame Asante",
+        "text": "Hello, everyone. Yesterday, I focused my efforts on BILL-105. That is the usage dashboard for admins. I made some good headway there. Grace, did you say we need to sync with product on the layout, or are we good to proceed as specified?"
+      },
+      {
+        "t": "02:19",
+        "speaker": "Grace Kim",
+        "text": "Uh, sorry, I was just reading a Slack ping. Um, yeah, you can go ahead with the current spec, Kwame. No need for an extra sync. Lucia, how are you doing?"
+      },
+      {
+        "t": "02:32",
+        "speaker": "Lucia Ferreira",
+        "text": "Hi. Yesterday I worked on BILL-115, which is the trial-to-paid upgrade flow. I'm still relatively new to this service, so I was being extra careful. I might, um, I might actually need a second pair of eyes to look over my approach later today, if anyone has some time?"
+      },
+      {
+        "t": "02:58",
+        "speaker": "Kwame Asante",
+        "text": "I can certainly help you with that, Lucia. We can connect right after this meeting or later this afternoon, whatever works best for you."
+      },
+      {
+        "t": "03:10",
+        "speaker": "Lucia Ferreira",
+        "text": "Oh, that would be wonderful, Kwame. Thank you so much. I just want to make sure I'm not missing any edge cases with the, you know, the billing cycle transitions."
+      },
+      {
+        "t": "03:22",
+        "speaker": "Grace Kim",
+        "text": "Perfect. Love the collaboration. Is there anything else from anyone today? Otherwise, we can wrap up and get some time back. Oh, wait, did you say the trial-to-paid [inaudible] or upgrade flow, Lucia? My audio cut out for a second."
+      },
+      {
+        "t": "03:41",
+        "speaker": "Lucia Ferreira",
+        "text": "Oh, yes, I said the upgrade flow. Sorry, my mic might be a bit quiet."
+      },
+      {
+        "t": "03:47",
+        "speaker": "Grace Kim",
+        "text": "Got it, thanks. Alright, let's head out and have a great rest of the day, everyone!"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 2,
+    "problems": [],
+    "warnings": [
+      "unplanned risk: the local environment was doing that weird thing again, like some flaky behavior"
+    ],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": false,
+        "problems": [
+          "unplanned blocker: The local development environment was being incredibly flaky again with Docker",
+          "unplanned blocker: I ran into a small issue with the redirect logic"
+        ],
+        "warnings": []
+      },
+      {
+        "attempt": 2,
+        "passed": true,
+        "problems": [],
+        "warnings": [
+          "unplanned risk: the local environment was doing that weird thing again, like some flaky behavior"
+        ]
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0256",
+          "present": true,
+          "evidence": "Yesterday I spent my time working on BILL-106, which is all about the invoice line items for usage."
+        },
+        {
+          "id": "F-0257",
+          "present": true,
+          "evidence": "Yesterday I was, uh, hanging out in the codebase working on BILL-116. Got those checkout analytics events sorted out."
+        },
+        {
+          "id": "F-0258",
+          "present": true,
+          "evidence": "For BILL-114, that one is still blocked because we don't have Stripe Tax enabled on the production account yet."
+        },
+        {
+          "id": "F-0259",
+          "present": true,
+          "evidence": "Yesterday, I focused my efforts on BILL-105. That is the usage dashboard for admins."
+        },
+        {
+          "id": "F-0260",
+          "present": true,
+          "evidence": "Yesterday I worked on BILL-115, which is the trial-to-paid upgrade flow."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0041",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": [
+        {
+          "kind": "risk",
+          "quote": "the local environment was doing that weird thing again, like some flaky behavior"
+        }
+      ]
+    }
+  }
+}

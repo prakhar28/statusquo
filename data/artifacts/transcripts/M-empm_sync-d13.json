@@ -1,0 +1,223 @@
+{
+  "id": "M-empm_sync-d13",
+  "artifact": "transcript",
+  "kind": "empm_sync",
+  "day": 13,
+  "date": "2026-10-21",
+  "start": "2026-10-21T15:00:00-04:00",
+  "minutes": 30,
+  "title": "Weekly EM/PM sync",
+  "attendees": [
+    "marcus",
+    "grace",
+    "omar",
+    "aisha",
+    "dana",
+    "nina"
+  ],
+  "organizer": "marcus",
+  "brief_hash": "4e45cefac4daf438",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:03",
+        "speaker": "Marcus Chen",
+        "text": "Alright, let's get our weekly sync going. Uh, we have a lot to cover and thirty minutes goes fast. Let's start with Platform status, Aisha?"
+      },
+      {
+        "t": "00:45",
+        "speaker": "Aisha Bello",
+        "text": "Thanks, Marcus. So, I have some risks to flag. First, the SSO plus SCIM provisioning work is currently at risk for our November thirteenth target. We are hitting some snags there."
+      },
+      {
+        "t": "01:12",
+        "speaker": "Marcus Chen",
+        "text": "Okay, noted. What about the other item, the audit logs?"
+      },
+      {
+        "t": "01:18",
+        "speaker": "Aisha Bello",
+        "text": "Yes, the audit log export is also at risk for the October twenty-eighth date. I am writing all of this down in our tracker, but we definitely need to keep a close eye on both of these platform deliverables."
+      },
+      {
+        "t": "01:52",
+        "speaker": "Marcus Chen",
+        "text": "Got it. Let's move to Billing. Dana, how are things looking on your side?"
+      },
+      {
+        "t": "02:10",
+        "speaker": "Dana Whitfield",
+        "text": "Hi everyone! So, things are looking super positive over here! I am happy to report that usage-based billing is completely on track for November twentieth. No worries there at all."
+      },
+      {
+        "t": "02:35",
+        "speaker": "Dana Whitfield",
+        "text": "And, oh, also, the self-serve checkout feature is totally on target for November thirteenth. It's going to be a really great release, everything is moving smoothly!"
+      },
+      {
+        "t": "02:58",
+        "speaker": "Grace Kim",
+        "text": "Sorry, I was just multitasking and replying to a thread, but yeah, I agree with Dana. We are making good progress on those. Though, um, just as a quick side investigation, we have someone looking into duplicate expense events after Kafka rebalances. It's not a blocker or anything, just something we're digging into."
+      },
+      {
+        "t": "03:31",
+        "speaker": "Marcus Chen",
+        "text": "Okay, glad it's not blocking. Let's keep an eye on those event duplicates. Omar, Nina, what is the status on Mobile?"
+      },
+      {
+        "t": "03:52",
+        "speaker": "Omar Haddad",
+        "text": "Hey! Sorry I was a bit late, I actually double-booked myself with another quick sync but I'm here now! So, on mobile, we have a quick update. Uh, we actually reassigned Chloe Martin. She moved from offline mode over to mobile approvals to help push that forward."
+      },
+      {
+        "t": "04:19",
+        "speaker": "Omar Haddad",
+        "text": "Oh, and also, just as an investigation—definitely not a blocker, you know—but we have someone looking into APNs auth key revoked. Just a minor thing we're checking out."
+      },
+      {
+        "t": "04:42",
+        "speaker": "Nina Petrova",
+        "text": "Thanks for the context, Omar. So, following the plan on paper, mobile approvals is on track for November sixth. With Chloe joining the team, we are in a good spot to hit that date."
+      },
+      {
+        "t": "05:11",
+        "speaker": "Nina Petrova",
+        "text": "And regarding offline mode, even with Chloe moving off of it, we are still on track for December fourth. The timeline there remains solid."
+      },
+      {
+        "t": "05:32",
+        "speaker": "Omar Haddad",
+        "text": "Wait, did you say November sixth or [crosstalk] November sixteenth?"
+      },
+      {
+        "t": "05:38",
+        "speaker": "Nina Petrova",
+        "text": "[crosstalk] November sixth. Yes, the sixth."
+      },
+      {
+        "t": "05:44",
+        "speaker": "Omar Haddad",
+        "text": "Awesome. Hey, by the way, did anyone see that wild rainstorm yesterday? My backyard was completely flooded, like, literally a lake."
+      },
+      {
+        "t": "06:01",
+        "speaker": "Dana Whitfield",
+        "text": "Oh my gosh, yes! It was crazy! Our gutters were overflowing, we had to [inaudible] clean them out in the middle of the downpour."
+      },
+      {
+        "t": "06:14",
+        "speaker": "Marcus Chen",
+        "text": "Let's, uh, let's keep us focused on the roadmap since we only have twenty minutes left. To recap, platform has some risks on SSO and audit logs, billing is fully on track, and mobile is looking good with those key dates on track too."
+      },
+      {
+        "t": "06:40",
+        "speaker": "Aisha Bello",
+        "text": "Yes, I've updated the shared document with those risks. We should probably follow up on the platform items offline to see how we can mitigate the risk before November thirteenth."
+      },
+      {
+        "t": "07:02",
+        "speaker": "Marcus Chen",
+        "text": "Sounds like a plan. I will set up a separate chat for that. Thanks everyone, let's drop and get some time back."
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0280",
+          "present": true,
+          "evidence": "Aisha Bello: Thanks, Marcus. So, I have some risks to flag. First, the SSO plus SCIM provisioning work is currently at risk for our November thirteenth target."
+        },
+        {
+          "id": "F-0281",
+          "present": true,
+          "evidence": "Aisha Bello: Yes, the audit log export is also at risk for the October twenty-eighth date."
+        },
+        {
+          "id": "F-0282",
+          "present": true,
+          "evidence": "Dana Whitfield: Hi everyone! So, things are looking super positive over here! I am happy to report that usage-based billing is completely on track for November twentieth."
+        },
+        {
+          "id": "F-0283",
+          "present": true,
+          "evidence": "Dana Whitfield: And, oh, also, the self-serve checkout feature is totally on target for November thirteenth."
+        },
+        {
+          "id": "F-0284",
+          "present": true,
+          "evidence": "Nina Petrova: Thanks for the context, Omar. So, following the plan on paper, mobile approvals is on track for November sixth."
+        },
+        {
+          "id": "F-0285",
+          "present": true,
+          "evidence": "Nina Petrova: And regarding offline mode, even with Chloe moving off of it, we are still on track for December fourth."
+        },
+        {
+          "id": "F-0286",
+          "present": true,
+          "evidence": "Grace Kim: Though, um, just as a quick side investigation, we have someone looking into duplicate expense events after Kafka rebalances. It's not a blocker or anything, just something we're digging into."
+        },
+        {
+          "id": "F-0287",
+          "present": true,
+          "evidence": "Omar Haddad: Oh, and also, just as an investigation—definitely not a blocker, you know—but we have someone looking into APNs auth key revoked."
+        },
+        {
+          "id": "F-0288",
+          "present": true,
+          "evidence": "Omar Haddad: So, on mobile, we have a quick update. Uh, we actually reassigned Chloe Martin. She moved from offline mode over to mobile approvals to help push that forward."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0047",
+          "violated": false,
+          "evidence": ""
+        },
+        {
+          "id": "N-0048",
+          "violated": false,
+          "evidence": ""
+        },
+        {
+          "id": "N-0049",
+          "violated": false,
+          "evidence": ""
+        },
+        {
+          "id": "N-0050",
+          "violated": false,
+          "evidence": ""
+        },
+        {
+          "id": "N-0051",
+          "violated": false,
+          "evidence": ""
+        },
+        {
+          "id": "N-0052",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

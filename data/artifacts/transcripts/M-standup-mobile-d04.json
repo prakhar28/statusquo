@@ -1,0 +1,151 @@
+{
+  "id": "M-standup-mobile-d04",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 4,
+  "date": "2026-10-08",
+  "start": "2026-10-08T10:00:00-04:00",
+  "minutes": 15,
+  "title": "Mobile daily standup",
+  "attendees": [
+    "omar",
+    "jae",
+    "ravi",
+    "chloe"
+  ],
+  "organizer": "omar",
+  "team": "mobile",
+  "brief_hash": "59ddd22b7dc5e19e",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:02",
+        "speaker": "Omar Haddad",
+        "text": "Hey everyone, welcome to Thursday. Um, wait, is it Thursday? I have like three other calendars open, I'm so double-booked today it's wild. Let's get this mobile standup rolling."
+      },
+      {
+        "t": "00:23",
+        "speaker": "Ravi Iyer",
+        "text": "Morning! Oh, did anyone see that awesome goal in the Champions League yesterday? Absolutely incredible, I can send a link to the highlight reel later."
+      },
+      {
+        "t": "00:40",
+        "speaker": "Omar Haddad",
+        "text": "Haha, nice. Let's keep it quick though because I have to jump to a product alignment sync in ten minutes. Jae, you want to start us off?"
+      },
+      {
+        "t": "00:54",
+        "speaker": "Jae Park",
+        "text": "Sure. I am kicking off MOB-103 today. That is the one for push notifications for new reports on the iOS side. I'll drop the design link in the chat."
+      },
+      {
+        "t": "01:12",
+        "speaker": "Chloe Martin",
+        "text": "Oh, awesome. Jae, do you need any help with testing those apns payloads later? I can easily jump on a call and help you verify."
+      },
+      {
+        "t": "01:25",
+        "speaker": "Jae Park",
+        "text": "Thanks. I might take you up on that."
+      },
+      {
+        "t": "01:31",
+        "speaker": "Omar Haddad",
+        "text": "Perfect. Let's do, uh, Ravi next. What's on your plate?"
+      },
+      {
+        "t": "01:42",
+        "speaker": "Ravi Iyer",
+        "text": "Yeah! So yeah, I am diving into MOB-102 today. I'm so excited to finally get started on building out the new approval inbox screen. It is going to look super clean, and I'm planning to get the main layout and the navigation hooks completely wired up by this afternoon!"
+      },
+      {
+        "t": "02:08",
+        "speaker": "Omar Haddad",
+        "text": "Awesome energy, Ravi. Love to hear it. Chloe, you're up."
+      },
+      {
+        "t": "02:15",
+        "speaker": "Chloe Martin",
+        "text": "So, today I am starting on MOB-113, which is the offline receipt capture work. I'm really looking forward to digging into the local storage bits for that."
+      },
+      {
+        "t": "02:31",
+        "speaker": "Ravi Iyer",
+        "text": "Oh, offline capture is so key! Hey Chloe, if you want, we could [crosstalk] pair on the local database-"
+      },
+      {
+        "t": "02:39",
+        "speaker": "Chloe Martin",
+        "text": "[crosstalk] Oh, definitely! I would love to pair on that. I can help you with your layout stuff first if you want, and then we can look at the database together."
+      },
+      {
+        "t": "02:50",
+        "speaker": "Omar Haddad",
+        "text": "Wait, did you say offline receipt pasture? No, capture, right. My mind is already in my next meeting, sorry. Great teamwork there."
+      },
+      {
+        "t": "03:04",
+        "speaker": "Jae Park",
+        "text": "I put the [inaudible] links in the Zoom chat."
+      },
+      {
+        "t": "03:11",
+        "speaker": "Omar Haddad",
+        "text": "Excellent. Thanks, Jae. So, to recap, we have Jae on the iOS push notifications, Ravi starting the approval inbox, and Chloe beginning the offline receipt capture today. No blockers mentioned, right?"
+      },
+      {
+        "t": "03:28",
+        "speaker": "Ravi Iyer",
+        "text": "Nope, all good here!"
+      },
+      {
+        "t": "03:32",
+        "speaker": "Chloe Martin",
+        "text": "Nothing from me."
+      },
+      {
+        "t": "03:35",
+        "speaker": "Omar Haddad",
+        "text": "Perfect. Let's make it a great day, team. I'm gonna go prep for my next call. See ya!"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0112",
+          "present": true,
+          "evidence": "I am kicking off MOB-103 today. That is the one for push notifications for new reports on the iOS side."
+        },
+        {
+          "id": "F-0113",
+          "present": true,
+          "evidence": "I am diving into MOB-102 today. I'm so excited to finally get started on building out the new approval inbox screen."
+        },
+        {
+          "id": "F-0114",
+          "present": true,
+          "evidence": "today I am starting on MOB-113, which is the offline receipt capture work."
+        }
+      ],
+      "forbidden": [],
+      "unplanned": []
+    }
+  }
+}

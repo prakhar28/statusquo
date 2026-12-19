@@ -1,0 +1,180 @@
+{
+  "id": "M-standup-platform-d16",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 16,
+  "date": "2026-10-26",
+  "start": "2026-10-26T09:30:00-04:00",
+  "minutes": 15,
+  "title": "Platform daily standup",
+  "attendees": [
+    "marcus",
+    "arjun",
+    "sofia",
+    "liam",
+    "hana",
+    "aisha"
+  ],
+  "organizer": "marcus",
+  "team": "platform",
+  "brief_hash": "916e7ea5c0f937d7",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:01",
+        "speaker": "Marcus Chen",
+        "text": "All right, let's get started. Standard fifteen-minute standup, we have a lot to go through, so let's keep it tight. Uh, who wants to start? Maybe you, Arjun?"
+      },
+      {
+        "t": "00:23",
+        "speaker": "Arjun Mehta",
+        "text": "Yeah, sure, I can go first. So yesterday I spent most of my time on PLAT-107, which is basically about forcing SSO-only logins for each workspace. It's, you know, going okay. Should be fine."
+      },
+      {
+        "t": "00:54",
+        "speaker": "Sofia Novak",
+        "text": "Did you get that PR up for PLAT-107? I can review it fast."
+      },
+      {
+        "t": "01:05",
+        "speaker": "Arjun Mehta",
+        "text": "Not yet, there were some minor things but like I said, it should be fine. Sofia, what about your tasks?"
+      },
+      {
+        "t": "01:21",
+        "speaker": "Sofia Novak",
+        "text": "Right, so yesterday I focused on PLAT-108, setting up those SSO audit events. The core logic is done. I'm just cleaning it up now."
+      },
+      {
+        "t": "01:47",
+        "speaker": "Liam O'Connor",
+        "text": "Oh, neat. Hey, Sofia, did you see that new coffee machine they put on the third floor by the way? It has like three different espresso settings."
+      },
+      {
+        "t": "02:08",
+        "speaker": "Sofia Novak",
+        "text": "No, I drink regular drip. Focus, Liam."
+      },
+      {
+        "t": "02:18",
+        "speaker": "Liam O'Connor",
+        "text": "Right, sorry! Um, so for my update, yesterday I was looking at PLAT-114, which is the export UI in the admin console. I had some questions from some of the marketing guys who popped over, so I got a bit, you know, sidetracked helping them, but I made some progress on the UI layout."
+      },
+      {
+        "t": "02:49",
+        "speaker": "Marcus Chen",
+        "text": "Okay, thanks Liam. Let's make sure we keep the scope clear. Hana, you're up."
+      },
+      {
+        "t": "03:02",
+        "speaker": "Hana Sato",
+        "text": "Hi. Yesterday I worked on PLAT-109. That's the just-in-time user provisioning. Everything is moving along steadily. I am continuing on that today."
+      },
+      {
+        "t": "03:22",
+        "speaker": "Aisha Bello",
+        "text": "Thanks, Hana. I've got that noted down for PLAT-109. It's really good to see the progress there."
+      },
+      {
+        "t": "03:35",
+        "speaker": "Marcus Chen",
+        "text": "Aisha, did you have anything to add from the product side or any process flags?"
+      },
+      {
+        "t": "03:48",
+        "speaker": "Aisha Bello",
+        "text": "Yeah, I'm just tracking these items closely. I've updated our internal board to match what everyone just said about PLAT-107, PLAT-108, PLAT-114, and PLAT-109. Let me know if we need [inaudible] for testing."
+      },
+      {
+        "t": "04:12",
+        "speaker": "Liam O'Connor",
+        "text": "Wait, did you say testing or tasting? Like for the coffee?"
+      },
+      {
+        "t": "04:22",
+        "speaker": "Aisha Bello",
+        "text": "[crosstalk] Testing. No, definitely testing."
+      },
+      {
+        "t": "04:25",
+        "speaker": "Marcus Chen",
+        "text": "[crosstalk] Testing. Let's stay on track."
+      },
+      {
+        "t": "04:29",
+        "speaker": "Marcus Chen",
+        "text": "Okay, that's everyone. We are way ahead of schedule today, which is excellent. I'll let everyone get back to their focus blocks. Thanks, team."
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [
+      "unplanned status: The core logic is done. I'm just cleaning it up now.",
+      "unplanned status: I made some progress on the UI layout.",
+      "unplanned status: Everything is moving along steadily."
+    ],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": [
+          "unplanned status: The core logic is done. I'm just cleaning it up now.",
+          "unplanned status: I made some progress on the UI layout.",
+          "unplanned status: Everything is moving along steadily."
+        ]
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0325",
+          "present": true,
+          "evidence": "So yesterday I spent most of my time on PLAT-107, which is basically about forcing SSO-only logins for each workspace."
+        },
+        {
+          "id": "F-0326",
+          "present": true,
+          "evidence": "yesterday I focused on PLAT-108, setting up those SSO audit events."
+        },
+        {
+          "id": "F-0327",
+          "present": true,
+          "evidence": "yesterday I was looking at PLAT-114, which is the export UI in the admin console."
+        },
+        {
+          "id": "F-0328",
+          "present": true,
+          "evidence": "Yesterday I worked on PLAT-109. That's the just-in-time user provisioning."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0067",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": [
+        {
+          "kind": "status",
+          "quote": "The core logic is done. I'm just cleaning it up now."
+        },
+        {
+          "kind": "status",
+          "quote": "I made some progress on the UI layout."
+        },
+        {
+          "kind": "status",
+          "quote": "Everything is moving along steadily."
+        }
+      ]
+    }
+  }
+}

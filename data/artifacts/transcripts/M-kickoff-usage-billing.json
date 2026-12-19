@@ -1,0 +1,262 @@
+{
+  "id": "M-kickoff-usage-billing",
+  "artifact": "transcript",
+  "kind": "kickoff",
+  "day": 2,
+  "date": "2026-10-06",
+  "start": "2026-10-06T11:00:00-04:00",
+  "minutes": 45,
+  "title": "Kickoff: Usage-based billing",
+  "attendees": [
+    "grace",
+    "dana",
+    "mateo",
+    "priya",
+    "kwame"
+  ],
+  "organizer": "grace",
+  "feature": "usage-billing",
+  "brief_hash": "f078b74936a99068",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:05",
+        "speaker": "Dana Whitfield",
+        "text": "Hey everyone, happy Tuesday! Thanks for jumping on. Um, let's wait just a second for Mateo and Grace. Oh, there they are."
+      },
+      {
+        "t": "00:32",
+        "speaker": "Mateo Silva",
+        "text": "Hey. Sorry, I was just grabbing some water."
+      },
+      {
+        "t": "00:48",
+        "speaker": "Grace Kim",
+        "text": "Hi all, sorry I'm a bit late, just juggling a couple of threads. But I am here."
+      },
+      {
+        "t": "01:05",
+        "speaker": "Dana Whitfield",
+        "text": "No worries! So yeah, let's get into it. The main goal for this initiative is that we want to start charging our customers based on how many approved expense reports they actually process. We're going to meter this directly from our events pipeline."
+      },
+      {
+        "t": "01:34",
+        "speaker": "Kwame Asante",
+        "text": "Just to be clear, this is only for reports that have gone all the way through the approval flow, right? Not drafts or submitted ones?"
+      },
+      {
+        "t": "01:50",
+        "speaker": "Dana Whitfield",
+        "text": "Exactly, only fully approved ones. And our target launch date is Nov 20. It's super exciting."
+      },
+      {
+        "t": "02:11",
+        "speaker": "Priya Raman",
+        "text": "Nov 20 is pretty soon. We have a lot of infrastructure pieces to set up if we want to hook into the events pipeline. It can be pretty flaky when under heavy load."
+      },
+      {
+        "t": "02:35",
+        "speaker": "Mateo Silva",
+        "text": "From the design side, it's pretty straightforward. I can commit to having the mocks ready for our design review on Tue Oct 13. I'll keep it simple, good enough for v1."
+      },
+      {
+        "t": "03:02",
+        "speaker": "Dana Whitfield",
+        "text": "Perfect, thanks Mateo! That timeline works beautifully."
+      },
+      {
+        "t": "03:15",
+        "speaker": "Grace Kim",
+        "text": "Sorry, I was typing an email. Mateo, did you say the thirteenth? Awesome. Let's start breaking down the engineering work items so we can assign them."
+      },
+      {
+        "t": "03:40",
+        "speaker": "Priya Raman",
+        "text": "I can own the metering consumer for expense events. That'll probably take me about 6 days to get fully built and tested."
+      },
+      {
+        "t": "04:02",
+        "speaker": "Kwame Asante",
+        "text": "I can take the usage aggregation job. I estimate that will be about 5 days of work on my end."
+      },
+      {
+        "t": "04:22",
+        "speaker": "Priya Raman",
+        "text": "I'll also grab the Stripe metered price sync. That should be around 5 days, assuming Stripe's API behaves."
+      },
+      {
+        "t": "04:45",
+        "speaker": "Kwame Asante",
+        "text": "For the admin side, I can build the usage dashboard for admins. That will probably take about 6 days to build out the UI and wire it up."
+      },
+      {
+        "t": "05:10",
+        "speaker": "Priya Raman",
+        "text": "And we need the PDF—well, not just PDF, but the invoice line items for usage. I'll handle that. That's about 5 days of work."
+      },
+      {
+        "t": "05:35",
+        "speaker": "Kwame Asante",
+        "text": "We'll also need to let customers know if they are hitting limits or high volume, so I can take the usage alert emails. I'm thinking that's about 4 days."
+      },
+      {
+        "t": "05:58",
+        "speaker": "Priya Raman",
+        "text": "We definitely need to think about historical data. I can take the work item to backfill historical usage. It should take me about 4 days to write the scripts and run them safely."
+      },
+      {
+        "t": "06:22",
+        "speaker": "Kwame Asante",
+        "text": "I'll handle the usage API for customers as well so they can query their own consumption. Give me about 5 days for that one."
+      },
+      {
+        "t": "06:45",
+        "speaker": "Priya Raman",
+        "text": "And lastly, we have to handle proration for mid-cycle plan changes. I can take that on. It's always tricky but I think it's about 5 days."
+      },
+      {
+        "t": "07:12",
+        "speaker": "Dana Whitfield",
+        "text": "This is great, you two are absolute rockstars! We have everything covered. [crosstalk] It looks like—"
+      },
+      {
+        "t": "07:21",
+        "speaker": "Grace Kim",
+        "text": "[crosstalk] Sorry, go ahead Dana."
+      },
+      {
+        "t": "07:23",
+        "speaker": "Dana Whitfield",
+        "text": "Oh, I was just saying we have a really solid plan here. With Mateo's designs next week, we are in a perfect position."
+      },
+      {
+        "t": "07:45",
+        "speaker": "Mateo Silva",
+        "text": "Yeah, it sounds like a plan. By the way, did anyone try that new coffee place downstairs? The espresso is, like, life-changing."
+      },
+      {
+        "t": "08:02",
+        "speaker": "Grace Kim",
+        "text": "Oh, the one with the blue sign? I've been meaning to. I desperately need stronger espresso this week."
+      },
+      {
+        "t": "08:18",
+        "speaker": "Priya Raman",
+        "text": "I tried their cold brew, but it was a bit too, uh, acidic for me. Anyway, back to the implementation, do we have a plan for where the [inaudible] data is stored?"
+      },
+      {
+        "t": "08:40",
+        "speaker": "Kwame Asante",
+        "text": "Wait, did you say the abuse data or the database?"
+      },
+      {
+        "t": "08:48",
+        "speaker": "Priya Raman",
+        "text": "Oh, sorry, I said usage data. My mic must have cut out."
+      },
+      {
+        "t": "09:05",
+        "speaker": "Dana Whitfield",
+        "text": "Yeah, we can coordinate that once Mateo shares the mocks on the thirteenth. I think we are in a really good spot for our launch date. Thanks everyone!"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [
+      "unplanned risk: We have a lot of infrastructure pieces to set up if we want to hook into the events pipeline. It can be pretty flaky when under heavy load."
+    ],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": [
+          "unplanned risk: We have a lot of infrastructure pieces to set up if we want to hook into the events pipeline. It can be pretty flaky when under heavy load."
+        ]
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0030",
+          "present": true,
+          "evidence": "The main goal for this initiative is that we want to start charging our customers based on how many approved expense reports they actually process. We're going to meter this directly from our events pipeline."
+        },
+        {
+          "id": "F-0031",
+          "present": true,
+          "evidence": "And our target launch date is Nov 20."
+        },
+        {
+          "id": "F-0032",
+          "present": true,
+          "evidence": "I can commit to having the mocks ready for our design review on Tue Oct 13."
+        },
+        {
+          "id": "F-0033",
+          "present": true,
+          "evidence": "I can own the metering consumer for expense events. That'll probably take me about 6 days to get fully built and tested."
+        },
+        {
+          "id": "F-0034",
+          "present": true,
+          "evidence": "I can take the usage aggregation job. I estimate that will be about 5 days of work on my end."
+        },
+        {
+          "id": "F-0035",
+          "present": true,
+          "evidence": "I'll also grab the Stripe metered price sync. That should be around 5 days, assuming Stripe's API behaves."
+        },
+        {
+          "id": "F-0036",
+          "present": true,
+          "evidence": "For the admin side, I can build the usage dashboard for admins. That will probably take about 6 days to build out the UI and wire it up."
+        },
+        {
+          "id": "F-0037",
+          "present": true,
+          "evidence": "And we need the PDF—well, not just PDF, but the invoice line items for usage. I'll handle that. That's about 5 days of work."
+        },
+        {
+          "id": "F-0038",
+          "present": true,
+          "evidence": "so I can take the usage alert emails. I'm thinking that's about 4 days."
+        },
+        {
+          "id": "F-0039",
+          "present": true,
+          "evidence": "I can take the work item to backfill historical usage. It should take me about 4 days to write the scripts and run them safely."
+        },
+        {
+          "id": "F-0040",
+          "present": true,
+          "evidence": "I'll handle the usage API for customers as well so they can query their own consumption. Give me about 5 days for that one."
+        },
+        {
+          "id": "F-0041",
+          "present": true,
+          "evidence": "And lastly, we have to handle proration for mid-cycle plan changes. I can take that on. It's always tricky but I think it's about 5 days."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0003",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": [
+        {
+          "kind": "risk",
+          "quote": "We have a lot of infrastructure pieces to set up if we want to hook into the events pipeline. It can be pretty flaky when under heavy load."
+        }
+      ]
+    }
+  }
+}

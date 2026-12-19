@@ -1,0 +1,178 @@
+{
+  "id": "M-standup-platform-d08",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 8,
+  "date": "2026-10-14",
+  "start": "2026-10-14T09:30:00-04:00",
+  "minutes": 15,
+  "title": "Platform daily standup",
+  "attendees": [
+    "marcus",
+    "arjun",
+    "sofia",
+    "liam",
+    "hana"
+  ],
+  "organizer": "marcus",
+  "team": "platform",
+  "brief_hash": "d854ab1adb80aa89",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:01",
+        "speaker": "Marcus Chen",
+        "text": "All right, let's get started with the Platform daily. Good to see everyone. Hope your week is going well. We have a lot of grounds to cover today, so let's jump right in. Arjun, do you want to kick things off?"
+      },
+      {
+        "t": "00:23",
+        "speaker": "Arjun Mehta",
+        "text": "Yeah, sure. Um, yesterday I was working on PLAT-102, which is the SAML login flow with Okta. I think I'm making pretty decent progress on it. Uh, we had a couple of small configuration bumps, but it should be fine. I'll keep plugging away on that today."
+      },
+      {
+        "t": "00:51",
+        "speaker": "Marcus Chen",
+        "text": "Awesome, thanks. Sofia, you are next on my list."
+      },
+      {
+        "t": "00:58",
+        "speaker": "Sofia Novak",
+        "text": "Yesterday I focused on PLAT-103, getting the Azure AD OIDC support wrapped up. PR #413 is now open and ready for someone to review. Today, I am starting PLAT-106, which is the new SSO settings page in the admin console."
+      },
+      {
+        "t": "01:21",
+        "speaker": "Marcus Chen",
+        "text": "Nice, thank you Sofia. I'll take a look at that PR later this morning if nobody else gets to it first. Liam, how are things on your side?"
+      },
+      {
+        "t": "01:34",
+        "speaker": "Liam O'Connor",
+        "text": "Hey, morning guys. So yeah, yesterday I got pulled into a few different directions, but I did spend time on PLAT-115. That's the SEV-2 follow-up for paginating those audit export queries, you know, so we don't crash the database. I opened PR #414 for it. And, uh, today I'm going to start looking into PLAT-116. That's the retention settings for the audit export."
+      },
+      {
+        "t": "02:08",
+        "speaker": "Sofia Novak",
+        "text": "I can review #414 right after this standup, Liam."
+      },
+      {
+        "t": "02:14",
+        "speaker": "Liam O'Connor",
+        "text": "Oh, awesome! Thanks, Sofia. You're always so fast with those."
+      },
+      {
+        "t": "02:20",
+        "speaker": "Marcus Chen",
+        "text": "Great collaboration. Hana, what's your update?"
+      },
+      {
+        "t": "02:26",
+        "speaker": "Hana Sato",
+        "text": "Yesterday I worked on PLAT-112. That's the CSV export job. It's moving along steadily."
+      },
+      {
+        "t": "02:39",
+        "speaker": "Marcus Chen",
+        "text": "Perfect, short and sweet. Are you continuing on that today or moving to something else?"
+      },
+      {
+        "t": "02:47",
+        "speaker": "Hana Sato",
+        "text": "Yes, continuing on the CSV export job today."
+      },
+      {
+        "t": "02:54",
+        "speaker": "Marcus Chen",
+        "text": "Excellent. Any blockers or anything else the team needs to align on? We have a few minutes left."
+      },
+      {
+        "t": "03:02",
+        "speaker": "Liam O'Connor",
+        "text": "Oh, by the way, did anyone see that new coffee machine they installed on the third floor? It has like... it actually grinds the beans fresh every time instead of using those stale pods. I think I'm going to walk over there after this [crosstalk] because the second floor one is..."
+      },
+      {
+        "t": "03:20",
+        "speaker": "Sofia Novak",
+        "text": "[crosstalk] Yeah, it's actually decent. I tried it yesterday."
+      },
+      {
+        "t": "03:24",
+        "speaker": "Arjun Mehta",
+        "text": "The espresso option on it is, um, it's actually quite strong. I had two cups and I was [inaudible] for hours."
+      },
+      {
+        "t": "03:33",
+        "speaker": "Marcus Chen",
+        "text": "Wait, did you say you were buzzing or baking for hours?"
+      },
+      {
+        "t": "03:38",
+        "speaker": "Arjun Mehta",
+        "text": "Oh, buzzing. Buzzing from the caffeine."
+      },
+      {
+        "t": "03:42",
+        "speaker": "Marcus Chen",
+        "text": "Ah, got it. Well, let's try to stay focused on our current tasks. But yes, enjoy the fresh coffee. If we don't have any actual work blockers, we can wrap this up early and get some time back. Thanks, everyone. Let's have a productive day."
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0171",
+          "present": true,
+          "evidence": "Arjun Mehta: Yeah, sure. Um, yesterday I was working on PLAT-102, which is the SAML login flow with Okta."
+        },
+        {
+          "id": "F-0172",
+          "present": true,
+          "evidence": "Sofia Novak: Yesterday I focused on PLAT-103, getting the Azure AD OIDC support wrapped up. PR #413 is now open and ready for someone to review."
+        },
+        {
+          "id": "F-0173",
+          "present": true,
+          "evidence": "Today, I am starting PLAT-106, which is the new SSO settings page in the admin console."
+        },
+        {
+          "id": "F-0174",
+          "present": true,
+          "evidence": "Liam O'Connor: Hey, morning guys. So yeah, yesterday I got pulled into a few different directions, but I did spend time on PLAT-115. That's the SEV-2 follow-up for paginating those audit export queries, you know, so we don't crash the database. I opened PR #414 for it."
+        },
+        {
+          "id": "F-0175",
+          "present": true,
+          "evidence": "And, uh, today I'm going to start looking into PLAT-116. That's the retention settings for the audit export."
+        },
+        {
+          "id": "F-0176",
+          "present": true,
+          "evidence": "Hana Sato: Yesterday I worked on PLAT-112. That's the CSV export job."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0018",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

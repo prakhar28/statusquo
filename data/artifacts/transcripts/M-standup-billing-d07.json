@@ -1,0 +1,147 @@
+{
+  "id": "M-standup-billing-d07",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 7,
+  "date": "2026-10-13",
+  "start": "2026-10-13T09:45:00-04:00",
+  "minutes": 15,
+  "title": "Billing daily standup",
+  "attendees": [
+    "grace",
+    "priya",
+    "tom",
+    "kwame",
+    "lucia"
+  ],
+  "organizer": "grace",
+  "team": "billing",
+  "brief_hash": "638a1952eb432e4c",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:05",
+        "speaker": "Grace Kim",
+        "text": "Hey everyone, happy Tuesday. Uh, let's get our daily sync rolling. Sorry, I'm just responding to this thread with product real quick. Um, who wants to kick us off today? Tom, how about you?"
+      },
+      {
+        "t": "00:23",
+        "speaker": "Tom Becker",
+        "text": "Yeah, sure thing! So, yesterday I was diving deep into BILL-113, which is all about getting that Stripe Checkout session integration sorted. Man, Stripe's docs are a wild ride sometimes, like a choose-your-own-adventure book but with more API keys. I also found this hilarious meme about webhooks that I've got to share in Slack later."
+      },
+      {
+        "t": "00:51",
+        "speaker": "Grace Kim",
+        "text": "Haha, please do. So yeah, sounds like good progress there. What about you, Priya?"
+      },
+      {
+        "t": "01:03",
+        "speaker": "Priya Raman",
+        "text": "Yesterday I focused on BILL-104, working through the sync for Stripe metered pricing. That part is moving along fine, but, well, BILL-102 is still totally blocked. We're still seeing those duplicate expense events after Kafka rebalances. It's incredibly frustrating because it keeps throwing off our counts."
+      },
+      {
+        "t": "01:28",
+        "speaker": "Kwame Asante",
+        "text": "Ah, okay. Priya, so with those double counts from the consumer group rebalancing, is that affecting all event types or just those specific ones?"
+      },
+      {
+        "t": "01:45",
+        "speaker": "Priya Raman",
+        "text": "[crosstalk] It's just the expense events right now."
+      },
+      {
+        "t": "01:47",
+        "speaker": "Kwame Asante",
+        "text": "[crosstalk] Okay, I see. For my update, yesterday I spent my time on BILL-103. I was refactoring the usage aggregation job to handle the data load more efficiently."
+      },
+      {
+        "t": "02:08",
+        "speaker": "Grace Kim",
+        "text": "Great, thanks Kwame. Sorry, I missed a second of that, was replying to an email. Uh, did you say the aggregation job is... oh, never mind, I see your update. Let's move to Lucia."
+      },
+      {
+        "t": "02:24",
+        "speaker": "Lucia Ferreira",
+        "text": "Um, hi everyone. So, yesterday I was working on BILL-112, which is the plan picker page. I, uh, I actually ran into a small setup issue with the CSS framework we use, so I got a bit stuck and probably should have reached out sooner. I might need a quick hand with that today if anyone has five minutes?"
+      },
+      {
+        "t": "02:49",
+        "speaker": "Tom Becker",
+        "text": "Oh, the plan liquor page? I mean, plan picker page. Yeah, I can totally help you look at that CSS stuff right after this, Lucia. It can be super finicky."
+      },
+      {
+        "t": "03:02",
+        "speaker": "Lucia Ferreira",
+        "text": "That would be awesome, thanks Tom."
+      },
+      {
+        "t": "03:08",
+        "speaker": "Grace Kim",
+        "text": "Awesome. Thanks for stepping up, Tom. Let's keep working through those blockers, especially that [inaudible] issue Priya mentioned. Let's sync offline if we need to. Thanks everyone, have a good day!"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [
+      "unplanned ticket: BILL-102"
+    ],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": [
+          "unplanned ticket: BILL-102"
+        ]
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0162",
+          "present": true,
+          "evidence": "Yesterday I focused on BILL-104, working through the sync for Stripe metered pricing."
+        },
+        {
+          "id": "F-0163",
+          "present": true,
+          "evidence": "BILL-102 is still totally blocked. We're still seeing those duplicate expense events after Kafka rebalances."
+        },
+        {
+          "id": "F-0164",
+          "present": true,
+          "evidence": "yesterday I was diving deep into BILL-113, which is all about getting that Stripe Checkout session integration sorted"
+        },
+        {
+          "id": "F-0165",
+          "present": true,
+          "evidence": "yesterday I spent my time on BILL-103. I was refactoring the usage aggregation job"
+        },
+        {
+          "id": "F-0166",
+          "present": true,
+          "evidence": "yesterday I was working on BILL-112, which is the plan picker page."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0016",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": [
+        {
+          "kind": "ticket",
+          "quote": "BILL-102"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "id": "M-standup-billing-d19",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 19,
+  "date": "2026-10-29",
+  "start": "2026-10-29T09:45:00-04:00",
+  "minutes": 15,
+  "title": "Billing daily standup",
+  "attendees": [
+    "grace",
+    "priya",
+    "tom",
+    "kwame",
+    "lucia"
+  ],
+  "organizer": "grace",
+  "team": "billing",
+  "brief_hash": "3cbf43d1bc8d79f9",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:02",
+        "speaker": "Grace Kim",
+        "text": "Morning, everyone. Uh, let's get our daily sync going. I'm just looking at the board while multitasking a couple of Slack threads, so, Tom, do you want to kick us off today?"
+      },
+      {
+        "t": "00:21",
+        "speaker": "Tom Becker",
+        "text": "Yeah, sure thing! So, uh, yesterday I was deep in the weeds with BILL-117. That's all the coupon and promo codes stuff. It's actually pretty fun logic to write, makes me want to go shopping, honestly, though my wallet would probably hate me. Anyway, no real roadblocks there. I'm just continuing to plug away on that today."
+      },
+      {
+        "t": "00:50",
+        "speaker": "Grace Kim",
+        "text": "Awesome, thanks Tom. Let's go to, um, Priya next."
+      },
+      {
+        "t": "01:03",
+        "speaker": "Priya Raman",
+        "text": "Hi. So yesterday I spent my time on BILL-108. That's the backfill of historical usage. I finally got PR #241 merged, which is great. But, yeah, BILL-102 is still totally blocked by that annoying duplicate expense events after Kafka rebalances issue. Our infrastructure is just so flaky with these rebalances, and it's super frustrating to deal with."
+      },
+      {
+        "t": "01:38",
+        "speaker": "Kwame Asante",
+        "text": "Priya, on the Kafka [crosstalk] thing... sorry, go ahead."
+      },
+      {
+        "t": "01:42",
+        "speaker": "Priya Raman",
+        "text": "No, you go, Kwame."
+      },
+      {
+        "t": "01:45",
+        "speaker": "Kwame Asante",
+        "text": "I was just going to ask, is that Kafka issue causing data inconsistency on the staging environment right now, or is it just pausing your verification?"
+      },
+      {
+        "t": "01:58",
+        "speaker": "Priya Raman",
+        "text": "It's just halting my verification for BILL-102 because we can't guarantee the event deduplication logic is working correctly while the cluster is acting up. It's [inaudible] until we get a stable stream."
+      },
+      {
+        "t": "02:14",
+        "speaker": "Kwame Asante",
+        "text": "I see, thank you for clarifying. As for my update, yesterday I finished up my work on BILL-107, which is the usage alert emails, and I opened PR #242 for that. Today, I am moving on to start BILL-109, the usage API for customers."
+      },
+      {
+        "t": "02:40",
+        "speaker": "Grace Kim",
+        "text": "Perfect, thanks Kwame. Good luck with the API. Lucia, how are things going on your end?"
+      },
+      {
+        "t": "02:51",
+        "speaker": "Lucia Ferreira",
+        "text": "Um, hello. Yes, yesterday I worked on BILL-118, which is the receipt emails. I got through the bulk of the implementation, so yeah. I'm just continuing with that today, and I think I might need some help with the layout later if anyone has some time to spare."
+      },
+      {
+        "t": "03:15",
+        "speaker": "Tom Becker",
+        "text": "I can definitely help out with the, uh, layout stuff, Lucia! I love making things look pretty. Just ping me on Slack whenever you're ready."
+      },
+      {
+        "t": "03:26",
+        "speaker": "Lucia Ferreira",
+        "text": "Oh, that would be great, Tom. Thank you so much."
+      },
+      {
+        "t": "03:32",
+        "speaker": "Grace Kim",
+        "text": "Great teamwork. And, Priya, I hear you on the infrastructure flakiness. Hopefully, we can get that sorted out soon so we can unblock your task. Well, that seems to cover everyone for today's updates. I'll let you all get back to it. Thanks, everyone!"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 3,
+    "problems": [],
+    "warnings": [
+      "unplanned ticket: BILL-102"
+    ],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": false,
+        "problems": [
+          "unplanned ticket: BILL-102",
+          "unplanned work: I'm happy to look at those receipt emails with you, Lucia."
+        ],
+        "warnings": [
+          "unplanned status: I'm finding it a bit tricky to get the formatting right and might need some help."
+        ]
+      },
+      {
+        "attempt": 2,
+        "passed": false,
+        "problems": [
+          "unplanned blocker: Lucia Ferreira: I actually got a bit stuck on the template formatting, so it took me longer than I expected. I should have probably asked for help earlier yeste"
+        ],
+        "warnings": []
+      },
+      {
+        "attempt": 3,
+        "passed": false,
+        "problems": [
+          "unplanned ticket: BILL-102"
+        ],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0378",
+          "present": true,
+          "evidence": "Priya Raman: Hi. So yesterday I spent my time on BILL-108. That's the backfill of historical usage. I finally got PR #241 merged"
+        },
+        {
+          "id": "F-0379",
+          "present": true,
+          "evidence": "Priya Raman: ...BILL-102 is still totally blocked by that annoying duplicate expense events after Kafka rebalances issue."
+        },
+        {
+          "id": "F-0380",
+          "present": true,
+          "evidence": "Tom Becker: So, uh, yesterday I was deep in the weeds with BILL-117. That's all the coupon and promo codes stuff."
+        },
+        {
+          "id": "F-0381",
+          "present": true,
+          "evidence": "Kwame Asante: ...yesterday I finished up my work on BILL-107, which is the usage alert emails, and I opened PR #242 for that."
+        },
+        {
+          "id": "F-0382",
+          "present": true,
+          "evidence": "Kwame Asante: Today, I am moving on to start BILL-109, the usage API for customers."
+        },
+        {
+          "id": "F-0383",
+          "present": true,
+          "evidence": "Lucia Ferreira: Yes, yesterday I worked on BILL-118, which is the receipt emails."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0086",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": [
+        {
+          "kind": "ticket",
+          "quote": "BILL-102"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "id": "S-025",
+  "artifact": "slack",
+  "kind": "date_drift",
+  "day": 13,
+  "date": "2026-10-21",
+  "start": "2026-10-21T13:03:00-04:00",
+  "feature": "self-serve-checkout",
+  "channel": "#feat-self-serve-checkout",
+  "participants": [
+    "tom",
+    "dana"
+  ],
+  "brief_hash": "9d9c34e234cf211a",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "messages": [
+      {
+        "minute": 0,
+        "user": "Tom Becker",
+        "text": "hey Dana! been staring at the build and thinking about the timeline. realistically self-serve checkout lands around Nov 17, not Nov 13. also did you know that on Nov 17 back in 1970 the computer mouse patent was officially registered? coincidence? i think not! anyway my cat is currently sleeping on my keyboard so that adds at least a 5 minute delay haha",
+        "reactions": [
+          "joy"
+        ],
+        "ts": "2026-10-21T13:03:00-04:00"
+      },
+      {
+        "minute": 4,
+        "user": "Dana Whitfield",
+        "text": "haha love the trivia Tom! :tada: let's keep Nov 13 as the official date for now though! super excited to get this over the finish line!",
+        "reactions": [
+          "rocket",
+          "thumbsup"
+        ],
+        "ts": "2026-10-21T13:07:00-04:00"
+      },
+      {
+        "minute": 5,
+        "user": "Tom Becker",
+        "text": "sounds good! fingers crossed the keyboard warming shift ends soon so i can type faster :cat2:",
+        "reactions": [
+          "laughing"
+        ],
+        "ts": "2026-10-21T13:08:00-04:00"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0423",
+          "present": true,
+          "evidence": "realistically self-serve checkout lands around Nov 17, not Nov 13"
+        },
+        {
+          "id": "F-0424",
+          "present": true,
+          "evidence": "let's keep Nov 13 as the official date for now though"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0104",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

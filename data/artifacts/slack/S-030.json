@@ -1,0 +1,106 @@
+{
+  "id": "S-030",
+  "artifact": "slack",
+  "kind": "chatter",
+  "day": 15,
+  "date": "2026-10-23",
+  "start": "2026-10-23T12:37:00-04:00",
+  "channel": "#team-billing",
+  "participants": [
+    "tom",
+    "kwame",
+    "lucia"
+  ],
+  "brief_hash": "6c443732c8c1b366",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "messages": [
+      {
+        "minute": 0,
+        "user": "Tom Becker",
+        "text": "hey gang, i know it is only mid-week but my stomach is already living on friday time. where are we grabbing lunch on friday? i am thinking that new taco truck down on 4th or maybe the gourmet grilled cheese spot. thoughts?? :taco:",
+        "reactions": [
+          "joy",
+          "yum"
+        ],
+        "ts": "2026-10-23T12:37:00-04:00"
+      },
+      {
+        "minute": 4,
+        "user": "Kwame Asante",
+        "text": "Are we talking about the truck with the green canopy, Tom? I noticed they have a very long line around noon. Or is there another one further down?",
+        "reactions": [],
+        "ts": "2026-10-23T12:41:00-04:00"
+      },
+      {
+        "minute": 9,
+        "user": "Lucia Ferreira",
+        "text": "um, if you guys are going to the taco truck i would love to join too... if that is okay? i have been wanting to try their spicy salsa but wasn't sure if it's too crowded",
+        "reactions": [
+          "heart_eyes"
+        ],
+        "ts": "2026-10-23T12:46:00-04:00"
+      },
+      {
+        "minute": 10,
+        "user": "Tom Becker",
+        "text": "of course it is okay lucia! the more the merrier! and yes kwame that is the one, the green canopy. the line moves super fast though because the guy running the grill is basically a wizard. last time he flipped five tortillas at once i swear",
+        "reactions": [
+          "laughing"
+        ],
+        "ts": "2026-10-23T12:47:00-04:00"
+      },
+      {
+        "minute": 15,
+        "user": "Kwame Asante",
+        "text": "Ah, I see. If the line moves quickly, then the taco truck sounds like an excellent choice for Friday. Shall we plan to head out slightly before noon to beat the main rush?",
+        "reactions": [
+          "thumbsup"
+        ],
+        "ts": "2026-10-23T12:52:00-04:00"
+      },
+      {
+        "minute": 17,
+        "user": "Lucia Ferreira",
+        "text": "that sounds perfect, thank you both! :pray:",
+        "reactions": [
+          "slight_smile"
+        ],
+        "ts": "2026-10-23T12:54:00-04:00"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0453",
+          "present": true,
+          "evidence": "where are we grabbing lunch on friday?"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0108",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

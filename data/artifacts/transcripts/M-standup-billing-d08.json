@@ -1,0 +1,181 @@
+{
+  "id": "M-standup-billing-d08",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 8,
+  "date": "2026-10-14",
+  "start": "2026-10-14T09:45:00-04:00",
+  "minutes": 15,
+  "title": "Billing daily standup",
+  "attendees": [
+    "grace",
+    "priya",
+    "tom",
+    "kwame",
+    "lucia"
+  ],
+  "organizer": "grace",
+  "team": "billing",
+  "brief_hash": "f66a0261281d09f3",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:00",
+        "speaker": "Grace Kim",
+        "text": "Alright, let's get going. Happy Wednesday, everyone. I know we're all busy so, um, let's keep it quick. Who wants to go first? Priya?"
+      },
+      {
+        "t": "00:21",
+        "speaker": "Priya Raman",
+        "text": "Sure, I can go. So yesterday I spent my time working on BILL-104. That's the one for syncing the Stripe metered prices. It's moving along, but yeah, our staging environment was a bit flaky yesterday as usual. Still got it done though."
+      },
+      {
+        "t": "00:48",
+        "speaker": "Grace Kim",
+        "text": "Awesome, thanks. Yeah, staging is... well, you know. Tom, how about you?"
+      },
+      {
+        "t": "01:02",
+        "speaker": "Tom Becker",
+        "text": "Hey, morning! So, uh, yesterday I was diving deep into BILL-113. That's the Stripe Checkout session integration. Also, did anyone see that wild game last night? The ending was absolutely insane! I couldn't believe they missed that shot."
+      },
+      {
+        "t": "01:25",
+        "speaker": "Grace Kim",
+        "text": "Oh, wait, did they lose? I missed the end of it because my dog started barking at the, um, mailman."
+      },
+      {
+        "t": "01:34",
+        "speaker": "Priya Raman",
+        "text": "Can we maybe [crosstalk] focus on the standup?"
+      },
+      {
+        "t": "01:37",
+        "speaker": "Tom Becker",
+        "text": "Oh, right! [crosstalk] Sorry about that, got carried away. So yeah, anyway, the checkout session work is looking good. That was my main focus yesterday."
+      },
+      {
+        "t": "01:49",
+        "speaker": "Grace Kim",
+        "text": "Perfect, sorry about that tangent. Thanks Tom. Kwame, you want to go next?"
+      },
+      {
+        "t": "02:02",
+        "speaker": "Kwame Asante",
+        "text": "Yes. Hello everyone. Yesterday I spent my time working on BILL-103. That is the usage aggregation job. I am making steady progress on it. I do have a small question for Priya later, but nothing urgent."
+      },
+      {
+        "t": "02:35",
+        "speaker": "Priya Raman",
+        "text": "Yeah, definitely. Just ping me on Slack whenever you're ready, Kwame."
+      },
+      {
+        "t": "02:44",
+        "speaker": "Grace Kim",
+        "text": "Great. Lucia, how are things going on your end?"
+      },
+      {
+        "t": "02:51",
+        "speaker": "Lucia Ferreira",
+        "text": "Hi. So yesterday I worked on the plan picker page, which is under BILL-112. I actually opened pull request... I mean PR #233 for that. I was a bit unsure about some of the styles, so sorry for the delay on that."
+      },
+      {
+        "t": "03:18",
+        "speaker": "Grace Kim",
+        "text": "No worries at all! Don't hesitate to ask for help earlier next time, we're all here to support. What are you looking at today?"
+      },
+      {
+        "t": "03:29",
+        "speaker": "Lucia Ferreira",
+        "text": "Today I am starting on BILL-115, which is the trial-to-paid upgrade flow. I will let you know if I get stuck on anything there."
+      },
+      {
+        "t": "03:45",
+        "speaker": "Grace Kim",
+        "text": "That sounds like a great plan. We can definitely pair up if you need a second pair of eyes on the upgrade flow. I think that covers everyone's updates, right? Unless... [inaudible] had something else?"
+      },
+      {
+        "t": "04:02",
+        "speaker": "Kwame Asante",
+        "text": "I think we are good. Just to clarify, Lucia, did you say PR #233?"
+      },
+      {
+        "t": "04:15",
+        "speaker": "Lucia Ferreira",
+        "text": "Yes, that's correct. It is PR #233. I put the link in the team channel as well."
+      },
+      {
+        "t": "04:25",
+        "speaker": "Kwame Asante",
+        "text": "Excellent, thank you. I will take a look at that right after this meeting."
+      },
+      {
+        "t": "04:32",
+        "speaker": "Grace Kim",
+        "text": "Awesome. Thanks everyone for the updates. Let's get back to it and have a productive day!"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 2,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": false,
+        "problems": [
+          "unplanned blocker: I'm getting so tired of our flaky staging infra, honestly. It keeps throwing timeout errors when I try to run tests."
+        ],
+        "warnings": []
+      },
+      {
+        "attempt": 2,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0177",
+          "present": true,
+          "evidence": "Priya Raman: Sure, I can go. So yesterday I spent my time working on BILL-104. That's the one for syncing the Stripe metered prices."
+        },
+        {
+          "id": "F-0178",
+          "present": true,
+          "evidence": "Tom Becker: Hey, morning! So, uh, yesterday I was diving deep into BILL-113. That's the Stripe Checkout session integration."
+        },
+        {
+          "id": "F-0179",
+          "present": true,
+          "evidence": "Kwame Asante: Yesterday I spent my time working on BILL-103. That is the usage aggregation job."
+        },
+        {
+          "id": "F-0180",
+          "present": true,
+          "evidence": "Lucia Ferreira: Hi. So yesterday I worked on the plan picker page, which is under BILL-112. I actually opened pull request... I mean PR #233 for that."
+        },
+        {
+          "id": "F-0181",
+          "present": true,
+          "evidence": "Lucia Ferreira: Today I am starting on BILL-115, which is the trial-to-paid upgrade flow."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0019",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

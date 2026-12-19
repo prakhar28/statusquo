@@ -1,0 +1,75 @@
+{
+  "id": "S-009",
+  "artifact": "slack",
+  "kind": "chatter",
+  "day": 6,
+  "date": "2026-10-12",
+  "start": "2026-10-12T12:48:00-04:00",
+  "channel": "#team-platform",
+  "participants": [
+    "marcus",
+    "aisha",
+    "arjun"
+  ],
+  "brief_hash": "7bc73d69457f00c5",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "messages": [
+      {
+        "minute": 0,
+        "user": "Aisha Bello",
+        "text": "hey team, was listening to a great episode on building scalable API gateways last night. sharing it here if anyone is interested <https://example.com/podcasts/api-scaling-deepdive>",
+        "ts": "2026-10-12T12:48:00-04:00"
+      },
+      {
+        "minute": 4,
+        "user": "Arjun Mehta",
+        "text": "ah think i know that podcast, should be fine to listen during my commute tomorrow. thanks for sharing",
+        "ts": "2026-10-12T12:52:00-04:00"
+      },
+      {
+        "minute": 12,
+        "user": "Marcus Chen",
+        "text": "Thanks Aisha. Let's add this to our shared resource library. I'll make sure it's linked in our team agenda doc for our next sync so everyone has it on their radar.",
+        "reactions": [
+          "thumbsup",
+          "white_check_mark"
+        ],
+        "ts": "2026-10-12T13:00:00-04:00"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0446",
+          "present": true,
+          "evidence": "was listening to a great episode on building scalable API gateways last night. sharing it here if anyone is interested"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0108",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

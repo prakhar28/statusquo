@@ -1,0 +1,170 @@
+{
+  "id": "M-standup-mobile-d14",
+  "artifact": "transcript",
+  "kind": "standup",
+  "day": 14,
+  "date": "2026-10-22",
+  "start": "2026-10-22T10:00:00-04:00",
+  "minutes": 15,
+  "title": "Mobile daily standup",
+  "attendees": [
+    "omar",
+    "jae",
+    "ravi",
+    "chloe"
+  ],
+  "organizer": "omar",
+  "team": "mobile",
+  "brief_hash": "1c466fafbf2390a0",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "lines": [
+      {
+        "t": "00:01",
+        "speaker": "Omar Haddad",
+        "text": "Alright, welcome everyone to the mobile sync. Uh, sorry I'm a minute late, I was actually double-booked with the product alignment call but I dropped out of that one. Let's, like, get right into it so we can keep this brief today."
+      },
+      {
+        "t": "00:45",
+        "speaker": "Jae Park",
+        "text": "Sure. Yesterday I spent my time on MOB-107, which is that report detail view. I'll drop the PR link in the chat. But MOB-103 is still stuck. We are blocked by that APNs auth key revoked issue. Still no change there."
+      },
+      {
+        "t": "01:12",
+        "speaker": "Omar Haddad",
+        "text": "Oh, right, the APNs thing. That's, um, super annoying. Chloe, did you have a chance to look at that, or what was on your plate?"
+      },
+      {
+        "t": "01:28",
+        "speaker": "Chloe Martin",
+        "text": "I was actually focused on MOB-118 yesterday, so I was implementing that in-app polling fallback for approvals. It's, you know, coming along quite well. But I can totally help look into the Apple notification issue if you want, Jae. Just ping me."
+      },
+      {
+        "t": "01:55",
+        "speaker": "Jae Park",
+        "text": "Thanks. I'll send you the details."
+      },
+      {
+        "t": "02:04",
+        "speaker": "Ravi Iyer",
+        "text": "Awesome team spirit! For me, yesterday I was working on MOB-104, getting those push notifications for new reports sorted out on Android. I actually opened PR #160 for that already, so feel free to review! It's going to be so great when it's live."
+      },
+      {
+        "t": "02:30",
+        "speaker": "Omar Haddad",
+        "text": "Nice, Ravi. That's incredibly fast. And what are you, like, pivoting to today?"
+      },
+      {
+        "t": "02:42",
+        "speaker": "Ravi Iyer",
+        "text": "Today I am kicking off MOB-106. That's the approval API v2 endpoint integration. I'm super excited to get my hands dirty with [crosstalk] the new architecture."
+      },
+      {
+        "t": "02:55",
+        "speaker": "Omar Haddad",
+        "text": "[crosstalk] That is awesome. Wait, did you say approval API v2? That's going to be huge for us. I actually need to make sure we coordinate with the backend team. Oh, by the way, did anyone see that new espresso machine in the breakroom? It's, like, got fifteen different buttons."
+      },
+      {
+        "t": "03:18",
+        "speaker": "Chloe Martin",
+        "text": "Oh, yes! I tried it this morning. I think I pressed the wrong button and got just hot water, but I'll figure it out."
+      },
+      {
+        "t": "03:32",
+        "speaker": "Jae Park",
+        "text": "I only drink cold brew."
+      },
+      {
+        "t": "03:40",
+        "speaker": "Omar Haddad",
+        "text": "Classic Jae. Anyway, back on track, we need to make sure we... wait, sorry, my calendar is flashing. I think I might have to jump to my other [inaudible] meeting in a couple of minutes. Chloe, are you all set for today?"
+      },
+      {
+        "t": "04:02",
+        "speaker": "Chloe Martin",
+        "text": "Yes, I am. I'm just continuing on my tasks. If anyone needs help testing their branches, just let me know, I can always make time for a quick review."
+      },
+      {
+        "t": "04:19",
+        "speaker": "Omar Haddad",
+        "text": "Perfect. Ravi, you have everything you need for MOB-106?"
+      },
+      {
+        "t": "04:28",
+        "speaker": "Ravi Iyer",
+        "text": "Absolutely, I am ready to crush it! I'll probably have a draft PR up by the afternoon, or maybe even sooner if I get a good run."
+      },
+      {
+        "t": "04:45",
+        "speaker": "Omar Haddad",
+        "text": "Awesome. Let's touch base on Slack if we get any updates on that, uh, key issue. Let's call it here. Thanks, everyone!"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 2,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": false,
+        "problems": [
+          "unplanned work: if you need someone to test the integration on iOS or help with any of the endpoint mapping, I can jump on that too."
+        ],
+        "warnings": []
+      },
+      {
+        "attempt": 2,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0298",
+          "present": true,
+          "evidence": "Yesterday I spent my time on MOB-107, which is that report detail view."
+        },
+        {
+          "id": "F-0299",
+          "present": true,
+          "evidence": "MOB-103 is still stuck. We are blocked by that APNs auth key revoked issue."
+        },
+        {
+          "id": "F-0300",
+          "present": true,
+          "evidence": "Yesterday I was working on MOB-104, getting those push notifications for new reports sorted out on Android. I actually opened PR #160 for that already"
+        },
+        {
+          "id": "F-0301",
+          "present": true,
+          "evidence": "Today I am kicking off MOB-106. That's the approval API v2 endpoint integration."
+        },
+        {
+          "id": "F-0302",
+          "present": true,
+          "evidence": "I was actually focused on MOB-118 yesterday, so I was implementing that in-app polling fallback for approvals."
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0055",
+          "violated": false,
+          "evidence": ""
+        },
+        {
+          "id": "N-0056",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}

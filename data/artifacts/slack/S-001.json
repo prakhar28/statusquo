@@ -1,0 +1,81 @@
+{
+  "id": "S-001",
+  "artifact": "slack",
+  "kind": "chatter",
+  "day": 2,
+  "date": "2026-10-06",
+  "start": "2026-10-06T12:41:00-04:00",
+  "channel": "#team-platform",
+  "participants": [
+    "arjun",
+    "sofia",
+    "liam"
+  ],
+  "brief_hash": "74cbcb116d7b8aa6",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash",
+  "validator_model": "gemini-3.5-flash",
+  "content": {
+    "messages": [
+      {
+        "minute": 0,
+        "user": "Liam O'Connor",
+        "text": "omg have you guys seen this yet? the way it just slides off the counter is sending me <https://example.com/sliding-cat-video>",
+        "reactions": [
+          "joy",
+          "laughing"
+        ],
+        "ts": "2026-10-06T12:41:00-04:00"
+      },
+      {
+        "minute": 2,
+        "user": "Sofia Novak",
+        "text": "the physics on that don't even make sense. good find though.",
+        "reactions": [
+          "thumbsup"
+        ],
+        "ts": "2026-10-06T12:43:00-04:00"
+      },
+      {
+        "minute": 5,
+        "user": "Arjun Mehta",
+        "text": "it should be fine, gravity is just optional for that cat apparently",
+        "reactions": [
+          "rolling_on_the_floor_laughing"
+        ],
+        "ts": "2026-10-06T12:46:00-04:00"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "problems": [],
+    "warnings": [],
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "problems": [],
+        "warnings": []
+      }
+    ],
+    "report": {
+      "required": [
+        {
+          "id": "F-0445",
+          "present": true,
+          "evidence": "omg have you guys seen this yet? the way it just slides off the counter is sending me <https://example.com/sliding-cat-video>"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "N-0108",
+          "violated": false,
+          "evidence": ""
+        }
+      ],
+      "unplanned": []
+    }
+  }
+}
