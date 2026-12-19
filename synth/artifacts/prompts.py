@@ -10,7 +10,7 @@ from typing import Any
 
 from ..util import content_hash
 
-PROMPT_VERSION = "v1"
+PROMPT_VERSION = "v2"
 
 LINES_BY_KIND = {"standup": (18, 32), "kickoff": (45, 70), "design_review": (28, 45),
                  "empm_sync": (35, 55), "director_review": (35, 55)}
@@ -21,6 +21,9 @@ KIND_LABEL = {"standup": "daily standup", "kickoff": "feature kickoff / planning
 
 GLOBAL_DONTS = [
     "Do not invent any other blockers, risks, incidents, dates, deadlines, Jira ticket keys, PR numbers, or people.",
+    "Personality shows in tone and word choice only. Nobody raises a new problem, concern, risk, escalation, "
+    "dependency or timeline worry that isn't in the facts, not even as a joke or an aside.",
+    "Don't say today's date or any weekday/date that isn't in the facts.",
     "Do not state any feature's status, progress percentage, or launch date unless a fact above says so.",
 ]
 
@@ -79,7 +82,13 @@ def _negs_block(negs: list[dict[str, Any]]) -> str:
 
 
 def brief_hash(item: dict[str, Any], kind: str) -> str:
-    return content_hash({"v": PROMPT_VERSION, "kind": kind, "item": item})
+    """Hash of the facts only. A prompt wording change doesn't invalidate text that already passed."""
+    return content_hash({"kind": kind, "item": item})
+
+
+def legacy_brief_hashes(item: dict[str, Any], kind: str) -> set[str]:
+    """Hashes written by earlier prompt versions, so text that already passed stays cached."""
+    return {content_hash({"v": "v1", "kind": kind, "item": item})}
 
 
 def transcript_prompt(world: dict[str, Any], m: dict[str, Any], feedback: str | None = None) -> str:
@@ -98,7 +107,8 @@ MUST NOT HAPPEN:
 {_negs_block(m['must_not'])}
 
 STYLE:
-- Real auto-transcript output: filler words (um, uh, like, you know), false starts, people talking over each other (mark with [crosstalk]), a bit of small talk, someone briefly off-topic, and one or two misheard words.
+- Real auto-transcript output, not a screenplay. Include at least: 8 filler words (um, uh, like, you know, so yeah), 2 false starts or self-corrections, 2 [crosstalk] marks, one [inaudible], one misheard word, a bit of small talk, and someone briefly off-topic (but harmless).
+- Say each fact in the speaker's own casual words. Never copy a fact's wording.
 - Keep every ticket key, PR number, date and person's name that appears in the facts intelligible at least once.
 - Each person talks in line with their personality. Understated people downplay problems; optimistic people sound upbeat about dates.
 - About {lo}-{hi} lines. Timestamps are MM:SS from the start and only go up.
