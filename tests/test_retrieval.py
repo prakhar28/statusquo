@@ -10,6 +10,7 @@ from statusquo import evals
 from statusquo.access import Viewer, permit
 from statusquo.corpus import DATA, Tagger, _sentences, load_corpus
 from statusquo.retrieval import REFUSAL, Retriever
+from statusquo.store import INDEX, IndexStore, build_index
 
 
 @pytest.fixture(scope="module")
@@ -18,8 +19,8 @@ def corpus():
 
 
 @pytest.fixture(scope="module")
-def r(corpus):
-    return Retriever(corpus)
+def r():
+    return Retriever()
 
 
 @pytest.fixture(scope="module")
@@ -112,6 +113,52 @@ def test_prompt_context_is_exactly_the_released_evidence(r):
     ctx = res.prompt_context()
     assert ctx.count("<evidence ") == len(res.evidence)
     assert "offline mode is on track" not in ctx.lower()
+
+
+# ---------------------------------------------------------------- access first, then data
+
+def test_committed_index_is_up_to_date(tmp_path):
+    build_index(tmp_path)
+    assert (tmp_path / "manifest.json").read_text() == (INDEX / "manifest.json").read_text()
+    for f in (tmp_path / "partitions").glob("*.jsonl"):
+        assert f.read_text() == (INDEX / "partitions" / f.name).read_text(), f"stale: {f.name}"
+    assert len(list((INDEX / "partitions").glob("*.jsonl"))) == len(list((tmp_path / "partitions").glob("*.jsonl")))
+
+
+def test_refusal_reads_no_evidence_at_all():
+    store = IndexStore()
+    Retriever(store).retrieve("omar", "Is Usage-based billing on track?")
+    assert store.opened == []
+
+
+def test_request_reads_only_partitions_inside_access():
+    store = IndexStore()
+    Retriever(store).retrieve("omar", "What's going on this month?")
+    assert store.opened
+    assert all(set(k.split("+")) <= {"mobile-approvals", "offline-mode"} for k in store.opened)
+
+
+def test_restricted_partitions_are_never_read(tmp_path):
+    """Corrupt every partition Omar may not see. If a request touched one, it would crash."""
+    import shutil
+    shutil.copytree(INDEX, tmp_path / "index")
+    allowed = {"mobile-approvals", "offline-mode"}
+    poisoned = 0
+    for f in (tmp_path / "index" / "partitions").glob("*.jsonl"):
+        if not set(f.stem.split("+")) <= allowed:
+            f.write_text("not json, and you should never have opened me\n")
+            poisoned += 1
+    assert poisoned > 15
+    r = Retriever(IndexStore(tmp_path / "index"))
+    for q in ["What's going on this month?", "What's the real status of Mobile approvals?",
+              "Is Usage-based billing on track?", "What is Priya working on?", "Any blockers on Billing?"]:
+        r.retrieve("omar", q)  # must not raise
+
+
+def test_manifest_holds_no_evidence_text():
+    m = json.loads((INDEX / "manifest.json").read_text())
+    assert set(m) == {"version", "items", "partitions", "ticket_feature", "person_features"}
+    assert "Kafka" not in json.dumps(m) and "APNs" not in json.dumps(m)
 
 
 # ---------------------------------------------------------------- tagging vs the answer key

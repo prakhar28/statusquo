@@ -1,11 +1,13 @@
 """Given an asker and a question, return the evidence the asker may see. No model calls.
 
 Order of operations (permissions first, relevance second):
-  1. Resolve the asker to a Viewer (unknown -> sees nothing).
+  1. Resolve the asker to a Viewer from world.json (unknown -> sees nothing). No
+     evidence has been read yet.
   2. Read what the question is about: features, teams and people it names.
   3. Refuse if it names only things the asker can't see. A refusal returns no evidence
      and a reason that names nothing the question didn't already name.
-  4. Filter the whole corpus by permission, then by topic and as_of date.
+  4. Open only the index partitions inside the asker's access that touch the topic
+     (store.py). Restricted evidence is never read. Then filter by topic and as_of.
   5. Run the leak guard on what's left.
 Only the result of step 5 may be put in a prompt.
 """
@@ -15,7 +17,8 @@ import re
 from dataclasses import dataclass, field
 
 from .access import LeakGuard, Viewer, permit
-from .corpus import Corpus, Evidence, Tagger, load_corpus
+from .corpus import Evidence, Tagger
+from .store import IndexStore
 
 TEAM_WORD = re.compile(r"\b(platform|billing|mobile)\b", re.I)
 REFUSAL = "You don't have access to that. Ask someone on the owning team, or your director."
@@ -58,29 +61,18 @@ class Retrieval:
 
 
 class Retriever:
-    def __init__(self, corpus: Corpus | None = None):
-        self.corpus = corpus or load_corpus()
-        self.guard = LeakGuard(self.corpus)
-        self.tagger = Tagger(self.corpus.world, self.corpus.ticket_feature)
-        w = self.corpus.world
+    def __init__(self, store: IndexStore | None = None):
+        self.store = store or IndexStore()
+        self.guard = LeakGuard(self.store)
+        w = self.store.world
+        self.tagger = Tagger(w, self.store.ticket_feature)
         self.team_features = {t["id"]: {f["id"] for f in w["features"] if f["team"] == t["id"]} for t in w["teams"]}
         self.names: dict[str, str] = {}
         for p in w["people"]:
             self.names[p["name"].lower()] = p["id"]
             self.names[p["name"].split()[0].lower()] = p["id"]
         self._name_re = re.compile(r"\b(" + "|".join(sorted(map(re.escape, self.names), key=len, reverse=True)) + r")\b")
-        # a person's work = the features they're a member of
-        self.person_features: dict[str, set[str]] = {p["id"]: set() for p in w["people"]}
-        for f in w["features"]:
-            t = next(t for t in w["teams"] if t["id"] == f["team"])
-            for pid in [t["em"], f["pm"], f["designer"], *f["devs"]]:
-                self.person_features[pid].add(f["id"])
-        # tickets someone owned/committed to also count (e.g. Liam moved to audit log)
-        for e in self.corpus.items:
-            if e.source in ("jira", "github"):
-                for pid in e.people:
-                    if pid in self.person_features and e.kind in ("issue", "commit", "pull_request"):
-                        self.person_features[pid] |= set(e.scope)
+        self.person_features = self.store.person_features
 
     # ---------------------------------------------------------------- topic
     def topic(self, question: str, asker: str) -> Topic:
@@ -102,7 +94,7 @@ class Retriever:
     # ---------------------------------------------------------------- main
     def retrieve(self, asker: str, question: str, as_of: str | None = None,
                  max_items: int | None = None) -> Retrieval:
-        viewer = Viewer.of(self.corpus, asker)
+        viewer = Viewer.of(self.store, asker)
         topic = self.topic(question, asker)
         visible = viewer.features
 
@@ -124,12 +116,17 @@ class Retriever:
         if not named_any:
             wanted = set(visible)          # "what's going on?" -> everything they can see
 
-        audit = {"corpus_items": len(self.corpus.items)}
+        audit = {"index_items": self.store.total_items}
         if not wanted:
-            audit.update(permitted=0, released=0, guard_dropped=0)
+            # Refused before a single evidence file is opened.
+            audit.update(partitions_read=0, permitted=0, released=0, guard_dropped=0)
             return Retrieval(asker, question, as_of, True, REFUSAL, [], [], audit)
 
-        permitted = [e for e in self.corpus.items if permit(viewer, e)]
+        # Read only partitions inside the asker's access that touch the topic.
+        keys = [k for k in self.store.partitions_within(visible)
+                if set(self.store.manifest["partitions"][k]["scope"]) & wanted]
+        loaded = [e for k in keys for e in self.store.load(k)]
+        permitted = [e for e in loaded if permit(viewer, e)]   # belt and braces: should be all
         on_topic = [e for e in permitted if e.scope & wanted]
         if person_filter:
             on_topic = [e for e in on_topic if e.people & person_filter or self._mentions(e, person_filter)]
@@ -145,8 +142,8 @@ class Retriever:
         released.sort(key=lambda e: (e.at or "", e.id), reverse=True)
         if max_items is not None:
             released = released[:max_items]
-        audit.update(permitted=len(permitted), on_topic=len(on_topic),
-                     withheld_by_permission=len(self.corpus.items) - len(permitted),
+        audit.update(partitions_read=len(keys), loaded=len(loaded), permitted=len(permitted),
+                     on_topic=len(on_topic),
                      guard_dropped=dropped, released=len(released),
                      released_chars=sum(len(e.text) for e in released))
         return Retrieval(asker, question, as_of, False, None, sorted(wanted), released, audit)
@@ -156,7 +153,7 @@ class Retriever:
         return any(self._person_name(p).lower() in low for p in pids)
 
     def _person_name(self, pid: str) -> str:
-        return next(p["name"] for p in self.corpus.world["people"] if p["id"] == pid)
+        return next(p["name"] for p in self.store.world["people"] if p["id"] == pid)
 
 
 def retrieve(asker: str, question: str, as_of: str | None = None, max_items: int | None = None) -> Retrieval:

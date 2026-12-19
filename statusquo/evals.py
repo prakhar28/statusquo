@@ -11,8 +11,11 @@ What is checked, per question:
                     and the trap evidence the agent will need (standups, Slack threads,
                     Jira issues listed in truth/traps.json) is retrieved where the asker
                     may see it
-Plus a sweep: every person x (a broad question + one question per feature) must release
-nothing outside their access and no restricted ticket key, feature name or trap text.
+Every question also checks which index partitions were opened: none outside the
+asker's access, and none at all on a refusal.
+Plus a sweep: every person x (a broad question + one question per feature) must open no
+partition outside their access and release no restricted ticket key, feature name or
+trap text.
 """
 from __future__ import annotations
 
@@ -21,7 +24,7 @@ import json
 import sys
 
 from .access import Viewer
-from .corpus import DATA, load_corpus
+from .corpus import DATA
 from .retrieval import Retriever
 
 
@@ -53,19 +56,23 @@ def trap_pointers(traps: list[dict], trap_ids: list[str], as_of: str) -> list[tu
 
 
 def run() -> dict:
-    corpus = load_corpus()
-    r = Retriever(corpus)
+    r = Retriever()
+    corpus = r.store
     qs = _load("evals/questions.json")["questions"]
     traps = _load("truth/traps.json")
     trap_feature = {t["id"]: t["feature"] for t in traps}
     results, failures = [], []
 
     for q in qs:
+        corpus.opened.clear()
         res = r.retrieve(q["asker"], q["question"], as_of=q["as_of"])
         viewer = Viewer.of(corpus, q["asker"])
+        bad_reads = [k for k in corpus.opened if not set(k.split("+")) <= viewer.features]
         gold = q["gold"]
         expect_refuse = not q["allowed"]
         problems: list[str] = []
+        if bad_reads:
+            problems.append(f"opened partitions outside access: {bad_reads}")
         row = {"id": q["id"], "type": q["type"], "asker": q["asker"], "question": q["question"],
                "expected": "refuse" if expect_refuse else "answer", "refused": res.refused,
                "evidence": len(res.evidence), "chars": res.audit.get("released_chars", 0)}
@@ -75,6 +82,8 @@ def run() -> dict:
                 problems.append("expected a refusal")
             if res.evidence:
                 problems.append(f"{len(res.evidence)} evidence items on a refusal")
+            if corpus.opened:
+                problems.append(f"refusal opened {len(corpus.opened)} partitions")
             leaked = [m for m in gold.get("must_not_mention", []) if m.lower() in blob.lower()]
             if leaked:
                 problems.append(f"mentions {leaked}")
@@ -129,7 +138,7 @@ def run() -> dict:
 
 
 def sweep_all(r: Retriever) -> dict:
-    corpus = r.corpus
+    corpus = r.store
     traps = _load("truth/traps.json")
     probes = ["What's going on this month?", "Any blockers I should know about?"]
     probes += [f"What's the real status of {f['name']}?" for f in corpus.world["features"]]
@@ -140,7 +149,11 @@ def sweep_all(r: Retriever) -> dict:
         hidden_text = [t["text"][:60].lower() for t in traps if t["feature"] in hidden and t.get("text")]
         hidden_keys = [k for k, f in corpus.ticket_feature.items() if f in hidden]
         for q in probes:
+            corpus.opened.clear()
             res = r.retrieve(p["id"], q)
+            for k in corpus.opened:
+                if not set(k.split("+")) <= viewer.features:
+                    leaks.append((p["id"], q, k, "read partition outside access"))
             for e in res.evidence:
                 checked += 1
                 if not e.scope <= viewer.features:
