@@ -1,0 +1,708 @@
+{
+  "seed": 20261005,
+  "company": {
+    "name": "Kestrel",
+    "tagline": "Spend management for mid-size companies",
+    "kind": "B2B SaaS",
+    "headcount": 42,
+    "github_org": "kestrel-hq",
+    "slack_workspace": "kestrel",
+    "jira_site": "kestrel.atlassian.net"
+  },
+  "window": {
+    "start": "2026-10-05",
+    "end": "2026-10-30",
+    "working_days": 20,
+    "as_of": "2026-10-30",
+    "timezone": "America/New_York (UTC-04:00 in this window)"
+  },
+  "people": [
+    {
+      "id": "elena",
+      "name": "Elena Ruiz",
+      "role": "director",
+      "team": null,
+      "personality": "Direct, asks pointed follow-ups, hates surprises.",
+      "reporting": "accurate"
+    },
+    {
+      "id": "marcus",
+      "name": "Marcus Chen",
+      "role": "em",
+      "team": "platform",
+      "personality": "Calm, process-minded, runs tight meetings.",
+      "reporting": "accurate"
+    },
+    {
+      "id": "aisha",
+      "name": "Aisha Bello",
+      "role": "pm",
+      "team": "platform",
+      "personality": "Precise, writes everything down, flags risk early.",
+      "reporting": "accurate"
+    },
+    {
+      "id": "arjun",
+      "name": "Arjun Mehta",
+      "role": "dev",
+      "team": "platform",
+      "personality": "Quiet, understates problems, says 'should be fine'.",
+      "reporting": "understates"
+    },
+    {
+      "id": "sofia",
+      "name": "Sofia Novak",
+      "role": "dev",
+      "team": "platform",
+      "personality": "Senior, blunt, reviews PRs fast.",
+      "reporting": "accurate"
+    },
+    {
+      "id": "liam",
+      "name": "Liam O'Connor",
+      "role": "dev",
+      "team": "platform",
+      "personality": "Friendly, easily pulled into other people's fires, vague in updates.",
+      "reporting": "understates"
+    },
+    {
+      "id": "hana",
+      "name": "Hana Sato",
+      "role": "dev",
+      "team": "platform",
+      "personality": "Methodical, ships steadily, short updates.",
+      "reporting": "accurate"
+    },
+    {
+      "id": "grace",
+      "name": "Grace Kim",
+      "role": "em",
+      "team": "billing",
+      "personality": "Supportive, a bit overloaded, multitasks in meetings.",
+      "reporting": "accurate"
+    },
+    {
+      "id": "dana",
+      "name": "Dana Whitfield",
+      "role": "pm",
+      "team": "billing",
+      "personality": "Upbeat, optimistic about dates, avoids bad news upward.",
+      "reporting": "optimistic"
+    },
+    {
+      "id": "priya",
+      "name": "Priya Raman",
+      "role": "dev",
+      "team": "billing",
+      "personality": "Sharp, detail-oriented, frustrated by flaky infra.",
+      "reporting": "accurate"
+    },
+    {
+      "id": "tom",
+      "name": "Tom Becker",
+      "role": "dev",
+      "team": "billing",
+      "personality": "Chatty, jokes a lot, goes on tangents.",
+      "reporting": "accurate"
+    },
+    {
+      "id": "kwame",
+      "name": "Kwame Asante",
+      "role": "dev",
+      "team": "billing",
+      "personality": "Thoughtful, speaks slowly, asks clarifying questions.",
+      "reporting": "accurate"
+    },
+    {
+      "id": "lucia",
+      "name": "Lucia Ferreira",
+      "role": "dev",
+      "team": "billing",
+      "personality": "New-ish on the team, careful, asks for help late.",
+      "reporting": "understates"
+    },
+    {
+      "id": "omar",
+      "name": "Omar Haddad",
+      "role": "em",
+      "team": "mobile",
+      "personality": "Energetic, jumps between topics, double-books himself.",
+      "reporting": "accurate"
+    },
+    {
+      "id": "nina",
+      "name": "Nina Petrova",
+      "role": "pm",
+      "team": "mobile",
+      "personality": "Organized, conflict-avoidant, sticks to the plan on paper.",
+      "reporting": "optimistic"
+    },
+    {
+      "id": "jae",
+      "name": "Jae Park",
+      "role": "dev",
+      "team": "mobile",
+      "personality": "iOS specialist, terse, drops links instead of explaining.",
+      "reporting": "accurate"
+    },
+    {
+      "id": "ravi",
+      "name": "Ravi Iyer",
+      "role": "dev",
+      "team": "mobile",
+      "personality": "Android and React Native, enthusiastic, overcommits.",
+      "reporting": "accurate"
+    },
+    {
+      "id": "chloe",
+      "name": "Chloe Martin",
+      "role": "dev",
+      "team": "mobile",
+      "personality": "Generalist, helpful, says yes to every request for help.",
+      "reporting": "understates"
+    },
+    {
+      "id": "zoe",
+      "name": "Zoe Lambert",
+      "role": "designer",
+      "team": "design",
+      "personality": "Opinionated about UX, gives detailed visual feedback.",
+      "reporting": "accurate"
+    },
+    {
+      "id": "mateo",
+      "name": "Mateo Silva",
+      "role": "designer",
+      "team": "design",
+      "personality": "Laid-back, pragmatic, fine with 'good enough for v1'.",
+      "reporting": "accurate"
+    }
+  ],
+  "teams": [
+    {
+      "id": "platform",
+      "name": "Platform",
+      "em": "marcus",
+      "pm": "aisha",
+      "jira_key": "PLAT",
+      "repo": "kestrel-hq/platform",
+      "slack": "#team-platform"
+    },
+    {
+      "id": "billing",
+      "name": "Billing",
+      "em": "grace",
+      "pm": "dana",
+      "jira_key": "BILL",
+      "repo": "kestrel-hq/billing",
+      "slack": "#team-billing"
+    },
+    {
+      "id": "mobile",
+      "name": "Mobile",
+      "em": "omar",
+      "pm": "nina",
+      "jira_key": "MOB",
+      "repo": "kestrel-hq/mobile",
+      "slack": "#team-mobile"
+    }
+  ],
+  "features": [
+    {
+      "id": "sso-scim",
+      "name": "SSO + SCIM provisioning",
+      "team": "platform",
+      "pm": "aisha",
+      "designer": "zoe",
+      "devs": [
+        "arjun",
+        "sofia",
+        "liam"
+      ],
+      "target_date": "2026-11-13",
+      "kickoff_day": 1,
+      "summary": "Okta/Azure AD single sign-on and automatic user provisioning for enterprise customers.",
+      "epic_key": "PLAT-101",
+      "tickets": [
+        {
+          "key": "PLAT-102",
+          "summary": "SAML login flow with Okta",
+          "estimate_days": 6,
+          "owner": "arjun"
+        },
+        {
+          "key": "PLAT-103",
+          "summary": "Azure AD OIDC support",
+          "estimate_days": 6,
+          "owner": "sofia"
+        },
+        {
+          "key": "PLAT-104",
+          "summary": "SCIM user provisioning endpoint",
+          "estimate_days": 6,
+          "owner": "arjun"
+        },
+        {
+          "key": "PLAT-105",
+          "summary": "SCIM group sync",
+          "estimate_days": 7,
+          "owner": "liam"
+        },
+        {
+          "key": "PLAT-106",
+          "summary": "SSO settings page in admin console",
+          "estimate_days": 5,
+          "owner": "sofia"
+        },
+        {
+          "key": "PLAT-107",
+          "summary": "Enforce SSO-only login per workspace",
+          "estimate_days": 4,
+          "owner": "arjun"
+        },
+        {
+          "key": "PLAT-108",
+          "summary": "SSO audit events",
+          "estimate_days": 4,
+          "owner": "sofia"
+        },
+        {
+          "key": "PLAT-109",
+          "summary": "Just-in-time user provisioning",
+          "estimate_days": 5,
+          "owner": "arjun"
+        }
+      ],
+      "slack_channel": "#feat-sso-scim",
+      "figma_file": "Kestrel / SSO + SCIM provisioning",
+      "repo": "kestrel-hq/platform"
+    },
+    {
+      "id": "audit-log-export",
+      "name": "Audit log export",
+      "team": "platform",
+      "pm": "aisha",
+      "designer": "mateo",
+      "devs": [
+        "hana"
+      ],
+      "target_date": "2026-10-28",
+      "kickoff_day": 1,
+      "summary": "Let admins export the audit log as CSV and stream it to S3 for compliance.",
+      "epic_key": "PLAT-110",
+      "tickets": [
+        {
+          "key": "PLAT-111",
+          "summary": "Audit event schema v2",
+          "estimate_days": 3,
+          "owner": "hana"
+        },
+        {
+          "key": "PLAT-112",
+          "summary": "CSV export job",
+          "estimate_days": 4,
+          "owner": "hana"
+        },
+        {
+          "key": "PLAT-113",
+          "summary": "S3 streaming destination",
+          "estimate_days": 3,
+          "owner": "hana"
+        },
+        {
+          "key": "PLAT-114",
+          "summary": "Export UI in admin console",
+          "estimate_days": 4,
+          "owner": "hana"
+        }
+      ],
+      "slack_channel": "#feat-audit-log-export",
+      "figma_file": "Kestrel / Audit log export",
+      "repo": "kestrel-hq/platform"
+    },
+    {
+      "id": "usage-billing",
+      "name": "Usage-based billing",
+      "team": "billing",
+      "pm": "dana",
+      "designer": "mateo",
+      "devs": [
+        "priya",
+        "kwame"
+      ],
+      "target_date": "2026-11-20",
+      "kickoff_day": 2,
+      "summary": "Charge customers per approved expense report, metered from the events pipeline.",
+      "epic_key": "BILL-101",
+      "tickets": [
+        {
+          "key": "BILL-102",
+          "summary": "Metering consumer for expense events",
+          "estimate_days": 6,
+          "owner": "priya"
+        },
+        {
+          "key": "BILL-103",
+          "summary": "Usage aggregation job",
+          "estimate_days": 5,
+          "owner": "kwame"
+        },
+        {
+          "key": "BILL-104",
+          "summary": "Stripe metered price sync",
+          "estimate_days": 5,
+          "owner": "priya"
+        },
+        {
+          "key": "BILL-105",
+          "summary": "Usage dashboard for admins",
+          "estimate_days": 6,
+          "owner": "kwame"
+        },
+        {
+          "key": "BILL-106",
+          "summary": "Invoice line items for usage",
+          "estimate_days": 5,
+          "owner": "priya"
+        },
+        {
+          "key": "BILL-107",
+          "summary": "Usage alert emails",
+          "estimate_days": 4,
+          "owner": "kwame"
+        },
+        {
+          "key": "BILL-108",
+          "summary": "Backfill historical usage",
+          "estimate_days": 4,
+          "owner": "priya"
+        },
+        {
+          "key": "BILL-109",
+          "summary": "Usage API for customers",
+          "estimate_days": 5,
+          "owner": "kwame"
+        },
+        {
+          "key": "BILL-110",
+          "summary": "Proration for mid-cycle plan changes",
+          "estimate_days": 5,
+          "owner": "priya"
+        }
+      ],
+      "slack_channel": "#feat-usage-billing",
+      "figma_file": "Kestrel / Usage-based billing",
+      "repo": "kestrel-hq/billing"
+    },
+    {
+      "id": "self-serve-checkout",
+      "name": "Self-serve checkout",
+      "team": "billing",
+      "pm": "dana",
+      "designer": "zoe",
+      "devs": [
+        "tom",
+        "lucia"
+      ],
+      "target_date": "2026-11-13",
+      "kickoff_day": 2,
+      "summary": "Let small teams sign up and pay by card without talking to sales.",
+      "epic_key": "BILL-111",
+      "tickets": [
+        {
+          "key": "BILL-112",
+          "summary": "Plan picker page",
+          "estimate_days": 4,
+          "owner": "lucia"
+        },
+        {
+          "key": "BILL-113",
+          "summary": "Stripe Checkout session integration",
+          "estimate_days": 6,
+          "owner": "tom"
+        },
+        {
+          "key": "BILL-114",
+          "summary": "Sales tax via Stripe Tax",
+          "estimate_days": 4,
+          "owner": "tom"
+        },
+        {
+          "key": "BILL-115",
+          "summary": "Trial-to-paid upgrade flow",
+          "estimate_days": 6,
+          "owner": "lucia"
+        },
+        {
+          "key": "BILL-116",
+          "summary": "Checkout analytics events",
+          "estimate_days": 3,
+          "owner": "tom"
+        },
+        {
+          "key": "BILL-117",
+          "summary": "Coupon and promo codes",
+          "estimate_days": 5,
+          "owner": "tom"
+        },
+        {
+          "key": "BILL-118",
+          "summary": "Receipt emails",
+          "estimate_days": 3,
+          "owner": "lucia"
+        },
+        {
+          "key": "BILL-119",
+          "summary": "Seat-based pricing calculator",
+          "estimate_days": 5,
+          "owner": "lucia"
+        },
+        {
+          "key": "BILL-120",
+          "summary": "Failed payment dunning flow",
+          "estimate_days": 6,
+          "owner": "tom"
+        },
+        {
+          "key": "BILL-121",
+          "summary": "Checkout end-to-end tests",
+          "estimate_days": 4,
+          "owner": "lucia"
+        }
+      ],
+      "slack_channel": "#feat-self-serve-checkout",
+      "figma_file": "Kestrel / Self-serve checkout",
+      "repo": "kestrel-hq/billing"
+    },
+    {
+      "id": "mobile-approvals",
+      "name": "Mobile approvals",
+      "team": "mobile",
+      "pm": "nina",
+      "designer": "zoe",
+      "devs": [
+        "jae",
+        "ravi"
+      ],
+      "target_date": "2026-11-06",
+      "kickoff_day": 3,
+      "summary": "Managers approve or reject expense reports from a push notification on their phone.",
+      "epic_key": "MOB-101",
+      "tickets": [
+        {
+          "key": "MOB-102",
+          "summary": "Approval inbox screen",
+          "estimate_days": 5,
+          "owner": "ravi"
+        },
+        {
+          "key": "MOB-103",
+          "summary": "Push notifications for new reports (iOS)",
+          "estimate_days": 5,
+          "owner": "jae"
+        },
+        {
+          "key": "MOB-104",
+          "summary": "Push notifications for new reports (Android)",
+          "estimate_days": 5,
+          "owner": "ravi"
+        },
+        {
+          "key": "MOB-105",
+          "summary": "Swipe to approve/reject with undo",
+          "estimate_days": 4,
+          "owner": "jae"
+        },
+        {
+          "key": "MOB-106",
+          "summary": "Approval API v2 endpoint",
+          "estimate_days": 5,
+          "owner": "ravi"
+        },
+        {
+          "key": "MOB-107",
+          "summary": "Report detail view",
+          "estimate_days": 5,
+          "owner": "jae"
+        },
+        {
+          "key": "MOB-108",
+          "summary": "Biometric confirm for large amounts",
+          "estimate_days": 4,
+          "owner": "jae"
+        },
+        {
+          "key": "MOB-109",
+          "summary": "Deep links from push notifications",
+          "estimate_days": 4,
+          "owner": "ravi"
+        },
+        {
+          "key": "MOB-110",
+          "summary": "Accessibility pass",
+          "estimate_days": 3,
+          "owner": "jae"
+        },
+        {
+          "key": "MOB-111",
+          "summary": "Approval analytics events",
+          "estimate_days": 3,
+          "owner": "ravi"
+        }
+      ],
+      "slack_channel": "#feat-mobile-approvals",
+      "figma_file": "Kestrel / Mobile approvals",
+      "repo": "kestrel-hq/mobile"
+    },
+    {
+      "id": "offline-mode",
+      "name": "Offline mode",
+      "team": "mobile",
+      "pm": "nina",
+      "designer": "mateo",
+      "devs": [
+        "chloe"
+      ],
+      "target_date": "2026-12-04",
+      "kickoff_day": 3,
+      "summary": "Capture receipts and draft expenses without a connection, sync when back online.",
+      "epic_key": "MOB-112",
+      "tickets": [
+        {
+          "key": "MOB-113",
+          "summary": "Offline receipt capture",
+          "estimate_days": 4,
+          "owner": "chloe"
+        },
+        {
+          "key": "MOB-114",
+          "summary": "Local cache sync engine",
+          "estimate_days": 7,
+          "owner": "chloe"
+        },
+        {
+          "key": "MOB-115",
+          "summary": "Conflict resolution rules",
+          "estimate_days": 6,
+          "owner": "chloe"
+        },
+        {
+          "key": "MOB-116",
+          "summary": "Offline indicator and retry UI",
+          "estimate_days": 3,
+          "owner": "chloe"
+        },
+        {
+          "key": "MOB-117",
+          "summary": "Background sync scheduler",
+          "estimate_days": 5,
+          "owner": "chloe"
+        }
+      ],
+      "slack_channel": "#feat-offline-mode",
+      "figma_file": "Kestrel / Offline mode",
+      "repo": "kestrel-hq/mobile"
+    }
+  ],
+  "access_rules": {
+    "director": "all features",
+    "em": "features owned by their team",
+    "dev": "features owned by their team",
+    "pm": "features they are assigned to",
+    "designer": "features they are assigned to",
+    "people_questions": "an asker may see a person's work only on features the asker can see"
+  },
+  "access": {
+    "elena": [
+      "sso-scim",
+      "audit-log-export",
+      "usage-billing",
+      "self-serve-checkout",
+      "mobile-approvals",
+      "offline-mode"
+    ],
+    "marcus": [
+      "sso-scim",
+      "audit-log-export"
+    ],
+    "aisha": [
+      "sso-scim",
+      "audit-log-export"
+    ],
+    "arjun": [
+      "sso-scim",
+      "audit-log-export"
+    ],
+    "sofia": [
+      "sso-scim",
+      "audit-log-export"
+    ],
+    "liam": [
+      "sso-scim",
+      "audit-log-export"
+    ],
+    "hana": [
+      "sso-scim",
+      "audit-log-export"
+    ],
+    "grace": [
+      "usage-billing",
+      "self-serve-checkout"
+    ],
+    "dana": [
+      "usage-billing",
+      "self-serve-checkout"
+    ],
+    "priya": [
+      "usage-billing",
+      "self-serve-checkout"
+    ],
+    "tom": [
+      "usage-billing",
+      "self-serve-checkout"
+    ],
+    "kwame": [
+      "usage-billing",
+      "self-serve-checkout"
+    ],
+    "lucia": [
+      "usage-billing",
+      "self-serve-checkout"
+    ],
+    "omar": [
+      "mobile-approvals",
+      "offline-mode"
+    ],
+    "nina": [
+      "mobile-approvals",
+      "offline-mode"
+    ],
+    "jae": [
+      "mobile-approvals",
+      "offline-mode"
+    ],
+    "ravi": [
+      "mobile-approvals",
+      "offline-mode"
+    ],
+    "chloe": [
+      "mobile-approvals",
+      "offline-mode"
+    ],
+    "zoe": [
+      "sso-scim",
+      "self-serve-checkout",
+      "mobile-approvals"
+    ],
+    "mateo": [
+      "audit-log-export",
+      "usage-billing",
+      "offline-mode"
+    ]
+  },
+  "next_ticket_number": {
+    "platform": 115,
+    "billing": 122,
+    "mobile": 118
+  }
+}

@@ -1,0 +1,18 @@
+[project]
+name = "statusquo"
+version = "0.1.0"
+description = "The real status, quoted with sources."
+requires-python = ">=3.12"
+dependencies = [
+    "google-genai>=1.50",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+include = ["synth*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

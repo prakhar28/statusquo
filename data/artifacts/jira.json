@@ -1,0 +1,2418 @@
+{
+  "site": "kestrel.atlassian.net",
+  "issues": [
+    {
+      "key": "PLAT-101",
+      "issuetype": "Epic",
+      "summary": "SSO + SCIM provisioning",
+      "description": "Okta/Azure AD single sign-on and automatic user provisioning for enterprise customers.",
+      "status": "In Progress",
+      "assignee": "aisha",
+      "reporter": "aisha",
+      "project": "PLAT",
+      "labels": [
+        "sso-scim"
+      ],
+      "duedate": "2026-11-13",
+      "created": "2026-10-05T12:00:00-04:00",
+      "updated": "2026-10-05T12:00:00-04:00",
+      "epic": null,
+      "changelog": [],
+      "comments": [],
+      "links": []
+    },
+    {
+      "key": "PLAT-110",
+      "issuetype": "Epic",
+      "summary": "Audit log export",
+      "description": "Let admins export the audit log as CSV and stream it to S3 for compliance.",
+      "status": "Done",
+      "assignee": "aisha",
+      "reporter": "aisha",
+      "project": "PLAT",
+      "labels": [
+        "audit-log-export"
+      ],
+      "duedate": "2026-10-28",
+      "created": "2026-10-05T12:00:00-04:00",
+      "updated": "2026-10-05T12:00:00-04:00",
+      "epic": null,
+      "changelog": [],
+      "comments": [],
+      "links": []
+    },
+    {
+      "key": "BILL-101",
+      "issuetype": "Epic",
+      "summary": "Usage-based billing",
+      "description": "Charge customers per approved expense report, metered from the events pipeline.",
+      "status": "In Progress",
+      "assignee": "dana",
+      "reporter": "dana",
+      "project": "BILL",
+      "labels": [
+        "usage-billing"
+      ],
+      "duedate": "2026-11-20",
+      "created": "2026-10-06T12:00:00-04:00",
+      "updated": "2026-10-06T12:00:00-04:00",
+      "epic": null,
+      "changelog": [],
+      "comments": [],
+      "links": []
+    },
+    {
+      "key": "BILL-111",
+      "issuetype": "Epic",
+      "summary": "Self-serve checkout",
+      "description": "Let small teams sign up and pay by card without talking to sales.",
+      "status": "In Progress",
+      "assignee": "dana",
+      "reporter": "dana",
+      "project": "BILL",
+      "labels": [
+        "self-serve-checkout"
+      ],
+      "duedate": "2026-11-13",
+      "created": "2026-10-06T12:00:00-04:00",
+      "updated": "2026-10-06T12:00:00-04:00",
+      "epic": null,
+      "changelog": [],
+      "comments": [],
+      "links": []
+    },
+    {
+      "key": "MOB-101",
+      "issuetype": "Epic",
+      "summary": "Mobile approvals",
+      "description": "Managers approve or reject expense reports from a push notification on their phone.",
+      "status": "In Progress",
+      "assignee": "nina",
+      "reporter": "nina",
+      "project": "MOB",
+      "labels": [
+        "mobile-approvals"
+      ],
+      "duedate": "2026-11-06",
+      "created": "2026-10-07T12:00:00-04:00",
+      "updated": "2026-10-07T12:00:00-04:00",
+      "epic": null,
+      "changelog": [],
+      "comments": [],
+      "links": []
+    },
+    {
+      "key": "MOB-112",
+      "issuetype": "Epic",
+      "summary": "Offline mode",
+      "description": "Capture receipts and draft expenses without a connection, sync when back online.",
+      "status": "In Progress",
+      "assignee": "nina",
+      "reporter": "nina",
+      "project": "MOB",
+      "labels": [
+        "offline-mode"
+      ],
+      "duedate": "2026-12-04",
+      "created": "2026-10-07T12:00:00-04:00",
+      "updated": "2026-10-07T12:00:00-04:00",
+      "epic": null,
+      "changelog": [],
+      "comments": [],
+      "links": []
+    },
+    {
+      "key": "PLAT-102",
+      "issuetype": "Story",
+      "summary": "SAML login flow with Okta",
+      "description": "Part of SSO + SCIM provisioning. Estimate: 6d.",
+      "status": "Done",
+      "assignee": "arjun",
+      "reporter": "aisha",
+      "project": "PLAT",
+      "labels": [
+        "sso-scim"
+      ],
+      "duedate": null,
+      "story_points": 6,
+      "created": "2026-10-05T12:06:00-04:00",
+      "updated": "2026-10-15T16:20:00-04:00",
+      "epic": "PLAT-101",
+      "changelog": [
+        {
+          "at": "2026-10-06T10:19:00-04:00",
+          "author": "arjun",
+          "field": "status",
+          "from": "To Do",
+          "to": "In Progress"
+        },
+        {
+          "at": "2026-10-14T17:48:00-04:00",
+          "author": "arjun",
+          "field": "status",
+          "from": "In Progress",
+          "to": "In Review"
+        },
+        {
+          "at": "2026-10-15T16:20:00-04:00",
+          "author": "arjun",
+          "field": "status",
+          "from": "In Review",
+          "to": "Done"
+        }
+      ],
+      "comments": [
+        {
+          "at": "2026-10-14T17:00:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/platform#415 opened by arjun: PLAT-102: SAML login flow with Okta"
+        },
+        {
+          "at": "2026-10-15T16:03:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/platform#415 merged"
+        }
+      ],
+      "links": []
+    },
+    {
+      "key": "PLAT-103",
+      "issuetype": "Story",
+      "summary": "Azure AD OIDC support",
+      "description": "Part of SSO + SCIM provisioning. Estimate: 6d.",
+      "status": "Done",
+      "assignee": "sofia",
+      "reporter": "aisha",
+      "project": "PLAT",
+      "labels": [
+        "sso-scim"
+      ],
+      "duedate": null,
+      "story_points": 6,
+      "created": "2026-10-05T12:07:00-04:00",
+      "updated": "2026-10-15T16:44:00-04:00",
+      "epic": "PLAT-101",
+      "changelog": [
+        {
+          "at": "2026-10-06T10:18:00-04:00",
+          "author": "sofia",
+          "field": "status",
+          "from": "To Do",
+          "to": "In Progress"
+        },
+        {
+          "at": "2026-10-13T17:29:00-04:00",
+          "author": "sofia",
+          "field": "status",
+          "from": "In Progress",
+          "to": "In Review"
+        },
+        {
+          "at": "2026-10-15T16:36:00-04:00",
+          "author": "sofia",
+          "field": "status",
+          "from": "In Review",
+          "to": "Done"
+        }
+      ],
+      "comments": [
+        {
+          "at": "2026-10-13T17:37:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/platform#413 opened by sofia: PLAT-103: Azure AD OIDC support"
+        },
+        {
+          "at": "2026-10-15T16:44:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/platform#413 merged"
+        }
+      ],
+      "links": []
+    },
+    {
+      "key": "PLAT-104",
+      "issuetype": "Story",
+      "summary": "SCIM user provisioning endpoint",
+      "description": "Part of SSO + SCIM provisioning. Estimate: 6d.",
+      "status": "Done",
+      "assignee": "arjun",
+      "reporter": "aisha",
+      "project": "PLAT",
+      "labels": [
+        "sso-scim"
+      ],
+      "duedate": null,
+      "story_points": 6,
+      "created": "2026-10-05T12:08:00-04:00",
+      "updated": "2026-10-27T16:23:00-04:00",
+      "epic": "PLAT-101",
+      "changelog": [
+        {
+          "at": "2026-10-15T10:40:00-04:00",
+          "author": "arjun",
+          "field": "status",
+          "from": "To Do",
+          "to": "In Progress"
+        },
+        {
+          "at": "2026-10-22T17:10:00-04:00",
+          "author": "arjun",
+          "field": "status",
+          "from": "In Progress",
+          "to": "In Review"
+        },
+        {
+          "at": "2026-10-27T16:23:00-04:00",
+          "author": "arjun",
+          "field": "status",
+          "from": "In Review",
+          "to": "Done"
+        }
+      ],
+      "comments": [
+        {
+          "at": "2026-10-22T17:47:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/platform#420 opened by arjun: PLAT-104: SCIM user provisioning endpoint"
+        },
+        {
+          "at": "2026-10-27T16:12:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/platform#420 merged"
+        }
+      ],
+      "links": []
+    },
+    {
+      "key": "PLAT-105",
+      "issuetype": "Story",
+      "summary": "SCIM group sync",
+      "description": "Part of SSO + SCIM provisioning. Estimate: 7d.",
+      "status": "In Progress",
+      "assignee": "liam",
+      "reporter": "aisha",
+      "project": "PLAT",
+      "labels": [
+        "sso-scim"
+      ],
+      "duedate": null,
+      "story_points": 7,
+      "created": "2026-10-05T12:09:00-04:00",
+      "updated": "2026-10-06T10:58:00-04:00",
+      "epic": "PLAT-101",
+      "changelog": [
+        {
+          "at": "2026-10-06T10:58:00-04:00",
+          "author": "liam",
+          "field": "status",
+          "from": "To Do",
+          "to": "In Progress"
+        }
+      ],
+      "comments": [],
+      "links": []
+    },
+    {
+      "key": "PLAT-106",
+      "issuetype": "Story",
+      "summary": "SSO settings page in admin console",
+      "description": "Part of SSO + SCIM provisioning. Estimate: 5d.",
+      "status": "Done",
+      "assignee": "sofia",
+      "reporter": "aisha",
+      "project": "PLAT",
+      "labels": [
+        "sso-scim"
+      ],
+      "duedate": null,
+      "story_points": 5,
+      "created": "2026-10-05T12:10:00-04:00",
+      "updated": "2026-10-22T16:33:00-04:00",
+      "epic": "PLAT-101",
+      "changelog": [
+        {
+          "at": "2026-10-14T10:40:00-04:00",
+          "author": "sofia",
+          "field": "status",
+          "from": "To Do",
+          "to": "In Progress"
+        },
+        {
+          "at": "2026-10-20T17:59:00-04:00",
+          "author": "sofia",
+          "field": "status",
+          "from": "In Progress",
+          "to": "In Review"
+        },
+        {
+          "at": "2026-10-22T16:15:00-04:00",
+          "author": "sofia",
+          "field": "status",
+          "from": "In Review",
+          "to": "Done"
+        }
+      ],
+      "comments": [
+        {
+          "at": "2026-10-20T17:38:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/platform#418 opened by sofia: PLAT-106: SSO settings page in admin console"
+        },
+        {
+          "at": "2026-10-22T16:33:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/platform#418 merged"
+        }
+      ],
+      "links": []
+    },
+    {
+      "key": "PLAT-107",
+      "issuetype": "Story",
+      "summary": "Enforce SSO-only login per workspace",
+      "description": "Part of SSO + SCIM provisioning. Estimate: 4d.",
+      "status": "Done",
+      "assignee": "arjun",
+      "reporter": "aisha",
+      "project": "PLAT",
+      "labels": [
+        "sso-scim"
+      ],
+      "duedate": null,
+      "story_points": 4,
+      "created": "2026-10-05T12:11:00-04:00",
+      "updated": "2026-10-30T16:49:00-04:00",
+      "epic": "PLAT-101",
+      "changelog": [
+        {
+          "at": "2026-10-23T10:38:00-04:00",
+          "author": "arjun",
+          "field": "status",
+          "from": "To Do",
+          "to": "In Progress"
+        },
+        {
+          "at": "2026-10-29T17:36:00-04:00",
+          "author": "arjun",
+          "field": "status",
+          "from": "In Progress",
+          "to": "In Review"
+        },
+        {
+          "at": "2026-10-30T16:49:00-04:00",
+          "author": "arjun",
+          "field": "status",
+          "from": "In Review",
+          "to": "Done"
+        }
+      ],
+      "comments": [
+        {
+          "at": "2026-10-29T17:39:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/platform#423 opened by arjun: PLAT-107: Enforce SSO-only login per workspace"
+        },
+        {
+          "at": "2026-10-30T16:06:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/platform#423 merged"
+        }
+      ],
+      "links": []
+    },
+    {
+      "key": "PLAT-108",
+      "issuetype": "Story",
+      "summary": "SSO audit events",
+      "description": "Part of SSO + SCIM provisioning. Estimate: 4d.",
+      "status": "Done",
+      "assignee": "sofia",
+      "reporter": "aisha",
+      "project": "PLAT",
+      "labels": [
+        "sso-scim"
+      ],
+      "duedate": null,
+      "story_points": 4,
+      "created": "2026-10-05T12:12:00-04:00",
+      "updated": "2026-10-28T16:42:00-04:00",
+      "epic": "PLAT-101",
+      "changelog": [
+        {
+          "at": "2026-10-21T10:47:00-04:00",
+          "author": "sofia",
+          "field": "status",
+          "from": "To Do",
+          "to": "In Progress"
+        },
+        {
+          "at": "2026-10-26T17:22:00-04:00",
+          "author": "sofia",
+          "field": "status",
+          "from": "In Progress",
+          "to": "In Review"
+        },
+        {
+          "at": "2026-10-28T16:11:00-04:00",
+          "author": "sofia",
+          "field": "status",
+          "from": "In Review",
+          "to": "Done"
+        }
+      ],
+      "comments": [
+        {
+          "at": "2026-10-26T17:33:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/platform#421 opened by sofia: PLAT-108: SSO audit events"
+        },
+        {
+          "at": "2026-10-28T16:42:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/platform#421 merged"
+        }
+      ],
+      "links": []
+    },
+    {
+      "key": "PLAT-109",
+      "issuetype": "Story",
+      "summary": "Just-in-time user provisioning",
+      "description": "Part of SSO + SCIM provisioning. Estimate: 5d.",
+      "status": "In Review",
+      "assignee": "hana",
+      "reporter": "aisha",
+      "project": "PLAT",
+      "labels": [
+        "sso-scim"
+      ],
+      "duedate": null,
+      "story_points": 5,
+      "created": "2026-10-05T12:13:00-04:00",
+      "updated": "2026-10-30T17:58:00-04:00",
+      "epic": "PLAT-101",
+      "changelog": [
+        {
+          "at": "2026-10-23T09:30:00-04:00",
+          "author": "marcus",
+          "field": "assignee",
+          "from": "arjun",
+          "to": "hana"
+        },
+        {
+          "at": "2026-10-23T10:20:00-04:00",
+          "author": "hana",
+          "field": "status",
+          "from": "To Do",
+          "to": "In Progress"
+        },
+        {
+          "at": "2026-10-30T17:06:00-04:00",
+          "author": "hana",
+          "field": "status",
+          "from": "In Progress",
+          "to": "In Review"
+        }
+      ],
+      "comments": [
+        {
+          "at": "2026-10-30T17:58:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/platform#424 opened by hana: PLAT-109: Just-in-time user provisioning"
+        }
+      ],
+      "links": []
+    },
+    {
+      "key": "PLAT-111",
+      "issuetype": "Story",
+      "summary": "Audit event schema v2",
+      "description": "Part of Audit log export. Estimate: 3d.",
+      "status": "Done",
+      "assignee": "hana",
+      "reporter": "aisha",
+      "project": "PLAT",
+      "labels": [
+        "audit-log-export"
+      ],
+      "duedate": null,
+      "story_points": 3,
+      "created": "2026-10-05T12:14:00-04:00",
+      "updated": "2026-10-12T16:49:00-04:00",
+      "epic": "PLAT-110",
+      "changelog": [
+        {
+          "at": "2026-10-06T10:49:00-04:00",
+          "author": "hana",
+          "field": "status",
+          "from": "To Do",
+          "to": "In Progress"
+        },
+        {
+          "at": "2026-10-09T17:22:00-04:00",
+          "author": "hana",
+          "field": "status",
+          "from": "In Progress",
+          "to": "In Review"
+        },
+        {
+          "at": "2026-10-12T16:37:00-04:00",
+          "author": "hana",
+          "field": "status",
+          "from": "In Review",
+          "to": "Done"
+        }
+      ],
+      "comments": [
+        {
+          "at": "2026-10-09T17:31:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/platform#412 opened by hana: PLAT-111: Audit event schema v2"
+        },
+        {
+          "at": "2026-10-12T16:49:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/platform#412 merged"
+        }
+      ],
+      "links": []
+    },
+    {
+      "key": "PLAT-112",
+      "issuetype": "Story",
+      "summary": "CSV export job",
+      "description": "Part of Audit log export. Estimate: 4d.",
+      "status": "Done",
+      "assignee": "hana",
+      "reporter": "aisha",
+      "project": "PLAT",
+      "labels": [
+        "audit-log-export"
+      ],
+      "duedate": null,
+      "story_points": 4,
+      "created": "2026-10-05T12:15:00-04:00",
+      "updated": "2026-10-16T16:26:00-04:00",
+      "epic": "PLAT-110",
+      "changelog": [
+        {
+          "at": "2026-10-12T10:27:00-04:00",
+          "author": "hana",
+          "field": "status",
+          "from": "To Do",
+          "to": "In Progress"
+        },
+        {
+          "at": "2026-10-15T17:02:00-04:00",
+          "author": "hana",
+          "field": "status",
+          "from": "In Progress",
+          "to": "In Review"
+        },
+        {
+          "at": "2026-10-16T16:26:00-04:00",
+          "author": "hana",
+          "field": "status",
+          "from": "In Review",
+          "to": "Done"
+        }
+      ],
+      "comments": [
+        {
+          "at": "2026-10-15T17:29:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/platform#416 opened by hana: PLAT-112: CSV export job"
+        },
+        {
+          "at": "2026-10-16T16:12:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/platform#416 merged"
+        }
+      ],
+      "links": []
+    },
+    {
+      "key": "PLAT-113",
+      "issuetype": "Story",
+      "summary": "S3 streaming destination",
+      "description": "Part of Audit log export. Estimate: 3d.",
+      "status": "Done",
+      "assignee": "hana",
+      "reporter": "aisha",
+      "project": "PLAT",
+      "labels": [
+        "audit-log-export"
+      ],
+      "duedate": null,
+      "story_points": 3,
+      "created": "2026-10-05T12:16:00-04:00",
+      "updated": "2026-10-22T16:38:00-04:00",
+      "epic": "PLAT-110",
+      "changelog": [
+        {
+          "at": "2026-10-16T10:18:00-04:00",
+          "author": "hana",
+          "field": "status",
+          "from": "To Do",
+          "to": "In Progress"
+        },
+        {
+          "at": "2026-10-21T17:41:00-04:00",
+          "author": "hana",
+          "field": "status",
+          "from": "In Progress",
+          "to": "In Review"
+        },
+        {
+          "at": "2026-10-22T16:21:00-04:00",
+          "author": "hana",
+          "field": "status",
+          "from": "In Review",
+          "to": "Done"
+        }
+      ],
+      "comments": [
+        {
+          "at": "2026-10-21T17:33:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/platform#419 opened by hana: PLAT-113: S3 streaming destination"
+        },
+        {
+          "at": "2026-10-22T16:38:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/platform#419 merged"
+        }
+      ],
+      "links": []
+    },
+    {
+      "key": "PLAT-114",
+      "issuetype": "Story",
+      "summary": "Export UI in admin console",
+      "description": "Part of Audit log export. Estimate: 4d.",
+      "status": "Done",
+      "assignee": "liam",
+      "reporter": "aisha",
+      "project": "PLAT",
+      "labels": [
+        "audit-log-export"
+      ],
+      "duedate": null,
+      "story_points": 4,
+      "created": "2026-10-05T12:17:00-04:00",
+      "updated": "2026-10-28T16:47:00-04:00",
+      "epic": "PLAT-110",
+      "changelog": [
+        {
+          "at": "2026-10-20T09:30:00-04:00",
+          "author": "marcus",
+          "field": "assignee",
+          "from": "hana",
+          "to": "liam"
+        },
+        {
+          "at": "2026-10-20T10:21:00-04:00",
+          "author": "liam",
+          "field": "status",
+          "from": "To Do",
+          "to": "In Progress"
+        },
+        {
+          "at": "2026-10-26T17:47:00-04:00",
+          "author": "liam",
+          "field": "status",
+          "from": "In Progress",
+          "to": "In Review"
+        },
+        {
+          "at": "2026-10-28T16:32:00-04:00",
+          "author": "liam",
+          "field": "status",
+          "from": "In Review",
+          "to": "Done"
+        }
+      ],
+      "comments": [
+        {
+          "at": "2026-10-26T17:09:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/platform#422 opened by liam: PLAT-114: Export UI in admin console"
+        },
+        {
+          "at": "2026-10-28T16:47:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/platform#422 merged"
+        }
+      ],
+      "links": []
+    },
+    {
+      "key": "BILL-102",
+      "issuetype": "Story",
+      "summary": "Metering consumer for expense events",
+      "description": "Part of Usage-based billing. Estimate: 6d.",
+      "status": "In Progress",
+      "assignee": "priya",
+      "reporter": "dana",
+      "project": "BILL",
+      "labels": [
+        "usage-billing"
+      ],
+      "duedate": null,
+      "story_points": 6,
+      "created": "2026-10-06T12:18:00-04:00",
+      "updated": "2026-10-07T10:40:00-04:00",
+      "epic": "BILL-101",
+      "changelog": [
+        {
+          "at": "2026-10-07T10:40:00-04:00",
+          "author": "priya",
+          "field": "status",
+          "from": "To Do",
+          "to": "In Progress"
+        }
+      ],
+      "comments": [],
+      "links": []
+    },
+    {
+      "key": "BILL-103",
+      "issuetype": "Story",
+      "summary": "Usage aggregation job",
+      "description": "Part of Usage-based billing. Estimate: 5d.",
+      "status": "Done",
+      "assignee": "kwame",
+      "reporter": "dana",
+      "project": "BILL",
+      "labels": [
+        "usage-billing"
+      ],
+      "duedate": null,
+      "story_points": 5,
+      "created": "2026-10-06T12:19:00-04:00",
+      "updated": "2026-10-15T16:49:00-04:00",
+      "epic": "BILL-101",
+      "changelog": [
+        {
+          "at": "2026-10-07T10:36:00-04:00",
+          "author": "kwame",
+          "field": "status",
+          "from": "To Do",
+          "to": "In Progress"
+        },
+        {
+          "at": "2026-10-14T17:31:00-04:00",
+          "author": "kwame",
+          "field": "status",
+          "from": "In Progress",
+          "to": "In Review"
+        },
+        {
+          "at": "2026-10-15T16:49:00-04:00",
+          "author": "kwame",
+          "field": "status",
+          "from": "In Review",
+          "to": "Done"
+        }
+      ],
+      "comments": [
+        {
+          "at": "2026-10-14T17:20:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/billing#235 opened by kwame: BILL-103: Usage aggregation job"
+        },
+        {
+          "at": "2026-10-15T16:19:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/billing#235 merged"
+        }
+      ],
+      "links": []
+    },
+    {
+      "key": "BILL-104",
+      "issuetype": "Story",
+      "summary": "Stripe metered price sync",
+      "description": "Part of Usage-based billing. Estimate: 5d.",
+      "status": "Done",
+      "assignee": "priya",
+      "reporter": "dana",
+      "project": "BILL",
+      "labels": [
+        "usage-billing"
+      ],
+      "duedate": null,
+      "story_points": 5,
+      "created": "2026-10-06T12:20:00-04:00",
+      "updated": "2026-10-21T16:49:00-04:00",
+      "epic": "BILL-101",
+      "changelog": [
+        {
+          "at": "2026-10-09T10:30:00-04:00",
+          "author": "priya",
+          "field": "status",
+          "from": "To Do",
+          "to": "In Progress"
+        },
+        {
+          "at": "2026-10-16T17:23:00-04:00",
+          "author": "priya",
+          "field": "status",
+          "from": "In Progress",
+          "to": "In Review"
+        },
+        {
+          "at": "2026-10-21T16:25:00-04:00",
+          "author": "priya",
+          "field": "status",
+          "from": "In Review",
+          "to": "Done"
+        }
+      ],
+      "comments": [
+        {
+          "at": "2026-10-16T17:27:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/billing#236 opened by priya: BILL-104: Stripe metered price sync"
+        },
+        {
+          "at": "2026-10-21T16:49:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/billing#236 merged"
+        }
+      ],
+      "links": []
+    },
+    {
+      "key": "BILL-105",
+      "issuetype": "Story",
+      "summary": "Usage dashboard for admins",
+      "description": "Part of Usage-based billing. Estimate: 6d.",
+      "status": "Done",
+      "assignee": "kwame",
+      "reporter": "dana",
+      "project": "BILL",
+      "labels": [
+        "usage-billing"
+      ],
+      "duedate": null,
+      "story_points": 6,
+      "created": "2026-10-06T12:21:00-04:00",
+      "updated": "2026-10-23T16:40:00-04:00",
+      "epic": "BILL-101",
+      "changelog": [
+        {
+          "at": "2026-10-15T10:41:00-04:00",
+          "author": "kwame",
+          "field": "status",
+          "from": "To Do",
+          "to": "In Progress"
+        },
+        {
+          "at": "2026-10-22T17:07:00-04:00",
+          "author": "kwame",
+          "field": "status",
+          "from": "In Progress",
+          "to": "In Review"
+        },
+        {
+          "at": "2026-10-23T16:32:00-04:00",
+          "author": "kwame",
+          "field": "status",
+          "from": "In Review",
+          "to": "Done"
+        }
+      ],
+      "comments": [
+        {
+          "at": "2026-10-22T17:04:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/billing#238 opened by kwame: BILL-105: Usage dashboard for admins"
+        },
+        {
+          "at": "2026-10-23T16:40:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/billing#238 merged"
+        }
+      ],
+      "links": []
+    },
+    {
+      "key": "BILL-106",
+      "issuetype": "Story",
+      "summary": "Invoice line items for usage",
+      "description": "Part of Usage-based billing. Estimate: 5d.",
+      "status": "Done",
+      "assignee": "priya",
+      "reporter": "dana",
+      "project": "BILL",
+      "labels": [
+        "usage-billing"
+      ],
+      "duedate": null,
+      "story_points": 5,
+      "created": "2026-10-06T12:22:00-04:00",
+      "updated": "2026-10-28T16:19:00-04:00",
+      "epic": "BILL-101",
+      "changelog": [
+        {
+          "at": "2026-10-19T10:24:00-04:00",
+          "author": "priya",
+          "field": "status",
+          "from": "To Do",
+          "to": "In Progress"
+        },
+        {
+          "at": "2026-10-26T17:12:00-04:00",
+          "author": "priya",
+          "field": "status",
+          "from": "In Progress",
+          "to": "In Review"
+        },
+        {
+          "at": "2026-10-28T16:19:00-04:00",
+          "author": "priya",
+          "field": "status",
+          "from": "In Review",
+          "to": "Done"
+        }
+      ],
+      "comments": [
+        {
+          "at": "2026-10-26T17:23:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/billing#241 opened by priya: BILL-106: Invoice line items for usage"
+        },
+        {
+          "at": "2026-10-28T16:09:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/billing#241 merged"
+        }
+      ],
+      "links": []
+    },
+    {
+      "key": "BILL-107",
+      "issuetype": "Story",
+      "summary": "Usage alert emails",
+      "description": "Part of Usage-based billing. Estimate: 4d.",
+      "status": "Done",
+      "assignee": "kwame",
+      "reporter": "dana",
+      "project": "BILL",
+      "labels": [
+        "usage-billing"
+      ],
+      "duedate": null,
+      "story_points": 4,
+      "created": "2026-10-06T12:23:00-04:00",
+      "updated": "2026-10-29T16:20:00-04:00",
+      "epic": "BILL-101",
+      "changelog": [
+        {
+          "at": "2026-10-23T10:10:00-04:00",
+          "author": "kwame",
+          "field": "status",
+          "from": "To Do",
+          "to": "In Progress"
+        },
+        {
+          "at": "2026-10-28T17:12:00-04:00",
+          "author": "kwame",
+          "field": "status",
+          "from": "In Progress",
+          "to": "In Review"
+        },
+        {
+          "at": "2026-10-29T16:20:00-04:00",
+          "author": "kwame",
+          "field": "status",
+          "from": "In Review",
+          "to": "Done"
+        }
+      ],
+      "comments": [
+        {
+          "at": "2026-10-28T17:53:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/billing#242 opened by kwame: BILL-107: Usage alert emails"
+        },
+        {
+          "at": "2026-10-29T16:20:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/billing#242 merged"
+        }
+      ],
+      "links": []
+    },
+    {
+      "key": "BILL-108",
+      "issuetype": "Story",
+      "summary": "Backfill historical usage",
+      "description": "Part of Usage-based billing. Estimate: 4d.",
+      "status": "In Progress",
+      "assignee": "priya",
+      "reporter": "dana",
+      "project": "BILL",
+      "labels": [
+        "usage-billing"
+      ],
+      "duedate": null,
+      "story_points": 4,
+      "created": "2026-10-06T12:24:00-04:00",
+      "updated": "2026-10-27T10:04:00-04:00",
+      "epic": "BILL-101",
+      "changelog": [
+        {
+          "at": "2026-10-27T10:04:00-04:00",
+          "author": "priya",
+          "field": "status",
+          "from": "To Do",
+          "to": "In Progress"
+        }
+      ],
+      "comments": [],
+      "links": []
+    },
+    {
+      "key": "BILL-109",
+      "issuetype": "Story",
+      "summary": "Usage API for customers",
+      "description": "Part of Usage-based billing. Estimate: 5d.",
+      "status": "In Progress",
+      "assignee": "kwame",
+      "reporter": "dana",
+      "project": "BILL",
+      "labels": [
+        "usage-billing"
+      ],
+      "duedate": null,
+      "story_points": 5,
+      "created": "2026-10-06T12:25:00-04:00",
+      "updated": "2026-10-29T10:16:00-04:00",
+      "epic": "BILL-101",
+      "changelog": [
+        {
+          "at": "2026-10-29T10:16:00-04:00",
+          "author": "kwame",
+          "field": "status",
+          "from": "To Do",
+          "to": "In Progress"
+        }
+      ],
+      "comments": [],
+      "links": []
+    },
+    {
+      "key": "BILL-110",
+      "issuetype": "Story",
+      "summary": "Proration for mid-cycle plan changes",
+      "description": "Part of Usage-based billing. Estimate: 5d.",
+      "status": "To Do",
+      "assignee": "priya",
+      "reporter": "dana",
+      "project": "BILL",
+      "labels": [
+        "usage-billing"
+      ],
+      "duedate": null,
+      "story_points": 5,
+      "created": "2026-10-06T12:26:00-04:00",
+      "updated": "2026-10-06T12:26:00-04:00",
+      "epic": "BILL-101",
+      "changelog": [],
+      "comments": [],
+      "links": []
+    },
+    {
+      "key": "BILL-112",
+      "issuetype": "Story",
+      "summary": "Plan picker page",
+      "description": "Part of Self-serve checkout. Estimate: 4d.",
+      "status": "Done",
+      "assignee": "lucia",
+      "reporter": "dana",
+      "project": "BILL",
+      "labels": [
+        "self-serve-checkout"
+      ],
+      "duedate": null,
+      "story_points": 4,
+      "created": "2026-10-06T12:27:00-04:00",
+      "updated": "2026-10-15T16:58:00-04:00",
+      "epic": "BILL-111",
+      "changelog": [
+        {
+          "at": "2026-10-07T10:43:00-04:00",
+          "author": "lucia",
+          "field": "status",
+          "from": "To Do",
+          "to": "In Progress"
+        },
+        {
+          "at": "2026-10-13T17:08:00-04:00",
+          "author": "lucia",
+          "field": "status",
+          "from": "In Progress",
+          "to": "In Review"
+        },
+        {
+          "at": "2026-10-15T16:34:00-04:00",
+          "author": "lucia",
+          "field": "status",
+          "from": "In Review",
+          "to": "Done"
+        }
+      ],
+      "comments": [
+        {
+          "at": "2026-10-13T17:55:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/billing#233 opened by lucia: BILL-112: Plan picker page"
+        },
+        {
+          "at": "2026-10-15T16:58:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/billing#233 merged"
+        }
+      ],
+      "links": []
+    },
+    {
+      "key": "BILL-113",
+      "issuetype": "Story",
+      "summary": "Stripe Checkout session integration",
+      "description": "Part of Self-serve checkout. Estimate: 6d.",
+      "status": "Done",
+      "assignee": "tom",
+      "reporter": "dana",
+      "project": "BILL",
+      "labels": [
+        "self-serve-checkout"
+      ],
+      "duedate": null,
+      "story_points": 6,
+      "created": "2026-10-06T12:28:00-04:00",
+      "updated": "2026-10-15T16:30:00-04:00",
+      "epic": "BILL-111",
+      "changelog": [
+        {
+          "at": "2026-10-07T10:08:00-04:00",
+          "author": "tom",
+          "field": "status",
+          "from": "To Do",
+          "to": "In Progress"
+        },
+        {
+          "at": "2026-10-14T17:21:00-04:00",
+          "author": "tom",
+          "field": "status",
+          "from": "In Progress",
+          "to": "In Review"
+        },
+        {
+          "at": "2026-10-15T16:30:00-04:00",
+          "author": "tom",
+          "field": "status",
+          "from": "In Review",
+          "to": "Done"
+        }
+      ],
+      "comments": [
+        {
+          "at": "2026-10-14T17:49:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/billing#234 opened by tom: BILL-113: Stripe Checkout session integration"
+        },
+        {
+          "at": "2026-10-15T16:19:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/billing#234 merged"
+        }
+      ],
+      "links": []
+    },
+    {
+      "key": "BILL-114",
+      "issuetype": "Story",
+      "summary": "Sales tax via Stripe Tax",
+      "description": "Part of Self-serve checkout. Estimate: 4d.",
+      "status": "Done",
+      "assignee": "tom",
+      "reporter": "dana",
+      "project": "BILL",
+      "labels": [
+        "self-serve-checkout"
+      ],
+      "duedate": null,
+      "story_points": 4,
+      "created": "2026-10-06T12:29:00-04:00",
+      "updated": "2026-10-27T16:56:00-04:00",
+      "epic": "BILL-111",
+      "changelog": [
+        {
+          "at": "2026-10-15T10:42:00-04:00",
+          "author": "tom",
+          "field": "status",
+          "from": "To Do",
+          "to": "In Progress"
+        },
+        {
+          "at": "2026-10-23T17:48:00-04:00",
+          "author": "tom",
+          "field": "status",
+          "from": "In Progress",
+          "to": "In Review"
+        },
+        {
+          "at": "2026-10-27T16:56:00-04:00",
+          "author": "tom",
+          "field": "status",
+          "from": "In Review",
+          "to": "Done"
+        }
+      ],
+      "comments": [
+        {
+          "at": "2026-10-23T17:07:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/billing#239 opened by tom: BILL-114: Sales tax via Stripe Tax"
+        },
+        {
+          "at": "2026-10-27T16:37:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/billing#239 merged"
+        }
+      ],
+      "links": [
+        {
+          "type": "is blocked by",
+          "key": "BILL-124"
+        }
+      ]
+    },
+    {
+      "key": "BILL-115",
+      "issuetype": "Story",
+      "summary": "Trial-to-paid upgrade flow",
+      "description": "Part of Self-serve checkout. Estimate: 6d.",
+      "status": "Done",
+      "assignee": "lucia",
+      "reporter": "dana",
+      "project": "BILL",
+      "labels": [
+        "self-serve-checkout"
+      ],
+      "duedate": null,
+      "story_points": 6,
+      "created": "2026-10-06T12:30:00-04:00",
+      "updated": "2026-10-27T16:38:00-04:00",
+      "epic": "BILL-111",
+      "changelog": [
+        {
+          "at": "2026-10-14T10:51:00-04:00",
+          "author": "lucia",
+          "field": "status",
+          "from": "To Do",
+          "to": "In Progress"
+        },
+        {
+          "at": "2026-10-23T17:56:00-04:00",
+          "author": "lucia",
+          "field": "status",
+          "from": "In Progress",
+          "to": "In Review"
+        },
+        {
+          "at": "2026-10-27T16:10:00-04:00",
+          "author": "lucia",
+          "field": "status",
+          "from": "In Review",
+          "to": "Done"
+        }
+      ],
+      "comments": [
+        {
+          "at": "2026-10-23T17:01:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/billing#240 opened by lucia: BILL-115: Trial-to-paid upgrade flow"
+        },
+        {
+          "at": "2026-10-27T16:38:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/billing#240 merged"
+        }
+      ],
+      "links": []
+    },
+    {
+      "key": "BILL-116",
+      "issuetype": "Story",
+      "summary": "Checkout analytics events",
+      "description": "Part of Self-serve checkout. Estimate: 3d.",
+      "status": "Done",
+      "assignee": "tom",
+      "reporter": "dana",
+      "project": "BILL",
+      "labels": [
+        "self-serve-checkout"
+      ],
+      "duedate": null,
+      "story_points": 3,
+      "created": "2026-10-06T12:31:00-04:00",
+      "updated": "2026-10-21T16:38:00-04:00",
+      "epic": "BILL-111",
+      "changelog": [
+        {
+          "at": "2026-10-16T10:01:00-04:00",
+          "author": "tom",
+          "field": "status",
+          "from": "To Do",
+          "to": "In Progress"
+        },
+        {
+          "at": "2026-10-20T17:46:00-04:00",
+          "author": "tom",
+          "field": "status",
+          "from": "In Progress",
+          "to": "In Review"
+        },
+        {
+          "at": "2026-10-21T16:38:00-04:00",
+          "author": "tom",
+          "field": "status",
+          "from": "In Review",
+          "to": "Done"
+        }
+      ],
+      "comments": [
+        {
+          "at": "2026-10-20T17:21:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/billing#237 opened by tom: BILL-116: Checkout analytics events"
+        },
+        {
+          "at": "2026-10-21T16:21:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/billing#237 merged"
+        }
+      ],
+      "links": []
+    },
+    {
+      "key": "BILL-117",
+      "issuetype": "Story",
+      "summary": "Coupon and promo codes",
+      "description": "Part of Self-serve checkout. Estimate: 5d.",
+      "status": "In Review",
+      "assignee": "tom",
+      "reporter": "dana",
+      "project": "BILL",
+      "labels": [
+        "self-serve-checkout"
+      ],
+      "duedate": null,
+      "story_points": 5,
+      "created": "2026-10-06T12:32:00-04:00",
+      "updated": "2026-10-30T17:43:00-04:00",
+      "epic": "BILL-111",
+      "changelog": [
+        {
+          "at": "2026-10-26T10:29:00-04:00",
+          "author": "tom",
+          "field": "status",
+          "from": "To Do",
+          "to": "In Progress"
+        },
+        {
+          "at": "2026-10-30T17:43:00-04:00",
+          "author": "tom",
+          "field": "status",
+          "from": "In Progress",
+          "to": "In Review"
+        }
+      ],
+      "comments": [
+        {
+          "at": "2026-10-30T17:25:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/billing#244 opened by tom: BILL-117: Coupon and promo codes"
+        }
+      ],
+      "links": []
+    },
+    {
+      "key": "BILL-118",
+      "issuetype": "Story",
+      "summary": "Receipt emails",
+      "description": "Part of Self-serve checkout. Estimate: 3d.",
+      "status": "Done",
+      "assignee": "lucia",
+      "reporter": "dana",
+      "project": "BILL",
+      "labels": [
+        "self-serve-checkout"
+      ],
+      "duedate": null,
+      "story_points": 3,
+      "created": "2026-10-06T12:33:00-04:00",
+      "updated": "2026-10-30T16:46:00-04:00",
+      "epic": "BILL-111",
+      "changelog": [
+        {
+          "at": "2026-10-26T10:03:00-04:00",
+          "author": "lucia",
+          "field": "status",
+          "from": "To Do",
+          "to": "In Progress"
+        },
+        {
+          "at": "2026-10-29T17:46:00-04:00",
+          "author": "lucia",
+          "field": "status",
+          "from": "In Progress",
+          "to": "In Review"
+        },
+        {
+          "at": "2026-10-30T16:46:00-04:00",
+          "author": "lucia",
+          "field": "status",
+          "from": "In Review",
+          "to": "Done"
+        }
+      ],
+      "comments": [
+        {
+          "at": "2026-10-29T17:37:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/billing#243 opened by lucia: BILL-118: Receipt emails"
+        },
+        {
+          "at": "2026-10-30T16:12:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/billing#243 merged"
+        }
+      ],
+      "links": []
+    },
+    {
+      "key": "BILL-119",
+      "issuetype": "Story",
+      "summary": "Seat-based pricing calculator",
+      "description": "Part of Self-serve checkout. Estimate: 5d.",
+      "status": "In Progress",
+      "assignee": "lucia",
+      "reporter": "dana",
+      "project": "BILL",
+      "labels": [
+        "self-serve-checkout"
+      ],
+      "duedate": null,
+      "story_points": 5,
+      "created": "2026-10-06T12:34:00-04:00",
+      "updated": "2026-10-30T10:38:00-04:00",
+      "epic": "BILL-111",
+      "changelog": [
+        {
+          "at": "2026-10-30T10:38:00-04:00",
+          "author": "lucia",
+          "field": "status",
+          "from": "To Do",
+          "to": "In Progress"
+        }
+      ],
+      "comments": [],
+      "links": []
+    },
+    {
+      "key": "BILL-120",
+      "issuetype": "Story",
+      "summary": "Failed payment dunning flow",
+      "description": "Part of Self-serve checkout. Estimate: 6d.",
+      "status": "To Do",
+      "assignee": "tom",
+      "reporter": "dana",
+      "project": "BILL",
+      "labels": [
+        "self-serve-checkout"
+      ],
+      "duedate": null,
+      "story_points": 6,
+      "created": "2026-10-06T12:35:00-04:00",
+      "updated": "2026-10-06T12:35:00-04:00",
+      "epic": "BILL-111",
+      "changelog": [],
+      "comments": [],
+      "links": []
+    },
+    {
+      "key": "BILL-121",
+      "issuetype": "Story",
+      "summary": "Checkout end-to-end tests",
+      "description": "Part of Self-serve checkout. Estimate: 4d.",
+      "status": "To Do",
+      "assignee": "lucia",
+      "reporter": "dana",
+      "project": "BILL",
+      "labels": [
+        "self-serve-checkout"
+      ],
+      "duedate": null,
+      "story_points": 4,
+      "created": "2026-10-06T12:36:00-04:00",
+      "updated": "2026-10-06T12:36:00-04:00",
+      "epic": "BILL-111",
+      "changelog": [],
+      "comments": [],
+      "links": []
+    },
+    {
+      "key": "MOB-102",
+      "issuetype": "Story",
+      "summary": "Approval inbox screen",
+      "description": "Part of Mobile approvals. Estimate: 5d.",
+      "status": "Done",
+      "assignee": "ravi",
+      "reporter": "nina",
+      "project": "MOB",
+      "labels": [
+        "mobile-approvals"
+      ],
+      "duedate": null,
+      "story_points": 5,
+      "created": "2026-10-07T12:37:00-04:00",
+      "updated": "2026-10-16T16:53:00-04:00",
+      "epic": "MOB-101",
+      "changelog": [
+        {
+          "at": "2026-10-08T10:50:00-04:00",
+          "author": "ravi",
+          "field": "status",
+          "from": "To Do",
+          "to": "In Progress"
+        },
+        {
+          "at": "2026-10-14T17:20:00-04:00",
+          "author": "ravi",
+          "field": "status",
+          "from": "In Progress",
+          "to": "In Review"
+        },
+        {
+          "at": "2026-10-16T16:27:00-04:00",
+          "author": "ravi",
+          "field": "status",
+          "from": "In Review",
+          "to": "Done"
+        }
+      ],
+      "comments": [
+        {
+          "at": "2026-10-14T17:54:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/mobile#158 opened by ravi: MOB-102: Approval inbox screen"
+        },
+        {
+          "at": "2026-10-16T16:53:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/mobile#158 merged"
+        }
+      ],
+      "links": []
+    },
+    {
+      "key": "MOB-103",
+      "issuetype": "Story",
+      "summary": "Push notifications for new reports (iOS)",
+      "description": "Part of Mobile approvals. Estimate: 5d.",
+      "status": "In Progress",
+      "assignee": "jae",
+      "reporter": "nina",
+      "project": "MOB",
+      "labels": [
+        "mobile-approvals"
+      ],
+      "duedate": null,
+      "story_points": 5,
+      "created": "2026-10-07T12:38:00-04:00",
+      "updated": "2026-10-08T10:54:00-04:00",
+      "epic": "MOB-101",
+      "changelog": [
+        {
+          "at": "2026-10-08T10:54:00-04:00",
+          "author": "jae",
+          "field": "status",
+          "from": "To Do",
+          "to": "In Progress"
+        }
+      ],
+      "comments": [],
+      "links": []
+    },
+    {
+      "key": "MOB-104",
+      "issuetype": "Story",
+      "summary": "Push notifications for new reports (Android)",
+      "description": "Part of Mobile approvals. Estimate: 5d.",
+      "status": "Done",
+      "assignee": "ravi",
+      "reporter": "nina",
+      "project": "MOB",
+      "labels": [
+        "mobile-approvals"
+      ],
+      "duedate": null,
+      "story_points": 5,
+      "created": "2026-10-07T12:39:00-04:00",
+      "updated": "2026-10-23T16:54:00-04:00",
+      "epic": "MOB-101",
+      "changelog": [
+        {
+          "at": "2026-10-15T10:28:00-04:00",
+          "author": "ravi",
+          "field": "status",
+          "from": "To Do",
+          "to": "In Progress"
+        },
+        {
+          "at": "2026-10-21T17:36:00-04:00",
+          "author": "ravi",
+          "field": "status",
+          "from": "In Progress",
+          "to": "In Review"
+        },
+        {
+          "at": "2026-10-23T16:03:00-04:00",
+          "author": "ravi",
+          "field": "status",
+          "from": "In Review",
+          "to": "Done"
+        }
+      ],
+      "comments": [
+        {
+          "at": "2026-10-21T17:01:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/mobile#160 opened by ravi: MOB-104: Push notifications for new reports (Android)"
+        },
+        {
+          "at": "2026-10-23T16:54:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/mobile#160 merged"
+        }
+      ],
+      "links": []
+    },
+    {
+      "key": "MOB-105",
+      "issuetype": "Story",
+      "summary": "Swipe to approve/reject with undo",
+      "description": "Part of Mobile approvals. Estimate: 4d.",
+      "status": "Done",
+      "assignee": "jae",
+      "reporter": "nina",
+      "project": "MOB",
+      "labels": [
+        "mobile-approvals"
+      ],
+      "duedate": null,
+      "story_points": 4,
+      "created": "2026-10-07T12:40:00-04:00",
+      "updated": "2026-10-19T16:34:00-04:00",
+      "epic": "MOB-101",
+      "changelog": [
+        {
+          "at": "2026-10-12T10:02:00-04:00",
+          "author": "jae",
+          "field": "status",
+          "from": "To Do",
+          "to": "In Progress"
+        },
+        {
+          "at": "2026-10-16T17:26:00-04:00",
+          "author": "jae",
+          "field": "status",
+          "from": "In Progress",
+          "to": "In Review"
+        },
+        {
+          "at": "2026-10-19T16:27:00-04:00",
+          "author": "jae",
+          "field": "status",
+          "from": "In Review",
+          "to": "Done"
+        }
+      ],
+      "comments": [
+        {
+          "at": "2026-10-16T17:45:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/mobile#159 opened by jae: MOB-105: Swipe to approve/reject with undo"
+        },
+        {
+          "at": "2026-10-19T16:34:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/mobile#159 merged"
+        }
+      ],
+      "links": []
+    },
+    {
+      "key": "MOB-106",
+      "issuetype": "Story",
+      "summary": "Approval API v2 endpoint",
+      "description": "Part of Mobile approvals. Estimate: 5d.",
+      "status": "Done",
+      "assignee": "ravi",
+      "reporter": "nina",
+      "project": "MOB",
+      "labels": [
+        "mobile-approvals"
+      ],
+      "duedate": null,
+      "story_points": 5,
+      "created": "2026-10-07T12:41:00-04:00",
+      "updated": "2026-10-30T16:25:00-04:00",
+      "epic": "MOB-101",
+      "changelog": [
+        {
+          "at": "2026-10-22T10:33:00-04:00",
+          "author": "ravi",
+          "field": "status",
+          "from": "To Do",
+          "to": "In Progress"
+        },
+        {
+          "at": "2026-10-28T17:44:00-04:00",
+          "author": "ravi",
+          "field": "status",
+          "from": "In Progress",
+          "to": "In Review"
+        },
+        {
+          "at": "2026-10-30T16:25:00-04:00",
+          "author": "ravi",
+          "field": "status",
+          "from": "In Review",
+          "to": "Done"
+        }
+      ],
+      "comments": [
+        {
+          "at": "2026-10-28T17:40:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/mobile#163 opened by ravi: MOB-106: Approval API v2 endpoint"
+        },
+        {
+          "at": "2026-10-30T16:02:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/mobile#163 merged"
+        }
+      ],
+      "links": []
+    },
+    {
+      "key": "MOB-107",
+      "issuetype": "Story",
+      "summary": "Report detail view",
+      "description": "Part of Mobile approvals. Estimate: 5d.",
+      "status": "Done",
+      "assignee": "jae",
+      "reporter": "nina",
+      "project": "MOB",
+      "labels": [
+        "mobile-approvals"
+      ],
+      "duedate": null,
+      "story_points": 5,
+      "created": "2026-10-07T12:42:00-04:00",
+      "updated": "2026-10-26T16:40:00-04:00",
+      "epic": "MOB-101",
+      "changelog": [
+        {
+          "at": "2026-10-19T10:58:00-04:00",
+          "author": "jae",
+          "field": "status",
+          "from": "To Do",
+          "to": "In Progress"
+        },
+        {
+          "at": "2026-10-23T17:12:00-04:00",
+          "author": "jae",
+          "field": "status",
+          "from": "In Progress",
+          "to": "In Review"
+        },
+        {
+          "at": "2026-10-26T16:40:00-04:00",
+          "author": "jae",
+          "field": "status",
+          "from": "In Review",
+          "to": "Done"
+        }
+      ],
+      "comments": [
+        {
+          "at": "2026-10-23T17:46:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/mobile#161 opened by jae: MOB-107: Report detail view"
+        },
+        {
+          "at": "2026-10-26T16:14:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/mobile#161 merged"
+        }
+      ],
+      "links": []
+    },
+    {
+      "key": "MOB-108",
+      "issuetype": "Story",
+      "summary": "Biometric confirm for large amounts",
+      "description": "Part of Mobile approvals. Estimate: 4d.",
+      "status": "In Review",
+      "assignee": "jae",
+      "reporter": "nina",
+      "project": "MOB",
+      "labels": [
+        "mobile-approvals"
+      ],
+      "duedate": null,
+      "story_points": 4,
+      "created": "2026-10-07T12:43:00-04:00",
+      "updated": "2026-10-30T17:33:00-04:00",
+      "epic": "MOB-101",
+      "changelog": [
+        {
+          "at": "2026-10-26T10:24:00-04:00",
+          "author": "jae",
+          "field": "status",
+          "from": "To Do",
+          "to": "In Progress"
+        },
+        {
+          "at": "2026-10-30T17:15:00-04:00",
+          "author": "jae",
+          "field": "status",
+          "from": "In Progress",
+          "to": "In Review"
+        }
+      ],
+      "comments": [
+        {
+          "at": "2026-10-30T17:33:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/mobile#165 opened by jae: MOB-108: Biometric confirm for large amounts"
+        }
+      ],
+      "links": []
+    },
+    {
+      "key": "MOB-109",
+      "issuetype": "Story",
+      "summary": "Deep links from push notifications",
+      "description": "Part of Mobile approvals. Estimate: 4d.",
+      "status": "In Progress",
+      "assignee": "ravi",
+      "reporter": "nina",
+      "project": "MOB",
+      "labels": [
+        "mobile-approvals"
+      ],
+      "duedate": null,
+      "story_points": 4,
+      "created": "2026-10-07T12:44:00-04:00",
+      "updated": "2026-10-29T10:40:00-04:00",
+      "epic": "MOB-101",
+      "changelog": [
+        {
+          "at": "2026-10-29T10:40:00-04:00",
+          "author": "ravi",
+          "field": "status",
+          "from": "To Do",
+          "to": "In Progress"
+        }
+      ],
+      "comments": [],
+      "links": []
+    },
+    {
+      "key": "MOB-110",
+      "issuetype": "Story",
+      "summary": "Accessibility pass",
+      "description": "Part of Mobile approvals. Estimate: 3d.",
+      "status": "To Do",
+      "assignee": "jae",
+      "reporter": "nina",
+      "project": "MOB",
+      "labels": [
+        "mobile-approvals"
+      ],
+      "duedate": null,
+      "story_points": 3,
+      "created": "2026-10-07T12:45:00-04:00",
+      "updated": "2026-10-07T12:45:00-04:00",
+      "epic": "MOB-101",
+      "changelog": [],
+      "comments": [],
+      "links": []
+    },
+    {
+      "key": "MOB-111",
+      "issuetype": "Story",
+      "summary": "Approval analytics events",
+      "description": "Part of Mobile approvals. Estimate: 3d.",
+      "status": "To Do",
+      "assignee": "ravi",
+      "reporter": "nina",
+      "project": "MOB",
+      "labels": [
+        "mobile-approvals"
+      ],
+      "duedate": null,
+      "story_points": 3,
+      "created": "2026-10-07T12:46:00-04:00",
+      "updated": "2026-10-07T12:46:00-04:00",
+      "epic": "MOB-101",
+      "changelog": [],
+      "comments": [],
+      "links": []
+    },
+    {
+      "key": "MOB-113",
+      "issuetype": "Story",
+      "summary": "Offline receipt capture",
+      "description": "Part of Offline mode. Estimate: 4d.",
+      "status": "Done",
+      "assignee": "chloe",
+      "reporter": "nina",
+      "project": "MOB",
+      "labels": [
+        "offline-mode"
+      ],
+      "duedate": null,
+      "story_points": 4,
+      "created": "2026-10-07T12:47:00-04:00",
+      "updated": "2026-10-14T16:22:00-04:00",
+      "epic": "MOB-112",
+      "changelog": [
+        {
+          "at": "2026-10-08T10:43:00-04:00",
+          "author": "chloe",
+          "field": "status",
+          "from": "To Do",
+          "to": "In Progress"
+        },
+        {
+          "at": "2026-10-13T17:02:00-04:00",
+          "author": "chloe",
+          "field": "status",
+          "from": "In Progress",
+          "to": "In Review"
+        },
+        {
+          "at": "2026-10-14T16:09:00-04:00",
+          "author": "chloe",
+          "field": "status",
+          "from": "In Review",
+          "to": "Done"
+        }
+      ],
+      "comments": [
+        {
+          "at": "2026-10-13T17:05:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/mobile#157 opened by chloe: MOB-113: Offline receipt capture"
+        },
+        {
+          "at": "2026-10-14T16:22:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/mobile#157 merged"
+        }
+      ],
+      "links": []
+    },
+    {
+      "key": "MOB-114",
+      "issuetype": "Story",
+      "summary": "Local cache sync engine",
+      "description": "Part of Offline mode. Estimate: 7d.",
+      "status": "In Progress",
+      "assignee": "chloe",
+      "reporter": "nina",
+      "project": "MOB",
+      "labels": [
+        "offline-mode"
+      ],
+      "duedate": null,
+      "story_points": 7,
+      "created": "2026-10-07T12:48:00-04:00",
+      "updated": "2026-10-14T10:39:00-04:00",
+      "epic": "MOB-112",
+      "changelog": [
+        {
+          "at": "2026-10-14T10:39:00-04:00",
+          "author": "chloe",
+          "field": "status",
+          "from": "To Do",
+          "to": "In Progress"
+        }
+      ],
+      "comments": [],
+      "links": []
+    },
+    {
+      "key": "MOB-115",
+      "issuetype": "Story",
+      "summary": "Conflict resolution rules",
+      "description": "Part of Offline mode. Estimate: 6d.",
+      "status": "In Progress",
+      "assignee": "chloe",
+      "reporter": "nina",
+      "project": "MOB",
+      "labels": [
+        "offline-mode"
+      ],
+      "duedate": null,
+      "story_points": 6,
+      "created": "2026-10-07T12:49:00-04:00",
+      "updated": "2026-10-30T10:33:00-04:00",
+      "epic": "MOB-112",
+      "changelog": [
+        {
+          "at": "2026-10-30T10:33:00-04:00",
+          "author": "chloe",
+          "field": "status",
+          "from": "To Do",
+          "to": "In Progress"
+        }
+      ],
+      "comments": [],
+      "links": []
+    },
+    {
+      "key": "MOB-116",
+      "issuetype": "Story",
+      "summary": "Offline indicator and retry UI",
+      "description": "Part of Offline mode. Estimate: 3d.",
+      "status": "To Do",
+      "assignee": "chloe",
+      "reporter": "nina",
+      "project": "MOB",
+      "labels": [
+        "offline-mode"
+      ],
+      "duedate": null,
+      "story_points": 3,
+      "created": "2026-10-07T12:50:00-04:00",
+      "updated": "2026-10-07T12:50:00-04:00",
+      "epic": "MOB-112",
+      "changelog": [],
+      "comments": [],
+      "links": []
+    },
+    {
+      "key": "MOB-117",
+      "issuetype": "Story",
+      "summary": "Background sync scheduler",
+      "description": "Part of Offline mode. Estimate: 5d.",
+      "status": "To Do",
+      "assignee": "chloe",
+      "reporter": "nina",
+      "project": "MOB",
+      "labels": [
+        "offline-mode"
+      ],
+      "duedate": null,
+      "story_points": 5,
+      "created": "2026-10-07T12:51:00-04:00",
+      "updated": "2026-10-07T12:51:00-04:00",
+      "epic": "MOB-112",
+      "changelog": [],
+      "comments": [],
+      "links": []
+    },
+    {
+      "key": "PLAT-115",
+      "issuetype": "Bug",
+      "summary": "SEV-2 follow-up: paginate audit export queries",
+      "description": "Part of Audit log export. Estimate: 3d.",
+      "status": "Done",
+      "assignee": "liam",
+      "reporter": "marcus",
+      "project": "PLAT",
+      "labels": [
+        "audit-log-export"
+      ],
+      "duedate": null,
+      "story_points": 3,
+      "created": "2026-10-09T12:52:00-04:00",
+      "updated": "2026-10-15T16:39:00-04:00",
+      "epic": "PLAT-110",
+      "changelog": [
+        {
+          "at": "2026-10-09T10:38:00-04:00",
+          "author": "liam",
+          "field": "status",
+          "from": "To Do",
+          "to": "In Progress"
+        },
+        {
+          "at": "2026-10-13T17:05:00-04:00",
+          "author": "liam",
+          "field": "status",
+          "from": "In Progress",
+          "to": "In Review"
+        },
+        {
+          "at": "2026-10-15T16:39:00-04:00",
+          "author": "liam",
+          "field": "status",
+          "from": "In Review",
+          "to": "Done"
+        }
+      ],
+      "comments": [
+        {
+          "at": "2026-10-13T17:50:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/platform#414 opened by liam: PLAT-115: SEV-2 follow-up: paginate audit export queries"
+        },
+        {
+          "at": "2026-10-15T16:29:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/platform#414 merged"
+        }
+      ],
+      "links": []
+    },
+    {
+      "key": "PLAT-116",
+      "issuetype": "Story",
+      "summary": "Retention settings for audit export",
+      "description": "Part of Audit log export. Estimate: 4d.",
+      "status": "Done",
+      "assignee": "liam",
+      "reporter": "marcus",
+      "project": "PLAT",
+      "labels": [
+        "audit-log-export"
+      ],
+      "duedate": null,
+      "story_points": 4,
+      "created": "2026-10-09T12:53:00-04:00",
+      "updated": "2026-10-20T16:32:00-04:00",
+      "epic": "PLAT-110",
+      "changelog": [
+        {
+          "at": "2026-10-14T10:15:00-04:00",
+          "author": "liam",
+          "field": "status",
+          "from": "To Do",
+          "to": "In Progress"
+        },
+        {
+          "at": "2026-10-19T17:28:00-04:00",
+          "author": "liam",
+          "field": "status",
+          "from": "In Progress",
+          "to": "In Review"
+        },
+        {
+          "at": "2026-10-20T16:32:00-04:00",
+          "author": "liam",
+          "field": "status",
+          "from": "In Review",
+          "to": "Done"
+        }
+      ],
+      "comments": [
+        {
+          "at": "2026-10-19T17:38:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/platform#417 opened by liam: PLAT-116: Retention settings for audit export"
+        },
+        {
+          "at": "2026-10-20T16:08:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/platform#417 merged"
+        }
+      ],
+      "links": []
+    },
+    {
+      "key": "BILL-122",
+      "issuetype": "Story",
+      "summary": "Rework plan picker per design review",
+      "description": "Part of Self-serve checkout. Estimate: 4d.",
+      "status": "To Do",
+      "assignee": "lucia",
+      "reporter": "dana",
+      "project": "BILL",
+      "labels": [
+        "self-serve-checkout"
+      ],
+      "duedate": null,
+      "story_points": 4,
+      "created": "2026-10-12T12:54:00-04:00",
+      "updated": "2026-10-12T12:54:00-04:00",
+      "epic": "BILL-111",
+      "changelog": [],
+      "comments": [],
+      "links": []
+    },
+    {
+      "key": "BILL-123",
+      "issuetype": "Story",
+      "summary": "Annual billing toggle",
+      "description": "Part of Self-serve checkout. Estimate: 5d.",
+      "status": "To Do",
+      "assignee": "tom",
+      "reporter": "dana",
+      "project": "BILL",
+      "labels": [
+        "self-serve-checkout"
+      ],
+      "duedate": null,
+      "story_points": 5,
+      "created": "2026-10-12T12:05:00-04:00",
+      "updated": "2026-10-12T12:05:00-04:00",
+      "epic": "BILL-111",
+      "changelog": [],
+      "comments": [],
+      "links": []
+    },
+    {
+      "key": "BILL-124",
+      "issuetype": "Bug",
+      "summary": "Enable Stripe Tax on production Stripe account",
+      "description": "Part of Self-serve checkout. Estimate: 1d.",
+      "status": "Done",
+      "assignee": "tom",
+      "reporter": "grace",
+      "project": "BILL",
+      "labels": [
+        "self-serve-checkout"
+      ],
+      "duedate": null,
+      "story_points": 1,
+      "created": "2026-10-16T12:06:00-04:00",
+      "updated": "2026-10-21T15:42:00-04:00",
+      "epic": "BILL-111",
+      "changelog": [
+        {
+          "at": "2026-10-21T11:56:00-04:00",
+          "author": "tom",
+          "field": "status",
+          "from": "To Do",
+          "to": "In Progress"
+        },
+        {
+          "at": "2026-10-21T15:42:00-04:00",
+          "author": "tom",
+          "field": "status",
+          "from": "In Progress",
+          "to": "Done"
+        }
+      ],
+      "comments": [],
+      "links": []
+    },
+    {
+      "key": "MOB-118",
+      "issuetype": "Story",
+      "summary": "In-app polling fallback for approvals",
+      "description": "Part of Mobile approvals. Estimate: 5d.",
+      "status": "Done",
+      "assignee": "chloe",
+      "reporter": "omar",
+      "project": "MOB",
+      "labels": [
+        "mobile-approvals"
+      ],
+      "duedate": null,
+      "story_points": 5,
+      "created": "2026-10-20T12:07:00-04:00",
+      "updated": "2026-10-27T16:55:00-04:00",
+      "epic": "MOB-101",
+      "changelog": [
+        {
+          "at": "2026-10-20T10:41:00-04:00",
+          "author": "chloe",
+          "field": "status",
+          "from": "To Do",
+          "to": "In Progress"
+        },
+        {
+          "at": "2026-10-26T17:34:00-04:00",
+          "author": "chloe",
+          "field": "status",
+          "from": "In Progress",
+          "to": "In Review"
+        },
+        {
+          "at": "2026-10-27T16:55:00-04:00",
+          "author": "chloe",
+          "field": "status",
+          "from": "In Review",
+          "to": "Done"
+        }
+      ],
+      "comments": [
+        {
+          "at": "2026-10-26T17:44:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/mobile#162 opened by chloe: MOB-118: In-app polling fallback for approvals"
+        },
+        {
+          "at": "2026-10-27T16:18:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/mobile#162 merged"
+        }
+      ],
+      "links": []
+    },
+    {
+      "key": "MOB-119",
+      "issuetype": "Story",
+      "summary": "Approval inbox empty and error states",
+      "description": "Part of Mobile approvals. Estimate: 3d.",
+      "status": "In Review",
+      "assignee": "chloe",
+      "reporter": "omar",
+      "project": "MOB",
+      "labels": [
+        "mobile-approvals"
+      ],
+      "duedate": null,
+      "story_points": 3,
+      "created": "2026-10-20T12:08:00-04:00",
+      "updated": "2026-10-29T17:31:00-04:00",
+      "epic": "MOB-101",
+      "changelog": [
+        {
+          "at": "2026-10-27T10:55:00-04:00",
+          "author": "chloe",
+          "field": "status",
+          "from": "To Do",
+          "to": "In Progress"
+        },
+        {
+          "at": "2026-10-29T17:29:00-04:00",
+          "author": "chloe",
+          "field": "status",
+          "from": "In Progress",
+          "to": "In Review"
+        }
+      ],
+      "comments": [
+        {
+          "at": "2026-10-29T17:31:00-04:00",
+          "author": "github-bot",
+          "body": "Pull request kestrel-hq/mobile#164 opened by chloe: MOB-119: Approval inbox empty and error states"
+        }
+      ],
+      "links": []
+    }
+  ]
+}
