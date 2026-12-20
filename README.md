@@ -107,6 +107,44 @@ Measured on the committed dataset (Dec 20, 2026). Retrieval rows: local Postgres
 
 The rules baseline's heuristics were written while looking at this dataset, so its score shows the checks work here, not that they generalize. Gemini gets the same check results plus the evidence, and also scored 18 / 18. It corrected the checks' projection for SSO + SCIM (Nov 9, matching the answer key, where the rules said Nov 16). Both miss on Offline mode: the answer key says no date can be projected because nobody is working on it, and both still give one. There is no held-out dataset yet. Full per-question results: `data/evals/agent_results.json`.
 
+## Meeting to tickets
+
+Open **Meetings to tickets** in the web app, pick a meeting (or upload a transcript), and press **Draft tickets**. StatusQuo proposes Jira tickets from what was said: work someone took on, with owner and estimate when they were stated, and every blocker raised, as a Bug that blocks the right ticket. Each draft quotes the line it came from and says when the work is already tracked ("already tracked as BILL-124", or "looks like MOB-119"). You edit, approve or reject each one. Approving creates the ticket in the mock Jira (Postgres, `tix.issues`, next key in the team's project), with you as reporter, the blocked-ticket link and the source meeting.
+
+Sign in as **Omar Haddad** (Mobile EM), open the Oct 12 Mobile standup and draft tickets: you get the APNs blocker that never got a ticket. On the Oct 16 Billing standup (as **Grace Kim**), the Stripe Tax blocker comes back as already tracked as BILL-124, because Grace said so in the meeting.
+
+```
+access ──refused──> refuse          (no features: nothing read; meeting with no readable part: same answer as one that doesn't exist)
+   └─> read ─> extract ─> verify ─> save
+        │        │          │         └ the run and its drafts, written as the signed-in person under RLS
+        │        │          └ drops drafts that cite nothing it was given, file on a feature outside access or outside
+        │        │            the cited segments, or name a hidden feature; clears assignees who can't see the feature
+        │        └ Gemini (or the rules baseline) proposes drafts from only what read returned
+        └ the meeting's segments this person may read + the tickets they may see, as the app role under RLS
+approve / reject ─> checked again against the reviewer's access ─> tix.issues (mock Jira)
+```
+
+The permission rule is the one the status chat uses. A cross-team meeting is split into segments by topic, and a person reads only the segments about their features: being in the director review doesn't let the Mobile EM draft tickets from the Billing part of it. Uploads are split the same way, and parts about features outside the uploader's access aren't saved. Drafts and tickets carry the same access tags and are filtered by row-level security on read and write.
+
+```bash
+python -m statusquo tickets --as omar M-standup-mobile-d06          # rules baseline, free
+python -m statusquo tickets --as omar M-standup-mobile-d06 --model  # Gemini (costs money, logged)
+python -m statusquo.tickets.evals [--model] [--save]                # score against data/evals/extraction.json
+```
+
+Measured Dec 20, 2026, rules baseline (no model), against the answer key the data generator wrote for 10 meetings (`pytest -q`: 68 passed):
+
+| Check | Result |
+|---|---|
+| The 2 planted blockers that never got a ticket (APNs key, Kafka duplicate events) | 2 / 2 proposed as new Bug tickets blocking MOB-103 and BILL-102 |
+| Blocker the meeting said is tracked (Stripe Tax, BILL-124) | 1 / 1 marked already tracked, no new ticket proposed |
+| Expected tickets from kickoffs and design reviews found | 19 / 50; owner right on 11 / 17 found, estimate right on 15 / 17 |
+| Permissions: every person runs every one of the 10 meetings (200 runs) | Refused exactly when no part is readable, 200 / 200; 0 segments or drafts outside the person's access |
+| Leak sweep: every person reads every one of the 80 synthetic meetings (1,600 reads) | Every segment returned is inside the reader's access and names no hidden feature |
+| Approvals | Re-checked against the reviewer: a feature, assignee or text outside their access is a 422; someone who can't see the draft gets a 404; a decided draft is a 409 |
+
+The rules baseline is weak at turning kickoff talk into ticket titles, which is the model's job. Gemini's scores go here once it has run on the same set.
+
 ## Synthetic data
 
 There's no real company to test against, so StatusQuo ships its own: **Kestrel**, a fake B2B SaaS with 3 teams, 20 people and 6 features, over 4 weeks (Oct 5 – Oct 30, 2026). The answer key is written first, in code, and the messy text is generated from it, so every eval has a known correct answer.

@@ -8,6 +8,7 @@
     python -m statusquo db load --if-needed                skip if this dataset is already loaded
     python -m statusquo users seed                         demo users in the Firebase Auth emulator
     python -m statusquo serve [--port 8000]                API + web app
+    python -m statusquo tickets --as <person> <meeting id> [--model] [--save]   draft tickets from a meeting
 """
 from __future__ import annotations
 
@@ -48,15 +49,52 @@ def main(argv=None) -> int:
     ag.add_argument("--as-of", default="2026-10-30")
     ag.add_argument("--model", action="store_true", help="answer with Gemini (costs money); default: rules baseline")
     ag.add_argument("--json", action="store_true")
+    tk = sub.add_parser("tickets", help="draft tickets from a meeting (Postgres must be loaded)")
+    tk.add_argument("meeting", help="meeting id, e.g. M-standup-mobile-d06")
+    tk.add_argument("--as", dest="asker", required=True)
+    tk.add_argument("--model", action="store_true", help="draft with Gemini (costs money); default: rules baseline")
+    tk.add_argument("--save", action="store_true", help="save the drafts for review in the web app")
     args = ap.parse_args(argv)
+
+    if args.cmd == "tickets":
+        from .db import APP_URL, connect
+        from .store import IndexStore
+        from .tickets.graph import TicketFlow
+        from .tickets.repo import TicketRepo
+        st = IndexStore()
+        ledger = extractor = None
+        if args.model:
+            from synth.llm import Ledger
+
+            from .tickets.extract import GeminiExtractor
+            ledger = Ledger()
+            extractor = GeminiExtractor(ledger)
+        flow = TicketFlow(TicketRepo(connect(APP_URL, autocommit=True)), st.world, st.manifest["ticket_feature"],
+                          extractor, save=args.save, ledger=ledger)
+        s = flow.run(args.asker, args.meeting)
+        if s.get("refused"):
+            print(s["reason"])
+            return 1
+        for d in s["drafts"]:
+            tracked = f" [already tracked as {d['existing_ticket']}]" if d["existing_ticket"] else (
+                f" [looks like {d['duplicate_hint']}]" if d["duplicate_hint"] else "")
+            print(f"- {d['kind']:<11} {d['feature']:<20} {d['summary']}{tracked}")
+            print(f"    assignee {d['assignee']}, estimate {d['estimate_days']}, blocks {d['blocks'] or '-'}, "
+                  f"cites {', '.join(d['citations'])}")
+        for x in s["dropped"]:
+            print(f"  dropped: {x['summary'] or '(withheld)'}: {x['why']}")
+        if ledger is not None:
+            c = ledger.close({"command": "tickets", "person": args.asker, "meeting": args.meeting})
+            print(f"cost ${c['cost_usd']:.4f} ({c['input_tokens']} in, {c['output_tokens']} out, {c['thinking_tokens']} thinking)")
+        return 0
 
     if args.cmd == "embed":
         from .embed import main_embed
         return main_embed(args)
     if args.cmd == "db":
-        from .loader import load, needs_load
+        from .loader import ensure_tickets, load, needs_load
         if args.if_needed and not needs_load():
-            print("already loaded; nothing to do")
+            print("already loaded; mock Jira:", json.dumps(ensure_tickets()))
             return 0
         print(json.dumps(load(use_hash=args.hash), indent=2))
         return 0
