@@ -43,6 +43,7 @@ EMBED_LOCATION = os.environ.get("EMBED_LOCATION", os.environ.get("GOOGLE_CLOUD_L
 EMBED_DIM = int(os.environ.get("EMBED_DIM", "768"))
 EMBED_PRICE_PER_M = float(os.environ.get("EMBED_PRICE_PER_M", "0.20"))
 EMB_DIR = DATA / "embeddings"
+CACHE_VERSION = 2   # v1 (Dec 20 first run) could store one merged vector per batch
 
 
 @dataclass(frozen=True)
@@ -120,6 +121,10 @@ class HashEmbedder:
         return _normalize(np.sign(out) * np.log1p(np.abs(out)))
 
 
+class EmbeddingCountMismatch(RuntimeError):
+    pass
+
+
 class VertexEmbedder:
     """Gemini embeddings on Vertex AI (ADC). Every call is logged with its cost."""
 
@@ -132,7 +137,8 @@ class VertexEmbedder:
         self.name, self.dim = model, dim
         self.ledger = ledger or Ledger()
         self.client = genai.Client(vertexai=True, project=SETTINGS.project, location=location)
-        self.batch = int(os.environ.get("EMBED_BATCH", "50"))
+        # One text per request: gemini-embedding-2 merges a list into a single vector.
+        self.batch = int(os.environ.get("EMBED_BATCH", "1"))
 
     def _call(self, texts: list[str], purpose: str) -> np.ndarray:
         from google.genai import types
@@ -154,9 +160,14 @@ class VertexEmbedder:
                     continue
                 raise
         tokens = _usage_tokens(resp) or sum(estimate_tokens(t) for t in texts)
+        got = len(resp.embeddings or [])
         cost = tokens * EMBED_PRICE_PER_M / 1_000_000
         self.ledger.record(purpose, f"{len(texts)} texts", self.name, Usage(input_tokens=tokens),
                            time.time() - t0, cost_usd=cost)
+        if got != len(texts):
+            # gemini-embedding-2 reads a list of strings as ONE multi-part input and returns
+            # one vector for all of it. Never cache that: the caller retries one text per call.
+            raise EmbeddingCountMismatch(f"sent {len(texts)} texts, got {got} vectors")
         return np.array([e.values for e in resp.embeddings], dtype=np.float32)
 
     def embed(self, texts: list[str], *, purpose: str = "embed") -> np.ndarray:
@@ -165,13 +176,16 @@ class VertexEmbedder:
         batches = [texts[i:i + self.batch] for i in range(0, len(texts), self.batch)]
         try:
             first = self._call(batches[0], purpose)
-        except Exception as e:  # some embedding models take one input per request
-            if self.batch > 1 and ("instance" in str(e).lower() or "400" in str(e)):
-                self.batch = 1
-                return self.embed(texts, purpose=purpose)
-            raise
-        with ThreadPoolExecutor(max_workers=int(os.environ.get("EMBED_WORKERS", "4"))) as ex:
+        except EmbeddingCountMismatch:
+            if self.batch == 1:
+                raise
+            self.batch = 1
+            return self.embed(texts, purpose=purpose)
+        with ThreadPoolExecutor(max_workers=int(os.environ.get("EMBED_WORKERS", "8"))) as ex:
             rest = list(ex.map(lambda b: self._call(b, purpose), batches[1:]))
+        out = np.vstack([first, *rest])
+        if out.shape != (len(texts), self.dim):
+            raise EmbeddingCountMismatch(f"expected {(len(texts), self.dim)}, got {out.shape}")
         return _normalize(np.vstack([first, *rest]))
 
 
@@ -195,6 +209,10 @@ class EmbeddingCache:
         self.vecs: dict[str, np.ndarray] = {}
         if self.path.exists():
             z = np.load(self.path, allow_pickle=False)
+            version = int(z["version"]) if "version" in z.files else 1
+            if version < CACHE_VERSION:
+                print(f"ignoring {self.path.name}: written before cache version {CACHE_VERSION} (may hold merged vectors)")
+                return
             for sha, v in zip(z["sha"], z["vec"]):
                 self.vecs[str(sha)] = v.astype(np.float32)
 
@@ -210,13 +228,15 @@ class EmbeddingCache:
         return self.vecs.get(c.sha)
 
     def add(self, chunks: list[Chunk], m: np.ndarray) -> None:
+        if len(chunks) != len(m):
+            raise ValueError(f"{len(chunks)} chunks but {len(m)} vectors; refusing to cache a mismatch")
         for c, v in zip(chunks, m):
             self.vecs[c.sha] = v
 
     def save(self, keep: set[str] | None = None) -> None:
         shas = sorted(s for s in self.vecs if keep is None or s in keep)
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        np.savez_compressed(self.path, sha=np.array(shas),
+        np.savez_compressed(self.path, version=np.array(CACHE_VERSION), sha=np.array(shas),
                             vec=np.array([self.vecs[s] for s in shas], dtype=np.float16).reshape(len(shas), self.dim))
 
 
