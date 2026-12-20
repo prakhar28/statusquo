@@ -5,6 +5,16 @@
     GET  /api/me        the signed-in person and the features they may see
     POST /api/ask       ask the status agent {question, as_of?, model?}
 
+    Meeting-to-tickets (statusquo/tickets):
+    GET  /api/meetings                  meetings with a part this person may read
+    POST /api/meetings                  upload a transcript {title, date, context, text}
+    GET  /api/meetings/{id}             the parts of it this person may read, and its drafts
+    POST /api/meetings/{id}/drafts      run the flow {model?}: draft tickets for review
+    GET  /api/drafts                    drafts this person may see {meeting_id?, status?}
+    POST /api/drafts/{id}/approve       create the ticket in the mock Jira, with edits
+    POST /api/drafts/{id}/reject        {note?}
+    GET  /api/jira                      mock Jira issues this person may see {origin?}
+
 Who is asking comes only from the verified Firebase ID token (auth.py). The request body
 has no asker field, and unknown fields are rejected, so a client can't pick a viewer.
 The agent then runs exactly as on the CLI: access check before any read, every read as
@@ -32,6 +42,11 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 from ..agent.graph import StatusAgent
 from ..embed import HashEmbedder
 from ..store import IndexStore
+from ..corpus import Tagger
+from ..tickets import upload as up
+from ..tickets.extract import TYPES
+from ..tickets.graph import TicketFlow
+from ..tickets.repo import Conflict, NotFound, TicketRepo
 from .auth import AuthError, FirebaseVerifier, Principal, Verifier, demo_users, seed_users
 from .settings import ApiSettings
 
@@ -54,6 +69,57 @@ class AskIn(BaseModel):
         if v is not None:
             date.fromisoformat(v)
         return v
+
+
+class UploadIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    title: str = Field(min_length=3, max_length=120)
+    date: str
+    context: str | None = Field(default=None, max_length=40)
+    text: str = Field(min_length=10, max_length=up.MAX_CHARS)
+
+    @field_validator("date")
+    @classmethod
+    def _date(cls, v):
+        date.fromisoformat(v)
+        return v
+
+
+class RunIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    model: bool = False
+
+
+class ApproveIn(BaseModel):
+    """The reviewer's edits. Anything left out keeps the draft's value."""
+    model_config = ConfigDict(extra="forbid")
+    summary: str | None = Field(default=None, min_length=3, max_length=120)
+    description: str | None = Field(default=None, max_length=4000)
+    issuetype: str | None = None
+    feature: str | None = None
+    assignee: str | None = None
+    estimate_days: float | None = Field(default=None, gt=0, le=60)
+    due_date: str | None = None
+    note: str | None = Field(default=None, max_length=500)
+
+    @field_validator("issuetype")
+    @classmethod
+    def _type(cls, v):
+        if v is not None and v not in TYPES:
+            raise ValueError(f"issuetype must be one of {TYPES}")
+        return v
+
+    @field_validator("due_date")
+    @classmethod
+    def _due(cls, v):
+        if v:
+            date.fromisoformat(v)
+        return v or None
+
+
+class RejectIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    note: str | None = Field(default=None, max_length=500)
 
 
 class RetrieverPool:
@@ -116,7 +182,7 @@ class Spend:
 
 # ------------------------------------------------------------------ the app
 def create_app(settings: ApiSettings | None = None, verifier: Verifier | None = None,
-               retriever_factory=None, gemini_factory=None) -> FastAPI:
+               retriever_factory=None, gemini_factory=None, extractor_factory=None) -> FastAPI:
     """verifier / retriever_factory / gemini_factory are for tests; production builds
     them from settings."""
     settings = settings or ApiSettings()
@@ -186,8 +252,11 @@ def create_app(settings: ApiSettings | None = None, verifier: Verifier | None = 
     def me(who: Who):
         p = people[who.person]
         fs = sorted(world["access"].get(who.person, []))
+        assignable = {f: [{"id": q["id"], "name": q["name"]} for q in world["people"]
+                          if f in world["access"].get(q["id"], []) and q["role"] != "director"] for f in fs}
         return {"person": p["id"], "name": p["name"], "role": p["role"], "team": p.get("team"),
-                "email": who.email, "features": [{"id": f, "name": features[f]["name"]} for f in fs]}
+                "email": who.email, "features": [{"id": f, "name": features[f]["name"]} for f in fs],
+                "assignable": assignable}
 
     @app.post("/api/ask")
     def ask(body: AskIn, who: Who):
@@ -221,6 +290,140 @@ def create_app(settings: ApiSettings | None = None, verifier: Verifier | None = 
                  out["audit"].get("db_queries"), answerer.name, cost and cost["usd"], out["ms"])
         return out
 
+    # -------------------------------------------------------------- meeting-to-tickets
+    store = IndexStore()
+    ticket_feature = store.manifest["ticket_feature"]
+    tagger = Tagger(world, ticket_feature)
+    project_of = {f["id"]: next(t["jira_key"] for t in world["teams"] if t["id"] == f["team"]) for f in world["features"]}
+
+    def viewer_of(who: Principal):
+        from ..access import Viewer
+        p = people[who.person]
+        return Viewer(p["id"], p["name"], p["role"], p.get("team"), frozenset(world["access"].get(p["id"], [])))
+
+    def public_draft(d: dict) -> dict:
+        return {k: (v.isoformat() if hasattr(v, "isoformat") else v) for k, v in d.items() if k != "notes"}
+
+    @app.get("/api/meetings")
+    def meetings(who: Who):
+        v = viewer_of(who)
+        with state["pool"].get() as r:
+            return {"meetings": TicketRepo(r.conn).meetings(v)}
+
+    @app.post("/api/meetings")
+    def upload(body: UploadIn, who: Who):
+        v = viewer_of(who)
+        ctx = body.context or None
+        if ctx and ctx not in v.features and ctx != v.team:
+            raise HTTPException(403, "pick one of your own features or your team as the context")
+        try:
+            lines = up.parse(body.text)
+            seg = up.segment(world, ticket_feature, v, body.title.strip(), f"{body.date}T12:00:00+00:00", ctx, lines)
+        except up.UploadError as e:
+            raise HTTPException(422, str(e)) from None
+        if not seg.kept:
+            raise HTTPException(422, "nothing to save: no part of this transcript is about features you can see. "
+                                     "Pick a context (one of your features or your team) for talk that names none.")
+        with state["pool"].get() as r:
+            TicketRepo(r.conn).save_upload(v, seg.meeting_id, body.title.strip(), f"{body.date}T12:00:00+00:00",
+                                           ctx, seg.kept, seg.dropped, seg.lines)
+        log.info("upload person=%s meeting=%s lines=%s saved=%s dropped=%s", v.id, seg.meeting_id, seg.lines,
+                 len(seg.kept), seg.dropped)
+        return {"meeting_id": seg.meeting_id, "lines": seg.lines, "saved_segments": len(seg.kept),
+                "dropped_segments": seg.dropped, "features": sorted({f for s in seg.kept for f in s["scope"]})}
+
+    @app.get("/api/meetings/{meeting_id}")
+    def meeting(meeting_id: str, who: Who):
+        v = viewer_of(who)
+        with state["pool"].get() as r:
+            repo = TicketRepo(r.conn)
+            segs = repo.segments(v, meeting_id) if v.features else []
+            if not segs:
+                raise HTTPException(404, "No part of that meeting is about features you can see.")
+            drafts = repo.drafts(v, meeting_id=meeting_id)
+        return {"id": meeting_id, "segments": segs, "drafts": [public_draft(d) for d in drafts]}
+
+    @app.post("/api/meetings/{meeting_id}/drafts")
+    def run_flow(meeting_id: str, body: RunIn, who: Who):
+        if body.model and not settings.allow_gemini:
+            raise HTTPException(403, "Gemini is turned off on this server (STATUSQUO_ALLOW_GEMINI=0)")
+        if body.model and not state["spend"].ok(0.03):
+            raise HTTPException(429, f"this server's Gemini budget (${settings.max_cost_usd:.2f}) is used up")
+        ledger = None
+        with state["pool"].get() as r:
+            extractor = None
+            if body.model:
+                extractor, ledger = (extractor_factory or _extractor)()
+            flow = TicketFlow(TicketRepo(r.conn), world, ticket_feature, extractor, ledger=ledger)
+            s = flow.run(who.person, meeting_id)   # the person comes from the token, never the body
+        cost = None
+        if ledger is not None and ledger.calls:
+            summ = ledger.close({"command": "api drafts", "person": who.person, "meeting": meeting_id})
+            cost = {"usd": summ["cost_usd"], "input_tokens": summ["input_tokens"],
+                    "output_tokens": summ["output_tokens"], "thinking_tokens": summ["thinking_tokens"]}
+            state["spend"].add(summ["cost_usd"])
+        if s.get("refused"):
+            return JSONResponse({"refused": True, "detail": s["reason"], "audit": s.get("audit")}, status_code=404)
+        log.info("drafts person=%s meeting=%s drafts=%s dropped=%s extractor=%s cost=%s", who.person, meeting_id,
+                 len(s["drafts"]), len(s["dropped"]), s["run"]["extractor"], cost and cost["usd"])
+        return {"refused": False, "run": s["run"], "drafts": [public_draft(d) for d in s["drafts"]],
+                "notes": {d["id"]: d["notes"] for d in s["drafts"] if d.get("notes")},
+                "dropped": s["dropped"], "audit": s["audit"], "cost": cost}
+
+    @app.get("/api/drafts")
+    def drafts(who: Who, meeting_id: str | None = None, status: str | None = None):
+        v = viewer_of(who)
+        with state["pool"].get() as r:
+            return {"drafts": [public_draft(d) for d in TicketRepo(r.conn).drafts(v, meeting_id, status)]}
+
+    def finalize_with(v, body: ApproveIn):
+        def finalize(d: dict) -> dict:
+            pick = lambda k: getattr(body, k) if k in body.model_fields_set else d[k]  # noqa: E731
+            f = {k: pick(k) for k in ("summary", "description", "issuetype", "feature", "assignee",
+                                      "estimate_days", "due_date")}
+            f["description"] = f["description"] or ""
+            if f["feature"] not in v.features:
+                raise ValueError("you can only file tickets on features you can see")
+            if f["assignee"] and f["feature"] not in world["access"].get(f["assignee"], []):
+                raise ValueError("the assignee can't see this feature")
+            named = tagger.features(f"{f['summary']}\n{f['description']}")
+            if not named <= v.features:
+                raise ValueError("the ticket text names a feature outside your access")
+            f["scope"] = sorted({f["feature"]} | named)
+            return f
+        return finalize
+
+    def decide(draft_id: str, who: Principal, approve: bool, finalize, note):
+        v = viewer_of(who)
+        try:
+            with state["pool"].get() as r:
+                res = TicketRepo(r.conn).decide(v, draft_id, approve, finalize, note, project_of)
+        except NotFound:
+            raise HTTPException(404, "no such draft") from None
+        except Conflict as e:
+            raise HTTPException(409, f"this draft was {e}") from None
+        except ValueError as e:
+            raise HTTPException(422, str(e)) from None
+        log.info("decision person=%s draft=%s approve=%s issue=%s", v.id, draft_id, approve,
+                 res.get("issue", {}).get("key") if approve else None)
+        if approve:
+            return {"draft": public_draft(res["draft"]), "issue": public_draft(res["issue"])}
+        return {"draft": public_draft(res)}
+
+    @app.post("/api/drafts/{draft_id}/approve")
+    def approve(draft_id: str, body: ApproveIn, who: Who):
+        return decide(draft_id, who, True, finalize_with(viewer_of(who), body), body.note)
+
+    @app.post("/api/drafts/{draft_id}/reject")
+    def reject(draft_id: str, body: RejectIn, who: Who):
+        return decide(draft_id, who, False, None, body.note)
+
+    @app.get("/api/jira")
+    def jira(who: Who, origin: str | None = None):
+        v = viewer_of(who)
+        with state["pool"].get() as r:
+            return {"issues": [public_draft(i) for i in TicketRepo(r.conn).issues(v, origin=origin)]}
+
     # -------------------------------------------------------------- web app
     if WEB.exists():
         app.mount("/static", StaticFiles(directory=WEB), name="static")
@@ -243,6 +446,16 @@ def _gemini(r):
     emb = r.embedder_name()
     embedder = HashEmbedder() if emb == "hash" else VertexEmbedder(ledger, model=emb)
     return GeminiAnswerer(ledger), embedder, ledger
+
+
+def _extractor():
+    from synth.llm import Ledger
+
+    from ..tickets.extract import GeminiExtractor
+
+    COST_DIR.mkdir(parents=True, exist_ok=True)
+    ledger = Ledger(log_path=COST_DIR / "api_generation_log.jsonl", runs_path=COST_DIR / "api_cost_runs.json")
+    return GeminiExtractor(ledger), ledger
 
 
 def _response(s: dict, answerer: str, cost, features: dict, ms: int, opened: list) -> dict:

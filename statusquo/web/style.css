@@ -91,3 +91,42 @@ aside#source-panel { width: 420px; flex-shrink: 0; background: var(--card); bord
 #source-meta { font-size: 12px; margin: 4px 0 8px; word-break: break-all; }
 #source-text { white-space: pre-wrap; font: 13px/1.5 ui-monospace, Menlo, monospace; margin: 0; }
 @media (max-width: 900px) { .layout { flex-direction: column; } aside#source-panel { width: auto; position: static; } }
+
+/* tabs and meeting-to-tickets */
+.brand-row { display: flex; gap: 22px; align-items: center; }
+.tabs { display: flex; gap: 4px; }
+.tab { background: transparent; color: var(--muted); border-color: transparent; padding: 4px 12px; }
+.tab.active { background: var(--chip); color: var(--ink); }
+.view { display: flex; flex-direction: column; gap: 12px; }
+.small { font-size: 12px; padding: 3px 10px; }
+p.small { padding: 0; margin: 4px 0; }
+.list-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+.meetings-layout { display: grid; grid-template-columns: 320px 1fr; gap: 16px; align-items: start; }
+.meeting-list { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px; max-height: calc(100vh - 140px); overflow: auto; position: sticky; top: 70px; }
+.meeting { display: block; width: 100%; text-align: left; background: transparent; color: var(--ink); border: 1px solid transparent; padding: 6px 8px; margin: 2px 0; }
+.meeting:hover, .meeting.active { border-color: var(--accent); }
+.meeting .mt { font-weight: 600; font-size: 14px; }
+.meeting .mm { font-size: 12px; color: var(--muted); }
+.upload { display: flex; flex-direction: column; gap: 6px; border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 8px; }
+.upload .row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.meeting-detail { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.detail-head { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+.detail-head h3 { margin: 0 0 4px; }
+.run-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 8px; font-size: 13px; color: var(--muted); }
+.segments summary { cursor: pointer; font-size: 13px; color: var(--muted); }
+.segments pre { white-space: pre-wrap; font: 12px/1.5 ui-monospace, Menlo, monospace; background: var(--bg); padding: 8px; border-radius: 8px; }
+.draft { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; }
+.draft.approved { border-color: var(--ok); }
+.draft.rejected { opacity: .6; }
+.draft .top { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.draft .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.draft label { display: flex; flex-direction: column; font-size: 12px; color: var(--muted); gap: 2px; }
+.draft input.summary-in { width: 100%; font-weight: 600; }
+.draft textarea { width: 100%; resize: vertical; }
+.draft .quote { font-size: 13px; border-left: 3px solid var(--line); padding-left: 8px; color: var(--muted); }
+.draft .actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+button.reject { background: transparent; color: var(--bad); border-color: var(--bad); }
+.decided { font-size: 13px; }
+table.jira { border-collapse: collapse; width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 12px; font-size: 13px; }
+table.jira th, table.jira td { text-align: left; border-bottom: 1px solid var(--line); padding: 6px 8px; vertical-align: top; }
+@media (max-width: 900px) { .meetings-layout { grid-template-columns: 1fr; } .meeting-list { position: static; max-height: none; } }
