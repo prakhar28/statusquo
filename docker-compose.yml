@@ -1,0 +1,25 @@
+# Local stack. Today: Postgres 17 + pgvector. Later steps add the API, web app and
+# Firebase Auth emulator here.
+#   docker compose up -d db
+#   python -m statusquo db load
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    container_name: statusquo-db
+    environment:
+      POSTGRES_DB: statusquo
+      POSTGRES_USER: statusquo          # owner: runs migrations and the loader
+      POSTGRES_PASSWORD: statusquo      # local only
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U statusquo -d statusquo"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  pgdata:

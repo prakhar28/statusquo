@@ -92,8 +92,9 @@ class Retriever:
         return t
 
     # ---------------------------------------------------------------- main
-    def retrieve(self, asker: str, question: str, as_of: str | None = None,
-                 max_items: int | None = None) -> Retrieval:
+    def plan(self, asker: str, question: str) -> tuple[Viewer, set[str], set[str]]:
+        """Steps 1-3, before any evidence is read: (viewer, features wanted, people filter).
+        An empty `wanted` means refuse."""
         viewer = Viewer.of(self.store, asker)
         topic = self.topic(question, asker)
         visible = viewer.features
@@ -115,6 +116,11 @@ class Retriever:
                 person_filter.add(pid)
         if not named_any:
             wanted = set(visible)          # "what's going on?" -> everything they can see
+        return viewer, wanted, person_filter
+
+    def retrieve(self, asker: str, question: str, as_of: str | None = None,
+                 max_items: int | None = None) -> Retrieval:
+        viewer, wanted, person_filter = self.plan(asker, question)
 
         audit = {"index_items": self.store.total_items}
         if not wanted:
@@ -122,10 +128,7 @@ class Retriever:
             audit.update(partitions_read=0, permitted=0, released=0, guard_dropped=0)
             return Retrieval(asker, question, as_of, True, REFUSAL, [], [], audit)
 
-        # Read only partitions inside the asker's access that touch the topic.
-        keys = [k for k in self.store.partitions_within(visible)
-                if set(self.store.manifest["partitions"][k]["scope"]) & wanted]
-        loaded = [e for k in keys for e in self.store.load(k)]
+        keys, loaded = self._read(viewer, wanted, as_of)
         permitted = [e for e in loaded if permit(viewer, e)]   # belt and braces: should be all
         on_topic = [e for e in permitted if e.scope & wanted]
         if person_filter:
@@ -147,6 +150,13 @@ class Retriever:
                      guard_dropped=dropped, released=len(released),
                      released_chars=sum(len(e.text) for e in released))
         return Retrieval(asker, question, as_of, False, None, sorted(wanted), released, audit)
+
+    def _read(self, viewer: Viewer, wanted: set[str], as_of: str | None) -> tuple[list[str], list[Evidence]]:
+        """Read only partitions inside the asker's access that touch the topic.
+        Returns (what was opened, items). The Postgres retriever overrides this."""
+        keys = [k for k in self.store.partitions_within(viewer.features)
+                if set(self.store.manifest["partitions"][k]["scope"]) & wanted]
+        return keys, [e for k in keys for e in self.store.load(k)]
 
     def _mentions(self, e: Evidence, pids: set[str]) -> bool:
         low = e.text.lower()

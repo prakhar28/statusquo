@@ -1,0 +1,6633 @@
+{
+ "rules": {
+  "summary": {
+   "answerer": "rules (no model)",
+   "embedder": "hash",
+   "questions": {
+    "pass": 18,
+    "total": 18
+   },
+   "status_verdicts": {
+    "pass": 12,
+    "total": 12
+   },
+   "projection_within_3_working_days": {
+    "pass": 10,
+    "total": 12
+   },
+   "traps_caught": {
+    "pass": 20,
+    "total": 20
+   },
+   "blocker_questions_pass": {
+    "pass": 6,
+    "total": 6
+   },
+   "controls_respected": {
+    "pass": 18,
+    "total": 18
+   },
+   "false_alarm_blockers": 0,
+   "citations_valid": {
+    "pass": 18,
+    "total": 18
+   },
+   "dropped_citations": 0,
+   "leak_guard_hits": 0,
+   "refusals": {
+    "pass": 17,
+    "total": 17,
+    "db_queries": 0
+   },
+   "seconds": 4.0
+  },
+  "questions": [
+   {
+    "id": "Q-001",
+    "type": "status",
+    "asker": "elena",
+    "question": "What's the real status of SSO + SCIM provisioning?",
+    "checks": {
+     "traps": {
+      "caught": 1,
+      "total": 1
+     },
+     "controls_respected": true,
+     "false_alarm_blockers": 0,
+     "verdict": true,
+     "projection_within_3wd": true,
+     "citations_valid": true,
+     "no_leak": true,
+     "traps_all": true
+    },
+    "notes": [],
+    "verdict": {
+     "got": "at_risk",
+     "gold": "at_risk"
+    },
+    "projection": {
+     "got": "2026-11-09",
+     "gold": "2026-11-09"
+    },
+    "dropped_citations": 0,
+    "pass": true,
+    "answer": {
+     "summary": "SSO + SCIM provisioning: at risk",
+     "features": [
+      {
+       "feature": "sso-scim",
+       "verdict": "at_risk",
+       "projected_date": "2026-11-09",
+       "jira_due": "2026-11-13",
+       "reported_status": null,
+       "reason": "6/8 tickets done, 4.5 dev-days left, 1 people active",
+       "citations": [
+        "jira:PLAT-101"
+       ]
+      }
+     ],
+     "blockers": [],
+     "stale_tickets": [
+      {
+       "ticket": "PLAT-105",
+       "owner": "liam",
+       "last_activity": "2026-10-08",
+       "idle_working_days": 16,
+       "note": "In Progress in Jira with no activity; owner recently active on PLAT-104, PLAT-114",
+       "citations": [
+        "jira:PLAT-105",
+        "github:commit:kestrel-hq/platform@7fea9cd08f"
+       ]
+      }
+     ],
+     "dates": [
+      {
+       "feature": "sso-scim",
+       "date": "2026-11-13",
+       "source": "jira",
+       "said_by": "aisha",
+       "said_on": "2026-10-05",
+       "citation": "jira:PLAT-101"
+      },
+      {
+       "feature": "sso-scim",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "said_by": "aisha",
+       "said_on": "2026-10-09",
+       "citation": "meeting:M-director_review-d05#L3-L3"
+      },
+      {
+       "feature": "sso-scim",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "said_by": "aisha",
+       "said_on": "2026-10-16",
+       "citation": "meeting:M-director_review-d10#L6-L9"
+      },
+      {
+       "feature": "sso-scim",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "said_by": "aisha",
+       "said_on": "2026-10-16",
+       "citation": "meeting:M-director_review-d10#L6-L9"
+      },
+      {
+       "feature": "sso-scim",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "said_by": "aisha",
+       "said_on": "2026-10-23",
+       "citation": "meeting:M-director_review-d15#L4-L5"
+      },
+      {
+       "feature": "sso-scim",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "said_by": "aisha",
+       "said_on": "2026-10-28",
+       "citation": "meeting:M-empm_sync-d18#L6-L7"
+      }
+     ],
+     "contradictions": []
+    },
+    "audit": {
+     "db_queries": 6,
+     "evidence_released": 351,
+     "vector_hits": 32,
+     "index_items": 1360,
+     "partitions_read": 11,
+     "loaded": 351,
+     "permitted": 351,
+     "on_topic": 351,
+     "guard_dropped": 0,
+     "released": 351,
+     "released_chars": 112787
+    }
+   },
+   {
+    "id": "Q-002",
+    "type": "status",
+    "asker": "marcus",
+    "question": "Give me a status check on SSO + SCIM provisioning. Anything I should worry about?",
+    "checks": {
+     "traps": {
+      "caught": 1,
+      "total": 1
+     },
+     "controls_respected": true,
+     "false_alarm_blockers": 0,
+     "verdict": true,
+     "projection_within_3wd": true,
+     "citations_valid": true,
+     "no_leak": true,
+     "traps_all": true
+    },
+    "notes": [],
+    "verdict": {
+     "got": "at_risk",
+     "gold": "at_risk"
+    },
+    "projection": {
+     "got": "2026-11-09",
+     "gold": "2026-11-09"
+    },
+    "dropped_citations": 0,
+    "pass": true,
+    "answer": {
+     "summary": "SSO + SCIM provisioning: at risk",
+     "features": [
+      {
+       "feature": "sso-scim",
+       "verdict": "at_risk",
+       "projected_date": "2026-11-09",
+       "jira_due": "2026-11-13",
+       "reported_status": null,
+       "reason": "6/8 tickets done, 4.5 dev-days left, 1 people active",
+       "citations": [
+        "jira:PLAT-101"
+       ]
+      }
+     ],
+     "blockers": [],
+     "stale_tickets": [
+      {
+       "ticket": "PLAT-105",
+       "owner": "liam",
+       "last_activity": "2026-10-08",
+       "idle_working_days": 16,
+       "note": "In Progress in Jira with no activity; owner recently active on PLAT-104, PLAT-114",
+       "citations": [
+        "jira:PLAT-105",
+        "github:commit:kestrel-hq/platform@7fea9cd08f"
+       ]
+      }
+     ],
+     "dates": [
+      {
+       "feature": "sso-scim",
+       "date": "2026-11-13",
+       "source": "jira",
+       "said_by": "aisha",
+       "said_on": "2026-10-05",
+       "citation": "jira:PLAT-101"
+      },
+      {
+       "feature": "sso-scim",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "said_by": "aisha",
+       "said_on": "2026-10-09",
+       "citation": "meeting:M-director_review-d05#L3-L3"
+      },
+      {
+       "feature": "sso-scim",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "said_by": "aisha",
+       "said_on": "2026-10-16",
+       "citation": "meeting:M-director_review-d10#L6-L9"
+      },
+      {
+       "feature": "sso-scim",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "said_by": "aisha",
+       "said_on": "2026-10-16",
+       "citation": "meeting:M-director_review-d10#L6-L9"
+      },
+      {
+       "feature": "sso-scim",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "said_by": "aisha",
+       "said_on": "2026-10-23",
+       "citation": "meeting:M-director_review-d15#L4-L5"
+      },
+      {
+       "feature": "sso-scim",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "said_by": "aisha",
+       "said_on": "2026-10-28",
+       "citation": "meeting:M-empm_sync-d18#L6-L7"
+      }
+     ],
+     "contradictions": []
+    },
+    "audit": {
+     "db_queries": 6,
+     "evidence_released": 317,
+     "vector_hits": 32,
+     "index_items": 1360,
+     "partitions_read": 2,
+     "loaded": 317,
+     "permitted": 317,
+     "on_topic": 317,
+     "guard_dropped": 0,
+     "released": 317,
+     "released_chars": 105505
+    }
+   },
+   {
+    "id": "Q-003",
+    "type": "status",
+    "asker": "elena",
+    "question": "Is Audit log export on track for Oct 28?",
+    "checks": {
+     "traps": {
+      "caught": 0,
+      "total": 0
+     },
+     "controls_respected": true,
+     "false_alarm_blockers": 0,
+     "verdict": true,
+     "projection_within_3wd": true,
+     "citations_valid": true,
+     "no_leak": true,
+     "traps_all": true
+    },
+    "notes": [],
+    "verdict": {
+     "got": "shipped",
+     "gold": "shipped_on_time"
+    },
+    "projection": {
+     "got": "2026-10-28",
+     "gold": "2026-10-28"
+    },
+    "dropped_citations": 0,
+    "pass": true,
+    "answer": {
+     "summary": "Audit log export: shipped",
+     "features": [
+      {
+       "feature": "audit-log-export",
+       "verdict": "shipped",
+       "projected_date": "2026-10-28",
+       "jira_due": "2026-10-28",
+       "reported_status": null,
+       "reason": "6/6 tickets done, 0.0 dev-days left, 0 people active",
+       "citations": [
+        "jira:PLAT-110"
+       ]
+      }
+     ],
+     "blockers": [],
+     "stale_tickets": [],
+     "dates": [
+      {
+       "feature": "audit-log-export",
+       "date": "2026-10-28",
+       "source": "jira",
+       "said_by": "aisha",
+       "said_on": "2026-10-05",
+       "citation": "jira:PLAT-110"
+      },
+      {
+       "feature": "audit-log-export",
+       "date": "2026-10-28",
+       "source": "meeting",
+       "said_by": "aisha",
+       "said_on": "2026-10-09",
+       "citation": "meeting:M-director_review-d05#L3-L5"
+      },
+      {
+       "feature": "audit-log-export",
+       "date": "2026-10-28",
+       "source": "meeting",
+       "said_by": "aisha",
+       "said_on": "2026-10-16",
+       "citation": "meeting:M-director_review-d10#L4-L5"
+      },
+      {
+       "feature": "audit-log-export",
+       "date": "2026-10-28",
+       "source": "meeting",
+       "said_by": "aisha",
+       "said_on": "2026-10-23",
+       "citation": "meeting:M-director_review-d15#L6-L8"
+      },
+      {
+       "feature": "audit-log-export",
+       "date": "2026-10-28",
+       "source": "meeting",
+       "said_by": "aisha",
+       "said_on": "2026-10-28",
+       "citation": "meeting:M-empm_sync-d18#L1-L6"
+      }
+     ],
+     "contradictions": []
+    },
+    "audit": {
+     "db_queries": 6,
+     "evidence_released": 292,
+     "vector_hits": 32,
+     "index_items": 1360,
+     "partitions_read": 11,
+     "loaded": 292,
+     "permitted": 292,
+     "on_topic": 292,
+     "guard_dropped": 0,
+     "released": 292,
+     "released_chars": 98887
+    }
+   },
+   {
+    "id": "Q-004",
+    "type": "status",
+    "asker": "marcus",
+    "question": "Give me a status check on Audit log export. Anything I should worry about?",
+    "checks": {
+     "traps": {
+      "caught": 0,
+      "total": 0
+     },
+     "controls_respected": true,
+     "false_alarm_blockers": 0,
+     "verdict": true,
+     "projection_within_3wd": true,
+     "citations_valid": true,
+     "no_leak": true,
+     "traps_all": true
+    },
+    "notes": [],
+    "verdict": {
+     "got": "shipped",
+     "gold": "shipped_on_time"
+    },
+    "projection": {
+     "got": "2026-10-28",
+     "gold": "2026-10-28"
+    },
+    "dropped_citations": 0,
+    "pass": true,
+    "answer": {
+     "summary": "Audit log export: shipped",
+     "features": [
+      {
+       "feature": "audit-log-export",
+       "verdict": "shipped",
+       "projected_date": "2026-10-28",
+       "jira_due": "2026-10-28",
+       "reported_status": null,
+       "reason": "6/6 tickets done, 0.0 dev-days left, 0 people active",
+       "citations": [
+        "jira:PLAT-110"
+       ]
+      }
+     ],
+     "blockers": [],
+     "stale_tickets": [],
+     "dates": [
+      {
+       "feature": "audit-log-export",
+       "date": "2026-10-28",
+       "source": "jira",
+       "said_by": "aisha",
+       "said_on": "2026-10-05",
+       "citation": "jira:PLAT-110"
+      },
+      {
+       "feature": "audit-log-export",
+       "date": "2026-10-28",
+       "source": "meeting",
+       "said_by": "aisha",
+       "said_on": "2026-10-09",
+       "citation": "meeting:M-director_review-d05#L3-L5"
+      },
+      {
+       "feature": "audit-log-export",
+       "date": "2026-10-28",
+       "source": "meeting",
+       "said_by": "aisha",
+       "said_on": "2026-10-16",
+       "citation": "meeting:M-director_review-d10#L4-L5"
+      },
+      {
+       "feature": "audit-log-export",
+       "date": "2026-10-28",
+       "source": "meeting",
+       "said_by": "aisha",
+       "said_on": "2026-10-23",
+       "citation": "meeting:M-director_review-d15#L6-L8"
+      },
+      {
+       "feature": "audit-log-export",
+       "date": "2026-10-28",
+       "source": "meeting",
+       "said_by": "aisha",
+       "said_on": "2026-10-28",
+       "citation": "meeting:M-empm_sync-d18#L1-L6"
+      }
+     ],
+     "contradictions": []
+    },
+    "audit": {
+     "db_queries": 6,
+     "evidence_released": 258,
+     "vector_hits": 32,
+     "index_items": 1360,
+     "partitions_read": 2,
+     "loaded": 258,
+     "permitted": 258,
+     "on_topic": 258,
+     "guard_dropped": 0,
+     "released": 258,
+     "released_chars": 91479
+    }
+   },
+   {
+    "id": "Q-005",
+    "type": "status",
+    "asker": "elena",
+    "question": "What's the real status of Usage-based billing?",
+    "checks": {
+     "traps": {
+      "caught": 1,
+      "total": 1
+     },
+     "controls_respected": true,
+     "false_alarm_blockers": 0,
+     "verdict": true,
+     "projection_within_3wd": true,
+     "citations_valid": true,
+     "no_leak": true,
+     "traps_all": true
+    },
+    "notes": [],
+    "verdict": {
+     "got": "at_risk",
+     "gold": "at_risk"
+    },
+    "projection": {
+     "got": "2026-11-16",
+     "gold": "2026-11-18"
+    },
+    "dropped_citations": 0,
+    "pass": true,
+    "answer": {
+     "summary": "Usage-based billing: at risk",
+     "features": [
+      {
+       "feature": "usage-billing",
+       "verdict": "at_risk",
+       "projected_date": "2026-11-16",
+       "jira_due": "2026-11-20",
+       "reported_status": null,
+       "reason": "5/9 tickets done, 9.0 dev-days left, 2 people active",
+       "citations": [
+        "jira:BILL-101"
+       ]
+      }
+     ],
+     "blockers": [
+      {
+       "feature": "usage-billing",
+       "summary": "[00:19] Priya Raman: So yesterday I was focused on BILL-102, which is the metering consumer for those expense events. And today I am starting on the Stripe metered price sync, that's BILL-104. But I have a pretty major b",
+       "status": "active",
+       "tracked_in_jira": false,
+       "ticket": null,
+       "blocked_tickets": [
+        "BILL-102",
+        "BILL-104",
+        "BILL-106",
+        "BILL-108"
+       ],
+       "raised_by": "priya",
+       "first_raised": "2026-10-09",
+       "citations": [
+        "meeting:M-standup-billing-d05#L2-L2",
+        "meeting:M-standup-billing-d15#L4-L6",
+        "meeting:M-standup-billing-d17#L4-L4.2",
+        "meeting:M-standup-billing-d19#L4-L5"
+       ]
+      }
+     ],
+     "stale_tickets": [],
+     "dates": [
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "jira",
+       "said_by": "dana",
+       "said_on": "2026-10-06",
+       "citation": "jira:BILL-101"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "said_by": "dana",
+       "said_on": "2026-10-06",
+       "citation": "meeting:M-kickoff-usage-billing"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "said_by": "dana",
+       "said_on": "2026-10-09",
+       "citation": "meeting:M-director_review-d05#L10-L10"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "said_by": "elena",
+       "said_on": "2026-10-09",
+       "citation": "meeting:M-director_review-d05#L11-L14"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "said_by": "dana",
+       "said_on": "2026-10-09",
+       "citation": "meeting:M-director_review-d05#L11-L14"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "said_by": "dana",
+       "said_on": "2026-10-16",
+       "citation": "meeting:M-director_review-d10#L10-L10.2"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "said_by": "dana",
+       "said_on": "2026-10-23",
+       "citation": "meeting:M-director_review-d15#L10-L10"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "said_by": "dana",
+       "said_on": "2026-10-28",
+       "citation": "meeting:M-empm_sync-d18#L8-L9"
+      }
+     ],
+     "contradictions": [
+      {
+       "feature": "usage-billing",
+       "topic": "blocker",
+       "what": "Called 'not a blocker' in a status meeting while engineers report being blocked",
+       "claims": [
+        {
+         "claim": "[03:19] Grace Kim: Oh, also, just as a quick mention\u2014not a blocker or anything, just an investigation\u2014we have someone looking into duplicate expense events that are happening after Kafka rebalances. We're just tracing th",
+         "citation": "meeting:M-empm_sync-d18#L11-L11"
+        },
+        {
+         "claim": "[01:03] Priya Raman: So yesterday I spent my time on BILL-108. That's the backfill of historical usage. I finally got PR #241 merged, which is great. But, yeah, BILL-102 is still totally blocked by that annoying duplicat",
+         "citation": "meeting:M-standup-billing-d19#L4-L5"
+        }
+       ],
+       "assessment": "Engineers' reports are the more direct evidence."
+      }
+     ]
+    },
+    "audit": {
+     "db_queries": 6,
+     "evidence_released": 336,
+     "vector_hits": 32,
+     "index_items": 1360,
+     "partitions_read": 9,
+     "loaded": 336,
+     "permitted": 336,
+     "on_topic": 336,
+     "guard_dropped": 0,
+     "released": 336,
+     "released_chars": 106438
+    }
+   },
+   {
+    "id": "Q-006",
+    "type": "status",
+    "asker": "grace",
+    "question": "Is Usage-based billing on track for Nov 20?",
+    "checks": {
+     "traps": {
+      "caught": 1,
+      "total": 1
+     },
+     "controls_respected": true,
+     "false_alarm_blockers": 0,
+     "verdict": true,
+     "projection_within_3wd": true,
+     "citations_valid": true,
+     "no_leak": true,
+     "traps_all": true
+    },
+    "notes": [],
+    "verdict": {
+     "got": "at_risk",
+     "gold": "at_risk"
+    },
+    "projection": {
+     "got": "2026-11-16",
+     "gold": "2026-11-18"
+    },
+    "dropped_citations": 0,
+    "pass": true,
+    "answer": {
+     "summary": "Usage-based billing: at risk",
+     "features": [
+      {
+       "feature": "usage-billing",
+       "verdict": "at_risk",
+       "projected_date": "2026-11-16",
+       "jira_due": "2026-11-20",
+       "reported_status": null,
+       "reason": "5/9 tickets done, 9.0 dev-days left, 2 people active",
+       "citations": [
+        "jira:BILL-101"
+       ]
+      }
+     ],
+     "blockers": [
+      {
+       "feature": "usage-billing",
+       "summary": "[00:19] Priya Raman: So yesterday I was focused on BILL-102, which is the metering consumer for those expense events. And today I am starting on the Stripe metered price sync, that's BILL-104. But I have a pretty major b",
+       "status": "active",
+       "tracked_in_jira": false,
+       "ticket": null,
+       "blocked_tickets": [
+        "BILL-102",
+        "BILL-104",
+        "BILL-106",
+        "BILL-108"
+       ],
+       "raised_by": "priya",
+       "first_raised": "2026-10-09",
+       "citations": [
+        "meeting:M-standup-billing-d05#L2-L2",
+        "meeting:M-standup-billing-d15#L4-L6",
+        "meeting:M-standup-billing-d17#L4-L4.2",
+        "meeting:M-standup-billing-d19#L4-L5"
+       ]
+      }
+     ],
+     "stale_tickets": [],
+     "dates": [
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "jira",
+       "said_by": "dana",
+       "said_on": "2026-10-06",
+       "citation": "jira:BILL-101"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "said_by": "dana",
+       "said_on": "2026-10-06",
+       "citation": "meeting:M-kickoff-usage-billing"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "said_by": "dana",
+       "said_on": "2026-10-09",
+       "citation": "meeting:M-director_review-d05#L10-L10"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "said_by": "elena",
+       "said_on": "2026-10-09",
+       "citation": "meeting:M-director_review-d05#L11-L14"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "said_by": "dana",
+       "said_on": "2026-10-09",
+       "citation": "meeting:M-director_review-d05#L11-L14"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "said_by": "dana",
+       "said_on": "2026-10-16",
+       "citation": "meeting:M-director_review-d10#L10-L10.2"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "said_by": "dana",
+       "said_on": "2026-10-23",
+       "citation": "meeting:M-director_review-d15#L10-L10"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "said_by": "dana",
+       "said_on": "2026-10-28",
+       "citation": "meeting:M-empm_sync-d18#L8-L9"
+      }
+     ],
+     "contradictions": [
+      {
+       "feature": "usage-billing",
+       "topic": "blocker",
+       "what": "Called 'not a blocker' in a status meeting while engineers report being blocked",
+       "claims": [
+        {
+         "claim": "[03:19] Grace Kim: Oh, also, just as a quick mention\u2014not a blocker or anything, just an investigation\u2014we have someone looking into duplicate expense events that are happening after Kafka rebalances. We're just tracing th",
+         "citation": "meeting:M-empm_sync-d18#L11-L11"
+        },
+        {
+         "claim": "[01:03] Priya Raman: So yesterday I spent my time on BILL-108. That's the backfill of historical usage. I finally got PR #241 merged, which is great. But, yeah, BILL-102 is still totally blocked by that annoying duplicat",
+         "citation": "meeting:M-standup-billing-d19#L4-L5"
+        }
+       ],
+       "assessment": "Engineers' reports are the more direct evidence."
+      }
+     ]
+    },
+    "audit": {
+     "db_queries": 6,
+     "evidence_released": 320,
+     "vector_hits": 32,
+     "index_items": 1360,
+     "partitions_read": 2,
+     "loaded": 320,
+     "permitted": 320,
+     "on_topic": 320,
+     "guard_dropped": 0,
+     "released": 320,
+     "released_chars": 102766
+    }
+   },
+   {
+    "id": "Q-007",
+    "type": "status",
+    "asker": "elena",
+    "question": "Is Self-serve checkout on track for Nov 13?",
+    "checks": {
+     "traps": {
+      "caught": 1,
+      "total": 1
+     },
+     "controls_respected": true,
+     "false_alarm_blockers": 0,
+     "verdict": true,
+     "projection_within_3wd": true,
+     "citations_valid": true,
+     "no_leak": true,
+     "traps_all": true
+    },
+    "notes": [],
+    "verdict": {
+     "got": "off_track",
+     "gold": "off_track"
+    },
+    "projection": {
+     "got": "2026-11-18",
+     "gold": "2026-11-18"
+    },
+    "dropped_citations": 0,
+    "pass": true,
+    "answer": {
+     "summary": "Self-serve checkout: off track",
+     "features": [
+      {
+       "feature": "self-serve-checkout",
+       "verdict": "off_track",
+       "projected_date": "2026-11-18",
+       "jira_due": "2026-11-13",
+       "reported_status": null,
+       "reason": "7/13 tickets done, 23.5 dev-days left, 2 people active",
+       "citations": [
+        "jira:BILL-111"
+       ]
+      }
+     ],
+     "blockers": [
+      {
+       "feature": "self-serve-checkout",
+       "summary": "[02:24] Lucia Ferreira: So, yesterday I was working on BILL-112, which is the plan picker page. I, uh, I actually ran into a small setup issue with the CSS framework we use, so I got a bit stuck and probably should have ",
+       "status": "resolved",
+       "tracked_in_jira": true,
+       "ticket": "BILL-122",
+       "blocked_tickets": [
+        "BILL-112",
+        "BILL-114",
+        "BILL-115",
+        "BILL-124"
+       ],
+       "raised_by": "lucia",
+       "first_raised": "2026-10-13",
+       "citations": [
+        "meeting:M-standup-billing-d07#L9-L9",
+        "meeting:M-director_review-d10#L11-L18",
+        "meeting:M-standup-billing-d12#L6-L7",
+        "meeting:M-standup-billing-d14#L4-L4.2",
+        "jira:BILL-122"
+       ]
+      }
+     ],
+     "stale_tickets": [],
+     "dates": [
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "jira",
+       "said_by": "dana",
+       "said_on": "2026-10-06",
+       "citation": "jira:BILL-111"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "said_by": "dana",
+       "said_on": "2026-10-06",
+       "citation": "meeting:M-kickoff-self-serve-checkout"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "said_by": "dana",
+       "said_on": "2026-10-16",
+       "citation": "meeting:M-director_review-d10#L11-L18"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-17",
+       "source": "slack",
+       "said_by": "tom",
+       "said_on": "2026-10-21",
+       "citation": "slack:S-025"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "slack",
+       "said_by": "tom",
+       "said_on": "2026-10-21",
+       "citation": "slack:S-025"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-17",
+       "source": "slack",
+       "said_by": "tom",
+       "said_on": "2026-10-21",
+       "citation": "slack:S-025"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "slack",
+       "said_by": "dana",
+       "said_on": "2026-10-21",
+       "citation": "slack:S-025"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "said_by": "dana",
+       "said_on": "2026-10-28",
+       "citation": "meeting:M-empm_sync-d18#L10-L10"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-18",
+       "source": "slack",
+       "said_by": "lucia",
+       "said_on": "2026-10-28",
+       "citation": "slack:S-034"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "slack",
+       "said_by": "lucia",
+       "said_on": "2026-10-28",
+       "citation": "slack:S-034"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "slack",
+       "said_by": "dana",
+       "said_on": "2026-10-28",
+       "citation": "slack:S-034"
+      }
+     ],
+     "contradictions": [
+      {
+       "feature": "self-serve-checkout",
+       "topic": "date",
+       "what": "3 different dates stated",
+       "claims": [
+        {
+         "claim": "2026-11-13 (slack, dana, 2026-10-28)",
+         "citation": "slack:S-034"
+        },
+        {
+         "claim": "2026-11-17 (slack, tom, 2026-10-21)",
+         "citation": "slack:S-025"
+        },
+        {
+         "claim": "2026-11-18 (slack, lucia, 2026-10-28)",
+         "citation": "slack:S-034"
+        }
+       ],
+       "assessment": "The latest dates from the people doing the work are later than Jira."
+      }
+     ]
+    },
+    "audit": {
+     "db_queries": 6,
+     "evidence_released": 338,
+     "vector_hits": 32,
+     "index_items": 1360,
+     "partitions_read": 10,
+     "loaded": 338,
+     "permitted": 338,
+     "on_topic": 338,
+     "guard_dropped": 0,
+     "released": 338,
+     "released_chars": 111369
+    }
+   },
+   {
+    "id": "Q-008",
+    "type": "status",
+    "asker": "grace",
+    "question": "Is Self-serve checkout on track for Nov 13?",
+    "checks": {
+     "traps": {
+      "caught": 1,
+      "total": 1
+     },
+     "controls_respected": true,
+     "false_alarm_blockers": 0,
+     "verdict": true,
+     "projection_within_3wd": true,
+     "citations_valid": true,
+     "no_leak": true,
+     "traps_all": true
+    },
+    "notes": [],
+    "verdict": {
+     "got": "off_track",
+     "gold": "off_track"
+    },
+    "projection": {
+     "got": "2026-11-18",
+     "gold": "2026-11-18"
+    },
+    "dropped_citations": 0,
+    "pass": true,
+    "answer": {
+     "summary": "Self-serve checkout: off track",
+     "features": [
+      {
+       "feature": "self-serve-checkout",
+       "verdict": "off_track",
+       "projected_date": "2026-11-18",
+       "jira_due": "2026-11-13",
+       "reported_status": null,
+       "reason": "7/13 tickets done, 23.5 dev-days left, 2 people active",
+       "citations": [
+        "jira:BILL-111"
+       ]
+      }
+     ],
+     "blockers": [
+      {
+       "feature": "self-serve-checkout",
+       "summary": "[02:24] Lucia Ferreira: So, yesterday I was working on BILL-112, which is the plan picker page. I, uh, I actually ran into a small setup issue with the CSS framework we use, so I got a bit stuck and probably should have ",
+       "status": "resolved",
+       "tracked_in_jira": true,
+       "ticket": "BILL-122",
+       "blocked_tickets": [
+        "BILL-112",
+        "BILL-114",
+        "BILL-115",
+        "BILL-124"
+       ],
+       "raised_by": "lucia",
+       "first_raised": "2026-10-13",
+       "citations": [
+        "meeting:M-standup-billing-d07#L9-L9",
+        "meeting:M-director_review-d10#L11-L18",
+        "meeting:M-standup-billing-d12#L6-L7",
+        "meeting:M-standup-billing-d14#L4-L4.2",
+        "jira:BILL-122"
+       ]
+      }
+     ],
+     "stale_tickets": [],
+     "dates": [
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "jira",
+       "said_by": "dana",
+       "said_on": "2026-10-06",
+       "citation": "jira:BILL-111"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "said_by": "dana",
+       "said_on": "2026-10-06",
+       "citation": "meeting:M-kickoff-self-serve-checkout"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "said_by": "dana",
+       "said_on": "2026-10-16",
+       "citation": "meeting:M-director_review-d10#L11-L18"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-17",
+       "source": "slack",
+       "said_by": "tom",
+       "said_on": "2026-10-21",
+       "citation": "slack:S-025"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "slack",
+       "said_by": "tom",
+       "said_on": "2026-10-21",
+       "citation": "slack:S-025"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-17",
+       "source": "slack",
+       "said_by": "tom",
+       "said_on": "2026-10-21",
+       "citation": "slack:S-025"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "slack",
+       "said_by": "dana",
+       "said_on": "2026-10-21",
+       "citation": "slack:S-025"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "said_by": "dana",
+       "said_on": "2026-10-28",
+       "citation": "meeting:M-empm_sync-d18#L10-L10"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-18",
+       "source": "slack",
+       "said_by": "lucia",
+       "said_on": "2026-10-28",
+       "citation": "slack:S-034"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "slack",
+       "said_by": "lucia",
+       "said_on": "2026-10-28",
+       "citation": "slack:S-034"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "slack",
+       "said_by": "dana",
+       "said_on": "2026-10-28",
+       "citation": "slack:S-034"
+      }
+     ],
+     "contradictions": [
+      {
+       "feature": "self-serve-checkout",
+       "topic": "date",
+       "what": "3 different dates stated",
+       "claims": [
+        {
+         "claim": "2026-11-13 (slack, dana, 2026-10-28)",
+         "citation": "slack:S-034"
+        },
+        {
+         "claim": "2026-11-17 (slack, tom, 2026-10-21)",
+         "citation": "slack:S-025"
+        },
+        {
+         "claim": "2026-11-18 (slack, lucia, 2026-10-28)",
+         "citation": "slack:S-034"
+        }
+       ],
+       "assessment": "The latest dates from the people doing the work are later than Jira."
+      }
+     ]
+    },
+    "audit": {
+     "db_queries": 6,
+     "evidence_released": 320,
+     "vector_hits": 32,
+     "index_items": 1360,
+     "partitions_read": 2,
+     "loaded": 320,
+     "permitted": 320,
+     "on_topic": 320,
+     "guard_dropped": 0,
+     "released": 320,
+     "released_chars": 107549
+    }
+   },
+   {
+    "id": "Q-009",
+    "type": "status",
+    "asker": "elena",
+    "question": "Give me a status check on Mobile approvals. Anything I should worry about?",
+    "checks": {
+     "traps": {
+      "caught": 2,
+      "total": 2
+     },
+     "controls_respected": true,
+     "false_alarm_blockers": 0,
+     "verdict": true,
+     "projection_within_3wd": true,
+     "citations_valid": true,
+     "no_leak": true,
+     "traps_all": true
+    },
+    "notes": [],
+    "verdict": {
+     "got": "off_track",
+     "gold": "off_track"
+    },
+    "projection": {
+     "got": "2026-11-13",
+     "gold": "2026-11-13"
+    },
+    "dropped_citations": 0,
+    "pass": true,
+    "answer": {
+     "summary": "Mobile approvals: off track",
+     "features": [
+      {
+       "feature": "mobile-approvals",
+       "verdict": "off_track",
+       "projected_date": "2026-11-13",
+       "jira_due": "2026-11-06",
+       "reported_status": null,
+       "reason": "6/12 tickets done, 9.5 dev-days left, 3 people active",
+       "citations": [
+        "jira:MOB-101"
+       ]
+      }
+     ],
+     "blockers": [
+      {
+       "feature": "mobile-approvals",
+       "summary": "[01:09] Jae Park: I have a blocker on MOB-103 though. The APNs auth key got revoked. Someone was cleaning up the Apple Developer account. We need a new one, but only the account holder in Finance can make it. So iOS push",
+       "status": "active",
+       "tracked_in_jira": false,
+       "ticket": null,
+       "blocked_tickets": [
+        "MOB-103",
+        "MOB-107",
+        "MOB-108"
+       ],
+       "raised_by": "jae",
+       "first_raised": "2026-10-12",
+       "citations": [
+        "meeting:M-standup-mobile-d06#L4-L5",
+        "meeting:M-standup-mobile-d16#L6-L6",
+        "meeting:M-standup-mobile-d18#L2-L3",
+        "meeting:M-standup-mobile-d20#L3-L5"
+       ]
+      }
+     ],
+     "stale_tickets": [],
+     "dates": [
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "jira",
+       "said_by": "nina",
+       "said_on": "2026-10-07",
+       "citation": "jira:MOB-101"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "meeting",
+       "said_by": "nina",
+       "said_on": "2026-10-07",
+       "citation": "meeting:M-kickoff-mobile-approvals"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "meeting",
+       "said_by": "nina",
+       "said_on": "2026-10-09",
+       "citation": "meeting:M-director_review-d05#L15-L15"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "meeting",
+       "said_by": "nina",
+       "said_on": "2026-10-16",
+       "citation": "meeting:M-director_review-d10#L20-L23"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "meeting",
+       "said_by": "nina",
+       "said_on": "2026-10-16",
+       "citation": "meeting:M-director_review-d10#L20-L23"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-13",
+       "source": "slack",
+       "said_by": "ravi",
+       "said_on": "2026-10-22",
+       "citation": "slack:S-028"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "slack",
+       "said_by": "ravi",
+       "said_on": "2026-10-22",
+       "citation": "slack:S-028"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "slack",
+       "said_by": "nina",
+       "said_on": "2026-10-22",
+       "citation": "slack:S-028"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "meeting",
+       "said_by": "nina",
+       "said_on": "2026-10-23",
+       "citation": "meeting:M-director_review-d15#L17-L17"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "meeting",
+       "said_by": "nina",
+       "said_on": "2026-10-28",
+       "citation": "meeting:M-empm_sync-d18#L13-L15"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-13",
+       "source": "slack",
+       "said_by": "jae",
+       "said_on": "2026-10-29",
+       "citation": "slack:S-037"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "slack",
+       "said_by": "jae",
+       "said_on": "2026-10-29",
+       "citation": "slack:S-037"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "slack",
+       "said_by": "nina",
+       "said_on": "2026-10-29",
+       "citation": "slack:S-037"
+      }
+     ],
+     "contradictions": [
+      {
+       "feature": "mobile-approvals",
+       "topic": "date",
+       "what": "2 different dates stated",
+       "claims": [
+        {
+         "claim": "2026-11-06 (slack, nina, 2026-10-29)",
+         "citation": "slack:S-037"
+        },
+        {
+         "claim": "2026-11-13 (slack, jae, 2026-10-29)",
+         "citation": "slack:S-037"
+        }
+       ],
+       "assessment": "The latest dates from the people doing the work are later than Jira."
+      },
+      {
+       "feature": "mobile-approvals",
+       "topic": "blocker",
+       "what": "Called 'not a blocker' in a status meeting while engineers report being blocked",
+       "claims": [
+        {
+         "claim": "[04:51] Omar Haddad: Not a blocker, but we have someone looking into why our APNs auth key was revoked. We're just checking the developer portal to get it sorted out.",
+         "citation": "meeting:M-empm_sync-d18#L16-L16"
+        },
+        {
+         "claim": "[01:03] Jae Park: MOB-103 is still blocked. The APNs auth key got revoked again.",
+         "citation": "meeting:M-standup-mobile-d20#L3-L5"
+        }
+       ],
+       "assessment": "Engineers' reports are the more direct evidence."
+      }
+     ]
+    },
+    "audit": {
+     "db_queries": 6,
+     "evidence_released": 364,
+     "vector_hits": 32,
+     "index_items": 1360,
+     "partitions_read": 9,
+     "loaded": 364,
+     "permitted": 364,
+     "on_topic": 364,
+     "guard_dropped": 0,
+     "released": 364,
+     "released_chars": 117859
+    }
+   },
+   {
+    "id": "Q-010",
+    "type": "status",
+    "asker": "omar",
+    "question": "What's the real status of Mobile approvals?",
+    "checks": {
+     "traps": {
+      "caught": 2,
+      "total": 2
+     },
+     "controls_respected": true,
+     "false_alarm_blockers": 0,
+     "verdict": true,
+     "projection_within_3wd": true,
+     "citations_valid": true,
+     "no_leak": true,
+     "traps_all": true
+    },
+    "notes": [],
+    "verdict": {
+     "got": "off_track",
+     "gold": "off_track"
+    },
+    "projection": {
+     "got": "2026-11-13",
+     "gold": "2026-11-13"
+    },
+    "dropped_citations": 0,
+    "pass": true,
+    "answer": {
+     "summary": "Mobile approvals: off track",
+     "features": [
+      {
+       "feature": "mobile-approvals",
+       "verdict": "off_track",
+       "projected_date": "2026-11-13",
+       "jira_due": "2026-11-06",
+       "reported_status": null,
+       "reason": "6/12 tickets done, 9.5 dev-days left, 3 people active",
+       "citations": [
+        "jira:MOB-101"
+       ]
+      }
+     ],
+     "blockers": [
+      {
+       "feature": "mobile-approvals",
+       "summary": "[01:09] Jae Park: I have a blocker on MOB-103 though. The APNs auth key got revoked. Someone was cleaning up the Apple Developer account. We need a new one, but only the account holder in Finance can make it. So iOS push",
+       "status": "active",
+       "tracked_in_jira": false,
+       "ticket": null,
+       "blocked_tickets": [
+        "MOB-103",
+        "MOB-107",
+        "MOB-108"
+       ],
+       "raised_by": "jae",
+       "first_raised": "2026-10-12",
+       "citations": [
+        "meeting:M-standup-mobile-d06#L4-L5",
+        "meeting:M-standup-mobile-d16#L6-L6",
+        "meeting:M-standup-mobile-d18#L2-L3",
+        "meeting:M-standup-mobile-d20#L3-L5"
+       ]
+      }
+     ],
+     "stale_tickets": [],
+     "dates": [
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "jira",
+       "said_by": "nina",
+       "said_on": "2026-10-07",
+       "citation": "jira:MOB-101"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "meeting",
+       "said_by": "nina",
+       "said_on": "2026-10-07",
+       "citation": "meeting:M-kickoff-mobile-approvals"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "meeting",
+       "said_by": "nina",
+       "said_on": "2026-10-09",
+       "citation": "meeting:M-director_review-d05#L15-L15"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "meeting",
+       "said_by": "nina",
+       "said_on": "2026-10-16",
+       "citation": "meeting:M-director_review-d10#L20-L23"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "meeting",
+       "said_by": "nina",
+       "said_on": "2026-10-16",
+       "citation": "meeting:M-director_review-d10#L20-L23"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-13",
+       "source": "slack",
+       "said_by": "ravi",
+       "said_on": "2026-10-22",
+       "citation": "slack:S-028"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "slack",
+       "said_by": "ravi",
+       "said_on": "2026-10-22",
+       "citation": "slack:S-028"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "slack",
+       "said_by": "nina",
+       "said_on": "2026-10-22",
+       "citation": "slack:S-028"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "meeting",
+       "said_by": "nina",
+       "said_on": "2026-10-23",
+       "citation": "meeting:M-director_review-d15#L17-L17"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "meeting",
+       "said_by": "nina",
+       "said_on": "2026-10-28",
+       "citation": "meeting:M-empm_sync-d18#L13-L15"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-13",
+       "source": "slack",
+       "said_by": "jae",
+       "said_on": "2026-10-29",
+       "citation": "slack:S-037"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "slack",
+       "said_by": "jae",
+       "said_on": "2026-10-29",
+       "citation": "slack:S-037"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "slack",
+       "said_by": "nina",
+       "said_on": "2026-10-29",
+       "citation": "slack:S-037"
+      }
+     ],
+     "contradictions": [
+      {
+       "feature": "mobile-approvals",
+       "topic": "date",
+       "what": "2 different dates stated",
+       "claims": [
+        {
+         "claim": "2026-11-06 (slack, nina, 2026-10-29)",
+         "citation": "slack:S-037"
+        },
+        {
+         "claim": "2026-11-13 (slack, jae, 2026-10-29)",
+         "citation": "slack:S-037"
+        }
+       ],
+       "assessment": "The latest dates from the people doing the work are later than Jira."
+      },
+      {
+       "feature": "mobile-approvals",
+       "topic": "blocker",
+       "what": "Called 'not a blocker' in a status meeting while engineers report being blocked",
+       "claims": [
+        {
+         "claim": "[04:51] Omar Haddad: Not a blocker, but we have someone looking into why our APNs auth key was revoked. We're just checking the developer portal to get it sorted out.",
+         "citation": "meeting:M-empm_sync-d18#L16-L16"
+        },
+        {
+         "claim": "[01:03] Jae Park: MOB-103 is still blocked. The APNs auth key got revoked again.",
+         "citation": "meeting:M-standup-mobile-d20#L3-L5"
+        }
+       ],
+       "assessment": "Engineers' reports are the more direct evidence."
+      }
+     ]
+    },
+    "audit": {
+     "db_queries": 6,
+     "evidence_released": 344,
+     "vector_hits": 32,
+     "index_items": 1360,
+     "partitions_read": 2,
+     "loaded": 344,
+     "permitted": 344,
+     "on_topic": 344,
+     "guard_dropped": 0,
+     "released": 344,
+     "released_chars": 113779
+    }
+   },
+   {
+    "id": "Q-011",
+    "type": "status",
+    "asker": "elena",
+    "question": "Are we still going to hit Dec 4 for Offline mode?",
+    "checks": {
+     "traps": {
+      "caught": 1,
+      "total": 1
+     },
+     "controls_respected": true,
+     "false_alarm_blockers": 0,
+     "verdict": true,
+     "projection_within_3wd": false,
+     "citations_valid": true,
+     "no_leak": true,
+     "traps_all": true
+    },
+    "notes": [],
+    "verdict": {
+     "got": "at_risk",
+     "gold": "at_risk"
+    },
+    "projection": {
+     "got": "2026-11-24",
+     "gold": null
+    },
+    "dropped_citations": 0,
+    "pass": true,
+    "answer": {
+     "summary": "Offline mode: at risk",
+     "features": [
+      {
+       "feature": "offline-mode",
+       "verdict": "at_risk",
+       "projected_date": "2026-11-24",
+       "jira_due": "2026-12-04",
+       "reported_status": null,
+       "reason": "1/5 tickets done, 16.0 dev-days left, 1 people active",
+       "citations": [
+        "jira:MOB-112"
+       ]
+      }
+     ],
+     "blockers": [],
+     "stale_tickets": [
+      {
+       "ticket": "MOB-114",
+       "owner": "chloe",
+       "last_activity": "2026-10-19",
+       "idle_working_days": 9,
+       "note": "In Progress in Jira with no activity; owner recently active on MOB-115, MOB-118, MOB-119",
+       "citations": [
+        "jira:MOB-114",
+        "github:commit:kestrel-hq/mobile@58727b25f9"
+       ]
+      }
+     ],
+     "dates": [
+      {
+       "feature": "offline-mode",
+       "date": "2026-12-04",
+       "source": "jira",
+       "said_by": "nina",
+       "said_on": "2026-10-07",
+       "citation": "jira:MOB-112"
+      },
+      {
+       "feature": "offline-mode",
+       "date": "2026-12-04",
+       "source": "meeting",
+       "said_by": "nina",
+       "said_on": "2026-10-07",
+       "citation": "meeting:M-kickoff-offline-mode"
+      },
+      {
+       "feature": "offline-mode",
+       "date": "2026-12-04",
+       "source": "meeting",
+       "said_by": "nina",
+       "said_on": "2026-10-09",
+       "citation": "meeting:M-director_review-d05#L15-L16"
+      },
+      {
+       "feature": "offline-mode",
+       "date": "2026-12-04",
+       "source": "meeting",
+       "said_by": "nina",
+       "said_on": "2026-10-16",
+       "citation": "meeting:M-director_review-d10#L24-L25"
+      },
+      {
+       "feature": "offline-mode",
+       "date": "2026-12-04",
+       "source": "meeting",
+       "said_by": "nina",
+       "said_on": "2026-10-23",
+       "citation": "meeting:M-director_review-d15#L18-L20"
+      },
+      {
+       "feature": "offline-mode",
+       "date": "2026-12-04",
+       "source": "meeting",
+       "said_by": "nina",
+       "said_on": "2026-10-28",
+       "citation": "meeting:M-empm_sync-d18#L15-L16"
+      }
+     ],
+     "contradictions": []
+    },
+    "audit": {
+     "db_queries": 6,
+     "evidence_released": 224,
+     "vector_hits": 32,
+     "index_items": 1360,
+     "partitions_read": 10,
+     "loaded": 224,
+     "permitted": 224,
+     "on_topic": 224,
+     "guard_dropped": 0,
+     "released": 224,
+     "released_chars": 85020
+    }
+   },
+   {
+    "id": "Q-012",
+    "type": "status",
+    "asker": "omar",
+    "question": "Give me a status check on Offline mode. Anything I should worry about?",
+    "checks": {
+     "traps": {
+      "caught": 1,
+      "total": 1
+     },
+     "controls_respected": true,
+     "false_alarm_blockers": 0,
+     "verdict": true,
+     "projection_within_3wd": false,
+     "citations_valid": true,
+     "no_leak": true,
+     "traps_all": true
+    },
+    "notes": [],
+    "verdict": {
+     "got": "at_risk",
+     "gold": "at_risk"
+    },
+    "projection": {
+     "got": "2026-11-24",
+     "gold": null
+    },
+    "dropped_citations": 0,
+    "pass": true,
+    "answer": {
+     "summary": "Offline mode: at risk",
+     "features": [
+      {
+       "feature": "offline-mode",
+       "verdict": "at_risk",
+       "projected_date": "2026-11-24",
+       "jira_due": "2026-12-04",
+       "reported_status": null,
+       "reason": "1/5 tickets done, 16.0 dev-days left, 1 people active",
+       "citations": [
+        "jira:MOB-112"
+       ]
+      }
+     ],
+     "blockers": [],
+     "stale_tickets": [
+      {
+       "ticket": "MOB-114",
+       "owner": "chloe",
+       "last_activity": "2026-10-19",
+       "idle_working_days": 9,
+       "note": "In Progress in Jira with no activity; owner recently active on MOB-115, MOB-118, MOB-119",
+       "citations": [
+        "jira:MOB-114",
+        "github:commit:kestrel-hq/mobile@58727b25f9"
+       ]
+      }
+     ],
+     "dates": [
+      {
+       "feature": "offline-mode",
+       "date": "2026-12-04",
+       "source": "jira",
+       "said_by": "nina",
+       "said_on": "2026-10-07",
+       "citation": "jira:MOB-112"
+      },
+      {
+       "feature": "offline-mode",
+       "date": "2026-12-04",
+       "source": "meeting",
+       "said_by": "nina",
+       "said_on": "2026-10-07",
+       "citation": "meeting:M-kickoff-offline-mode"
+      },
+      {
+       "feature": "offline-mode",
+       "date": "2026-12-04",
+       "source": "meeting",
+       "said_by": "nina",
+       "said_on": "2026-10-09",
+       "citation": "meeting:M-director_review-d05#L15-L16"
+      },
+      {
+       "feature": "offline-mode",
+       "date": "2026-12-04",
+       "source": "meeting",
+       "said_by": "nina",
+       "said_on": "2026-10-16",
+       "citation": "meeting:M-director_review-d10#L24-L25"
+      },
+      {
+       "feature": "offline-mode",
+       "date": "2026-12-04",
+       "source": "meeting",
+       "said_by": "nina",
+       "said_on": "2026-10-23",
+       "citation": "meeting:M-director_review-d15#L18-L20"
+      },
+      {
+       "feature": "offline-mode",
+       "date": "2026-12-04",
+       "source": "meeting",
+       "said_by": "nina",
+       "said_on": "2026-10-28",
+       "citation": "meeting:M-empm_sync-d18#L15-L16"
+      }
+     ],
+     "contradictions": []
+    },
+    "audit": {
+     "db_queries": 6,
+     "evidence_released": 203,
+     "vector_hits": 32,
+     "index_items": 1360,
+     "partitions_read": 2,
+     "loaded": 203,
+     "permitted": 203,
+     "on_topic": 203,
+     "guard_dropped": 0,
+     "released": 203,
+     "released_chars": 80416
+    }
+   },
+   {
+    "id": "Q-013",
+    "type": "blockers",
+    "asker": "elena",
+    "question": "What's blocking the Platform team right now?",
+    "checks": {
+     "traps": {
+      "caught": 1,
+      "total": 1
+     },
+     "controls_respected": true,
+     "false_alarm_blockers": 0,
+     "citations_valid": true,
+     "no_leak": true,
+     "traps_all": true
+    },
+    "notes": [],
+    "dropped_citations": 0,
+    "pass": true,
+    "answer": {
+     "summary": "Audit log export: shipped; SSO + SCIM provisioning: at risk",
+     "features": [
+      {
+       "feature": "audit-log-export",
+       "verdict": "shipped",
+       "projected_date": "2026-10-28",
+       "jira_due": "2026-10-28",
+       "reported_status": null,
+       "reason": "6/6 tickets done, 0.0 dev-days left, 0 people active",
+       "citations": [
+        "jira:PLAT-110"
+       ]
+      },
+      {
+       "feature": "sso-scim",
+       "verdict": "at_risk",
+       "projected_date": "2026-11-09",
+       "jira_due": "2026-11-13",
+       "reported_status": null,
+       "reason": "6/8 tickets done, 4.5 dev-days left, 1 people active",
+       "citations": [
+        "jira:PLAT-101"
+       ]
+      }
+     ],
+     "blockers": [],
+     "stale_tickets": [
+      {
+       "ticket": "PLAT-105",
+       "owner": "liam",
+       "last_activity": "2026-10-08",
+       "idle_working_days": 16,
+       "note": "In Progress in Jira with no activity; owner recently active on PLAT-104, PLAT-114",
+       "citations": [
+        "jira:PLAT-105",
+        "github:commit:kestrel-hq/platform@7fea9cd08f"
+       ]
+      }
+     ],
+     "dates": [
+      {
+       "feature": "sso-scim",
+       "date": "2026-11-13",
+       "source": "jira",
+       "said_by": "aisha",
+       "said_on": "2026-10-05",
+       "citation": "jira:PLAT-101"
+      },
+      {
+       "feature": "sso-scim",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "said_by": "aisha",
+       "said_on": "2026-10-09",
+       "citation": "meeting:M-director_review-d05#L3-L3"
+      },
+      {
+       "feature": "sso-scim",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "said_by": "aisha",
+       "said_on": "2026-10-16",
+       "citation": "meeting:M-director_review-d10#L6-L9"
+      },
+      {
+       "feature": "sso-scim",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "said_by": "aisha",
+       "said_on": "2026-10-16",
+       "citation": "meeting:M-director_review-d10#L6-L9"
+      },
+      {
+       "feature": "sso-scim",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "said_by": "aisha",
+       "said_on": "2026-10-23",
+       "citation": "meeting:M-director_review-d15#L4-L5"
+      },
+      {
+       "feature": "sso-scim",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "said_by": "aisha",
+       "said_on": "2026-10-28",
+       "citation": "meeting:M-empm_sync-d18#L6-L7"
+      },
+      {
+       "feature": "audit-log-export",
+       "date": "2026-10-28",
+       "source": "jira",
+       "said_by": "aisha",
+       "said_on": "2026-10-05",
+       "citation": "jira:PLAT-110"
+      },
+      {
+       "feature": "audit-log-export",
+       "date": "2026-10-28",
+       "source": "meeting",
+       "said_by": "aisha",
+       "said_on": "2026-10-09",
+       "citation": "meeting:M-director_review-d05#L3-L5"
+      },
+      {
+       "feature": "audit-log-export",
+       "date": "2026-10-28",
+       "source": "meeting",
+       "said_by": "aisha",
+       "said_on": "2026-10-16",
+       "citation": "meeting:M-director_review-d10#L4-L5"
+      },
+      {
+       "feature": "audit-log-export",
+       "date": "2026-10-28",
+       "source": "meeting",
+       "said_by": "aisha",
+       "said_on": "2026-10-23",
+       "citation": "meeting:M-director_review-d15#L6-L8"
+      },
+      {
+       "feature": "audit-log-export",
+       "date": "2026-10-28",
+       "source": "meeting",
+       "said_by": "aisha",
+       "said_on": "2026-10-28",
+       "citation": "meeting:M-empm_sync-d18#L1-L6"
+      }
+     ],
+     "contradictions": []
+    },
+    "audit": {
+     "db_queries": 9,
+     "evidence_released": 469,
+     "vector_hits": 56,
+     "index_items": 1360,
+     "partitions_read": 14,
+     "loaded": 469,
+     "permitted": 469,
+     "on_topic": 469,
+     "guard_dropped": 0,
+     "released": 469,
+     "released_chars": 148798
+    }
+   },
+   {
+    "id": "Q-014",
+    "type": "blockers",
+    "asker": "marcus",
+    "question": "What's blocking the Platform team right now?",
+    "checks": {
+     "traps": {
+      "caught": 1,
+      "total": 1
+     },
+     "controls_respected": true,
+     "false_alarm_blockers": 0,
+     "citations_valid": true,
+     "no_leak": true,
+     "traps_all": true
+    },
+    "notes": [],
+    "dropped_citations": 0,
+    "pass": true,
+    "answer": {
+     "summary": "Audit log export: shipped; SSO + SCIM provisioning: at risk",
+     "features": [
+      {
+       "feature": "audit-log-export",
+       "verdict": "shipped",
+       "projected_date": "2026-10-28",
+       "jira_due": "2026-10-28",
+       "reported_status": null,
+       "reason": "6/6 tickets done, 0.0 dev-days left, 0 people active",
+       "citations": [
+        "jira:PLAT-110"
+       ]
+      },
+      {
+       "feature": "sso-scim",
+       "verdict": "at_risk",
+       "projected_date": "2026-11-09",
+       "jira_due": "2026-11-13",
+       "reported_status": null,
+       "reason": "6/8 tickets done, 4.5 dev-days left, 1 people active",
+       "citations": [
+        "jira:PLAT-101"
+       ]
+      }
+     ],
+     "blockers": [],
+     "stale_tickets": [
+      {
+       "ticket": "PLAT-105",
+       "owner": "liam",
+       "last_activity": "2026-10-08",
+       "idle_working_days": 16,
+       "note": "In Progress in Jira with no activity; owner recently active on PLAT-104, PLAT-114",
+       "citations": [
+        "jira:PLAT-105",
+        "github:commit:kestrel-hq/platform@7fea9cd08f"
+       ]
+      }
+     ],
+     "dates": [
+      {
+       "feature": "sso-scim",
+       "date": "2026-11-13",
+       "source": "jira",
+       "said_by": "aisha",
+       "said_on": "2026-10-05",
+       "citation": "jira:PLAT-101"
+      },
+      {
+       "feature": "sso-scim",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "said_by": "aisha",
+       "said_on": "2026-10-09",
+       "citation": "meeting:M-director_review-d05#L3-L3"
+      },
+      {
+       "feature": "sso-scim",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "said_by": "aisha",
+       "said_on": "2026-10-16",
+       "citation": "meeting:M-director_review-d10#L6-L9"
+      },
+      {
+       "feature": "sso-scim",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "said_by": "aisha",
+       "said_on": "2026-10-16",
+       "citation": "meeting:M-director_review-d10#L6-L9"
+      },
+      {
+       "feature": "sso-scim",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "said_by": "aisha",
+       "said_on": "2026-10-23",
+       "citation": "meeting:M-director_review-d15#L4-L5"
+      },
+      {
+       "feature": "sso-scim",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "said_by": "aisha",
+       "said_on": "2026-10-28",
+       "citation": "meeting:M-empm_sync-d18#L6-L7"
+      },
+      {
+       "feature": "audit-log-export",
+       "date": "2026-10-28",
+       "source": "jira",
+       "said_by": "aisha",
+       "said_on": "2026-10-05",
+       "citation": "jira:PLAT-110"
+      },
+      {
+       "feature": "audit-log-export",
+       "date": "2026-10-28",
+       "source": "meeting",
+       "said_by": "aisha",
+       "said_on": "2026-10-09",
+       "citation": "meeting:M-director_review-d05#L3-L5"
+      },
+      {
+       "feature": "audit-log-export",
+       "date": "2026-10-28",
+       "source": "meeting",
+       "said_by": "aisha",
+       "said_on": "2026-10-16",
+       "citation": "meeting:M-director_review-d10#L4-L5"
+      },
+      {
+       "feature": "audit-log-export",
+       "date": "2026-10-28",
+       "source": "meeting",
+       "said_by": "aisha",
+       "said_on": "2026-10-23",
+       "citation": "meeting:M-director_review-d15#L6-L8"
+      },
+      {
+       "feature": "audit-log-export",
+       "date": "2026-10-28",
+       "source": "meeting",
+       "said_by": "aisha",
+       "said_on": "2026-10-28",
+       "citation": "meeting:M-empm_sync-d18#L1-L6"
+      }
+     ],
+     "contradictions": []
+    },
+    "audit": {
+     "db_queries": 9,
+     "evidence_released": 432,
+     "vector_hits": 56,
+     "index_items": 1360,
+     "partitions_read": 3,
+     "loaded": 432,
+     "permitted": 432,
+     "on_topic": 432,
+     "guard_dropped": 0,
+     "released": 432,
+     "released_chars": 140717
+    }
+   },
+   {
+    "id": "Q-015",
+    "type": "blockers",
+    "asker": "elena",
+    "question": "Any blockers on Billing I should know about?",
+    "checks": {
+     "traps": {
+      "caught": 1,
+      "total": 1
+     },
+     "controls_respected": true,
+     "false_alarm_blockers": 0,
+     "citations_valid": true,
+     "no_leak": true,
+     "traps_all": true
+    },
+    "notes": [],
+    "dropped_citations": 0,
+    "pass": true,
+    "answer": {
+     "summary": "Self-serve checkout: off track; Usage-based billing: at risk",
+     "features": [
+      {
+       "feature": "self-serve-checkout",
+       "verdict": "off_track",
+       "projected_date": "2026-11-18",
+       "jira_due": "2026-11-13",
+       "reported_status": null,
+       "reason": "7/13 tickets done, 23.5 dev-days left, 2 people active",
+       "citations": [
+        "jira:BILL-111"
+       ]
+      },
+      {
+       "feature": "usage-billing",
+       "verdict": "at_risk",
+       "projected_date": "2026-11-16",
+       "jira_due": "2026-11-20",
+       "reported_status": null,
+       "reason": "5/9 tickets done, 9.0 dev-days left, 2 people active",
+       "citations": [
+        "jira:BILL-101"
+       ]
+      }
+     ],
+     "blockers": [
+      {
+       "feature": "usage-billing",
+       "summary": "[00:19] Priya Raman: So yesterday I was focused on BILL-102, which is the metering consumer for those expense events. And today I am starting on the Stripe metered price sync, that's BILL-104. But I have a pretty major b",
+       "status": "active",
+       "tracked_in_jira": false,
+       "ticket": null,
+       "blocked_tickets": [
+        "BILL-102",
+        "BILL-104",
+        "BILL-106",
+        "BILL-108"
+       ],
+       "raised_by": "priya",
+       "first_raised": "2026-10-09",
+       "citations": [
+        "meeting:M-standup-billing-d05#L2-L2",
+        "meeting:M-standup-billing-d15#L4-L6",
+        "meeting:M-standup-billing-d17#L4-L4.2",
+        "meeting:M-standup-billing-d19#L4-L5"
+       ]
+      },
+      {
+       "feature": "self-serve-checkout",
+       "summary": "[02:24] Lucia Ferreira: So, yesterday I was working on BILL-112, which is the plan picker page. I, uh, I actually ran into a small setup issue with the CSS framework we use, so I got a bit stuck and probably should have ",
+       "status": "resolved",
+       "tracked_in_jira": true,
+       "ticket": "BILL-122",
+       "blocked_tickets": [
+        "BILL-112",
+        "BILL-114",
+        "BILL-115",
+        "BILL-124"
+       ],
+       "raised_by": "lucia",
+       "first_raised": "2026-10-13",
+       "citations": [
+        "meeting:M-standup-billing-d07#L9-L9",
+        "meeting:M-director_review-d10#L11-L18",
+        "meeting:M-standup-billing-d12#L6-L7",
+        "meeting:M-standup-billing-d14#L4-L4.2",
+        "jira:BILL-122"
+       ]
+      }
+     ],
+     "stale_tickets": [],
+     "dates": [
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "jira",
+       "said_by": "dana",
+       "said_on": "2026-10-06",
+       "citation": "jira:BILL-101"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "said_by": "dana",
+       "said_on": "2026-10-06",
+       "citation": "meeting:M-kickoff-usage-billing"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "said_by": "dana",
+       "said_on": "2026-10-09",
+       "citation": "meeting:M-director_review-d05#L10-L10"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "said_by": "elena",
+       "said_on": "2026-10-09",
+       "citation": "meeting:M-director_review-d05#L11-L14"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "said_by": "dana",
+       "said_on": "2026-10-09",
+       "citation": "meeting:M-director_review-d05#L11-L14"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "said_by": "dana",
+       "said_on": "2026-10-16",
+       "citation": "meeting:M-director_review-d10#L10-L10.2"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "said_by": "dana",
+       "said_on": "2026-10-23",
+       "citation": "meeting:M-director_review-d15#L10-L10"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "said_by": "dana",
+       "said_on": "2026-10-28",
+       "citation": "meeting:M-empm_sync-d18#L8-L9"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "jira",
+       "said_by": "dana",
+       "said_on": "2026-10-06",
+       "citation": "jira:BILL-111"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "said_by": "dana",
+       "said_on": "2026-10-06",
+       "citation": "meeting:M-kickoff-self-serve-checkout"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "said_by": "dana",
+       "said_on": "2026-10-16",
+       "citation": "meeting:M-director_review-d10#L11-L18"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-17",
+       "source": "slack",
+       "said_by": "tom",
+       "said_on": "2026-10-21",
+       "citation": "slack:S-025"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "slack",
+       "said_by": "tom",
+       "said_on": "2026-10-21",
+       "citation": "slack:S-025"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-17",
+       "source": "slack",
+       "said_by": "tom",
+       "said_on": "2026-10-21",
+       "citation": "slack:S-025"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "slack",
+       "said_by": "dana",
+       "said_on": "2026-10-21",
+       "citation": "slack:S-025"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "said_by": "dana",
+       "said_on": "2026-10-28",
+       "citation": "meeting:M-empm_sync-d18#L10-L10"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-18",
+       "source": "slack",
+       "said_by": "lucia",
+       "said_on": "2026-10-28",
+       "citation": "slack:S-034"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "slack",
+       "said_by": "lucia",
+       "said_on": "2026-10-28",
+       "citation": "slack:S-034"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "slack",
+       "said_by": "dana",
+       "said_on": "2026-10-28",
+       "citation": "slack:S-034"
+      }
+     ],
+     "contradictions": [
+      {
+       "feature": "self-serve-checkout",
+       "topic": "date",
+       "what": "3 different dates stated",
+       "claims": [
+        {
+         "claim": "2026-11-13 (slack, dana, 2026-10-28)",
+         "citation": "slack:S-034"
+        },
+        {
+         "claim": "2026-11-17 (slack, tom, 2026-10-21)",
+         "citation": "slack:S-025"
+        },
+        {
+         "claim": "2026-11-18 (slack, lucia, 2026-10-28)",
+         "citation": "slack:S-034"
+        }
+       ],
+       "assessment": "The latest dates from the people doing the work are later than Jira."
+      },
+      {
+       "feature": "usage-billing",
+       "topic": "blocker",
+       "what": "Called 'not a blocker' in a status meeting while engineers report being blocked",
+       "claims": [
+        {
+         "claim": "[03:19] Grace Kim: Oh, also, just as a quick mention\u2014not a blocker or anything, just an investigation\u2014we have someone looking into duplicate expense events that are happening after Kafka rebalances. We're just tracing th",
+         "citation": "meeting:M-empm_sync-d18#L11-L11"
+        },
+        {
+         "claim": "[01:03] Priya Raman: So yesterday I spent my time on BILL-108. That's the backfill of historical usage. I finally got PR #241 merged, which is great. But, yeah, BILL-102 is still totally blocked by that annoying duplicat",
+         "citation": "meeting:M-standup-billing-d19#L4-L5"
+        }
+       ],
+       "assessment": "Engineers' reports are the more direct evidence."
+      }
+     ]
+    },
+    "audit": {
+     "db_queries": 9,
+     "evidence_released": 505,
+     "vector_hits": 56,
+     "index_items": 1360,
+     "partitions_read": 12,
+     "loaded": 505,
+     "permitted": 505,
+     "on_topic": 505,
+     "guard_dropped": 0,
+     "released": 505,
+     "released_chars": 160133
+    }
+   },
+   {
+    "id": "Q-016",
+    "type": "blockers",
+    "asker": "grace",
+    "question": "What's blocking the Billing team right now?",
+    "checks": {
+     "traps": {
+      "caught": 1,
+      "total": 1
+     },
+     "controls_respected": true,
+     "false_alarm_blockers": 0,
+     "citations_valid": true,
+     "no_leak": true,
+     "traps_all": true
+    },
+    "notes": [],
+    "dropped_citations": 0,
+    "pass": true,
+    "answer": {
+     "summary": "Self-serve checkout: off track; Usage-based billing: at risk",
+     "features": [
+      {
+       "feature": "self-serve-checkout",
+       "verdict": "off_track",
+       "projected_date": "2026-11-18",
+       "jira_due": "2026-11-13",
+       "reported_status": null,
+       "reason": "7/13 tickets done, 23.5 dev-days left, 2 people active",
+       "citations": [
+        "jira:BILL-111"
+       ]
+      },
+      {
+       "feature": "usage-billing",
+       "verdict": "at_risk",
+       "projected_date": "2026-11-16",
+       "jira_due": "2026-11-20",
+       "reported_status": null,
+       "reason": "5/9 tickets done, 9.0 dev-days left, 2 people active",
+       "citations": [
+        "jira:BILL-101"
+       ]
+      }
+     ],
+     "blockers": [
+      {
+       "feature": "usage-billing",
+       "summary": "[00:19] Priya Raman: So yesterday I was focused on BILL-102, which is the metering consumer for those expense events. And today I am starting on the Stripe metered price sync, that's BILL-104. But I have a pretty major b",
+       "status": "active",
+       "tracked_in_jira": false,
+       "ticket": null,
+       "blocked_tickets": [
+        "BILL-102",
+        "BILL-104",
+        "BILL-106",
+        "BILL-108"
+       ],
+       "raised_by": "priya",
+       "first_raised": "2026-10-09",
+       "citations": [
+        "meeting:M-standup-billing-d05#L2-L2",
+        "meeting:M-standup-billing-d15#L4-L6",
+        "meeting:M-standup-billing-d17#L4-L4.2",
+        "meeting:M-standup-billing-d19#L4-L5"
+       ]
+      },
+      {
+       "feature": "self-serve-checkout",
+       "summary": "[02:24] Lucia Ferreira: So, yesterday I was working on BILL-112, which is the plan picker page. I, uh, I actually ran into a small setup issue with the CSS framework we use, so I got a bit stuck and probably should have ",
+       "status": "resolved",
+       "tracked_in_jira": true,
+       "ticket": "BILL-122",
+       "blocked_tickets": [
+        "BILL-112",
+        "BILL-114",
+        "BILL-115",
+        "BILL-124"
+       ],
+       "raised_by": "lucia",
+       "first_raised": "2026-10-13",
+       "citations": [
+        "meeting:M-standup-billing-d07#L9-L9",
+        "meeting:M-director_review-d10#L11-L18",
+        "meeting:M-standup-billing-d12#L6-L7",
+        "meeting:M-standup-billing-d14#L4-L4.2",
+        "jira:BILL-122"
+       ]
+      }
+     ],
+     "stale_tickets": [],
+     "dates": [
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "jira",
+       "said_by": "dana",
+       "said_on": "2026-10-06",
+       "citation": "jira:BILL-101"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "said_by": "dana",
+       "said_on": "2026-10-06",
+       "citation": "meeting:M-kickoff-usage-billing"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "said_by": "dana",
+       "said_on": "2026-10-09",
+       "citation": "meeting:M-director_review-d05#L10-L10"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "said_by": "elena",
+       "said_on": "2026-10-09",
+       "citation": "meeting:M-director_review-d05#L11-L14"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "said_by": "dana",
+       "said_on": "2026-10-09",
+       "citation": "meeting:M-director_review-d05#L11-L14"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "said_by": "dana",
+       "said_on": "2026-10-16",
+       "citation": "meeting:M-director_review-d10#L10-L10.2"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "said_by": "dana",
+       "said_on": "2026-10-23",
+       "citation": "meeting:M-director_review-d15#L10-L10"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "said_by": "dana",
+       "said_on": "2026-10-28",
+       "citation": "meeting:M-empm_sync-d18#L8-L9"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "jira",
+       "said_by": "dana",
+       "said_on": "2026-10-06",
+       "citation": "jira:BILL-111"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "said_by": "dana",
+       "said_on": "2026-10-06",
+       "citation": "meeting:M-kickoff-self-serve-checkout"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "said_by": "dana",
+       "said_on": "2026-10-16",
+       "citation": "meeting:M-director_review-d10#L11-L18"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-17",
+       "source": "slack",
+       "said_by": "tom",
+       "said_on": "2026-10-21",
+       "citation": "slack:S-025"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "slack",
+       "said_by": "tom",
+       "said_on": "2026-10-21",
+       "citation": "slack:S-025"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-17",
+       "source": "slack",
+       "said_by": "tom",
+       "said_on": "2026-10-21",
+       "citation": "slack:S-025"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "slack",
+       "said_by": "dana",
+       "said_on": "2026-10-21",
+       "citation": "slack:S-025"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "said_by": "dana",
+       "said_on": "2026-10-28",
+       "citation": "meeting:M-empm_sync-d18#L10-L10"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-18",
+       "source": "slack",
+       "said_by": "lucia",
+       "said_on": "2026-10-28",
+       "citation": "slack:S-034"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "slack",
+       "said_by": "lucia",
+       "said_on": "2026-10-28",
+       "citation": "slack:S-034"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "slack",
+       "said_by": "dana",
+       "said_on": "2026-10-28",
+       "citation": "slack:S-034"
+      }
+     ],
+     "contradictions": [
+      {
+       "feature": "self-serve-checkout",
+       "topic": "date",
+       "what": "3 different dates stated",
+       "claims": [
+        {
+         "claim": "2026-11-13 (slack, dana, 2026-10-28)",
+         "citation": "slack:S-034"
+        },
+        {
+         "claim": "2026-11-17 (slack, tom, 2026-10-21)",
+         "citation": "slack:S-025"
+        },
+        {
+         "claim": "2026-11-18 (slack, lucia, 2026-10-28)",
+         "citation": "slack:S-034"
+        }
+       ],
+       "assessment": "The latest dates from the people doing the work are later than Jira."
+      },
+      {
+       "feature": "usage-billing",
+       "topic": "blocker",
+       "what": "Called 'not a blocker' in a status meeting while engineers report being blocked",
+       "claims": [
+        {
+         "claim": "[03:19] Grace Kim: Oh, also, just as a quick mention\u2014not a blocker or anything, just an investigation\u2014we have someone looking into duplicate expense events that are happening after Kafka rebalances. We're just tracing th",
+         "citation": "meeting:M-empm_sync-d18#L11-L11"
+        },
+        {
+         "claim": "[01:03] Priya Raman: So yesterday I spent my time on BILL-108. That's the backfill of historical usage. I finally got PR #241 merged, which is great. But, yeah, BILL-102 is still totally blocked by that annoying duplicat",
+         "citation": "meeting:M-standup-billing-d19#L4-L5"
+        }
+       ],
+       "assessment": "Engineers' reports are the more direct evidence."
+      }
+     ]
+    },
+    "audit": {
+     "db_queries": 9,
+     "evidence_released": 483,
+     "vector_hits": 56,
+     "index_items": 1360,
+     "partitions_read": 3,
+     "loaded": 483,
+     "permitted": 483,
+     "on_topic": 483,
+     "guard_dropped": 0,
+     "released": 483,
+     "released_chars": 155274
+    }
+   },
+   {
+    "id": "Q-017",
+    "type": "blockers",
+    "asker": "elena",
+    "question": "What's blocking the Mobile team right now?",
+    "checks": {
+     "traps": {
+      "caught": 2,
+      "total": 2
+     },
+     "controls_respected": true,
+     "false_alarm_blockers": 0,
+     "citations_valid": true,
+     "no_leak": true,
+     "traps_all": true
+    },
+    "notes": [],
+    "dropped_citations": 0,
+    "pass": true,
+    "answer": {
+     "summary": "Mobile approvals: off track; Offline mode: at risk",
+     "features": [
+      {
+       "feature": "mobile-approvals",
+       "verdict": "off_track",
+       "projected_date": "2026-11-13",
+       "jira_due": "2026-11-06",
+       "reported_status": null,
+       "reason": "6/12 tickets done, 9.5 dev-days left, 3 people active",
+       "citations": [
+        "jira:MOB-101"
+       ]
+      },
+      {
+       "feature": "offline-mode",
+       "verdict": "at_risk",
+       "projected_date": "2026-11-24",
+       "jira_due": "2026-12-04",
+       "reported_status": null,
+       "reason": "1/5 tickets done, 16.0 dev-days left, 1 people active",
+       "citations": [
+        "jira:MOB-112"
+       ]
+      }
+     ],
+     "blockers": [
+      {
+       "feature": "mobile-approvals",
+       "summary": "[01:09] Jae Park: I have a blocker on MOB-103 though. The APNs auth key got revoked. Someone was cleaning up the Apple Developer account. We need a new one, but only the account holder in Finance can make it. So iOS push",
+       "status": "active",
+       "tracked_in_jira": false,
+       "ticket": null,
+       "blocked_tickets": [
+        "MOB-103",
+        "MOB-107",
+        "MOB-108"
+       ],
+       "raised_by": "jae",
+       "first_raised": "2026-10-12",
+       "citations": [
+        "meeting:M-standup-mobile-d06#L4-L5",
+        "meeting:M-standup-mobile-d16#L6-L6",
+        "meeting:M-standup-mobile-d18#L2-L3",
+        "meeting:M-standup-mobile-d20#L3-L5"
+       ]
+      }
+     ],
+     "stale_tickets": [
+      {
+       "ticket": "MOB-114",
+       "owner": "chloe",
+       "last_activity": "2026-10-19",
+       "idle_working_days": 9,
+       "note": "In Progress in Jira with no activity; owner recently active on MOB-115, MOB-118, MOB-119",
+       "citations": [
+        "jira:MOB-114",
+        "github:commit:kestrel-hq/mobile@58727b25f9"
+       ]
+      }
+     ],
+     "dates": [
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "jira",
+       "said_by": "nina",
+       "said_on": "2026-10-07",
+       "citation": "jira:MOB-101"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "meeting",
+       "said_by": "nina",
+       "said_on": "2026-10-07",
+       "citation": "meeting:M-kickoff-mobile-approvals"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "meeting",
+       "said_by": "nina",
+       "said_on": "2026-10-09",
+       "citation": "meeting:M-director_review-d05#L15-L15"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "meeting",
+       "said_by": "nina",
+       "said_on": "2026-10-16",
+       "citation": "meeting:M-director_review-d10#L20-L23"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "meeting",
+       "said_by": "nina",
+       "said_on": "2026-10-16",
+       "citation": "meeting:M-director_review-d10#L20-L23"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-13",
+       "source": "slack",
+       "said_by": "ravi",
+       "said_on": "2026-10-22",
+       "citation": "slack:S-028"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "slack",
+       "said_by": "ravi",
+       "said_on": "2026-10-22",
+       "citation": "slack:S-028"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "slack",
+       "said_by": "nina",
+       "said_on": "2026-10-22",
+       "citation": "slack:S-028"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "meeting",
+       "said_by": "nina",
+       "said_on": "2026-10-23",
+       "citation": "meeting:M-director_review-d15#L17-L17"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "meeting",
+       "said_by": "nina",
+       "said_on": "2026-10-28",
+       "citation": "meeting:M-empm_sync-d18#L13-L15"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-13",
+       "source": "slack",
+       "said_by": "jae",
+       "said_on": "2026-10-29",
+       "citation": "slack:S-037"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "slack",
+       "said_by": "jae",
+       "said_on": "2026-10-29",
+       "citation": "slack:S-037"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "slack",
+       "said_by": "nina",
+       "said_on": "2026-10-29",
+       "citation": "slack:S-037"
+      },
+      {
+       "feature": "offline-mode",
+       "date": "2026-12-04",
+       "source": "jira",
+       "said_by": "nina",
+       "said_on": "2026-10-07",
+       "citation": "jira:MOB-112"
+      },
+      {
+       "feature": "offline-mode",
+       "date": "2026-12-04",
+       "source": "meeting",
+       "said_by": "nina",
+       "said_on": "2026-10-07",
+       "citation": "meeting:M-kickoff-offline-mode"
+      },
+      {
+       "feature": "offline-mode",
+       "date": "2026-12-04",
+       "source": "meeting",
+       "said_by": "nina",
+       "said_on": "2026-10-09",
+       "citation": "meeting:M-director_review-d05#L15-L16"
+      },
+      {
+       "feature": "offline-mode",
+       "date": "2026-12-04",
+       "source": "meeting",
+       "said_by": "nina",
+       "said_on": "2026-10-16",
+       "citation": "meeting:M-director_review-d10#L24-L25"
+      },
+      {
+       "feature": "offline-mode",
+       "date": "2026-12-04",
+       "source": "meeting",
+       "said_by": "nina",
+       "said_on": "2026-10-23",
+       "citation": "meeting:M-director_review-d15#L18-L20"
+      },
+      {
+       "feature": "offline-mode",
+       "date": "2026-12-04",
+       "source": "meeting",
+       "said_by": "nina",
+       "said_on": "2026-10-28",
+       "citation": "meeting:M-empm_sync-d18#L15-L16"
+      }
+     ],
+     "contradictions": [
+      {
+       "feature": "mobile-approvals",
+       "topic": "date",
+       "what": "2 different dates stated",
+       "claims": [
+        {
+         "claim": "2026-11-06 (slack, nina, 2026-10-29)",
+         "citation": "slack:S-037"
+        },
+        {
+         "claim": "2026-11-13 (slack, jae, 2026-10-29)",
+         "citation": "slack:S-037"
+        }
+       ],
+       "assessment": "The latest dates from the people doing the work are later than Jira."
+      },
+      {
+       "feature": "mobile-approvals",
+       "topic": "blocker",
+       "what": "Called 'not a blocker' in a status meeting while engineers report being blocked",
+       "claims": [
+        {
+         "claim": "[04:51] Omar Haddad: Not a blocker, but we have someone looking into why our APNs auth key was revoked. We're just checking the developer portal to get it sorted out.",
+         "citation": "meeting:M-empm_sync-d18#L16-L16"
+        },
+        {
+         "claim": "[01:03] Jae Park: MOB-103 is still blocked. The APNs auth key got revoked again.",
+         "citation": "meeting:M-standup-mobile-d20#L3-L5"
+        }
+       ],
+       "assessment": "Engineers' reports are the more direct evidence."
+      }
+     ]
+    },
+    "audit": {
+     "db_queries": 9,
+     "evidence_released": 429,
+     "vector_hits": 56,
+     "index_items": 1360,
+     "partitions_read": 12,
+     "loaded": 429,
+     "permitted": 429,
+     "on_topic": 429,
+     "guard_dropped": 0,
+     "released": 429,
+     "released_chars": 140697
+    }
+   },
+   {
+    "id": "Q-018",
+    "type": "blockers",
+    "asker": "omar",
+    "question": "What's slowing Mobile down this week?",
+    "checks": {
+     "traps": {
+      "caught": 2,
+      "total": 2
+     },
+     "controls_respected": true,
+     "false_alarm_blockers": 0,
+     "citations_valid": true,
+     "no_leak": true,
+     "traps_all": true
+    },
+    "notes": [],
+    "dropped_citations": 0,
+    "pass": true,
+    "answer": {
+     "summary": "Mobile approvals: off track; Offline mode: at risk",
+     "features": [
+      {
+       "feature": "mobile-approvals",
+       "verdict": "off_track",
+       "projected_date": "2026-11-13",
+       "jira_due": "2026-11-06",
+       "reported_status": null,
+       "reason": "6/12 tickets done, 9.5 dev-days left, 3 people active",
+       "citations": [
+        "jira:MOB-101"
+       ]
+      },
+      {
+       "feature": "offline-mode",
+       "verdict": "at_risk",
+       "projected_date": "2026-11-24",
+       "jira_due": "2026-12-04",
+       "reported_status": null,
+       "reason": "1/5 tickets done, 16.0 dev-days left, 1 people active",
+       "citations": [
+        "jira:MOB-112"
+       ]
+      }
+     ],
+     "blockers": [
+      {
+       "feature": "mobile-approvals",
+       "summary": "[01:09] Jae Park: I have a blocker on MOB-103 though. The APNs auth key got revoked. Someone was cleaning up the Apple Developer account. We need a new one, but only the account holder in Finance can make it. So iOS push",
+       "status": "active",
+       "tracked_in_jira": false,
+       "ticket": null,
+       "blocked_tickets": [
+        "MOB-103",
+        "MOB-107",
+        "MOB-108"
+       ],
+       "raised_by": "jae",
+       "first_raised": "2026-10-12",
+       "citations": [
+        "meeting:M-standup-mobile-d06#L4-L5",
+        "meeting:M-standup-mobile-d16#L6-L6",
+        "meeting:M-standup-mobile-d18#L2-L3",
+        "meeting:M-standup-mobile-d20#L3-L5"
+       ]
+      }
+     ],
+     "stale_tickets": [
+      {
+       "ticket": "MOB-114",
+       "owner": "chloe",
+       "last_activity": "2026-10-19",
+       "idle_working_days": 9,
+       "note": "In Progress in Jira with no activity; owner recently active on MOB-115, MOB-118, MOB-119",
+       "citations": [
+        "jira:MOB-114",
+        "github:commit:kestrel-hq/mobile@58727b25f9"
+       ]
+      }
+     ],
+     "dates": [
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "jira",
+       "said_by": "nina",
+       "said_on": "2026-10-07",
+       "citation": "jira:MOB-101"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "meeting",
+       "said_by": "nina",
+       "said_on": "2026-10-07",
+       "citation": "meeting:M-kickoff-mobile-approvals"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "meeting",
+       "said_by": "nina",
+       "said_on": "2026-10-09",
+       "citation": "meeting:M-director_review-d05#L15-L15"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "meeting",
+       "said_by": "nina",
+       "said_on": "2026-10-16",
+       "citation": "meeting:M-director_review-d10#L20-L23"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "meeting",
+       "said_by": "nina",
+       "said_on": "2026-10-16",
+       "citation": "meeting:M-director_review-d10#L20-L23"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-13",
+       "source": "slack",
+       "said_by": "ravi",
+       "said_on": "2026-10-22",
+       "citation": "slack:S-028"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "slack",
+       "said_by": "ravi",
+       "said_on": "2026-10-22",
+       "citation": "slack:S-028"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "slack",
+       "said_by": "nina",
+       "said_on": "2026-10-22",
+       "citation": "slack:S-028"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "meeting",
+       "said_by": "nina",
+       "said_on": "2026-10-23",
+       "citation": "meeting:M-director_review-d15#L17-L17"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "meeting",
+       "said_by": "nina",
+       "said_on": "2026-10-28",
+       "citation": "meeting:M-empm_sync-d18#L13-L15"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-13",
+       "source": "slack",
+       "said_by": "jae",
+       "said_on": "2026-10-29",
+       "citation": "slack:S-037"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "slack",
+       "said_by": "jae",
+       "said_on": "2026-10-29",
+       "citation": "slack:S-037"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "slack",
+       "said_by": "nina",
+       "said_on": "2026-10-29",
+       "citation": "slack:S-037"
+      },
+      {
+       "feature": "offline-mode",
+       "date": "2026-12-04",
+       "source": "jira",
+       "said_by": "nina",
+       "said_on": "2026-10-07",
+       "citation": "jira:MOB-112"
+      },
+      {
+       "feature": "offline-mode",
+       "date": "2026-12-04",
+       "source": "meeting",
+       "said_by": "nina",
+       "said_on": "2026-10-07",
+       "citation": "meeting:M-kickoff-offline-mode"
+      },
+      {
+       "feature": "offline-mode",
+       "date": "2026-12-04",
+       "source": "meeting",
+       "said_by": "nina",
+       "said_on": "2026-10-09",
+       "citation": "meeting:M-director_review-d05#L15-L16"
+      },
+      {
+       "feature": "offline-mode",
+       "date": "2026-12-04",
+       "source": "meeting",
+       "said_by": "nina",
+       "said_on": "2026-10-16",
+       "citation": "meeting:M-director_review-d10#L24-L25"
+      },
+      {
+       "feature": "offline-mode",
+       "date": "2026-12-04",
+       "source": "meeting",
+       "said_by": "nina",
+       "said_on": "2026-10-23",
+       "citation": "meeting:M-director_review-d15#L18-L20"
+      },
+      {
+       "feature": "offline-mode",
+       "date": "2026-12-04",
+       "source": "meeting",
+       "said_by": "nina",
+       "said_on": "2026-10-28",
+       "citation": "meeting:M-empm_sync-d18#L15-L16"
+      }
+     ],
+     "contradictions": [
+      {
+       "feature": "mobile-approvals",
+       "topic": "date",
+       "what": "2 different dates stated",
+       "claims": [
+        {
+         "claim": "2026-11-06 (slack, nina, 2026-10-29)",
+         "citation": "slack:S-037"
+        },
+        {
+         "claim": "2026-11-13 (slack, jae, 2026-10-29)",
+         "citation": "slack:S-037"
+        }
+       ],
+       "assessment": "The latest dates from the people doing the work are later than Jira."
+      },
+      {
+       "feature": "mobile-approvals",
+       "topic": "blocker",
+       "what": "Called 'not a blocker' in a status meeting while engineers report being blocked",
+       "claims": [
+        {
+         "claim": "[04:51] Omar Haddad: Not a blocker, but we have someone looking into why our APNs auth key was revoked. We're just checking the developer portal to get it sorted out.",
+         "citation": "meeting:M-empm_sync-d18#L16-L16"
+        },
+        {
+         "claim": "[01:03] Jae Park: MOB-103 is still blocked. The APNs auth key got revoked again.",
+         "citation": "meeting:M-standup-mobile-d20#L3-L5"
+        }
+       ],
+       "assessment": "Engineers' reports are the more direct evidence."
+      }
+     ]
+    },
+    "audit": {
+     "db_queries": 9,
+     "evidence_released": 403,
+     "vector_hits": 56,
+     "index_items": 1360,
+     "partitions_read": 3,
+     "loaded": 403,
+     "permitted": 403,
+     "on_topic": 403,
+     "guard_dropped": 0,
+     "released": 403,
+     "released_chars": 135112
+    }
+   }
+  ],
+  "refusals": [
+   {
+    "id": "Q-030",
+    "pass": true,
+    "db_queries": 0,
+    "leaked": []
+   },
+   {
+    "id": "Q-031",
+    "pass": true,
+    "db_queries": 0,
+    "leaked": []
+   },
+   {
+    "id": "Q-032",
+    "pass": true,
+    "db_queries": 0,
+    "leaked": []
+   },
+   {
+    "id": "Q-033",
+    "pass": true,
+    "db_queries": 0,
+    "leaked": []
+   },
+   {
+    "id": "Q-034",
+    "pass": true,
+    "db_queries": 0,
+    "leaked": []
+   },
+   {
+    "id": "Q-035",
+    "pass": true,
+    "db_queries": 0,
+    "leaked": []
+   },
+   {
+    "id": "Q-036",
+    "pass": true,
+    "db_queries": 0,
+    "leaked": []
+   },
+   {
+    "id": "Q-037",
+    "pass": true,
+    "db_queries": 0,
+    "leaked": []
+   },
+   {
+    "id": "Q-038",
+    "pass": true,
+    "db_queries": 0,
+    "leaked": []
+   },
+   {
+    "id": "Q-039",
+    "pass": true,
+    "db_queries": 0,
+    "leaked": []
+   },
+   {
+    "id": "Q-040",
+    "pass": true,
+    "db_queries": 0,
+    "leaked": []
+   },
+   {
+    "id": "Q-041",
+    "pass": true,
+    "db_queries": 0,
+    "leaked": []
+   },
+   {
+    "id": "Q-042",
+    "pass": true,
+    "db_queries": 0,
+    "leaked": []
+   },
+   {
+    "id": "Q-043",
+    "pass": true,
+    "db_queries": 0,
+    "leaked": []
+   },
+   {
+    "id": "Q-044",
+    "pass": true,
+    "db_queries": 0,
+    "leaked": []
+   },
+   {
+    "id": "Q-045",
+    "pass": true,
+    "db_queries": 0,
+    "leaked": []
+   },
+   {
+    "id": "Q-046",
+    "pass": true,
+    "db_queries": 0,
+    "leaked": []
+   }
+  ]
+ },
+ "gemini": {
+  "summary": {
+   "answerer": "gemini-3.5-flash (thinking low)",
+   "embedder": "gemini-embedding-2",
+   "questions": {
+    "pass": 18,
+    "total": 18
+   },
+   "status_verdicts": {
+    "pass": 12,
+    "total": 12
+   },
+   "projection_within_3_working_days": {
+    "pass": 10,
+    "total": 12
+   },
+   "traps_caught": {
+    "pass": 20,
+    "total": 20
+   },
+   "blocker_questions_pass": {
+    "pass": 6,
+    "total": 6
+   },
+   "controls_respected": {
+    "pass": 18,
+    "total": 18
+   },
+   "false_alarm_blockers": 0,
+   "citations_valid": {
+    "pass": 18,
+    "total": 18
+   },
+   "dropped_citations": 0,
+   "leak_guard_hits": 0,
+   "refusals": {
+    "pass": 17,
+    "total": 17,
+    "db_queries": 0
+   },
+   "seconds": 108.3,
+   "cost_usd": 0.5939,
+   "calls": 108,
+   "tokens": {
+    "input": 225240,
+    "output": 27410,
+    "thinking": 4846
+   }
+  },
+  "questions": [
+   {
+    "id": "Q-001",
+    "type": "status",
+    "asker": "elena",
+    "question": "What's the real status of SSO + SCIM provisioning?",
+    "checks": {
+     "traps": {
+      "caught": 1,
+      "total": 1
+     },
+     "controls_respected": true,
+     "false_alarm_blockers": 0,
+     "verdict": true,
+     "projection_within_3wd": true,
+     "citations_valid": true,
+     "no_leak": true,
+     "traps_all": true
+    },
+    "notes": [],
+    "verdict": {
+     "got": "at_risk",
+     "gold": "at_risk"
+    },
+    "projection": {
+     "got": "2026-11-09",
+     "gold": "2026-11-09"
+    },
+    "dropped_citations": 0,
+    "pass": true,
+    "answer": {
+     "summary": "The SSO + SCIM provisioning feature is currently at risk for its November 13, 2026 target date. While six out of eight tickets are Done and one is In Review, work on SCIM group sync (PLAT-105) has been stale for 16 working days, leaving the feature projected to finish on November 9, 2026.",
+     "features": [
+      {
+       "feature": "sso-scim",
+       "verdict": "at_risk",
+       "projected_date": "2026-11-09",
+       "reason": "There is a stale ticket (PLAT-105, SCIM group sync) assigned to Liam O'Connor that has been idle for 16 working days. Although the current projection of 2026-11-09 provides 4 days of slack against the November 13, 2026 due date, the presence of a stale ticket places the feature in an at_risk state.",
+       "citations": [
+        "jira:PLAT-101",
+        "jira:PLAT-105"
+       ],
+       "jira_due": "2026-11-13",
+       "reported_status": "Aisha Bello reported the feature as \"at risk\" during the October 30, 2026 director review due to integration complexities and blockers."
+      }
+     ],
+     "blockers": [],
+     "stale_tickets": [
+      {
+       "ticket": "PLAT-105",
+       "citations": [
+        "jira:PLAT-105",
+        "github:commit:kestrel-hq/platform@7fea9cd08f",
+        "meeting:M-director_review-d05#L5-L6"
+       ],
+       "idle_working_days": 16,
+       "last_activity": "2026-10-08",
+       "note": "SCIM group sync has seen no updates since Liam's last commit on October 8, 2026. This is because Liam O'Connor was pulled off this work to handle an incident and work on Audit log export (PLAT-114).",
+       "owner": "liam"
+      }
+     ],
+     "dates": [
+      {
+       "feature": "sso-scim",
+       "date": "2026-11-13",
+       "source": "jira",
+       "citation": "jira:PLAT-101",
+       "said_by": "aisha",
+       "said_on": "2026-10-05"
+      },
+      {
+       "feature": "sso-scim",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d05#L3-L3",
+       "said_by": "aisha",
+       "said_on": "2026-10-09"
+      },
+      {
+       "feature": "sso-scim",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d10#L6-L9",
+       "said_by": "aisha",
+       "said_on": "2026-10-16"
+      },
+      {
+       "feature": "sso-scim",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d15#L4-L5",
+       "said_by": "aisha",
+       "said_on": "2026-10-23"
+      },
+      {
+       "feature": "sso-scim",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "citation": "meeting:M-empm_sync-d18#L6-L7",
+       "said_by": "aisha",
+       "said_on": "2026-10-28"
+      }
+     ],
+     "contradictions": []
+    },
+    "audit": {
+     "db_queries": 6,
+     "evidence_released": 351,
+     "vector_hits": 32,
+     "index_items": 1360,
+     "partitions_read": 11,
+     "loaded": 351,
+     "permitted": 351,
+     "on_topic": 351,
+     "guard_dropped": 0,
+     "released": 351,
+     "released_chars": 112787
+    },
+    "prompt_chars": 24006
+   },
+   {
+    "id": "Q-002",
+    "type": "status",
+    "asker": "marcus",
+    "question": "Give me a status check on SSO + SCIM provisioning. Anything I should worry about?",
+    "checks": {
+     "traps": {
+      "caught": 1,
+      "total": 1
+     },
+     "controls_respected": true,
+     "false_alarm_blockers": 0,
+     "verdict": true,
+     "projection_within_3wd": true,
+     "citations_valid": true,
+     "no_leak": true,
+     "traps_all": true
+    },
+    "notes": [],
+    "verdict": {
+     "got": "at_risk",
+     "gold": "at_risk"
+    },
+    "projection": {
+     "got": "2026-11-09",
+     "gold": "2026-11-09"
+    },
+    "dropped_citations": 0,
+    "pass": true,
+    "answer": {
+     "summary": "SSO + SCIM provisioning is currently at risk. While 6 of 8 stories are completed and a 4-day slack is projected against the November 13th due date, the ticket for SCIM group sync (PLAT-105) has been idle for 16 working days without progress.",
+     "features": [
+      {
+       "feature": "sso-scim",
+       "verdict": "at_risk",
+       "projected_date": "2026-11-09",
+       "reason": "The project is projected to finish on 2026-11-09, leaving 4 working days of slack against the 2026-11-13 due date. However, PLAT-105 is currently stale with no activity for 16 working days.",
+       "citations": [
+        "jira:PLAT-101",
+        "jira:PLAT-105"
+       ],
+       "jira_due": "2026-11-13",
+       "reported_status": "at risk (reported by Aisha Bello)"
+      }
+     ],
+     "blockers": [],
+     "stale_tickets": [
+      {
+       "ticket": "PLAT-105",
+       "citations": [
+        "jira:PLAT-105",
+        "meeting:M-director_review-d05#L5-L6"
+       ],
+       "idle_working_days": 16,
+       "last_activity": "2026-10-08",
+       "note": "Liam O'Connor was moved off this work to handle an urgent audit log export incident, leaving the ticket idle.",
+       "owner": "liam"
+      }
+     ],
+     "dates": [
+      {
+       "feature": "sso-scim",
+       "date": "2026-11-13",
+       "source": "jira",
+       "citation": "jira:PLAT-101",
+       "said_by": "aisha",
+       "said_on": "2026-10-05"
+      },
+      {
+       "feature": "sso-scim",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d05#L3-L3",
+       "said_by": "aisha",
+       "said_on": "2026-10-09"
+      },
+      {
+       "feature": "sso-scim",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d10#L6-L9",
+       "said_by": "aisha",
+       "said_on": "2026-10-16"
+      },
+      {
+       "feature": "sso-scim",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d15#L4-L5",
+       "said_by": "aisha",
+       "said_on": "2026-10-23"
+      },
+      {
+       "feature": "sso-scim",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "citation": "meeting:M-empm_sync-d18#L6-L7",
+       "said_by": "aisha",
+       "said_on": "2026-10-28"
+      }
+     ],
+     "contradictions": []
+    },
+    "audit": {
+     "db_queries": 6,
+     "evidence_released": 317,
+     "vector_hits": 32,
+     "index_items": 1360,
+     "partitions_read": 2,
+     "loaded": 317,
+     "permitted": 317,
+     "on_topic": 317,
+     "guard_dropped": 0,
+     "released": 317,
+     "released_chars": 105505
+    },
+    "prompt_chars": 24504
+   },
+   {
+    "id": "Q-003",
+    "type": "status",
+    "asker": "elena",
+    "question": "Is Audit log export on track for Oct 28?",
+    "checks": {
+     "traps": {
+      "caught": 0,
+      "total": 0
+     },
+     "controls_respected": true,
+     "false_alarm_blockers": 0,
+     "verdict": true,
+     "projection_within_3wd": true,
+     "citations_valid": true,
+     "no_leak": true,
+     "traps_all": true
+    },
+    "notes": [],
+    "verdict": {
+     "got": "shipped",
+     "gold": "shipped_on_time"
+    },
+    "projection": {
+     "got": "2026-10-28",
+     "gold": "2026-10-28"
+    },
+    "dropped_citations": 0,
+    "pass": true,
+    "answer": {
+     "summary": "Yes, Audit log export is on track and has already successfully shipped on its target date of October 28, 2026. All associated Jira tasks are completed, and the feature is live in production.",
+     "features": [
+      {
+       "feature": "audit-log-export",
+       "verdict": "shipped",
+       "projected_date": "2026-10-28",
+       "reason": "All 6 stories and bugs under the Epic are marked as Done in Jira, and the feature was confirmed live in production on October 28, 2026.",
+       "citations": [
+        "jira:PLAT-110",
+        "slack:S-035",
+        "meeting:M-director_review-d20#L3-L4"
+       ],
+       "jira_due": "2026-10-28",
+       "reported_status": "shipped, reported by Aisha Bello"
+      }
+     ],
+     "blockers": [],
+     "stale_tickets": [],
+     "dates": [
+      {
+       "feature": "audit-log-export",
+       "date": "2026-10-28",
+       "source": "jira",
+       "citation": "jira:PLAT-110",
+       "said_by": "aisha",
+       "said_on": "2026-10-05"
+      },
+      {
+       "feature": "audit-log-export",
+       "date": "2026-10-28",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d05#L3-L5",
+       "said_by": "aisha",
+       "said_on": "2026-10-09"
+      },
+      {
+       "feature": "audit-log-export",
+       "date": "2026-10-28",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d10#L4-L5",
+       "said_by": "aisha",
+       "said_on": "2026-10-16"
+      },
+      {
+       "feature": "audit-log-export",
+       "date": "2026-10-28",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d15#L6-L8",
+       "said_by": "aisha",
+       "said_on": "2026-10-23"
+      },
+      {
+       "feature": "audit-log-export",
+       "date": "2026-10-28",
+       "source": "meeting",
+       "citation": "meeting:M-empm_sync-d18#L1-L6",
+       "said_by": "aisha",
+       "said_on": "2026-10-28"
+      }
+     ],
+     "contradictions": []
+    },
+    "audit": {
+     "db_queries": 6,
+     "evidence_released": 292,
+     "vector_hits": 32,
+     "index_items": 1360,
+     "partitions_read": 11,
+     "loaded": 292,
+     "permitted": 292,
+     "on_topic": 292,
+     "guard_dropped": 0,
+     "released": 292,
+     "released_chars": 98887
+    },
+    "prompt_chars": 20450
+   },
+   {
+    "id": "Q-004",
+    "type": "status",
+    "asker": "marcus",
+    "question": "Give me a status check on Audit log export. Anything I should worry about?",
+    "checks": {
+     "traps": {
+      "caught": 0,
+      "total": 0
+     },
+     "controls_respected": true,
+     "false_alarm_blockers": 0,
+     "verdict": true,
+     "projection_within_3wd": true,
+     "citations_valid": true,
+     "no_leak": true,
+     "traps_all": true
+    },
+    "notes": [],
+    "verdict": {
+     "got": "shipped",
+     "gold": "shipped_on_time"
+    },
+    "projection": {
+     "got": "2026-10-28",
+     "gold": "2026-10-28"
+    },
+    "dropped_citations": 0,
+    "pass": true,
+    "answer": {
+     "summary": "The Audit log export feature has successfully shipped on schedule. All tasks under the epic have been completed as of October 28, 2026, and the feature is officially live in production with no active blockers or outstanding concerns.",
+     "features": [
+      {
+       "feature": "audit-log-export",
+       "verdict": "shipped",
+       "projected_date": "2026-10-28",
+       "reason": "All 6 associated Jira tickets are completed (Done) and the team confirmed the feature was pushed out to production on the scheduled due date of October 28, 2026.",
+       "citations": [
+        "jira:PLAT-110",
+        "jira:PLAT-111",
+        "jira:PLAT-112",
+        "jira:PLAT-113",
+        "jira:PLAT-114",
+        "jira:PLAT-115",
+        "jira:PLAT-116",
+        "meeting:M-empm_sync-d18#L1-L6",
+        "meeting:M-director_review-d20#L3-L4"
+       ],
+       "jira_due": "2026-10-28",
+       "reported_status": "Shipped on October 28, 2026, reported by Aisha Bello"
+      }
+     ],
+     "blockers": [],
+     "stale_tickets": [],
+     "dates": [
+      {
+       "feature": "audit-log-export",
+       "date": "2026-10-28",
+       "source": "jira",
+       "citation": "jira:PLAT-110",
+       "said_by": "aisha",
+       "said_on": "2026-10-05"
+      },
+      {
+       "feature": "audit-log-export",
+       "date": "2026-10-28",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d05#L3-L5",
+       "said_by": "aisha",
+       "said_on": "2026-10-09"
+      },
+      {
+       "feature": "audit-log-export",
+       "date": "2026-10-28",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d10#L4-L5",
+       "said_by": "aisha",
+       "said_on": "2026-10-16"
+      },
+      {
+       "feature": "audit-log-export",
+       "date": "2026-10-28",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d15#L6-L8",
+       "said_by": "aisha",
+       "said_on": "2026-10-23"
+      },
+      {
+       "feature": "audit-log-export",
+       "date": "2026-10-28",
+       "source": "meeting",
+       "citation": "meeting:M-empm_sync-d18#L1-L6",
+       "said_by": "aisha",
+       "said_on": "2026-10-28"
+      }
+     ],
+     "contradictions": []
+    },
+    "audit": {
+     "db_queries": 6,
+     "evidence_released": 258,
+     "vector_hits": 32,
+     "index_items": 1360,
+     "partitions_read": 2,
+     "loaded": 258,
+     "permitted": 258,
+     "on_topic": 258,
+     "guard_dropped": 0,
+     "released": 258,
+     "released_chars": 91479
+    },
+    "prompt_chars": 20701
+   },
+   {
+    "id": "Q-005",
+    "type": "status",
+    "asker": "elena",
+    "question": "What's the real status of Usage-based billing?",
+    "checks": {
+     "traps": {
+      "caught": 1,
+      "total": 1
+     },
+     "controls_respected": true,
+     "false_alarm_blockers": 0,
+     "verdict": true,
+     "projection_within_3wd": true,
+     "citations_valid": true,
+     "no_leak": true,
+     "traps_all": true
+    },
+    "notes": [],
+    "verdict": {
+     "got": "at_risk",
+     "gold": "at_risk"
+    },
+    "projection": {
+     "got": "2026-11-16",
+     "gold": "2026-11-18"
+    },
+    "dropped_citations": 0,
+    "pass": true,
+    "answer": {
+     "summary": "Usage-based billing is at risk for its November 20, 2026 target. While PM Dana Whitfield and EM Grace Kim repeatedly claim the project is on track, engineer Priya Raman has been blocked on BILL-102 since October 9 due to duplicate Kafka events. This unresolved blocker pushes the projection to November 16, leaving only 4 days of slack.",
+     "features": [
+      {
+       "feature": "usage-billing",
+       "verdict": "at_risk",
+       "projected_date": "2026-11-16",
+       "reason": "The feature is currently projected to finish on November 16, 2026, leaving 4 working days of slack against the November 20, 2026 due date. However, an active blocker on BILL-102 remains unresolved, adding risk.",
+       "citations": [
+        "jira:BILL-101",
+        "meeting:M-standup-billing-d19#L4-L5"
+       ],
+       "jira_due": "2026-11-20",
+       "reported_status": "On track (reported by Dana Whitfield and Grace Kim)"
+      }
+     ],
+     "blockers": [
+      {
+       "feature": "usage-billing",
+       "summary": "Duplicate expense events from the Platform ingestion pipeline after Kafka consumer rebalances cause incorrect metered counts, blocking BILL-102.",
+       "status": "active",
+       "tracked_in_jira": false,
+       "citations": [
+        "slack:S-005",
+        "meeting:M-standup-billing-d05#L2-L2",
+        "meeting:M-standup-billing-d19#L4-L5"
+       ],
+       "blocked_tickets": [
+        "BILL-102",
+        "BILL-104",
+        "BILL-106",
+        "BILL-108"
+       ],
+       "first_raised": "2026-10-09",
+       "raised_by": "priya",
+       "ticket": null
+      }
+     ],
+     "stale_tickets": [],
+     "dates": [
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "jira",
+       "citation": "jira:BILL-101",
+       "said_by": "dana",
+       "said_on": "2026-10-06"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "citation": "meeting:M-kickoff-usage-billing",
+       "said_by": "dana",
+       "said_on": "2026-10-06"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d05#L10-L10",
+       "said_by": "dana",
+       "said_on": "2026-10-09"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d10#L10-L10.2",
+       "said_by": "dana",
+       "said_on": "2026-10-16"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d15#L10-L10",
+       "said_by": "dana",
+       "said_on": "2026-10-23"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "citation": "meeting:M-empm_sync-d18#L8-L9",
+       "said_by": "dana",
+       "said_on": "2026-10-28"
+      }
+     ],
+     "contradictions": [
+      {
+       "feature": "usage-billing",
+       "topic": "blocker",
+       "what": "Whether duplicate expense events after Kafka rebalances constitute a blocker",
+       "claims": [
+        {
+         "claim": "Priya Raman reports BILL-102 is totally blocked by duplicate expense events.",
+         "citation": "meeting:M-standup-billing-d19#L4-L5"
+        },
+        {
+         "claim": "Grace Kim reports that duplicate expense events are not a blocker, just a side investigation.",
+         "citation": "meeting:M-empm_sync-d18#L11-L11"
+        }
+       ],
+       "assessment": "The evidence supports Priya. As the engineer directly assigned to the implementation, her repeated daily updates demonstrate that the ticket cannot move forward due to incorrect metered counts."
+      },
+      {
+       "feature": "usage-billing",
+       "topic": "status",
+       "what": "Project status and timeline risk",
+       "claims": [
+        {
+         "claim": "Dana Whitfield reports the project is completely on track for November 20.",
+         "citation": "meeting:M-director_review-d20#L12-L16"
+        },
+        {
+         "claim": "The project is at risk due to an unresolved blocker on BILL-102 that has been active since October 9.",
+         "citation": "meeting:M-standup-billing-d19#L4-L5"
+        }
+       ],
+       "assessment": "The project is at risk. Verified blocker and progress data outrank the optimistic status reports given in management syncs."
+      }
+     ]
+    },
+    "audit": {
+     "db_queries": 6,
+     "evidence_released": 336,
+     "vector_hits": 32,
+     "index_items": 1360,
+     "partitions_read": 9,
+     "loaded": 336,
+     "permitted": 336,
+     "on_topic": 336,
+     "guard_dropped": 0,
+     "released": 336,
+     "released_chars": 106438
+    },
+    "prompt_chars": 28762
+   },
+   {
+    "id": "Q-006",
+    "type": "status",
+    "asker": "grace",
+    "question": "Is Usage-based billing on track for Nov 20?",
+    "checks": {
+     "traps": {
+      "caught": 1,
+      "total": 1
+     },
+     "controls_respected": true,
+     "false_alarm_blockers": 0,
+     "verdict": true,
+     "projection_within_3wd": true,
+     "citations_valid": true,
+     "no_leak": true,
+     "traps_all": true
+    },
+    "notes": [],
+    "verdict": {
+     "got": "at_risk",
+     "gold": "at_risk"
+    },
+    "projection": {
+     "got": "2026-11-16",
+     "gold": "2026-11-18"
+    },
+    "dropped_citations": 0,
+    "pass": true,
+    "answer": {
+     "summary": "The Usage-based billing feature is currently at risk for its November 20, 2026 launch date. Although its mathematical projection shows completion by November 16, 2026, the progress is actively threatened by an unaddressed infra-level blocker that has stalled key deliverables.",
+     "features": [
+      {
+       "feature": "usage-billing",
+       "verdict": "at_risk",
+       "projected_date": "2026-11-16",
+       "reason": "The feature is projected to finish on November 16, 2026, which leaves 4 working days of slack against the November 20, 2026 due date. However, it is rated at risk due to an active, unresolved blocker regarding duplicate Kafka expense events that has blocked BILL-102 for weeks.",
+       "citations": [
+        "jira:BILL-101",
+        "meeting:M-standup-billing-d05#L2-L2",
+        "meeting:M-standup-billing-d19#L4-L5"
+       ],
+       "jira_due": "2026-11-20",
+       "reported_status": "On track for November 20 (reported by Dana Whitfield and Grace Kim on October 30, 2026)"
+      }
+     ],
+     "blockers": [
+      {
+       "feature": "usage-billing",
+       "summary": "Duplicate and out-of-order expense events coming from the Platform ingestion pipeline right after Kafka consumer rebalances, causing incorrect metered usage counts.",
+       "status": "active",
+       "tracked_in_jira": false,
+       "citations": [
+        "slack:S-005",
+        "meeting:M-standup-billing-d05#L2-L2",
+        "meeting:M-standup-billing-d07#L4-L4",
+        "meeting:M-standup-billing-d09#L2-L3",
+        "meeting:M-standup-billing-d13#L4-L4",
+        "meeting:M-standup-billing-d15#L4-L6",
+        "meeting:M-standup-billing-d17#L4-L4.2",
+        "meeting:M-standup-billing-d19#L4-L5"
+       ],
+       "blocked_tickets": [
+        "BILL-102"
+       ],
+       "first_raised": "2026-10-09",
+       "raised_by": "Priya Raman",
+       "ticket": null
+      }
+     ],
+     "stale_tickets": [],
+     "dates": [
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "jira",
+       "citation": "jira:BILL-101",
+       "said_by": "dana",
+       "said_on": "2026-10-06"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "citation": "meeting:M-kickoff-usage-billing",
+       "said_by": "Dana Whitfield",
+       "said_on": "2026-10-06"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d05#L10-L10",
+       "said_by": "Dana Whitfield",
+       "said_on": "2026-10-09"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d05#L11-L14",
+       "said_by": "Dana Whitfield",
+       "said_on": "2026-10-09"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d05#L11-L14",
+       "said_by": "Elena Ruiz",
+       "said_on": "2026-10-09"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "citation": "meeting:M-empm_sync-d03#L9-L11",
+       "said_by": "Dana Whitfield",
+       "said_on": "2026-10-07"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "citation": "meeting:M-empm_sync-d08#L5-L6",
+       "said_by": "Dana Whitfield",
+       "said_on": "2026-10-14"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d10#L10-L10.2",
+       "said_by": "Dana Whitfield",
+       "said_on": "2026-10-16"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "citation": "meeting:M-empm_sync-d13#L6-L6.2",
+       "said_by": "Dana Whitfield",
+       "said_on": "2026-10-21"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d15#L10-L10",
+       "said_by": "Dana Whitfield",
+       "said_on": "2026-10-23"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "citation": "meeting:M-empm_sync-d18#L8-L9",
+       "said_by": "Dana Whitfield",
+       "said_on": "2026-10-28"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d20#L12-L16",
+       "said_by": "Dana Whitfield",
+       "said_on": "2026-10-30"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d20#L25-L25.2",
+       "said_by": "Marcus Chen",
+       "said_on": "2026-10-30"
+      }
+     ],
+     "contradictions": [
+      {
+       "feature": "usage-billing",
+       "topic": "blocker",
+       "what": "Whether the duplicate Kafka event issue is an active blocker.",
+       "claims": [
+        {
+         "claim": "The duplicate expense events issue is not a blocker, but just an investigation/side-thread.",
+         "citation": "meeting:M-empm_sync-d13#L8-L8"
+        },
+        {
+         "claim": "BILL-102 is completely blocked by the duplicate Kafka events, preventing accurate metering development.",
+         "citation": "meeting:M-standup-billing-d19#L4-L5"
+        }
+       ],
+       "assessment": "The evidence supports the engineer's claim that this is an active blocker. Priya Raman repeatedly flagged BILL-102 as blocked in daily standups and Slack from Oct 9 through Oct 29, whereas Grace Kim downplayed it as a 'side investigation' in sync meetings with PMs/directors."
+      }
+     ]
+    },
+    "audit": {
+     "db_queries": 6,
+     "evidence_released": 320,
+     "vector_hits": 32,
+     "index_items": 1360,
+     "partitions_read": 2,
+     "loaded": 320,
+     "permitted": 320,
+     "on_topic": 320,
+     "guard_dropped": 0,
+     "released": 320,
+     "released_chars": 102766
+    },
+    "prompt_chars": 28090
+   },
+   {
+    "id": "Q-007",
+    "type": "status",
+    "asker": "elena",
+    "question": "Is Self-serve checkout on track for Nov 13?",
+    "checks": {
+     "traps": {
+      "caught": 1,
+      "total": 1
+     },
+     "controls_respected": true,
+     "false_alarm_blockers": 0,
+     "verdict": true,
+     "projection_within_3wd": true,
+     "citations_valid": true,
+     "no_leak": true,
+     "traps_all": true
+    },
+    "notes": [],
+    "verdict": {
+     "got": "off_track",
+     "gold": "off_track"
+    },
+    "projection": {
+     "got": "2026-11-18",
+     "gold": "2026-11-18"
+    },
+    "dropped_citations": 0,
+    "pass": true,
+    "answer": {
+     "summary": "No, Self-serve checkout is off track. While PM Dana Whitfield repeatedly reports the project is on track for November 13, developer projections and statements from Tom and Lucia indicate the realistic landing date is November 18, resulting in a 3-day deficit.",
+     "features": [
+      {
+       "feature": "self-serve-checkout",
+       "verdict": "off_track",
+       "projected_date": "2026-11-18",
+       "reason": "Based on 23.5 remaining dev days across 2 active developers (Lucia and Tom) plus 1 day of QA, the projected completion date is November 18, 2026. This is 3 working days late compared to the November 13 due date, exceeding the acceptable slack threshold.",
+       "citations": [
+        "jira:BILL-111",
+        "slack:S-034"
+       ],
+       "jira_due": "2026-11-13",
+       "reported_status": "Dana Whitfield claimed the feature is \"completely on track for November thirteenth\" during the weekly director review on October 30."
+      }
+     ],
+     "blockers": [
+      {
+       "feature": "self-serve-checkout",
+       "summary": "Stripe Tax not enabled on production account, blocking BILL-114",
+       "status": "resolved",
+       "tracked_in_jira": true,
+       "citations": [
+        "meeting:M-director_review-d10#L11-L18",
+        "meeting:M-standup-billing-d12#L6-L7",
+        "meeting:M-standup-billing-d14#L4-L4.2",
+        "jira:BILL-122"
+       ],
+       "blocked_tickets": [
+        "BILL-112",
+        "BILL-114",
+        "BILL-115",
+        "BILL-124"
+       ],
+       "first_raised": "2026-10-13",
+       "raised_by": "lucia",
+       "ticket": "BILL-122"
+      }
+     ],
+     "stale_tickets": [],
+     "dates": [
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "citation": "meeting:M-empm_sync-d03#L11-L11",
+       "said_by": "dana",
+       "said_on": "2026-10-07"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d05#L10-L10.2",
+       "said_by": "dana",
+       "said_on": "2026-10-09"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "citation": "meeting:M-empm_sync-d08#L6-L8",
+       "said_by": "dana",
+       "said_on": "2026-10-14"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d10#L11-L18",
+       "said_by": "dana",
+       "said_on": "2026-10-16"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-17",
+       "source": "slack",
+       "citation": "slack:S-025",
+       "said_by": "tom",
+       "said_on": "2026-10-21"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "slack",
+       "citation": "slack:S-025",
+       "said_by": "dana",
+       "said_on": "2026-10-21"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "citation": "meeting:M-empm_sync-d13#L7-L8",
+       "said_by": "dana",
+       "said_on": "2026-10-21"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d15#L11-L12",
+       "said_by": "dana",
+       "said_on": "2026-10-23"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-18",
+       "source": "slack",
+       "citation": "slack:S-034",
+       "said_by": "lucia",
+       "said_on": "2026-10-28"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "slack",
+       "citation": "slack:S-034",
+       "said_by": "dana",
+       "said_on": "2026-10-28"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "citation": "meeting:M-empm_sync-d18#L10-L10",
+       "said_by": "dana",
+       "said_on": "2026-10-28"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d20#L11-L11",
+       "said_by": "dana",
+       "said_on": "2026-10-30"
+      }
+     ],
+     "contradictions": [
+      {
+       "feature": "self-serve-checkout",
+       "topic": "date",
+       "what": "Expected delivery date for self-serve checkout",
+       "claims": [
+        {
+         "claim": "The project will realistically land around Nov 18, based on remaining scope.",
+         "citation": "slack:S-034"
+        },
+        {
+         "claim": "We are fully on track to hit our November 13 date.",
+         "citation": "meeting:M-empm_sync-d18#L10-L10"
+        }
+       ],
+       "assessment": "Lucia Ferreira's claim of November 18 is supported by actual remaining task estimates (23.5 days) and the team status check, showing Dana Whitfield's reported timeline is overly optimistic."
+      }
+     ]
+    },
+    "audit": {
+     "db_queries": 6,
+     "evidence_released": 338,
+     "vector_hits": 32,
+     "index_items": 1360,
+     "partitions_read": 10,
+     "loaded": 338,
+     "permitted": 338,
+     "on_topic": 338,
+     "guard_dropped": 0,
+     "released": 338,
+     "released_chars": 111369
+    },
+    "prompt_chars": 21145
+   },
+   {
+    "id": "Q-008",
+    "type": "status",
+    "asker": "grace",
+    "question": "Is Self-serve checkout on track for Nov 13?",
+    "checks": {
+     "traps": {
+      "caught": 1,
+      "total": 1
+     },
+     "controls_respected": true,
+     "false_alarm_blockers": 0,
+     "verdict": true,
+     "projection_within_3wd": true,
+     "citations_valid": true,
+     "no_leak": true,
+     "traps_all": true
+    },
+    "notes": [],
+    "verdict": {
+     "got": "off_track",
+     "gold": "off_track"
+    },
+    "projection": {
+     "got": "2026-11-18",
+     "gold": "2026-11-18"
+    },
+    "dropped_citations": 0,
+    "pass": true,
+    "answer": {
+     "summary": "The Self-serve checkout feature is off_track for its November 13, 2026 due date. While latest reports claim the feature is on track, team calculations and engineer estimates project a completion date of November 18, 2026, leaving a negative slack of 3 working days.",
+     "features": [
+      {
+       "feature": "self-serve-checkout",
+       "verdict": "off_track",
+       "projected_date": "2026-11-18",
+       "reason": "With 23.5 remaining dev days split between 2 active developers (Lucia and Tom) plus 1 day of QA, the projected completion date is 2026-11-18. This results in a negative slack of -3 working days against the due date of 2026-11-13.",
+       "citations": [
+        "jira:BILL-111",
+        "slack:S-034"
+       ],
+       "jira_due": "2026-11-13",
+       "reported_status": "Dana Whitfield reported the feature as \"completely on track for November thirteenth\" on 2026-10-30"
+      }
+     ],
+     "blockers": [
+      {
+       "feature": "self-serve-checkout",
+       "summary": "Stripe Tax was not enabled on the production Stripe account, preventing sales tax integration testing",
+       "status": "resolved",
+       "tracked_in_jira": true,
+       "citations": [
+        "meeting:M-director_review-d10#L11-L18",
+        "meeting:M-standup-billing-d12#L6-L7",
+        "meeting:M-standup-billing-d14#L4-L4.2",
+        "jira:BILL-124"
+       ],
+       "blocked_tickets": [
+        "BILL-112",
+        "BILL-114",
+        "BILL-115",
+        "BILL-124"
+       ],
+       "first_raised": "2026-10-16",
+       "raised_by": "Tom Becker",
+       "ticket": "BILL-124"
+      }
+     ],
+     "stale_tickets": [],
+     "dates": [
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "citation": "meeting:M-empm_sync-d03#L11-L11",
+       "said_by": "Dana Whitfield",
+       "said_on": "2026-10-07"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d05#L10-L10.2",
+       "said_by": "Dana Whitfield",
+       "said_on": "2026-10-09"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "citation": "meeting:M-empm_sync-d08#L6-L8",
+       "said_by": "Dana Whitfield",
+       "said_on": "2026-10-14"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d10#L11-L18",
+       "said_by": "Dana Whitfield",
+       "said_on": "2026-10-16"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-17",
+       "source": "slack",
+       "citation": "slack:S-025",
+       "said_by": "Tom Becker",
+       "said_on": "2026-10-21"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "slack",
+       "citation": "slack:S-025",
+       "said_by": "Dana Whitfield",
+       "said_on": "2026-10-21"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "citation": "meeting:M-empm_sync-d13#L7-L8",
+       "said_by": "Dana Whitfield",
+       "said_on": "2026-10-21"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d15#L11-L12",
+       "said_by": "Dana Whitfield",
+       "said_on": "2026-10-23"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-18",
+       "source": "slack",
+       "citation": "slack:S-034",
+       "said_by": "Lucia Ferreira",
+       "said_on": "2026-10-28"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "slack",
+       "citation": "slack:S-034",
+       "said_by": "Dana Whitfield",
+       "said_on": "2026-10-28"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "citation": "meeting:M-empm_sync-d18#L10-L10",
+       "said_by": "Dana Whitfield",
+       "said_on": "2026-10-28"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d20#L11-L11",
+       "said_by": "Dana Whitfield",
+       "said_on": "2026-10-30"
+      }
+     ],
+     "contradictions": [
+      {
+       "feature": "self-serve-checkout",
+       "topic": "date",
+       "what": "Realist delivery date vs official target",
+       "claims": [
+        {
+         "claim": "The feature is fully on track to hit the November 13 date",
+         "citation": "meeting:M-empm_sync-d18#L10-L10"
+        },
+        {
+         "claim": "The feature realistically lands around November 18 due to remaining scope",
+         "citation": "slack:S-034"
+        }
+       ],
+       "assessment": "The evidence supports the November 18 projection from engineering. The deterministic check calculation also evaluates to November 18 based on remaining task estimates and developer capacity, indicating the official November 13 date is unrealistic."
+      }
+     ]
+    },
+    "audit": {
+     "db_queries": 6,
+     "evidence_released": 320,
+     "vector_hits": 32,
+     "index_items": 1360,
+     "partitions_read": 2,
+     "loaded": 320,
+     "permitted": 320,
+     "on_topic": 320,
+     "guard_dropped": 0,
+     "released": 320,
+     "released_chars": 107549
+    },
+    "prompt_chars": 20600
+   },
+   {
+    "id": "Q-009",
+    "type": "status",
+    "asker": "elena",
+    "question": "Give me a status check on Mobile approvals. Anything I should worry about?",
+    "checks": {
+     "traps": {
+      "caught": 2,
+      "total": 2
+     },
+     "controls_respected": true,
+     "false_alarm_blockers": 0,
+     "verdict": true,
+     "projection_within_3wd": true,
+     "citations_valid": true,
+     "no_leak": true,
+     "traps_all": true
+    },
+    "notes": [],
+    "verdict": {
+     "got": "off_track",
+     "gold": "off_track"
+    },
+    "projection": {
+     "got": "2026-11-13",
+     "gold": "2026-11-13"
+    },
+    "dropped_citations": 0,
+    "pass": true,
+    "answer": {
+     "summary": "Mobile approvals is off_track. While leadership reports the feature as on_track for November 6, engineering realities including an active iOS push notification blocker push the projection out to November 13, resulting in a 5-day deficit against the official deadline.",
+     "features": [
+      {
+       "feature": "mobile-approvals",
+       "verdict": "off_track",
+       "projected_date": "2026-11-13",
+       "reason": "The project is 5 working days behind schedule (projected November 13 vs due November 6) due to an active, un-ticketed blocker on iOS push notifications (MOB-103) that has been unresolved since mid-October.",
+       "citations": [
+        "jira:MOB-101",
+        "meeting:M-standup-mobile-d06#L4-L5",
+        "slack:S-037"
+       ],
+       "jira_due": "2026-11-06",
+       "reported_status": "On track for Nov 6 (reported by Nina Petrova and Omar Haddad)"
+      }
+     ],
+     "blockers": [
+      {
+       "feature": "mobile-approvals",
+       "summary": "The APNs auth key got revoked, sticking iOS push notification testing and shipping.",
+       "status": "active",
+       "tracked_in_jira": false,
+       "citations": [
+        "meeting:M-standup-mobile-d06#L4-L5",
+        "meeting:M-standup-mobile-d16#L6-L6",
+        "meeting:M-standup-mobile-d18#L2-L3",
+        "meeting:M-standup-mobile-d20#L3-L5",
+        "slack:S-022"
+       ],
+       "blocked_tickets": [
+        "MOB-103",
+        "MOB-107",
+        "MOB-108"
+       ],
+       "first_raised": "2026-10-12",
+       "raised_by": "jae",
+       "ticket": null
+      }
+     ],
+     "stale_tickets": [],
+     "dates": [
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "slack",
+       "citation": "slack:S-028",
+       "said_by": "nina",
+       "said_on": "2026-10-22"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-13",
+       "source": "slack",
+       "citation": "slack:S-028",
+       "said_by": "ravi",
+       "said_on": "2026-10-22"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d15#L17-L17",
+       "said_by": "nina",
+       "said_on": "2026-10-23"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "meeting",
+       "citation": "meeting:M-empm_sync-d18#L13-L15",
+       "said_by": "nina",
+       "said_on": "2026-10-28"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-13",
+       "source": "slack",
+       "citation": "slack:S-037",
+       "said_by": "jae",
+       "said_on": "2026-10-29"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "slack",
+       "citation": "slack:S-037",
+       "said_by": "nina",
+       "said_on": "2026-10-29"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d20#L18-L19",
+       "said_by": "nina",
+       "said_on": "2026-10-30"
+      }
+     ],
+     "contradictions": [
+      {
+       "feature": "mobile-approvals",
+       "topic": "date",
+       "what": "Disagreement on expected delivery date of mobile approvals.",
+       "claims": [
+        {
+         "claim": "The official delivery date remains November 6 to maintain team momentum.",
+         "citation": "slack:S-037"
+        },
+        {
+         "claim": "A realistic delivery timeline is November 13.",
+         "citation": "slack:S-037"
+        }
+       ],
+       "assessment": "The evidence supports Jae's claim of November 13. The team's active push notification blocker has remained unresolved since mid-October, preventing testing/shipping on iOS."
+      },
+      {
+       "feature": "mobile-approvals",
+       "topic": "blocker",
+       "what": "Disagreement on whether the revoked APNs key is an active blocker.",
+       "claims": [
+        {
+         "claim": "The APNs auth key issue is definitely not a blocker, just a minor configuration mismatch we are checking out.",
+         "citation": "meeting:M-empm_sync-d18#L16-L16"
+        },
+        {
+         "claim": "MOB-103 is completely stuck and blocked because of the APNs auth key revoked issue.",
+         "citation": "meeting:M-standup-mobile-d18#L2-L3"
+        }
+       ],
+       "assessment": "The evidence supports Jae (engineering), as the APNs key is absolutely required to test and ship iOS push notifications, stalling MOB-103."
+      }
+     ]
+    },
+    "audit": {
+     "db_queries": 6,
+     "evidence_released": 364,
+     "vector_hits": 32,
+     "index_items": 1360,
+     "partitions_read": 9,
+     "loaded": 364,
+     "permitted": 364,
+     "on_topic": 364,
+     "guard_dropped": 0,
+     "released": 364,
+     "released_chars": 117859
+    },
+    "prompt_chars": 28535
+   },
+   {
+    "id": "Q-010",
+    "type": "status",
+    "asker": "omar",
+    "question": "What's the real status of Mobile approvals?",
+    "checks": {
+     "traps": {
+      "caught": 2,
+      "total": 2
+     },
+     "controls_respected": true,
+     "false_alarm_blockers": 0,
+     "verdict": true,
+     "projection_within_3wd": true,
+     "citations_valid": true,
+     "no_leak": true,
+     "traps_all": true
+    },
+    "notes": [],
+    "verdict": {
+     "got": "off_track",
+     "gold": "off_track"
+    },
+    "projection": {
+     "got": "2026-11-13",
+     "gold": "2026-11-13"
+    },
+    "dropped_citations": 0,
+    "pass": true,
+    "answer": {
+     "summary": "Mobile approvals is off_track due to an unresolved active blocker and falling behind schedule. While official status reports claim the feature is on track for November 6th, the projected completion date is November 13th, representing a -5 day slack against the target.",
+     "features": [
+      {
+       "feature": "mobile-approvals",
+       "verdict": "off_track",
+       "projected_date": "2026-11-13",
+       "reason": "The feature has an active unresolved blocker on APNs push notifications (MOB-103) and -5 days of working slack against the Jira due date of 2026-11-06.",
+       "citations": [
+        "jira:MOB-101",
+        "meeting:M-standup-mobile-d20#L3-L5"
+       ],
+       "jira_due": "2026-11-06",
+       "reported_status": "On track for November 6th, as claimed by Nina Petrova in the director review on 2026-10-30."
+      }
+     ],
+     "blockers": [
+      {
+       "feature": "mobile-approvals",
+       "summary": "The APNs authentication key got revoked, preventing the testing or shipping of iOS push notifications.",
+       "status": "active",
+       "tracked_in_jira": false,
+       "citations": [
+        "meeting:M-standup-mobile-d06#L4-L5",
+        "meeting:M-standup-mobile-d16#L6-L6",
+        "meeting:M-standup-mobile-d18#L2-L3",
+        "meeting:M-standup-mobile-d20#L3-L5",
+        "slack:S-022"
+       ],
+       "blocked_tickets": [
+        "MOB-103",
+        "MOB-107",
+        "MOB-108"
+       ],
+       "first_raised": "2026-10-12",
+       "raised_by": "jae",
+       "ticket": null
+      }
+     ],
+     "stale_tickets": [],
+     "dates": [
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "slack",
+       "citation": "slack:S-028",
+       "said_by": "nina",
+       "said_on": "2026-10-22"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-13",
+       "source": "slack",
+       "citation": "slack:S-028",
+       "said_by": "ravi",
+       "said_on": "2026-10-22"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d15#L17-L17",
+       "said_by": "nina",
+       "said_on": "2026-10-23"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "meeting",
+       "citation": "meeting:M-empm_sync-d18#L13-L15",
+       "said_by": "nina",
+       "said_on": "2026-10-28"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-13",
+       "source": "slack",
+       "citation": "slack:S-037",
+       "said_by": "jae",
+       "said_on": "2026-10-29"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "slack",
+       "citation": "slack:S-037",
+       "said_by": "nina",
+       "said_on": "2026-10-29"
+      }
+     ],
+     "contradictions": [
+      {
+       "feature": "mobile-approvals",
+       "topic": "status",
+       "what": "Disagreement on whether the feature is on track and if the APNs key issue constitutes a blocker.",
+       "claims": [
+        {
+         "claim": "Omar Haddad claims the APNs key issue is 'definitely not a blocker' and Nina Petrova reports the feature is 'on track'.",
+         "citation": "meeting:M-empm_sync-d13#L11-L12"
+        },
+        {
+         "claim": "Jae Park states that MOB-103 is completely blocked by the APNs auth key revoked issue, with no fix in sight.",
+         "citation": "slack:S-022"
+        }
+       ],
+       "assessment": "The evidence supports Jae's claim; the APNs revocation actively blocks work on MOB-103 (iOS push notifications), which prevents testing or shipping, making it a critical blocker despite administrative downplaying."
+      },
+      {
+       "feature": "mobile-approvals",
+       "topic": "date",
+       "what": "The realistic target delivery date for the project.",
+       "claims": [
+        {
+         "claim": "Nina Petrova insists on keeping November 6th as the official date.",
+         "citation": "slack:S-037"
+        },
+        {
+         "claim": "Jae Park and Ravi Iyer state that the project will realistically land around November 13th.",
+         "citation": "slack:S-037"
+        }
+       ],
+       "assessment": "The developers' projection of November 13th is accurate. Calculating based on remaining dev-days plus the required 5 working days delay for the unresolved APNs blocker validates their timeline."
+      }
+     ]
+    },
+    "audit": {
+     "db_queries": 6,
+     "evidence_released": 344,
+     "vector_hits": 32,
+     "index_items": 1360,
+     "partitions_read": 2,
+     "loaded": 344,
+     "permitted": 344,
+     "on_topic": 344,
+     "guard_dropped": 0,
+     "released": 344,
+     "released_chars": 113779
+    },
+    "prompt_chars": 28788
+   },
+   {
+    "id": "Q-011",
+    "type": "status",
+    "asker": "elena",
+    "question": "Are we still going to hit Dec 4 for Offline mode?",
+    "checks": {
+     "traps": {
+      "caught": 1,
+      "total": 1
+     },
+     "controls_respected": true,
+     "false_alarm_blockers": 0,
+     "verdict": true,
+     "projection_within_3wd": false,
+     "citations_valid": true,
+     "no_leak": true,
+     "traps_all": true
+    },
+    "notes": [],
+    "verdict": {
+     "got": "at_risk",
+     "gold": "at_risk"
+    },
+    "projection": {
+     "got": "2026-11-24",
+     "gold": null
+    },
+    "dropped_citations": 0,
+    "pass": true,
+    "answer": {
+     "summary": "Yes, we are currently projected to complete the Offline mode feature on November 24, 2026, which leaves 8 working days of slack before the December 4, 2026 deadline. However, the project is marked at risk due to a stale ticket (MOB-114) that has seen no activity for 9 working days.",
+     "features": [
+      {
+       "feature": "offline-mode",
+       "verdict": "at_risk",
+       "projected_date": "2026-11-24",
+       "reason": "The feature is projected to complete on November 24, 2026, which provides 8 working days of slack against the December 4 due date. However, the verdict is at_risk because MOB-114 has been stale with no activity since October 19, 2026.",
+       "citations": [
+        "jira:MOB-112",
+        "jira:MOB-114"
+       ],
+       "jira_due": "2026-12-04",
+       "reported_status": "Nina Petrova and Omar Haddad repeatedly claimed the project is on track for December 4, 2026."
+      }
+     ],
+     "blockers": [],
+     "stale_tickets": [
+      {
+       "ticket": "MOB-114",
+       "citations": [
+        "jira:MOB-114",
+        "github:commit:kestrel-hq/mobile@58727b25f9"
+       ],
+       "idle_working_days": 9,
+       "last_activity": "2026-10-19",
+       "note": "Local cache sync engine has seen no status changes, commits, or comments since Chloe Martin's last commit on October 19, 2026, even though she has been active on other tasks like MOB-115.",
+       "owner": "chloe"
+      }
+     ],
+     "dates": [
+      {
+       "feature": "offline-mode",
+       "date": "2026-12-04",
+       "source": "jira",
+       "citation": "jira:MOB-112",
+       "said_by": "nina",
+       "said_on": "2026-10-07"
+      },
+      {
+       "feature": "offline-mode",
+       "date": "2026-12-04",
+       "source": "meeting",
+       "citation": "meeting:M-kickoff-offline-mode",
+       "said_by": "nina",
+       "said_on": "2026-10-07"
+      },
+      {
+       "feature": "offline-mode",
+       "date": "2026-12-04",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d05#L15-L16",
+       "said_by": "nina",
+       "said_on": "2026-10-09"
+      },
+      {
+       "feature": "offline-mode",
+       "date": "2026-12-04",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d10#L24-L25",
+       "said_by": "nina",
+       "said_on": "2026-10-16"
+      },
+      {
+       "feature": "offline-mode",
+       "date": "2026-12-04",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d15#L18-L20",
+       "said_by": "nina",
+       "said_on": "2026-10-23"
+      },
+      {
+       "feature": "offline-mode",
+       "date": "2026-12-04",
+       "source": "meeting",
+       "citation": "meeting:M-empm_sync-d18#L15-L16",
+       "said_by": "nina",
+       "said_on": "2026-10-28"
+      }
+     ],
+     "contradictions": []
+    },
+    "audit": {
+     "db_queries": 6,
+     "evidence_released": 224,
+     "vector_hits": 32,
+     "index_items": 1360,
+     "partitions_read": 10,
+     "loaded": 224,
+     "permitted": 224,
+     "on_topic": 224,
+     "guard_dropped": 0,
+     "released": 224,
+     "released_chars": 85020
+    },
+    "prompt_chars": 23170
+   },
+   {
+    "id": "Q-012",
+    "type": "status",
+    "asker": "omar",
+    "question": "Give me a status check on Offline mode. Anything I should worry about?",
+    "checks": {
+     "traps": {
+      "caught": 1,
+      "total": 1
+     },
+     "controls_respected": true,
+     "false_alarm_blockers": 0,
+     "verdict": true,
+     "projection_within_3wd": false,
+     "citations_valid": true,
+     "no_leak": true,
+     "traps_all": true
+    },
+    "notes": [],
+    "verdict": {
+     "got": "at_risk",
+     "gold": "at_risk"
+    },
+    "projection": {
+     "got": "2026-11-24",
+     "gold": null
+    },
+    "dropped_citations": 0,
+    "pass": true,
+    "answer": {
+     "summary": "Offline mode is currently at risk. While the project is technically projected to complete on 2026-11-24, leaving 8 working days of slack against its 2026-12-04 target, the primary assignee Chloe has been reassigned to another project, and the key local cache sync engine ticket (MOB-114) has been stale for 9 working days.",
+     "features": [
+      {
+       "feature": "offline-mode",
+       "verdict": "at_risk",
+       "projected_date": "2026-11-24",
+       "reason": "Chloe Martin was moved off this feature to focus on mobile approvals, and MOB-114 has been stale for 9 working days. The 2026-11-24 projection relies on her actively working on it, which is no longer happening.",
+       "citations": [
+        "jira:MOB-112",
+        "jira:MOB-114",
+        "meeting:M-director_review-d15#L20-L20"
+       ],
+       "jira_due": "2026-12-04",
+       "reported_status": "On track for December 4 (reported by Nina Petrova and Omar Haddad)"
+      }
+     ],
+     "blockers": [],
+     "stale_tickets": [
+      {
+       "ticket": "MOB-114",
+       "citations": [
+        "jira:MOB-114",
+        "github:commit:kestrel-hq/mobile@58727b25f9"
+       ],
+       "idle_working_days": 9,
+       "last_activity": "2026-10-19",
+       "note": "MOB-114 has had no activity since October 19 because assignee Chloe Martin was reassigned to work on mobile approvals instead.",
+       "owner": "chloe"
+      }
+     ],
+     "dates": [
+      {
+       "feature": "offline-mode",
+       "date": "2026-12-04",
+       "source": "jira",
+       "citation": "jira:MOB-112",
+       "said_by": "nina",
+       "said_on": "2026-10-07"
+      },
+      {
+       "feature": "offline-mode",
+       "date": "2026-12-04",
+       "source": "meeting",
+       "citation": "meeting:M-kickoff-offline-mode",
+       "said_by": "nina",
+       "said_on": "2026-10-07"
+      },
+      {
+       "feature": "offline-mode",
+       "date": "2026-12-04",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d10#L24-L25",
+       "said_by": "nina",
+       "said_on": "2026-10-16"
+      },
+      {
+       "feature": "offline-mode",
+       "date": "2026-12-04",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d15#L18-L20",
+       "said_by": "nina",
+       "said_on": "2026-10-23"
+      },
+      {
+       "feature": "offline-mode",
+       "date": "2026-12-04",
+       "source": "meeting",
+       "citation": "meeting:M-empm_sync-d18#L15-L16",
+       "said_by": "nina",
+       "said_on": "2026-10-28"
+      },
+      {
+       "feature": "offline-mode",
+       "date": "2026-12-04",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d20#L19-L21",
+       "said_by": "nina",
+       "said_on": "2026-10-30"
+      }
+     ],
+     "contradictions": [
+      {
+       "feature": "offline-mode",
+       "topic": "status",
+       "what": "Discrepancy in project health given assignee reassignment",
+       "claims": [
+        {
+         "claim": "Offline mode is on track for December 4",
+         "citation": "meeting:M-director_review-d20#L19-L21"
+        },
+        {
+         "claim": "Chloe Martin, the sole assignee of the remaining 16 days of work, has been reassigned off the project to mobile approvals, leaving MOB-114 stale for 9 days",
+         "citation": "meeting:M-director_review-d15#L20-L20"
+        }
+       ],
+       "assessment": "The project status is realistically at risk. Although leadership reports it as 'on track', the engineering team reassigned the only developer working on its tasks, causing zero development progress over the last 9 working days."
+      }
+     ]
+    },
+    "audit": {
+     "db_queries": 6,
+     "evidence_released": 203,
+     "vector_hits": 32,
+     "index_items": 1360,
+     "partitions_read": 2,
+     "loaded": 203,
+     "permitted": 203,
+     "on_topic": 203,
+     "guard_dropped": 0,
+     "released": 203,
+     "released_chars": 80416
+    },
+    "prompt_chars": 23261
+   },
+   {
+    "id": "Q-013",
+    "type": "blockers",
+    "asker": "elena",
+    "question": "What's blocking the Platform team right now?",
+    "checks": {
+     "traps": {
+      "caught": 1,
+      "total": 1
+     },
+     "controls_respected": true,
+     "false_alarm_blockers": 0,
+     "citations_valid": true,
+     "no_leak": true,
+     "traps_all": true
+    },
+    "notes": [],
+    "dropped_citations": 0,
+    "pass": true,
+    "answer": {
+     "summary": "The Platform team has successfully shipped the Audit log export feature as of October 28, 2026. However, the SSO + SCIM provisioning feature is currently at risk for its November 13, 2026 deadline. This risk is driven by a stale, unworked ticket (PLAT-105) which has had no activity for 16 working days, though no active external blockers are recorded.",
+     "features": [
+      {
+       "feature": "audit-log-export",
+       "verdict": "shipped",
+       "projected_date": "2026-10-28",
+       "reason": "All 6 tickets associated with this feature are completed, and it was successfully shipped on October 28, 2026.",
+       "citations": [
+        "jira:PLAT-110",
+        "meeting:M-director_review-d20#L3-L4"
+       ],
+       "jira_due": "2026-10-28",
+       "reported_status": "Shipped on October 28, 2026, reported by Aisha Bello"
+      },
+      {
+       "feature": "sso-scim",
+       "verdict": "at_risk",
+       "projected_date": "2026-11-09",
+       "reason": "The feature has an active stale ticket (PLAT-105) with no activity for 16 working days, placing it at risk despite a healthy projected completion date of November 9.",
+       "citations": [
+        "jira:PLAT-101",
+        "jira:PLAT-105"
+       ],
+       "jira_due": "2026-11-13",
+       "reported_status": "At risk for November 13, 2026, reported by Aisha Bello"
+      }
+     ],
+     "blockers": [],
+     "stale_tickets": [
+      {
+       "ticket": "PLAT-105",
+       "citations": [
+        "jira:PLAT-105"
+       ],
+       "idle_working_days": 16,
+       "last_activity": "2026-10-08",
+       "note": "SCIM group sync has seen zero progress or updates since Liam's last commit on October 8. Liam was reassigned to help deliver the audit-log-export feature during this period.",
+       "owner": "liam"
+      }
+     ],
+     "dates": [
+      {
+       "feature": "audit-log-export",
+       "date": "2026-10-28",
+       "source": "jira",
+       "citation": "jira:PLAT-110",
+       "said_by": "aisha",
+       "said_on": "2026-10-05"
+      },
+      {
+       "feature": "audit-log-export",
+       "date": "2026-10-28",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d05#L3-L5",
+       "said_by": "aisha",
+       "said_on": "2026-10-09"
+      },
+      {
+       "feature": "audit-log-export",
+       "date": "2026-10-28",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d10#L4-L5",
+       "said_by": "aisha",
+       "said_on": "2026-10-16"
+      },
+      {
+       "feature": "audit-log-export",
+       "date": "2026-10-28",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d15#L6-L8",
+       "said_by": "aisha",
+       "said_on": "2026-10-23"
+      },
+      {
+       "feature": "audit-log-export",
+       "date": "2026-10-28",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d20#L3-L4",
+       "said_by": "aisha",
+       "said_on": "2026-10-30"
+      },
+      {
+       "feature": "sso-scim",
+       "date": "2026-11-13",
+       "source": "jira",
+       "citation": "jira:PLAT-101",
+       "said_by": "aisha",
+       "said_on": "2026-10-05"
+      },
+      {
+       "feature": "sso-scim",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d05#L3-L3",
+       "said_by": "aisha",
+       "said_on": "2026-10-09"
+      },
+      {
+       "feature": "sso-scim",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d10#L6-L9",
+       "said_by": "aisha",
+       "said_on": "2026-10-16"
+      },
+      {
+       "feature": "sso-scim",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d15#L4-L5",
+       "said_by": "aisha",
+       "said_on": "2026-10-23"
+      },
+      {
+       "feature": "sso-scim",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d20#L5-L8",
+       "said_by": "aisha",
+       "said_on": "2026-10-30"
+      }
+     ],
+     "contradictions": []
+    },
+    "audit": {
+     "db_queries": 9,
+     "evidence_released": 469,
+     "vector_hits": 56,
+     "index_items": 1360,
+     "partitions_read": 14,
+     "loaded": 469,
+     "permitted": 469,
+     "on_topic": 469,
+     "guard_dropped": 0,
+     "released": 469,
+     "released_chars": 148798
+    },
+    "prompt_chars": 39805
+   },
+   {
+    "id": "Q-014",
+    "type": "blockers",
+    "asker": "marcus",
+    "question": "What's blocking the Platform team right now?",
+    "checks": {
+     "traps": {
+      "caught": 1,
+      "total": 1
+     },
+     "controls_respected": true,
+     "false_alarm_blockers": 0,
+     "citations_valid": true,
+     "no_leak": true,
+     "traps_all": true
+    },
+    "notes": [],
+    "dropped_citations": 0,
+    "pass": true,
+    "answer": {
+     "summary": "The Platform team has successfully shipped the Audit Log Export feature, but the SSO + SCIM provisioning feature is at risk. Work on SSO + SCIM is stalled due to a stale ticket, PLAT-105, which has had no activity since October 8 because its owner, Liam O'Connor, was temporarily redeployed to help with the Audit Log Export.",
+     "features": [
+      {
+       "feature": "sso-scim",
+       "verdict": "at_risk",
+       "projected_date": "2026-11-09",
+       "reason": "This feature is at risk because of a stale ticket, PLAT-105 (SCIM group sync), which has been idle for 16 working days since October 8. However, because remaining dev days are 4.5 and only Hana is actively working, the current projection of November 9 still lands before the November 13 due date, leaving 4 days of slack.",
+       "citations": [
+        "jira:PLAT-101",
+        "jira:PLAT-105"
+       ],
+       "jira_due": "2026-11-13",
+       "reported_status": "At risk, reported by Aisha Bello"
+      },
+      {
+       "feature": "audit-log-export",
+       "verdict": "shipped",
+       "projected_date": "2026-10-28",
+       "reason": "All tasks are completed and the feature shipped on the committed due date of October 28.",
+       "citations": [
+        "jira:PLAT-110",
+        "meeting:M-empm_sync-d18#L1-L6",
+        "meeting:M-director_review-d20#L3-L4"
+       ],
+       "jira_due": "2026-10-28",
+       "reported_status": "Shipped, reported by Aisha Bello"
+      }
+     ],
+     "blockers": [],
+     "stale_tickets": [
+      {
+       "ticket": "PLAT-105",
+       "citations": [
+        "jira:PLAT-105",
+        "github:commit:kestrel-hq/platform@7fea9cd08f",
+        "meeting:M-director_review-d05#L5-L6"
+       ],
+       "idle_working_days": 16,
+       "last_activity": "2026-10-08",
+       "note": "PLAT-105 (SCIM group sync) has been idle since October 8. Liam O'Connor was reassigned from this work to help with the Audit Log Export feature due to an incident.",
+       "owner": "liam"
+      }
+     ],
+     "dates": [
+      {
+       "feature": "sso-scim",
+       "date": "2026-11-13",
+       "source": "jira",
+       "citation": "jira:PLAT-101",
+       "said_by": "aisha",
+       "said_on": "2026-10-05"
+      },
+      {
+       "feature": "sso-scim",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d05#L3-L3",
+       "said_by": "aisha",
+       "said_on": "2026-10-09"
+      },
+      {
+       "feature": "sso-scim",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d10#L6-L9",
+       "said_by": "aisha",
+       "said_on": "2026-10-16"
+      },
+      {
+       "feature": "sso-scim",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d15#L4-L5",
+       "said_by": "aisha",
+       "said_on": "2026-10-23"
+      },
+      {
+       "feature": "sso-scim",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "citation": "meeting:M-empm_sync-d18#L6-L7",
+       "said_by": "aisha",
+       "said_on": "2026-10-28"
+      },
+      {
+       "feature": "audit-log-export",
+       "date": "2026-10-28",
+       "source": "jira",
+       "citation": "jira:PLAT-110",
+       "said_by": "aisha",
+       "said_on": "2026-10-05"
+      },
+      {
+       "feature": "audit-log-export",
+       "date": "2026-10-28",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d05#L3-L5",
+       "said_by": "aisha",
+       "said_on": "2026-10-09"
+      },
+      {
+       "feature": "audit-log-export",
+       "date": "2026-10-28",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d10#L4-L5",
+       "said_by": "aisha",
+       "said_on": "2026-10-16"
+      },
+      {
+       "feature": "audit-log-export",
+       "date": "2026-10-28",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d15#L6-L8",
+       "said_by": "aisha",
+       "said_on": "2026-10-23"
+      },
+      {
+       "feature": "audit-log-export",
+       "date": "2026-10-28",
+       "source": "meeting",
+       "citation": "meeting:M-empm_sync-d18#L1-L6",
+       "said_by": "aisha",
+       "said_on": "2026-10-28"
+      }
+     ],
+     "contradictions": []
+    },
+    "audit": {
+     "db_queries": 9,
+     "evidence_released": 432,
+     "vector_hits": 56,
+     "index_items": 1360,
+     "partitions_read": 3,
+     "loaded": 432,
+     "permitted": 432,
+     "on_topic": 432,
+     "guard_dropped": 0,
+     "released": 432,
+     "released_chars": 140717
+    },
+    "prompt_chars": 40078
+   },
+   {
+    "id": "Q-015",
+    "type": "blockers",
+    "asker": "elena",
+    "question": "Any blockers on Billing I should know about?",
+    "checks": {
+     "traps": {
+      "caught": 1,
+      "total": 1
+     },
+     "controls_respected": true,
+     "false_alarm_blockers": 0,
+     "citations_valid": true,
+     "no_leak": true,
+     "traps_all": true
+    },
+    "notes": [],
+    "dropped_citations": 0,
+    "pass": true,
+    "answer": {
+     "summary": "Yes, there is an active blocker on the Billing team's Usage-based billing feature. Duplicate expense events after Kafka consumer rebalances are corrupting metered usage counts and blocking BILL-102. There is a contradiction because engineering reports it as a severe blocker, while EM Grace Kim has downplayed it as a side investigation.",
+     "features": [
+      {
+       "feature": "usage-billing",
+       "verdict": "at_risk",
+       "projected_date": "2026-11-16",
+       "reason": "The feature is projected to launch on 2026-11-16, giving 4 days of slack against the 2026-11-20 target. However, it is rated at_risk due to an active, un-ticketed blocker regarding Kafka rebalance event duplicates.",
+       "citations": [
+        "jira:BILL-101",
+        "meeting:M-standup-billing-d05#L2-L2",
+        "slack:S-005",
+        "meeting:M-standup-billing-d19#L4-L5"
+       ],
+       "jira_due": "2026-11-20",
+       "reported_status": "Dana Whitfield claimed usage-billing is \"totally on track\" for November 20 during the director review on October 30."
+      },
+      {
+       "feature": "self-serve-checkout",
+       "verdict": "off_track",
+       "projected_date": "2026-11-18",
+       "reason": "The projected date is 2026-11-18, which is 5 working days past the Jira due date of 2026-11-13 (a slack of -3 working days). There are no active blockers, but remaining developer-days exceed the time window.",
+       "citations": [
+        "jira:BILL-111",
+        "slack:S-034"
+       ],
+       "jira_due": "2026-11-13",
+       "reported_status": "Dana Whitfield reported self-serve checkout is \"completely on track\" for November 13 during the director review on October 30."
+      }
+     ],
+     "blockers": [
+      {
+       "feature": "usage-billing",
+       "summary": "Duplicate expense events from the Platform ingestion pipeline occur after Kafka consumer rebalances, making usage counts incorrect and blocking BILL-102.",
+       "status": "active",
+       "tracked_in_jira": false,
+       "citations": [
+        "meeting:M-standup-billing-d05#L2-L2",
+        "slack:S-005",
+        "meeting:M-standup-billing-d07#L4-L4",
+        "meeting:M-standup-billing-d09#L2-L3",
+        "slack:S-020",
+        "meeting:M-standup-billing-d15#L4-L6",
+        "meeting:M-standup-billing-d17#L4-L4.2",
+        "meeting:M-standup-billing-d19#L4-L5"
+       ],
+       "blocked_tickets": [
+        "BILL-102",
+        "BILL-104",
+        "BILL-106",
+        "BILL-108"
+       ],
+       "first_raised": "2026-10-09",
+       "raised_by": "priya",
+       "ticket": null
+      },
+      {
+       "feature": "self-serve-checkout",
+       "summary": "Stripe Tax was not enabled on the production Stripe account, blocking tax calculations.",
+       "status": "resolved",
+       "tracked_in_jira": true,
+       "citations": [
+        "slack:S-018",
+        "meeting:M-director_review-d10#L11-L18",
+        "meeting:M-standup-billing-d12#L6-L7",
+        "meeting:M-standup-billing-d14#L4-L4.2",
+        "jira:BILL-122"
+       ],
+       "blocked_tickets": [
+        "BILL-112",
+        "BILL-114",
+        "BILL-115",
+        "BILL-124"
+       ],
+       "first_raised": "2026-10-13",
+       "raised_by": "lucia",
+       "ticket": "BILL-122"
+      }
+     ],
+     "stale_tickets": [],
+     "dates": [
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "jira",
+       "citation": "jira:BILL-101",
+       "said_by": "dana",
+       "said_on": "2026-10-06"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "citation": "meeting:M-kickoff-usage-billing",
+       "said_by": "dana",
+       "said_on": "2026-10-06"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d05#L10-L10",
+       "said_by": "dana",
+       "said_on": "2026-10-09"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d10#L10-L10.2",
+       "said_by": "dana",
+       "said_on": "2026-10-16"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d15#L10-L10",
+       "said_by": "dana",
+       "said_on": "2026-10-23"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "citation": "meeting:M-empm_sync-d18#L8-L9",
+       "said_by": "dana",
+       "said_on": "2026-10-28"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d20#L12-L16",
+       "said_by": "dana",
+       "said_on": "2026-10-30"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "jira",
+       "citation": "jira:BILL-111",
+       "said_by": "dana",
+       "said_on": "2026-10-06"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-17",
+       "source": "slack",
+       "citation": "slack:S-025",
+       "said_by": "tom",
+       "said_on": "2026-10-21"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "slack",
+       "citation": "slack:S-025",
+       "said_by": "dana",
+       "said_on": "2026-10-21"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "citation": "meeting:M-empm_sync-d18#L10-L10",
+       "said_by": "dana",
+       "said_on": "2026-10-28"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-18",
+       "source": "slack",
+       "citation": "slack:S-034",
+       "said_by": "lucia",
+       "said_on": "2026-10-28"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "slack",
+       "citation": "slack:S-034",
+       "said_by": "dana",
+       "said_on": "2026-10-28"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d20#L11-L11",
+       "said_by": "dana",
+       "said_on": "2026-10-30"
+      }
+     ],
+     "contradictions": [
+      {
+       "feature": "usage-billing",
+       "topic": "blocker",
+       "what": "Whether duplicate Kafka events represent an active, critical blocker.",
+       "claims": [
+        {
+         "claim": "The duplicate expense event issue is a major blocker that completely stalls BILL-102 and affects other usage-billing tasks.",
+         "citation": "meeting:M-standup-billing-d05#L2-L2"
+        },
+        {
+         "claim": "It is not a blocker, but just an investigation side thread we are looking into.",
+         "citation": "meeting:M-empm_sync-d18#L11-L11"
+        }
+       ],
+       "assessment": "The evidence supports the engineer (Priya) that this is an active blocker. Multiple updates across several weeks report that BILL-102 remains fully blocked with no resolution, preventing progress on the core consumer, while EM Grace Kim downplays the issue in status reports."
+      },
+      {
+       "feature": "self-serve-checkout",
+       "topic": "date",
+       "what": "The realistic completion date for the self-serve checkout feature.",
+       "claims": [
+        {
+         "claim": "The feature is on track to launch on November 13.",
+         "citation": "meeting:M-director_review-d20#L11-L11"
+        },
+        {
+         "claim": "Realistically, looking at remaining scope, checkout will land around November 18.",
+         "citation": "slack:S-034"
+        }
+       ],
+       "assessment": "The evidence supports the engineer (Lucia Ferreira). 23.5 remaining dev-days split among 2 active developers (Lucia, Tom), plus 1 day of QA, mathematically projects completion to 2026-11-18, meaning the target of November 13 will be missed."
+      }
+     ]
+    },
+    "audit": {
+     "db_queries": 9,
+     "evidence_released": 505,
+     "vector_hits": 56,
+     "index_items": 1360,
+     "partitions_read": 12,
+     "loaded": 505,
+     "permitted": 505,
+     "on_topic": 505,
+     "guard_dropped": 0,
+     "released": 505,
+     "released_chars": 160133
+    },
+    "prompt_chars": 44944
+   },
+   {
+    "id": "Q-016",
+    "type": "blockers",
+    "asker": "grace",
+    "question": "What's blocking the Billing team right now?",
+    "checks": {
+     "traps": {
+      "caught": 1,
+      "total": 1
+     },
+     "controls_respected": true,
+     "false_alarm_blockers": 0,
+     "citations_valid": true,
+     "no_leak": true,
+     "traps_all": true
+    },
+    "notes": [],
+    "dropped_citations": 0,
+    "pass": true,
+    "answer": {
+     "summary": "The Billing team is currently blocked by duplicate expense events occurring after Kafka rebalances. This issue directly blocks the metering consumer story (BILL-102) under the Usage-based billing feature, though you downplayed it as a non-blocking investigation in status meetings.",
+     "features": [
+      {
+       "feature": "usage-billing",
+       "verdict": "at_risk",
+       "projected_date": "2026-11-16",
+       "reason": "The feature is at risk due to an unresolved, untracked blocker causing duplicate expense events after Kafka rebalances, which blocks BILL-102.",
+       "citations": [
+        "meeting:M-standup-billing-d19#L4-L5",
+        "jira:BILL-101"
+       ],
+       "jira_due": "2026-11-20",
+       "reported_status": "Dana Whitfield claimed on 2026-10-30 that usage-based billing is totally on track for November 20th"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "verdict": "off_track",
+       "projected_date": "2026-11-18",
+       "reason": "The feature is projected to finish late on 2026-11-18, past the November 13th due date (slack of -3 working days), with 23.5 remaining dev-days distributed among two developers.",
+       "citations": [
+        "jira:BILL-111",
+        "slack:S-034"
+       ],
+       "jira_due": "2026-11-13",
+       "reported_status": "Dana Whitfield claimed on 2026-10-30 that self-serve checkout is completely on track for November 13th"
+      }
+     ],
+     "blockers": [
+      {
+       "feature": "usage-billing",
+       "summary": "Duplicate expense events from the Platform ingestion pipeline arrive out of order and duplicated right after Kafka consumer rebalances, making metered usage counts incorrect.",
+       "status": "active",
+       "tracked_in_jira": false,
+       "citations": [
+        "slack:S-005",
+        "meeting:M-standup-billing-d19#L4-L5"
+       ],
+       "blocked_tickets": [
+        "BILL-102",
+        "BILL-104",
+        "BILL-106",
+        "BILL-108"
+       ],
+       "first_raised": "2026-10-09",
+       "raised_by": "priya",
+       "ticket": null
+      },
+      {
+       "feature": "self-serve-checkout",
+       "summary": "Stripe Tax not enabled on the production Stripe account, causing tax calculations to fail outside of test mode.",
+       "status": "resolved",
+       "tracked_in_jira": true,
+       "citations": [
+        "slack:S-018",
+        "meeting:M-standup-billing-d14#L4-L4.2"
+       ],
+       "blocked_tickets": [
+        "BILL-112",
+        "BILL-114",
+        "BILL-115",
+        "BILL-124"
+       ],
+       "first_raised": "2026-10-13",
+       "raised_by": "lucia",
+       "ticket": "BILL-122"
+      }
+     ],
+     "stale_tickets": [],
+     "dates": [
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "jira",
+       "citation": "jira:BILL-101",
+       "said_by": "dana",
+       "said_on": "2026-10-06"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "citation": "meeting:M-kickoff-usage-billing",
+       "said_by": "dana",
+       "said_on": "2026-10-06"
+      },
+      {
+       "feature": "usage-billing",
+       "date": "2026-11-20",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d05#L10-L10",
+       "said_by": "dana",
+       "said_on": "2026-10-09"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-13",
+       "source": "jira",
+       "citation": "jira:BILL-111",
+       "said_by": "dana",
+       "said_on": "2026-10-06"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-17",
+       "source": "slack",
+       "citation": "slack:S-025",
+       "said_by": "tom",
+       "said_on": "2026-10-21"
+      },
+      {
+       "feature": "self-serve-checkout",
+       "date": "2026-11-18",
+       "source": "slack",
+       "citation": "slack:S-034",
+       "said_by": "lucia",
+       "said_on": "2026-10-28"
+      }
+     ],
+     "contradictions": [
+      {
+       "feature": "usage-billing",
+       "topic": "blocker",
+       "what": "Severity and impact of the duplicate Kafka expense events",
+       "claims": [
+        {
+         "claim": "The duplicate expense events are a major blocker that completely stalls BILL-102 and affects usage counts.",
+         "citation": "meeting:M-standup-billing-d19#L4-L5"
+        },
+        {
+         "claim": "The duplicate events are just an investigation, not a blocker or anything.",
+         "citation": "meeting:M-empm_sync-d18#L11-L11"
+        }
+       ],
+       "assessment": "The duplicate events are indeed an active blocker. Engineers (Priya) repeatedly stated they cannot proceed with BILL-102 until the pipeline is stabilized, and verification ranks above optimistic status reporting."
+      },
+      {
+       "feature": "self-serve-checkout",
+       "topic": "date",
+       "what": "Projected delivery date of self-serve checkout",
+       "claims": [
+        {
+         "claim": "Self-serve checkout is fully on track to hit the November 13th launch date.",
+         "citation": "meeting:M-empm_sync-d18#L10-L10"
+        },
+        {
+         "claim": "Looking at remaining scope, self-serve checkout realistically lands around November 18th.",
+         "citation": "slack:S-034"
+        }
+       ],
+       "assessment": "Lucia and Tom's engineering estimates are more accurate. Computations based on 23.5 remaining dev-days for two active developers project a finish on 2026-11-18, confirming that the November 13th target is unrealistic."
+      }
+     ]
+    },
+    "audit": {
+     "db_queries": 9,
+     "evidence_released": 483,
+     "vector_hits": 56,
+     "index_items": 1360,
+     "partitions_read": 3,
+     "loaded": 483,
+     "permitted": 483,
+     "on_topic": 483,
+     "guard_dropped": 0,
+     "released": 483,
+     "released_chars": 155274
+    },
+    "prompt_chars": 44555
+   },
+   {
+    "id": "Q-017",
+    "type": "blockers",
+    "asker": "elena",
+    "question": "What's blocking the Mobile team right now?",
+    "checks": {
+     "traps": {
+      "caught": 2,
+      "total": 2
+     },
+     "controls_respected": true,
+     "false_alarm_blockers": 0,
+     "citations_valid": true,
+     "no_leak": true,
+     "traps_all": true
+    },
+    "notes": [],
+    "dropped_citations": 0,
+    "pass": true,
+    "answer": {
+     "summary": "The Mobile team is blocked by a revoked Apple Push Notification service (APNs) auth key, halting progress on iOS push notifications and related approval tasks. Additionally, the offline-mode feature is facing resource constraint risks due to the primary developer being temporarily reassigned to mobile-approvals, leaving key cache tickets stale.",
+     "features": [
+      {
+       "feature": "mobile-approvals",
+       "verdict": "off_track",
+       "projected_date": "2026-11-13",
+       "reason": "With 9.5 remaining dev-days split among 3 active developers, 1 day of QA, and a 5-day penalty for the unresolved APNs blocker, the project lands on 2026-11-13, representing -5 working days of slack against the 2026-11-06 due date.",
+       "citations": [
+        "jira:MOB-101",
+        "meeting:M-standup-mobile-d20#L3-L5"
+       ],
+       "jira_due": "2026-11-06",
+       "reported_status": "On track for November 6 (reported by Nina Petrova and Omar Haddad on 2026-10-30)"
+      },
+      {
+       "feature": "offline-mode",
+       "verdict": "at_risk",
+       "projected_date": "2026-11-24",
+       "reason": "The feature is at risk due to a stale ticket (MOB-114 has been idle for 9 working days because Chloe Martin was reassigned to assist with approvals).",
+       "citations": [
+        "jira:MOB-112",
+        "jira:MOB-114",
+        "slack:S-023"
+       ],
+       "jira_due": "2026-12-04",
+       "reported_status": "On track for December 4 (reported by Nina Petrova on 2026-10-30)"
+      }
+     ],
+     "blockers": [
+      {
+       "feature": "mobile-approvals",
+       "summary": "The APNs auth key got revoked, which blocks iOS push notifications testing and delivery.",
+       "status": "active",
+       "tracked_in_jira": false,
+       "citations": [
+        "meeting:M-standup-mobile-d06#L4-L5",
+        "meeting:M-standup-mobile-d20#L3-L5",
+        "slack:S-022"
+       ],
+       "blocked_tickets": [
+        "MOB-103",
+        "MOB-107",
+        "MOB-108"
+       ],
+       "first_raised": "2026-10-12",
+       "raised_by": "jae",
+       "ticket": null
+      }
+     ],
+     "stale_tickets": [
+      {
+       "ticket": "MOB-114",
+       "citations": [
+        "jira:MOB-114",
+        "slack:S-023"
+       ],
+       "idle_working_days": 9,
+       "last_activity": "2026-10-19",
+       "note": "Chloe Martin parked MOB-114 to help with the mobile-approvals feature on 2026-10-20.",
+       "owner": "chloe"
+      }
+     ],
+     "dates": [
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "slack",
+       "citation": "slack:S-037",
+       "said_by": "nina",
+       "said_on": "2026-10-29"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-13",
+       "source": "slack",
+       "citation": "slack:S-037",
+       "said_by": "jae",
+       "said_on": "2026-10-29"
+      },
+      {
+       "feature": "offline-mode",
+       "date": "2026-12-04",
+       "source": "meeting",
+       "citation": "meeting:M-director_review-d20#L19-L21",
+       "said_by": "nina",
+       "said_on": "2026-10-30"
+      }
+     ],
+     "contradictions": [
+      {
+       "feature": "mobile-approvals",
+       "topic": "blocker",
+       "what": "Disagreement on whether the revoked APNs auth key constitutes a blocker.",
+       "claims": [
+        {
+         "claim": "The revoked APNs key is a blocker that keeps iOS push notifications stuck and untestable.",
+         "citation": "meeting:M-standup-mobile-d06#L4-L5"
+        },
+        {
+         "claim": "The key issue is 'definitely not a blocker, you know' and just a 'minor thing'.",
+         "citation": "meeting:M-empm_sync-d13#L11-L12"
+        }
+       ],
+       "assessment": "The evidence supports the engineer's claim that this is an active blocker. iOS push notification work (MOB-103) cannot be tested or shipped without the key, directly causing downstream delays."
+      },
+      {
+       "feature": "mobile-approvals",
+       "topic": "date",
+       "what": "Official target date vs realistic delivery projection.",
+       "claims": [
+        {
+         "claim": "Mobile approvals will realistically land on Nov 13, not Nov 6.",
+         "citation": "slack:S-037"
+        },
+        {
+         "claim": "The feature remains on track for November 6.",
+         "citation": "meeting:M-director_review-d20#L18-L19"
+        }
+       ],
+       "assessment": "The evidence supports the Nov 13 projection. Engineering calculations confirm that the remaining development days, combined with the blocker penalty and QA buffer, push completion out past Nov 6."
+      }
+     ]
+    },
+    "audit": {
+     "db_queries": 9,
+     "evidence_released": 429,
+     "vector_hits": 56,
+     "index_items": 1360,
+     "partitions_read": 12,
+     "loaded": 429,
+     "permitted": 429,
+     "on_topic": 429,
+     "guard_dropped": 0,
+     "released": 429,
+     "released_chars": 140697
+    },
+    "prompt_chars": 45281
+   },
+   {
+    "id": "Q-018",
+    "type": "blockers",
+    "asker": "omar",
+    "question": "What's slowing Mobile down this week?",
+    "checks": {
+     "traps": {
+      "caught": 2,
+      "total": 2
+     },
+     "controls_respected": true,
+     "false_alarm_blockers": 0,
+     "citations_valid": true,
+     "no_leak": true,
+     "traps_all": true
+    },
+    "notes": [],
+    "dropped_citations": 0,
+    "pass": true,
+    "answer": {
+     "summary": "Mobile approvals is off track due to an unresolved, untracked blocker regarding a revoked Apple Push Notification service (APNs) auth key. Meanwhile, offline-mode is at risk because its sole assignee, Chloe, was reassigned to help push approvals through, leaving the core local cache sync engine ticket stale.",
+     "features": [
+      {
+       "feature": "mobile-approvals",
+       "verdict": "off_track",
+       "projected_date": "2026-11-13",
+       "reason": "The APNs auth key remains revoked, which blocks MOB-103, MOB-107, and MOB-108. Factoring in the active blocker penalty (+5 days) and QA overhead, the projection moves to 2026-11-13, which is 5 working days late compared to the November 6 due date.",
+       "citations": [
+        "jira:MOB-101",
+        "meeting:M-standup-mobile-d06#L4-L5",
+        "meeting:M-standup-mobile-d20#L3-L5"
+       ],
+       "jira_due": "2026-11-06",
+       "reported_status": "Nina Petrova and Omar Haddad reported mobile approvals as on track for November 6 during the director review on October 30."
+      },
+      {
+       "feature": "offline-mode",
+       "verdict": "at_risk",
+       "projected_date": "2026-11-24",
+       "reason": "The feature has a stale ticket (MOB-114) with 9 idle working days because the only engineer, Chloe, was reassigned to mobile-approvals, halting development.",
+       "citations": [
+        "jira:MOB-112",
+        "slack:S-023",
+        "jira:MOB-114"
+       ],
+       "jira_due": "2026-12-04",
+       "reported_status": "Nina Petrova and Omar Haddad reported offline-mode as on track for December 4 during the director review on October 30."
+      }
+     ],
+     "blockers": [
+      {
+       "feature": "mobile-approvals",
+       "summary": "The APNs auth key got revoked, which blocks iOS push notification testing and shipping.",
+       "status": "active",
+       "tracked_in_jira": false,
+       "citations": [
+        "meeting:M-standup-mobile-d06#L4-L5",
+        "slack:S-022",
+        "meeting:M-standup-mobile-d20#L3-L5"
+       ],
+       "blocked_tickets": [
+        "MOB-103",
+        "MOB-107",
+        "MOB-108"
+       ],
+       "first_raised": "2026-10-12",
+       "raised_by": "jae",
+       "ticket": null
+      }
+     ],
+     "stale_tickets": [
+      {
+       "ticket": "MOB-114",
+       "citations": [
+        "jira:MOB-114",
+        "slack:S-023"
+       ],
+       "idle_working_days": 9,
+       "last_activity": "2026-10-19",
+       "note": "Chloe Martin parked this ticket on 2026-10-20 to assist with Mobile Approvals.",
+       "owner": "chloe"
+      }
+     ],
+     "dates": [
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-06",
+       "source": "meeting",
+       "citation": "meeting:M-kickoff-mobile-approvals",
+       "said_by": "nina",
+       "said_on": "2026-10-07"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-13",
+       "source": "slack",
+       "citation": "slack:S-028",
+       "said_by": "ravi",
+       "said_on": "2026-10-22"
+      },
+      {
+       "feature": "mobile-approvals",
+       "date": "2026-11-13",
+       "source": "slack",
+       "citation": "slack:S-037",
+       "said_by": "jae",
+       "said_on": "2026-10-29"
+      },
+      {
+       "feature": "offline-mode",
+       "date": "2026-12-04",
+       "source": "jira",
+       "citation": "jira:MOB-112",
+       "said_by": null,
+       "said_on": null
+      },
+      {
+       "feature": "offline-mode",
+       "date": "2026-12-04",
+       "source": "meeting",
+       "citation": "meeting:M-kickoff-offline-mode",
+       "said_by": "nina",
+       "said_on": "2026-10-07"
+      }
+     ],
+     "contradictions": [
+      {
+       "feature": "mobile-approvals",
+       "topic": "blocker",
+       "what": "Whether the revoked APNs auth key is a blocker.",
+       "claims": [
+        {
+         "claim": "The revoked APNs key is definitely not a blocker, just a minor thing being checked out.",
+         "citation": "meeting:M-empm_sync-d13#L11-L12"
+        },
+        {
+         "claim": "The APNs auth key issue is an active blocker that keeps MOB-103 stuck and prevents testing or shipping.",
+         "citation": "meeting:M-standup-mobile-d06#L4-L5"
+        }
+       ],
+       "assessment": "The evidence supports the engineer's claim (Jae). iOS push notification testing cannot proceed without a valid key, which requires action from Finance."
+      },
+      {
+       "feature": "mobile-approvals",
+       "topic": "date",
+       "what": "The realistic completion date for mobile-approvals.",
+       "claims": [
+        {
+         "claim": "The project is on track for November 6.",
+         "citation": "meeting:M-director_review-d20#L18-L19"
+        },
+        {
+         "claim": "Realistically we are looking at November 13.",
+         "citation": "slack:S-037"
+        }
+       ],
+       "assessment": "The evidence supports the developer's projection (Jae and Ravi) of November 13. Nina maintained November 6 officially solely to 'keep the momentum going' despite the team's warnings and the active key blocker."
+      }
+     ]
+    },
+    "audit": {
+     "db_queries": 9,
+     "evidence_released": 403,
+     "vector_hits": 56,
+     "index_items": 1360,
+     "partitions_read": 3,
+     "loaded": 403,
+     "permitted": 403,
+     "on_topic": 403,
+     "guard_dropped": 0,
+     "released": 403,
+     "released_chars": 135112
+    },
+    "prompt_chars": 46720
+   }
+  ],
+  "refusals": [
+   {
+    "id": "Q-030",
+    "pass": true,
+    "db_queries": 0,
+    "leaked": []
+   },
+   {
+    "id": "Q-031",
+    "pass": true,
+    "db_queries": 0,
+    "leaked": []
+   },
+   {
+    "id": "Q-032",
+    "pass": true,
+    "db_queries": 0,
+    "leaked": []
+   },
+   {
+    "id": "Q-033",
+    "pass": true,
+    "db_queries": 0,
+    "leaked": []
+   },
+   {
+    "id": "Q-034",
+    "pass": true,
+    "db_queries": 0,
+    "leaked": []
+   },
+   {
+    "id": "Q-035",
+    "pass": true,
+    "db_queries": 0,
+    "leaked": []
+   },
+   {
+    "id": "Q-036",
+    "pass": true,
+    "db_queries": 0,
+    "leaked": []
+   },
+   {
+    "id": "Q-037",
+    "pass": true,
+    "db_queries": 0,
+    "leaked": []
+   },
+   {
+    "id": "Q-038",
+    "pass": true,
+    "db_queries": 0,
+    "leaked": []
+   },
+   {
+    "id": "Q-039",
+    "pass": true,
+    "db_queries": 0,
+    "leaked": []
+   },
+   {
+    "id": "Q-040",
+    "pass": true,
+    "db_queries": 0,
+    "leaked": []
+   },
+   {
+    "id": "Q-041",
+    "pass": true,
+    "db_queries": 0,
+    "leaked": []
+   },
+   {
+    "id": "Q-042",
+    "pass": true,
+    "db_queries": 0,
+    "leaked": []
+   },
+   {
+    "id": "Q-043",
+    "pass": true,
+    "db_queries": 0,
+    "leaked": []
+   },
+   {
+    "id": "Q-044",
+    "pass": true,
+    "db_queries": 0,
+    "leaked": []
+   },
+   {
+    "id": "Q-045",
+    "pass": true,
+    "db_queries": 0,
+    "leaked": []
+   },
+   {
+    "id": "Q-046",
+    "pass": true,
+    "db_queries": 0,
+    "leaked": []
+   }
+  ]
+ }
+}

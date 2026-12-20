@@ -148,5 +148,113 @@
     "failed": 0,
     "stopped_for_budget": null,
     "finished_at": "2026-12-19T21:41:18+00:00"
+  },
+  {
+    "run_id": "20261220T050722Z-052e04",
+    "calls": 28,
+    "input_tokens": 185366,
+    "output_tokens": 0,
+    "thinking_tokens": 0,
+    "cost_usd": 0.0371,
+    "by_purpose": {
+      "embed": {
+        "calls": 28,
+        "cost_usd": 0.0371
+      }
+    },
+    "pricing": {
+      "input_per_m": 1.5,
+      "output_per_m": 9.0
+    },
+    "command": "statusquo embed",
+    "finished_at": "2026-12-20T05:07:30+00:00"
+  },
+  {
+    "run_id": "20261220T051252Z-6970df",
+    "calls": 28,
+    "input_tokens": 185366,
+    "output_tokens": 0,
+    "thinking_tokens": 0,
+    "cost_usd": 0.0371,
+    "by_purpose": {
+      "embed": {
+        "calls": 28,
+        "cost_usd": 0.0371
+      }
+    },
+    "pricing": {
+      "input_per_m": 1.5,
+      "output_per_m": 9.0
+    },
+    "command": "statusquo embed",
+    "finished_at": "2026-12-20T05:13:00+00:00"
+  },
+  {
+    "run_id": "20261220T051324Z-f76fc8",
+    "calls": 1387,
+    "input_tokens": 185393,
+    "output_tokens": 0,
+    "thinking_tokens": 0,
+    "cost_usd": 0.0371,
+    "by_purpose": {
+      "embed": {
+        "calls": 1387,
+        "cost_usd": 0.0371
+      }
+    },
+    "pricing": {
+      "input_per_m": 1.5,
+      "output_per_m": 9.0
+    },
+    "command": "statusquo embed",
+    "finished_at": "2026-12-20T05:13:58+00:00"
+  },
+  {
+    "run_id": "20261220T051359Z-ad4d47",
+    "calls": 15,
+    "input_tokens": 28215,
+    "output_tokens": 2675,
+    "thinking_tokens": 0,
+    "cost_usd": 0.0662,
+    "by_purpose": {
+      "agent": {
+        "calls": 3,
+        "cost_usd": 0.0661
+      },
+      "agent-query": {
+        "calls": 12,
+        "cost_usd": 0.0
+      }
+    },
+    "pricing": {
+      "input_per_m": 1.5,
+      "output_per_m": 9.0
+    },
+    "command": "statusquo.agent.evals",
+    "finished_at": "2026-12-20T05:14:11+00:00"
+  },
+  {
+    "run_id": "20261220T051411Z-a3db9d",
+    "calls": 108,
+    "input_tokens": 225240,
+    "output_tokens": 27410,
+    "thinking_tokens": 4846,
+    "cost_usd": 0.5939,
+    "by_purpose": {
+      "agent": {
+        "calls": 18,
+        "cost_usd": 0.5936
+      },
+      "agent-query": {
+        "calls": 90,
+        "cost_usd": 0.0003
+      }
+    },
+    "pricing": {
+      "input_per_m": 1.5,
+      "output_per_m": 9.0
+    },
+    "command": "statusquo.agent.evals",
+    "finished_at": "2026-12-20T05:16:00+00:00"
   }
 ]
