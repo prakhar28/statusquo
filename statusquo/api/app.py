@@ -271,5 +271,3 @@ def _response(s: dict, answerer: str, cost, features: dict, ms: int, opened: lis
             "features_in_scope": [{"id": f, "name": features[f]["name"]} for f in s.get("wanted", []) if f in features],
             "verify": s.get("verify", {}), "audit": {**(s.get("audit") or {}), "scopes_read": len(opened)},
             "answerer": answerer, "cost": cost, "ms": ms, "as_of": s.get("as_of")}
-
-

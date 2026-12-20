@@ -38,7 +38,8 @@ services:
     restart: "no"
 
   api:
-    image: statusquo-app
+    image: statusquo-app             # built by the loader service above
+    pull_policy: never
     container_name: statusquo-api
     environment:
       # Answers as the non-owner app role, so row-level security applies. No owner URL here.
