@@ -29,7 +29,7 @@ from ..corpus import Tagger
 from ..db_retrieval import DbRetriever
 from ..retrieval import REFUSAL
 from . import checks as C
-from .llm import GeminiAnswerer, RulesAnswerer, build_prompt
+from .llm import RulesAnswerer, build_prompt, make_answerer
 
 SNIPPET_CHARS = int(os.environ.get("AGENT_SNIPPET_CHARS", "36000"))
 SUBQUERIES = ["{name}: blocked, blocker, waiting on, can't test",
@@ -218,18 +218,17 @@ class StatusAgent:
 def make_agent(model: bool = False, ledger=None) -> StatusAgent:
     """model=False: rules baseline, free. Query vectors come from the offline hash embedder
     (the rules answerer doesn't use vector hits, and this keeps it free and offline).
-    model=True: Gemini answers; query vectors use the same model as the stored vectors."""
-    from ..embed import HashEmbedder, VertexEmbedder
+    model=True: a model answers (LLM_PROVIDER: Gemini, or local); query vectors use the same
+    model as the stored vectors."""
+    from ..embed import HashEmbedder, make_embedder
 
     r = DbRetriever()
     emb_name = r.embedder_name()
-    if emb_name == "hash" or not model:
-        embedder = HashEmbedder()
-    else:
+    if model:
         from synth.llm import Ledger
         ledger = ledger or Ledger()
-        embedder = VertexEmbedder(ledger, model=emb_name)
-    answerer = GeminiAnswerer(ledger) if model else RulesAnswerer()
+    embedder = make_embedder(emb_name, ledger) if model else HashEmbedder()
+    answerer = make_answerer(ledger) if model else RulesAnswerer()
     return StatusAgent(r, answerer, embedder)
 
 

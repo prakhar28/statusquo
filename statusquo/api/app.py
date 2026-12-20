@@ -238,7 +238,7 @@ def create_app(settings: ApiSettings | None = None, verifier: Verifier | None = 
     def config():
         out = {"firebase": {"projectId": settings.firebase_project, "apiKey": settings.firebase_api_key,
                             "emulatorUrl": settings.public_auth_url if settings.emulator_host else None},
-               "gemini": settings.allow_gemini, "as_of": {"default": settings.as_of_default,
+               "gemini": settings.allow_gemini, "model_label": _model_label(), "as_of": {"default": settings.as_of_default,
                                                           "min": settings.as_of_min, "max": settings.as_of_default},
                "demo": None}
         if settings.demo:
@@ -265,9 +265,9 @@ def create_app(settings: ApiSettings | None = None, verifier: Verifier | None = 
             raise HTTPException(422, f"as_of must be between {settings.as_of_min} and {settings.as_of_default}")
         use_model = body.model
         if use_model and not settings.allow_gemini:
-            raise HTTPException(403, "Gemini answers are turned off on this server (STATUSQUO_ALLOW_GEMINI=0)")
+            raise HTTPException(403, "Model answers are turned off on this server (STATUSQUO_ALLOW_GEMINI=0)")
         if use_model and not state["spend"].ok():
-            raise HTTPException(429, f"this server's Gemini budget (${settings.max_cost_usd:.2f}) is used up")
+            raise HTTPException(429, f"this server's model budget (${settings.max_cost_usd:.2f}) is used up")
         t0 = time.time()
         ledger = None
         with state["pool"].get() as r:
@@ -346,9 +346,9 @@ def create_app(settings: ApiSettings | None = None, verifier: Verifier | None = 
     @app.post("/api/meetings/{meeting_id}/drafts")
     def run_flow(meeting_id: str, body: RunIn, who: Who):
         if body.model and not settings.allow_gemini:
-            raise HTTPException(403, "Gemini is turned off on this server (STATUSQUO_ALLOW_GEMINI=0)")
+            raise HTTPException(403, "Model drafting is turned off on this server (STATUSQUO_ALLOW_GEMINI=0)")
         if body.model and not state["spend"].ok(0.03):
-            raise HTTPException(429, f"this server's Gemini budget (${settings.max_cost_usd:.2f}) is used up")
+            raise HTTPException(429, f"this server's model budget (${settings.max_cost_usd:.2f}) is used up")
         ledger = None
         with state["pool"].get() as r:
             extractor = None
@@ -435,27 +435,31 @@ def create_app(settings: ApiSettings | None = None, verifier: Verifier | None = 
     return app
 
 
+def _model_label() -> str:
+    from synth.config import SETTINGS
+
+    return "a local model (free)" if SETTINGS.llm_provider == "local" else "Gemini (costs money)"
+
+
 def _gemini(r):
     from synth.llm import Ledger
 
-    from ..agent.llm import GeminiAnswerer
-    from ..embed import VertexEmbedder
+    from ..agent.llm import make_answerer
+    from ..embed import make_embedder
 
     COST_DIR.mkdir(parents=True, exist_ok=True)
     ledger = Ledger(log_path=COST_DIR / "api_generation_log.jsonl", runs_path=COST_DIR / "api_cost_runs.json")
-    emb = r.embedder_name()
-    embedder = HashEmbedder() if emb == "hash" else VertexEmbedder(ledger, model=emb)
-    return GeminiAnswerer(ledger), embedder, ledger
+    return make_answerer(ledger), make_embedder(r.embedder_name(), ledger), ledger
 
 
 def _extractor():
     from synth.llm import Ledger
 
-    from ..tickets.extract import GeminiExtractor
+    from ..tickets.extract import make_extractor
 
     COST_DIR.mkdir(parents=True, exist_ok=True)
     ledger = Ledger(log_path=COST_DIR / "api_generation_log.jsonl", runs_path=COST_DIR / "api_cost_runs.json")
-    return GeminiExtractor(ledger), ledger
+    return make_extractor(ledger), ledger
 
 
 def _response(s: dict, answerer: str, cost, features: dict, ms: int, opened: list) -> dict:

@@ -33,6 +33,8 @@ from pathlib import Path
 
 from ..corpus import DATA
 from . import checks as C
+from synth.config import SETTINGS
+
 from .graph import make_agent
 
 RESULTS = DATA / "evals" / "agent_results.json"
@@ -205,7 +207,7 @@ def _agent_settings():
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="python -m statusquo.agent.evals")
-    ap.add_argument("--model", action="store_true", help="answer with Gemini (Vertex AI, costs money)")
+    ap.add_argument("--model", action="store_true", help="answer with the model from LLM_PROVIDER (gemini costs money, local is free)")
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--ids", nargs="*", default=None)
     ap.add_argument("--save", action="store_true", help="write the report to data/evals/agent_results.json")
@@ -214,7 +216,7 @@ def main(argv=None) -> int:
     print(json.dumps(rep["summary"], indent=2))
     if a.save:
         existing = json.loads(RESULTS.read_text()) if RESULTS.exists() else {}
-        key = "gemini" if a.model else "rules"
+        key = ("local" if SETTINGS.llm_provider == "local" else "gemini") if a.model else "rules"
         existing[key] = rep
         RESULTS.write_text(json.dumps(existing, indent=1, default=str) + "\n")
         print(f"saved under '{key}' in {RESULTS.relative_to(Path.cwd()) if RESULTS.is_relative_to(Path.cwd()) else RESULTS}")
