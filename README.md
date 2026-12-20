@@ -143,7 +143,9 @@ Measured Dec 20, 2026, rules baseline (no model), against the answer key the dat
 | Leak sweep: every person reads every one of the 80 synthetic meetings (1,600 reads) | Every segment returned is inside the reader's access and names no hidden feature |
 | Approvals | Re-checked against the reviewer: a feature, assignee or text outside their access is a 422; someone who can't see the draft gets a 404; a decided draft is a 409 |
 
-The rules baseline is weak at turning kickoff talk into ticket titles, which is the model's job. Gemini's scores go here once it has run on the same set.
+Gemini (`gemini-3.5-flash`, thinking low) on the same 10 meetings, run Dec 20 on Prakhar's Mac: 40 / 50 expected tickets found, 2 / 2 trap blockers, 1 / 1 already-tracked blocker, existing ticket named for 38 / 48, owner right on 38 / 38 found, estimate right on 36 / 38, 46 drafts of which 5 aren't in the key (4 design-mock tickets, 1 follow-up), 0 dropped by verify. All 10 misses are one meeting (the Mobile approvals kickoff), where the model returned an empty reply once; the extractor now retries that once. That run cost $2.12 for 96 calls (260K input, 94K output, 98K thinking tokens). Most of the calls were the 200 permission runs, which also called the model; they now use the free extractor.
+
+The rules baseline is weak at turning kickoff talk into ticket titles, which is the model's job.
 
 ## Synthetic data
 
