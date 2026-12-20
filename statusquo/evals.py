@@ -2,6 +2,7 @@
 
     python -m statusquo.evals            # permission probes + every other question
     python -m statusquo.evals --json     # machine-readable report
+    python -m statusquo.evals --backend db   # same checks against Postgres + pgvector
 
 What is checked, per question:
   refuse-expected   refused, zero evidence, and none of gold.must_not_mention appears
@@ -55,8 +56,15 @@ def trap_pointers(traps: list[dict], trap_ids: list[str], as_of: str) -> list[tu
     return sorted(set(out))
 
 
-def run() -> dict:
-    r = Retriever()
+def make_retriever(backend: str = "files"):
+    if backend == "db":
+        from .db_retrieval import DbRetriever
+        return DbRetriever()
+    return Retriever()
+
+
+def run(r: Retriever | None = None) -> dict:
+    r = r or Retriever()
     corpus = r.store
     qs = _load("evals/questions.json")["questions"]
     traps = _load("truth/traps.json")
@@ -65,7 +73,9 @@ def run() -> dict:
 
     for q in qs:
         corpus.opened.clear()
+        before = getattr(r, "queries", 0)
         res = r.retrieve(q["asker"], q["question"], as_of=q["as_of"])
+        db_queries = getattr(r, "queries", 0) - before
         viewer = Viewer.of(corpus, q["asker"])
         bad_reads = [k for k in corpus.opened if not set(k.split("+")) <= viewer.features]
         gold = q["gold"]
@@ -84,6 +94,8 @@ def run() -> dict:
                 problems.append(f"{len(res.evidence)} evidence items on a refusal")
             if corpus.opened:
                 problems.append(f"refusal opened {len(corpus.opened)} partitions")
+            if db_queries:
+                problems.append(f"refusal sent {db_queries} database queries")
             leaked = [m for m in gold.get("must_not_mention", []) if m.lower() in blob.lower()]
             if leaked:
                 problems.append(f"mentions {leaked}")
@@ -191,8 +203,11 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="python -m statusquo.evals")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("-v", "--verbose", action="store_true")
+    ap.add_argument("--backend", choices=["files", "db"], default="files",
+                    help="files: data/index/ partitions; db: Postgres (python -m statusquo db load first)")
     a = ap.parse_args(argv)
-    rep = run()
+    rep = run(make_retriever(a.backend))
+    rep["summary"]["backend"] = a.backend
     if a.json:
         print(json.dumps(rep, indent=2))
     else:

@@ -26,6 +26,47 @@ Measured on the committed dataset (Dec 19, 2026):
 | Leak sweep, every person × 8 questions | 0 leaks over 32,282 released items, and no partition outside the asker's access opened |
 | Refusals | 17 / 17 open zero evidence files |
 
+## Postgres, pgvector and the status agent
+
+The same permission rule, enforced in the database. Evidence, chunks, their vectors and ticket facts live in Postgres with pgvector. Every row carries its access tags. Vector search filters by the asker's access in a `MATERIALIZED` CTE before it orders by similarity, and row-level security enforces the same rule underneath, for the non-owner role the agent connects as.
+
+On top of that, a LangGraph agent answers status and blocker questions:
+
+```
+access ──refused──> refuse            (no database query at all)
+   └─> gather ─> cross_check ─> answer ─> verify
+        │            │            │         └ drops citations the asker wasn't given; leak guard on the answer
+        │            │            └ Gemini (or the rules baseline) writes a structured, cited answer
+        │            └ stale tickets, every stated date, blockers with/without tickets, projection
+        └ access-filtered evidence + ticket facts + top vector hits, as the app role under RLS
+```
+
+```bash
+docker compose up -d db                     # Postgres 17 + pgvector
+python -m statusquo db load                 # schema + data + vectors (committed cache, or offline hash vectors if none)
+python -m statusquo.evals --backend db      # the retrieval evals, against Postgres
+python -m statusquo agent --as elena "Give me a status check on Mobile approvals"           # rules baseline, free
+python -m statusquo.agent.evals             # score the agent (rules baseline, free)
+
+# Vertex AI (Application Default Credentials):
+python -m statusquo embed --dry-run         # chunks to embed and estimated cost
+python -m statusquo embed                   # writes data/embeddings/, then: python -m statusquo db load
+python -m statusquo agent --model --as elena "What's blocking the Mobile team right now?"
+python -m statusquo.agent.evals --model --save
+```
+
+Measured on the committed dataset (Dec 20, 2026), local Postgres 16 + pgvector 0.6:
+
+| Check | Result |
+|---|---|
+| Retrieval evals on Postgres (`--backend db`) | 52 / 52 questions, 23 / 23 permission probes, 0 leaks over 32,282 released items, trap evidence 238 / 240. Identical to the file path |
+| Row-level security alone (query with no WHERE clause) | Every one of the 20 people gets exactly their permitted chunks; with no viewer set, every table is empty |
+| Vector search sweep (every person × every feature they can see) | Only permitted chunks returned, always a full top-k |
+| Agent, rules baseline (no model, hash vectors) | 18 / 18 status and blocker questions; 12 / 12 verdicts; 20 / 20 planted traps caught; 0 false-alarm blockers; projection within 3 working days on 10 / 12; 18 / 18 answers with only valid citations; 17 / 17 refusals with 0 database queries |
+| Agent with Gemini | Not run yet |
+
+The rules baseline's heuristics were written while looking at this dataset, so its score shows the checks work here, not that they generalize. The Gemini run is the number that matters. Full per-question results: `data/evals/agent_results.json`.
+
 ## Synthetic data
 
 There's no real company to test against, so StatusQuo ships its own: **Kestrel**, a fake B2B SaaS with 3 teams, 20 people and 6 features, over 4 weeks (Oct 5 – Oct 30, 2026). The answer key is written first, in code, and the messy text is generated from it, so every eval has a known correct answer.
