@@ -5,6 +5,9 @@
     python -m statusquo embed [--dry-run]                  embed chunks with Vertex (cached)
     python -m statusquo db load [--hash]                   load Postgres + pgvector
     python -m statusquo agent --as <person> "question" [--model]   the status agent
+    python -m statusquo db load --if-needed                skip if this dataset is already loaded
+    python -m statusquo users seed                         demo users in the Firebase Auth emulator
+    python -m statusquo serve [--port 8000]                API + web app
 """
 from __future__ import annotations
 
@@ -33,6 +36,12 @@ def main(argv=None) -> int:
     db = sub.add_parser("db", help="Postgres")
     db.add_argument("action", choices=["load"])
     db.add_argument("--hash", action="store_true", help="offline hash vectors instead of the committed cache")
+    db.add_argument("--if-needed", action="store_true", help="do nothing if this dataset is already loaded")
+    us = sub.add_parser("users", help="Firebase Auth emulator users")
+    us.add_argument("action", choices=["seed"])
+    sv = sub.add_parser("serve", help="run the API and web app")
+    sv.add_argument("--host", default="127.0.0.1")
+    sv.add_argument("--port", type=int, default=8000)
     ag = sub.add_parser("agent", help="ask the status agent (Postgres must be loaded)")
     ag.add_argument("question")
     ag.add_argument("--as", dest="asker", required=True)
@@ -45,8 +54,21 @@ def main(argv=None) -> int:
         from .embed import main_embed
         return main_embed(args)
     if args.cmd == "db":
-        from .loader import load
+        from .loader import load, needs_load
+        if args.if_needed and not needs_load():
+            print("already loaded; nothing to do")
+            return 0
         print(json.dumps(load(use_hash=args.hash), indent=2))
+        return 0
+    if args.cmd == "users":
+        from .api.auth import seed_users
+        from .api.settings import ApiSettings
+        from .store import IndexStore
+        print(json.dumps(seed_users(ApiSettings(), IndexStore().world)))
+        return 0
+    if args.cmd == "serve":
+        import uvicorn
+        uvicorn.run("statusquo.api.app:create_app", factory=True, host=args.host, port=args.port)
         return 0
     if args.cmd == "agent":
         from synth.llm import Ledger
