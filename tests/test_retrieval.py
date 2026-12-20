@@ -221,3 +221,37 @@ def test_tagging_never_under_tags_a_planned_fact(corpus):
                 misses.append((e.id, fact["id"], sorted(feats), sorted(e.scope), ""))
     assert checked > 300
     assert not misses, misses[:10]
+
+
+# ---------------------------------------------------------------- embeddings (no DB, no network)
+
+def test_merged_batch_vectors_are_never_cached(tmp_path, monkeypatch):
+    """gemini-embedding-2 returned one vector for a 50-text batch on the first Mac run.
+    The embedder must notice, fall back to one text per call, and cache one vector per chunk."""
+    import numpy as np
+    from types import SimpleNamespace
+    from statusquo import embed as E
+
+    calls = []
+
+    class FakeModels:
+        def embed_content(self, model, contents, config):
+            calls.append(len(contents))
+            return SimpleNamespace(embeddings=[SimpleNamespace(values=[float(len(contents))] * 8)],
+                                   usage_metadata=None, metadata=None)
+
+    emb = E.VertexEmbedder.__new__(E.VertexEmbedder)
+    emb.name, emb.dim, emb.batch = "fake", 8, 50
+    emb.client = SimpleNamespace(models=FakeModels())
+    emb.ledger = SimpleNamespace(record=lambda *a, **k: 0.0)
+    texts = [f"t{i}" for i in range(7)]
+    m = emb.embed(texts)
+    assert m.shape == (7, 8)
+    assert calls[0] == 7 and all(c == 1 for c in calls[1:]) and len(calls) == 8
+
+
+def test_old_cache_versions_are_ignored(tmp_path):
+    import numpy as np
+    from statusquo.embed import EmbeddingCache
+    np.savez_compressed(tmp_path / "m-8.npz", sha=np.array(["a"]), vec=np.zeros((1, 8), dtype=np.float16))
+    assert EmbeddingCache("m", 8, tmp_path).vecs == {}
