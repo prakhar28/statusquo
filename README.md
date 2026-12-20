@@ -50,22 +50,23 @@ python -m statusquo.agent.evals             # score the agent (rules baseline, f
 
 # Vertex AI (Application Default Credentials):
 python -m statusquo embed --dry-run         # chunks to embed and estimated cost
-python -m statusquo embed                   # writes data/embeddings/, then: python -m statusquo db load
+python -m statusquo embed                   # only chunks missing from data/embeddings/ (committed), then: python -m statusquo db load
 python -m statusquo agent --model --as elena "What's blocking the Mobile team right now?"
 python -m statusquo.agent.evals --model --save
 ```
 
-Measured on the committed dataset (Dec 20, 2026), local Postgres 16 + pgvector 0.6:
+Measured on the committed dataset (Dec 20, 2026). Retrieval rows: local Postgres 16 + pgvector 0.6. Gemini rows: Docker `pgvector/pgvector:pg17` on Prakhar's Mac:
 
 | Check | Result |
 |---|---|
 | Retrieval evals on Postgres (`--backend db`) | 52 / 52 questions, 23 / 23 permission probes, 0 leaks over 32,282 released items, trap evidence 238 / 240. Identical to the file path |
 | Row-level security alone (query with no WHERE clause) | Every one of the 20 people gets exactly their permitted chunks; with no viewer set, every table is empty |
 | Vector search sweep (every person × every feature they can see) | Only permitted chunks returned, always a full top-k |
-| Agent, rules baseline (no model, hash vectors) | 18 / 18 status and blocker questions; 12 / 12 verdicts; 20 / 20 planted traps caught; 0 false-alarm blockers; projection within 3 working days on 10 / 12; 18 / 18 answers with only valid citations; 17 / 17 refusals with 0 database queries |
-| Agent with Gemini | Not run yet |
+| Agent with Gemini (`gemini-3.5-flash`, thinking low, `gemini-embedding-2` vectors), run Dec 20 | 18 / 18 status and blocker questions; 12 / 12 verdicts; 20 / 20 planted traps caught; 0 false-alarm blockers; 18 / 18 answers with only valid citations (0 dropped); 0 leak-guard hits; projection within 3 working days on 10 / 12; 17 / 17 refusals with 0 database queries |
+| Cost of that run | $0.59 for 18 answers plus 90 query embeddings (225K input, 27K output, 5K thinking tokens), 108 s. Embedding all 1,387 chunks: $0.037 |
+| Agent, rules baseline (no model, offline hash vectors) | 18 / 18 questions; 12 / 12 verdicts; 20 / 20 traps; 0 false alarms; projection within 3 working days on 10 / 12; 17 / 17 refusals |
 
-The rules baseline's heuristics were written while looking at this dataset, so its score shows the checks work here, not that they generalize. The Gemini run is the number that matters. Full per-question results: `data/evals/agent_results.json`.
+The rules baseline's heuristics were written while looking at this dataset, so its score shows the checks work here, not that they generalize. Gemini gets the same check results plus the evidence, and also scored 18 / 18. It corrected the checks' projection for SSO + SCIM (Nov 9, matching the answer key, where the rules said Nov 16). Both miss on Offline mode: the answer key says no date can be projected because nobody is working on it, and both still give one. There is no held-out dataset yet. Full per-question results: `data/evals/agent_results.json`.
 
 ## Synthetic data
 
