@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StatusQuo</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div id="signin" class="screen" hidden>
+  <div class="signin-card">
+    <h1>StatusQuo</h1>
+    <p class="tagline">The real status, quoted with sources.</p>
+    <section id="demo-block" hidden>
+      <h2>Sign in as</h2>
+      <p class="muted">Demo accounts for the 20 people at Kestrel (a fake company). Each one sees only the features their role gives them.</p>
+      <div id="people"></div>
+    </section>
+    <section>
+      <h2 id="email-heading">Sign in with email</h2>
+      <form id="login-form" autocomplete="on">
+        <input id="login-email" type="email" placeholder="email" required autocomplete="username">
+        <input id="login-password" type="password" placeholder="password" required autocomplete="current-password">
+        <button type="submit">Sign in</button>
+      </form>
+      <p id="login-error" class="error" role="alert"></p>
+    </section>
+  </div>
+</div>
+
+<div id="app" class="screen" hidden>
+  <header>
+    <div class="brand">StatusQuo</div>
+    <div class="who">
+      <span id="who-name"></span>
+      <span id="who-role" class="badge"></span>
+      <label class="switch-label">Switch to
+        <select id="switcher" aria-label="Sign in as someone else"></select>
+      </label>
+      <button id="signout" class="ghost">Sign out</button>
+    </div>
+  </header>
+  <div class="layout">
+    <main>
+      <div id="scope" class="scope"></div>
+      <div id="thread" class="thread" aria-live="polite"></div>
+      <div id="suggestions" class="suggestions"></div>
+      <form id="ask-form" class="ask">
+        <textarea id="question" rows="2" maxlength="500" placeholder="Ask about status, blockers or dates…" required></textarea>
+        <div class="ask-row">
+          <label>As of <input id="as-of" type="date"></label>
+          <label id="model-label" hidden><input id="use-model" type="checkbox"> Answer with Gemini (costs money)</label>
+          <button id="ask-btn" type="submit">Ask</button>
+        </div>
+      </form>
+    </main>
+    <aside id="source-panel" hidden>
+      <div class="panel-head"><strong id="source-title"></strong><button id="source-close" class="ghost" aria-label="Close">×</button></div>
+      <div id="source-meta" class="muted"></div>
+      <pre id="source-text"></pre>
+    </aside>
+  </div>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>

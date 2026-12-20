@@ -22,7 +22,7 @@ Target: ship by Dec 31, 2026. This file records what was decided and why, so lat
 
 ## Stack
 
-- Python 3.12 in a `.venv`, FastAPI backend, web app, Postgres 17 + pgvector, LangGraph, Firebase Auth (emulator), all in local Docker Compose.
+- Python 3.12 in a `.venv`, FastAPI backend, web app, Postgres 17 + pgvector, LangGraph, Firebase Auth (emulator), all in local Docker Compose (`docker compose up -d --build`).
 - Gemini on Vertex AI: project `statusquo-518219`, location `global`, model `gemini-3.5-flash`.
   - `us-central1` returned 404 for this model; `global` works (tested Dec 19, 2026).
   - Billing: the Firebase Payment account's $10/month Google Developer Program credit. Budget alert "Gemini credit guard" emails at $5, $8 and $10. Alerts are not a cap.
@@ -106,6 +106,22 @@ Known limits: an unnamed sentence inherits its topic, so a sentence that is real
 | Verification | After the model answers: drop any citation that isn't evidence this asker was given (counted), and re-run the leak guard on the answer text. If it names a hidden feature the whole answer is withheld | The model can't cite or name what the asker can't see, even if it hallucinates |
 | Baseline | A rules answerer turns the check results straight into an answer, no model | The bar the model has to clear, and what CI runs. Its heuristics were written while looking at this dataset, so its score is not evidence it generalizes |
 
+## API, sign-in and the web app (`statusquo/api/`, `statusquo/web/`)
+
+| Decision | Choice | Why |
+|---|---|---|
+| Who is asking | Only from the Firebase ID token in `Authorization: Bearer`, verified by firebase-admin. The person id is the `person` custom claim, which only the server sets | A request body, query string or model output can never choose the viewer. `/api/ask` rejects unknown fields, so `{"asker": "elena"}` is a 422, not ignored |
+| Accounts with no `person` claim | 403 on everything | A valid Firebase account isn't access. Only a server-linked person is |
+| Local sign-in | Firebase Auth emulator (`docker/auth-emulator`, firebase-tools 16.0.1, no Java) with project id `demo-statusquo` | The `demo-` prefix means it never touches a real Google project. The emulator issues unsigned tokens, so the API refuses to start with the emulator and a non-demo project id, and refuses demo mode without the emulator |
+| Demo users | 20 users, uid = person id, `<id>@kestrel.test` (reserved domain), one shared demo password, seeded idempotently when the API starts | The emulator keeps users in memory; Compose restarts the API when the emulator restarts, which re-seeds |
+| "Sign in as" switcher | Real email/password sign-ins with the shared password, not an impersonation endpoint | The API has no back door: switching people is just signing in again |
+| Web app | Plain HTML/JS/CSS served by FastAPI at `/`, no build step. Talks to Firebase Auth's REST API directly | One container, nothing to compile. The same REST calls work against real Firebase later. Every server or model string is written with `textContent` |
+| Database connections | A pool of app-role connections (`API_POOL_SIZE`, default 4), one per concurrent request | Every read is a `viewer_session()` transaction, and a connection runs one at a time |
+| Sources in the response | The text of every cited id, taken only from what this request's access-filtered read released | The UI can show the evidence behind each claim without a second, separately permissioned fetch |
+| Gemini from the API | Off by default (`STATUSQUO_ALLOW_GEMINI=0`). When on, each answer's tokens and cost go to `var/api_generation_log.jsonl`, and the API refuses model answers once it has spent `API_MAX_COST_USD` (default $1.00) since it started | Clicking around the demo is free; spending is opt-in and capped |
+| Loading data in Compose | A one-shot `loader` service (owner role) runs `db load --if-needed`; the API only gets the app-role URL | The API process never holds owner credentials |
+| Chat history | Each question is answered on its own; the thread is display only | Follow-up questions that depend on earlier turns are a later step |
+
 ## Cost control
 
 - Pricing used by the cost counter (Vertex AI, global endpoint, standard tier, checked Dec 19, 2026): Gemini 3.5 Flash input $1.50 / 1M tokens, output $9.00 / 1M tokens. Thinking tokens bill as output. Source: https://cloud.google.com/vertex-ai/generative-ai/pricing
@@ -113,3 +129,4 @@ Known limits: an unnamed sentence inherits its topic, so a sentence that is real
 - `--dry-run` prints an estimate without calling Gemini. `MAX_COST_USD` stops a run before it spends more.
 - Every call is logged to `data/generation_log.jsonl` with tokens and cost, including embedding calls (`purpose: embed`, `agent-query`) and agent answers (`purpose: agent`).
 - The agent eval stops before it would spend more than `AGENT_MAX_COST_USD` (default $1.50).
+- The API's Gemini answers log to `var/api_generation_log.jsonl` (git-ignored) and stop at `API_MAX_COST_USD` per API process (default $1.00).

@@ -1,0 +1,11 @@
+.git
+.venv
+**/__pycache__
+.pytest_cache
+var
+config/.env
+.env
+*.pem
+*.key
+application_default_credentials.json
+data/_tmp

@@ -1,0 +1,238 @@
+"""The HTTP API: identity comes only from the verified token, and every answer stays
+inside the signed-in person's access.
+
+Most tests use a fake token verifier ("tok:<person>") so they don't need the Firebase
+emulator; they do need Postgres (docker compose up -d db), and skip without it. The last
+tests run against a real Auth emulator on localhost:9099 if one is running.
+"""
+from __future__ import annotations
+
+import json
+import os
+import urllib.request
+
+import pytest
+
+from statusquo import db as sqdb
+from statusquo.api.auth import AuthError, Principal
+from statusquo.api.settings import ApiSettings
+from statusquo.store import IndexStore
+
+fastapi = pytest.importorskip("fastapi")
+from fastapi.testclient import TestClient  # noqa: E402
+
+needs_db = pytest.mark.skipif(not sqdb.available(sqdb.APP_URL), reason="no Postgres (docker compose up -d db)")
+
+STORE = IndexStore()
+WORLD = STORE.world
+PEOPLE = [p["id"] for p in WORLD["people"]]
+FEATURES = {f["id"]: f["name"] for f in WORLD["features"]}
+
+
+def fake_verifier(token: str) -> Principal:
+    if not token.startswith("tok:"):
+        raise AuthError(401, "invalid sign-in token")
+    person = token[4:]
+    if person not in PEOPLE:
+        raise AuthError(403, "this account isn't linked to anyone at Kestrel")
+    return Principal(person=person, uid=person, email=f"{person}@kestrel.test")
+
+
+def settings(**kw) -> ApiSettings:
+    base = dict(firebase_project="demo-statusquo", emulator_host="localhost:9099", demo=True, allow_gemini=False)
+    return ApiSettings(**{**base, **kw})
+
+
+def client(**kw) -> TestClient:
+    from statusquo.api.app import create_app
+    gem = kw.pop("gemini_factory", None)
+    return TestClient(create_app(settings(**kw), verifier=fake_verifier, gemini_factory=gem))
+
+
+def H(person: str) -> dict:
+    return {"authorization": f"Bearer tok:{person}"}
+
+
+@pytest.fixture(scope="module")
+def scope_of():
+    return {e.id: e.scope for k in STORE.manifest["partitions"] for e in STORE.load(k)}
+
+
+# ---------------------------------------------------------------- configuration
+
+def test_emulator_needs_a_demo_project():
+    with pytest.raises(RuntimeError, match="demo- project"):
+        settings(firebase_project="statusquo-518219").check()
+
+
+def test_demo_mode_needs_the_emulator():
+    with pytest.raises(RuntimeError, match="emulator"):
+        settings(emulator_host=None).check()
+
+
+def test_production_settings_pass():
+    settings(firebase_project="statusquo-518219", emulator_host=None, demo=False).check()
+
+
+# ---------------------------------------------------------------- identity
+
+@needs_db
+def test_requests_without_a_valid_token_are_refused():
+    with client() as c:
+        assert c.get("/api/me").status_code == 401
+        assert c.get("/api/me", headers={"authorization": "Bearer forged"}).status_code == 401
+        assert c.post("/api/ask", json={"question": "status of mobile approvals?"}).status_code == 401
+        assert c.get("/api/me", headers=H("mallory")).status_code == 403
+
+
+@needs_db
+def test_the_body_cannot_name_the_asker():
+    with client() as c:
+        for field in ("asker", "person", "viewer", "user"):
+            r = c.post("/api/ask", headers=H("omar"), json={"question": "Is usage-based billing on track?", field: "elena"})
+            assert r.status_code == 422, field
+
+
+@needs_db
+def test_viewer_comes_from_the_token():
+    with client() as c:
+        me = c.get("/api/me", headers=H("omar")).json()
+        assert me["person"] == "omar"
+        assert {f["id"] for f in me["features"]} == set(WORLD["access"]["omar"])
+        r = c.post("/api/ask", headers=H("omar"), json={"question": "Is usage-based billing on track?"}).json()
+        assert r["refused"] and r["audit"]["db_queries"] == 0 and r["sources"] == {}
+        r = c.post("/api/ask", headers=H("elena"), json={"question": "Is usage-based billing on track?"}).json()
+        assert not r["refused"] and [f["id"] for f in r["features_in_scope"]] == ["usage-billing"]
+
+
+@needs_db
+def test_gemini_is_off_unless_the_server_allows_it():
+    with client() as c:
+        r = c.post("/api/ask", headers=H("elena"), json={"question": "Status of Mobile approvals?", "model": True})
+        assert r.status_code == 403
+
+
+@needs_db
+def test_as_of_outside_the_dataset_is_rejected():
+    with client() as c:
+        r = c.post("/api/ask", headers=H("elena"), json={"question": "Status of Mobile approvals?", "as_of": "2027-01-01"})
+        assert r.status_code == 422
+
+
+# ---------------------------------------------------------------- answers stay in access
+
+@needs_db
+def test_every_source_returned_is_in_the_askers_access(scope_of):
+    """Every person asks about every feature. Refusals read nothing; answers only return
+    sources whose scope is inside the asker's access."""
+    with client() as c:
+        n_sources = n_refused = 0
+        for person in PEOPLE:
+            access = set(WORLD["access"][person])
+            for fid, name in FEATURES.items():
+                r = c.post("/api/ask", headers=H(person), json={"question": f"What's the status of {name}?"}).json()
+                if fid not in access:
+                    assert r["refused"] and r["audit"]["db_queries"] == 0 and not r["sources"], (person, fid)
+                    n_refused += 1
+                    continue
+                assert not r["refused"], (person, fid)
+                assert {f["id"] for f in r["features_in_scope"]} <= access
+                for sid in r["sources"]:
+                    assert sid in scope_of and scope_of[sid] <= access, (person, sid)
+                    n_sources += 1
+                assert r["verify"]["guard_hits"] == []
+        assert n_sources > 0 and n_refused > 0
+
+
+# ---------------------------------------------------------------- the model path (faked)
+
+class FakeLedger:
+    def __init__(self):
+        self.calls = 1
+
+    def close(self, extra=None):
+        return {"cost_usd": 0.5, "input_tokens": 1000, "output_tokens": 100, "thinking_tokens": 10}
+
+
+class FakeGemini:
+    """Answers like a model that cites one real source and one it was never given."""
+    name = "fake-gemini"
+
+    def answer(self, prompt, artifact):
+        return {"summary": "ok", "features": [{"feature": "mobile-approvals", "verdict": "at_risk", "projected_date": None,
+                                               "reason": "r", "citations": ["jira:MOB-101", "jira:BILL-101"]}],
+                "blockers": [], "stale_tickets": [], "dates": [], "contradictions": []}
+
+
+@needs_db
+def test_model_citations_outside_what_was_released_are_dropped_and_spend_is_capped():
+    from statusquo.embed import HashEmbedder
+
+    def gem(_r):
+        return FakeGemini(), HashEmbedder(), FakeLedger()
+
+    with client(allow_gemini=True, max_cost_usd=1.0, gemini_factory=gem) as c:
+        q = {"question": "Status of Mobile approvals?", "model": True}
+        r = c.post("/api/ask", headers=H("omar"), json=q).json()
+        assert r["answer"]["features"][0]["citations"] == ["jira:MOB-101"]
+        assert r["verify"]["dropped_citations"] == 1
+        assert "jira:BILL-101" not in r["sources"] and "jira:MOB-101" in r["sources"]
+        assert r["cost"]["usd"] == 0.5 and r["answerer"] == "fake-gemini"
+        assert c.post("/api/ask", headers=H("omar"), json=q).status_code == 200   # $1.00 spent
+        assert c.post("/api/ask", headers=H("omar"), json=q).status_code == 429   # cap reached
+
+
+# ---------------------------------------------------------------- real Firebase Auth emulator
+
+def _emulator_up() -> bool:
+    try:
+        return urllib.request.urlopen("http://localhost:9099/", timeout=2).status == 200
+    except Exception:
+        return False
+
+
+needs_emulator = pytest.mark.skipif(not (_emulator_up() and sqdb.available(sqdb.APP_URL)),
+                                    reason="no Firebase Auth emulator on localhost:9099 (docker compose up -d auth)")
+
+
+def _sign_in(email: str, password: str) -> str:
+    req = urllib.request.Request(
+        "http://localhost:9099/identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=demo-key",
+        data=json.dumps({"email": email, "password": password, "returnSecureToken": True}).encode(),
+        headers={"content-type": "application/json"})
+    return json.load(urllib.request.urlopen(req))["idToken"]
+
+
+@needs_emulator
+def test_real_emulator_sign_in_maps_to_the_right_person():
+    from statusquo.api.app import create_app
+
+    s = settings()
+    with TestClient(create_app(s)) as c:           # real FirebaseVerifier; seeds the 20 users
+        tok = _sign_in("zoe@kestrel.test", s.demo_password)
+        me = c.get("/api/me", headers={"authorization": f"Bearer {tok}"}).json()
+        assert me["person"] == "zoe" and {f["id"] for f in me["features"]} == set(WORLD["access"]["zoe"])
+        cfg = c.get("/api/config").json()
+        assert len(cfg["demo"]["people"]) == 20
+
+
+@needs_emulator
+def test_real_emulator_account_without_a_person_claim_gets_nothing():
+    from firebase_admin import auth
+
+    from statusquo.api.app import create_app
+    from statusquo.api.auth import _app
+
+    s = settings()
+    with TestClient(create_app(s)) as c:
+        app = _app(s)
+        try:
+            auth.delete_user("stranger", app=app)
+        except auth.UserNotFoundError:
+            pass
+        auth.create_user(uid="stranger", email="stranger@example.test", password="whatever-123", app=app)
+        tok = _sign_in("stranger@example.test", "whatever-123")
+        assert c.get("/api/me", headers={"authorization": f"Bearer {tok}"}).status_code == 403
+        r = c.post("/api/ask", headers={"authorization": f"Bearer {tok}"}, json={"question": "Status of Mobile approvals?"})
+        assert r.status_code == 403
+        auth.delete_user("stranger", app=app)

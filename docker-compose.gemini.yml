@@ -1,0 +1,17 @@
+# Turns on Gemini answers in the Docker stack. Costs money: every answer is logged with
+# its token cost in var/api_generation_log.jsonl, and the API refuses model answers once
+# it has spent API_MAX_COST_USD since it started.
+#   gcloud auth application-default login
+#   docker compose -f docker-compose.yml -f docker-compose.gemini.yml up -d
+services:
+  api:
+    environment:
+      STATUSQUO_ALLOW_GEMINI: "1"
+      API_MAX_COST_USD: "1.00"
+      GOOGLE_CLOUD_PROJECT: statusquo-518219
+      GOOGLE_CLOUD_LOCATION: global
+      GEMINI_MODEL: gemini-3.5-flash
+      API_COST_DIR: /app/var
+    volumes:
+      - ${HOME}/.config/gcloud:/home/app/.config/gcloud:ro   # Application Default Credentials
+      - ./var:/app/var

@@ -118,3 +118,25 @@ def load(url: str | None = None, use_hash: bool = False, with_raw: bool = True) 
         cur.execute("INSERT INTO sq.meta VALUES ('load', %s)", (json.dumps(meta),))
         conn.commit()
     return meta
+
+
+def needs_load(url: str | None = None) -> bool:
+    """True unless the database already holds this exact dataset (same index version,
+    item and chunk counts, and the committed vectors if there is a complete cache)."""
+    import psycopg
+
+    store = IndexStore()
+    try:
+        with connect(url or OWNER_URL) as conn, conn.cursor() as cur:
+            cur.execute("SELECT value FROM sq.meta WHERE key = 'load'")
+            row = cur.fetchone()
+    except psycopg.Error:
+        return True
+    if not row:
+        return True
+    m = row[0]
+    items = [e for k in store.manifest["partitions"] for e in store.load(k)]
+    cache = EmbeddingCache()
+    want_emb = cache.model if cache.vecs and not cache.missing(chunks_of(items)) else "hash"
+    return not (m.get("index_version") == store.manifest["version"] and m.get("evidence") == len(items)
+                and m.get("chunks") == len(chunks_of(items)) and m.get("embedder") == want_emb)
