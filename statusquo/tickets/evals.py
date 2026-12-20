@@ -113,7 +113,7 @@ def run(model: bool = False) -> dict:
     # permissions: everyone runs every gold meeting. This checks what each person may read and
     # what drafts they could get, which the access and read steps and verify decide, so it runs
     # with the free rules extractor even in a --model run (one model call per person per
-    # meeting cost $1.95 of a $2.12 run on Dec 20).
+    # meeting made up most of a $2.12, 96-call run on Dec 20).
     flow = TicketFlow(repo, w, store.manifest["ticket_feature"], None, save=False)
     # (only when a meeting has a readable part may the person get anything)
     seg_scopes: dict[str, list[set]] = {}
