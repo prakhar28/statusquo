@@ -10,10 +10,13 @@ dependencies = [
     "psycopg[binary]>=3.2",
     "pgvector>=0.4",
     "numpy>=2.0",
+    "fastapi>=0.120",
+    "uvicorn[standard]>=0.30",
+    "firebase-admin>=7.0",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8"]
+dev = ["pytest>=8", "httpx>=0.27"]
 
 [tool.setuptools.packages.find]
 include = ["synth*", "statusquo*"]
