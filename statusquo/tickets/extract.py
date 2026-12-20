@@ -97,6 +97,7 @@ class GeminiExtractor:
         self.ledger.check_budget(estimate_call_cost(prompt, 3000))
         schema = EXTRACT_SCHEMA
         delay = 4.0
+        retried_empty = False
         for attempt in range(5):
             cfg = types.GenerateContentConfig(response_mime_type="application/json", response_json_schema=schema,
                                               thinking_config=types.ThinkingConfig(thinking_level=self.thinking))
@@ -118,7 +119,14 @@ class GeminiExtractor:
             self.ledger.record("tickets", ctx.get("artifact", "meeting"), self.model, u, time.time() - t0)
             try:
                 out = json.loads(resp.text or "")
-                return out if isinstance(out, dict) else {"tickets": []}
+                out = out if isinstance(out, dict) else {"tickets": []}
+                # A near-empty reply ({"tickets": []} in a handful of tokens) on a meeting with
+                # content has happened once; ask again, once. A real "nothing to file" also
+                # comes back empty, so only the first empty reply is retried.
+                if not out.get("tickets") and u.output_tokens < 20 and not retried_empty:
+                    retried_empty = True
+                    continue
+                return out
             except json.JSONDecodeError:
                 if attempt < 4:
                     continue
