@@ -148,6 +148,301 @@ async function enterApp() {
   }
   $("thread").replaceChildren();
   closeSource();
+  CURRENT_MEETING = null;
+  $("meeting-detail").replaceChildren(el("p", "muted", "Pick a meeting to draft tickets from it."));
+  const ctx = $("up-context");
+  ctx.replaceChildren();
+  if (ME.team) { const o = el("option", null, `Team: ${ME.team}`); o.value = ME.team; ctx.append(o); }
+  for (const f of ME.features) { const o = el("option", null, f.name); o.value = f.id; ctx.append(o); }
+  showView(VIEW);
+}
+
+// ------------------------------------------------------------------ views
+let VIEW = "chat";
+let CURRENT_MEETING = null;
+const KIND = { standup: "Standup", kickoff: "Kickoff", design: "Design review", director_review: "Director review",
+               empm_sync: "EM/PM sync", upload: "Uploaded" };
+
+function showView(v) {
+  VIEW = v;
+  for (const t of document.querySelectorAll(".tab")) t.classList.toggle("active", t.dataset.view === v);
+  for (const name of ["chat", "meetings", "jira"]) $(`view-${name}`).hidden = name !== v;
+  closeSource();
+  if (v === "meetings") loadMeetings();
+  if (v === "jira") loadJira();
+}
+
+function featureName(fid) {
+  const f = (ME.features || []).find((x) => x.id === fid);
+  return f ? f.name : fid;
+}
+function personName(pid) {
+  for (const list of Object.values(ME.assignable || {})) {
+    const p = list.find((x) => x.id === pid);
+    if (p) return p.name;
+  }
+  return pid;
+}
+
+async function loadMeetings() {
+  const box = $("meeting-items");
+  box.replaceChildren(el("p", "muted small", "Loading…"));
+  try {
+    const { meetings } = await api("/api/meetings");
+    box.replaceChildren();
+    if (!meetings.length) box.append(el("p", "muted", "No meetings with parts you can see."));
+    for (const m of meetings) {
+      const b = el("button", "meeting");
+      b.type = "button";
+      if (CURRENT_MEETING === m.id) b.classList.add("active");
+      const d = m.drafts || {};
+      const counts = [d.draft && `${d.draft} to review`, d.approved && `${d.approved} approved`].filter(Boolean).join(", ");
+      b.append(el("div", "mt", m.title),
+               el("div", "mm", `${(m.at || "").slice(0, 10)} · ${KIND[m.kind] || m.kind}${counts ? " · " + counts : ""}`));
+      b.addEventListener("click", () => openMeeting(m));
+      box.append(b);
+    }
+  } catch (e) {
+    box.replaceChildren(el("p", "error", `Error: ${e.message}`));
+  }
+}
+
+async function openMeeting(m) {
+  CURRENT_MEETING = m.id;
+  for (const b of document.querySelectorAll(".meeting")) b.classList.toggle("active", b.querySelector(".mt").textContent === m.title);
+  const box = $("meeting-detail");
+  box.replaceChildren(el("p", "muted", "Loading…"));
+  try {
+    const d = await api(`/api/meetings/${encodeURIComponent(m.id)}`);
+    renderMeeting(m, d);
+  } catch (e) {
+    box.replaceChildren(el("p", "error", `Error: ${e.message}`));
+  }
+}
+
+function renderMeeting(m, d, run) {
+  const box = $("meeting-detail");
+  box.replaceChildren();
+  const head = el("div", "detail-head");
+  head.append(el("h3", null, m.title),
+              el("div", "muted small", `${(m.at || "").slice(0, 10)} · ${KIND[m.kind] || m.kind} · ` +
+                 `${d.segments.length} part(s) you can see · about ${m.features.map(featureName).join(", ")}`));
+  const segs = el("details", "segments");
+  segs.append(el("summary", null, "Transcript (only the parts about your features)"));
+  for (const s of d.segments) segs.append(el("pre", null, s.text));
+  head.append(segs);
+  const row = el("div", "run-row");
+  const go = el("button", null, "Draft tickets");
+  go.type = "button";
+  const useModel = el("input");
+  useModel.type = "checkbox";
+  const lab = el("label");
+  lab.append(useModel, document.createTextNode(" with Gemini (costs money)"));
+  lab.hidden = !CFG.gemini;
+  row.append(go, lab);
+  if (run) {
+    const parts = [`${run.run.extractor}`, `${run.drafts.length} draft(s)`, `${run.dropped.length} dropped by checks`,
+                   `${run.audit.db_queries} DB reads`, `${run.audit.ms} ms`];
+    if (run.cost) parts.push(`$${run.cost.usd.toFixed(4)}`);
+    row.append(el("span", null, parts.join(" · ")));
+  }
+  head.append(row);
+  go.addEventListener("click", async () => {
+    go.disabled = true;
+    go.textContent = "Drafting…";
+    try {
+      const r = await api(`/api/meetings/${encodeURIComponent(m.id)}/drafts`, {
+        method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ model: useModel.checked }) });
+      const fresh = await api(`/api/meetings/${encodeURIComponent(m.id)}`);
+      renderMeeting(m, fresh, r);
+      loadMeetings();
+    } catch (e) {
+      go.disabled = false;
+      go.textContent = "Draft tickets";
+      row.append(el("span", "error", `Error: ${e.message}`));
+    }
+  });
+  box.append(head);
+  const segById = Object.fromEntries(d.segments.map((s) => [s.id, s]));
+  const open = d.drafts.filter((x) => x.status === "draft");
+  const done = d.drafts.filter((x) => x.status !== "draft");
+  if (!d.drafts.length) box.append(el("p", "muted", "No drafts yet."));
+  if (open.length) box.append(el("h4", null, `To review (${open.length})`));
+  for (const x of open) box.append(renderDraft(x, segById, m));
+  if (done.length) box.append(el("h4", null, `Decided (${done.length})`));
+  for (const x of done) box.append(renderDraft(x, segById, m));
+}
+
+function field(label, input) {
+  const l = el("label", null, label);
+  l.append(input);
+  return l;
+}
+
+function renderDraft(x, segById, m) {
+  const card = el("div", `draft ${x.status}`);
+  const top = el("div", "top");
+  top.append(el("span", `tag ${x.kind === "blocker" ? "bad" : "ok"}`, x.kind === "blocker" ? "blocker" : "action item"),
+             el("span", "chip", featureName(x.feature)));
+  if (x.existing_ticket) top.append(el("span", "tag warn", `already tracked as ${x.existing_ticket}`));
+  else if (x.duplicate_hint) top.append(el("span", "tag warn", `looks like ${x.duplicate_hint}`));
+  if (x.kind === "blocker" && !x.existing_ticket) top.append(el("span", "tag bad", "no ticket yet"));
+  if (x.blocks && x.blocks.length) top.append(el("span", "muted small", `blocks ${x.blocks.join(", ")}`));
+  if (x.confidence) top.append(el("span", "muted small", `${x.confidence} confidence`));
+  card.append(top);
+
+  if (x.status !== "draft") {
+    card.append(el("strong", null, x.summary));
+    const who = personName(x.decided_by);
+    card.append(el("div", "decided", x.status === "approved"
+      ? `Approved by ${who} as ${x.issue_key}${x.edits ? " (edited: " + Object.keys(x.edits).join(", ") + ")" : ""}`
+      : `Rejected by ${who}${x.decision_note ? ": " + x.decision_note : ""}`));
+    return card;
+  }
+
+  const summary = el("input", "summary-in");
+  summary.value = x.summary;
+  summary.maxLength = 120;
+  card.append(summary);
+  const grid = el("div", "grid");
+  const type = el("select");
+  for (const t of ["Story", "Task", "Bug"]) { const o = el("option", null, t); o.value = t; o.selected = t === x.issuetype; type.append(o); }
+  const feat = el("select");
+  for (const f of ME.features) { const o = el("option", null, f.name); o.value = f.id; o.selected = f.id === x.feature; feat.append(o); }
+  const who = el("select");
+  const fillWho = () => {
+    const cur = who.value || x.assignee || "";
+    who.replaceChildren();
+    const none = el("option", null, "Unassigned");
+    none.value = "";
+    who.append(none);
+    for (const p of (ME.assignable[feat.value] || [])) { const o = el("option", null, p.name); o.value = p.id; o.selected = p.id === cur; who.append(o); }
+  };
+  fillWho();
+  feat.addEventListener("change", fillWho);
+  const est = el("input");
+  est.type = "number"; est.min = "0.5"; est.max = "60"; est.step = "0.5";
+  est.value = x.estimate_days ?? "";
+  const due = el("input");
+  due.type = "date";
+  due.value = x.due_date || "";
+  grid.append(field("Type", type), field("Feature", feat), field("Assignee", who), field("Estimate (days)", est), field("Due", due));
+  card.append(grid);
+  const desc = el("textarea");
+  desc.rows = 3;
+  desc.value = x.description || "";
+  card.append(field("Description", desc));
+  if (x.quote) {
+    const q = el("div", "quote", `“${x.quote}”`);
+    q.append(cites(x.citations, Object.fromEntries((x.citations || []).map((c) => {
+      const s = segById[c];
+      return [c, s ? { source: "meeting", at: s.at, title: s.title, text: s.text } : null];
+    }).filter(([, v]) => v))));
+    card.append(q);
+  }
+  const actions = el("div", "actions");
+  const ok = el("button", null, "Approve and create ticket");
+  const no = el("button", "reject", x.existing_ticket || x.duplicate_hint ? "Reject (duplicate)" : "Reject");
+  ok.type = no.type = "button";
+  const msg = el("span", "small");
+  actions.append(ok, no, msg);
+  card.append(actions);
+
+  ok.addEventListener("click", async () => {
+    const body = {};
+    const put = (k, v, orig) => { if ((v ?? null) !== (orig ?? null)) body[k] = v; };
+    put("summary", summary.value.trim(), x.summary);
+    put("description", desc.value, x.description || "");
+    put("issuetype", type.value, x.issuetype);
+    put("feature", feat.value, x.feature);
+    put("assignee", who.value || null, x.assignee);
+    put("estimate_days", est.value === "" ? null : Number(est.value), x.estimate_days);
+    put("due_date", due.value || null, x.due_date);
+    ok.disabled = no.disabled = true;
+    try {
+      const r = await api(`/api/drafts/${encodeURIComponent(x.id)}/approve`, {
+        method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+      msg.textContent = `Created ${r.issue.key}`;
+      openMeeting(m);
+      loadMeetings();
+    } catch (e) {
+      ok.disabled = no.disabled = false;
+      msg.className = "small error";
+      msg.textContent = e.message;
+    }
+  });
+  no.addEventListener("click", async () => {
+    ok.disabled = no.disabled = true;
+    const note = x.existing_ticket ? `duplicate of ${x.existing_ticket}` : x.duplicate_hint ? `duplicate of ${x.duplicate_hint}` : null;
+    try {
+      await api(`/api/drafts/${encodeURIComponent(x.id)}/reject`, {
+        method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ note }) });
+      openMeeting(m);
+      loadMeetings();
+    } catch (e) {
+      ok.disabled = no.disabled = false;
+      msg.className = "small error";
+      msg.textContent = e.message;
+    }
+  });
+  return card;
+}
+
+async function upload(ev) {
+  ev.preventDefault();
+  const msg = $("up-msg");
+  msg.className = "small";
+  msg.textContent = "Uploading…";
+  $("up-btn").disabled = true;
+  try {
+    const r = await api("/api/meetings", { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ title: $("up-title").value.trim(), date: $("up-date").value,
+                             context: $("up-context").value || null, text: $("up-text").value }) });
+    msg.textContent = `Saved ${r.saved_segments} part(s) from ${r.lines} lines` +
+      (r.dropped_segments ? `. ${r.dropped_segments} part(s) were about features outside your access and weren't saved.` : ".");
+    $("up-title").value = "";
+    $("up-text").value = "";
+    $("up-file").value = "";
+    CURRENT_MEETING = r.meeting_id;
+    await loadMeetings();
+    const { meetings } = await api("/api/meetings");
+    const m = meetings.find((x) => x.id === r.meeting_id);
+    if (m) openMeeting(m);
+  } catch (e) {
+    msg.className = "small error";
+    msg.textContent = e.message;
+  } finally {
+    $("up-btn").disabled = false;
+  }
+}
+
+async function loadJira() {
+  const box = $("jira-table");
+  box.replaceChildren(el("p", "muted", "Loading…"));
+  try {
+    const q = $("jira-all").checked ? "" : "?origin=statusquo";
+    const { issues } = await api(`/api/jira${q}`);
+    box.replaceChildren();
+    if (!issues.length) {
+      box.append(el("p", "muted", "No tickets created from meetings yet. Approve a draft under Meetings to tickets."));
+      return;
+    }
+    const t = el("table", "jira");
+    const hr = el("tr");
+    for (const h of ["Key", "Type", "Summary", "Feature", "Status", "Assignee", "Estimate", "Reporter", "Created", "From"]) hr.append(el("th", null, h));
+    t.append(hr);
+    for (const i of issues) {
+      const tr = el("tr");
+      const src = i.source ? i.source.meeting_id : "";
+      for (const v of [i.key, i.issuetype, i.summary, i.scope.map(featureName).join(", "), i.status,
+                       i.assignee ? personName(i.assignee) : "Unassigned", i.estimate_days ?? "", i.reporter ? personName(i.reporter) : "",
+                       (i.created || "").slice(0, 10), src]) tr.append(el("td", null, v));
+      t.append(tr);
+    }
+    box.append(t);
+  } catch (e) {
+    box.replaceChildren(el("p", "error", `Error: ${e.message}`));
+  }
 }
 
 async function ask(ev) {
@@ -323,6 +618,18 @@ async function boot() {
   $("signout").addEventListener("click", () => { clearSession(); ME = null; renderSignin(); });
   $("switcher").addEventListener("change", (e) => doSignIn(e.target.value, CFG.demo.password));
   $("source-close").addEventListener("click", closeSource);
+  for (const t of document.querySelectorAll(".tab")) t.addEventListener("click", () => showView(t.dataset.view));
+  $("upload-open").addEventListener("click", () => { $("upload-form").hidden = !$("upload-form").hidden; });
+  $("upload-form").addEventListener("submit", upload);
+  $("up-date").value = CFG.as_of.default;
+  $("up-file").addEventListener("change", async (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    if (f.size > 200000) { $("up-msg").textContent = "That file is over 200 KB."; return; }
+    $("up-text").value = await f.text();
+    if (!$("up-title").value) $("up-title").value = f.name.replace(/\.[^.]+$/, "");
+  });
+  $("jira-all").addEventListener("change", loadJira);
 
   if (loadSession()) {
     try { await enterApp(); return; } catch { clearSession(); }
