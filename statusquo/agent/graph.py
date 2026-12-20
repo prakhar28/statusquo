@@ -216,13 +216,14 @@ class StatusAgent:
 
 
 def make_agent(model: bool = False, ledger=None) -> StatusAgent:
-    """model=False: rules baseline + whatever embedder the DB was loaded with (hash is free).
-    model=True: Gemini answers; query embeddings use the same model as the stored vectors."""
+    """model=False: rules baseline, free. Query vectors come from the offline hash embedder
+    (the rules answerer doesn't use vector hits, and this keeps it free and offline).
+    model=True: Gemini answers; query vectors use the same model as the stored vectors."""
     from ..embed import HashEmbedder, VertexEmbedder
 
     r = DbRetriever()
     emb_name = r.embedder_name()
-    if emb_name == "hash":
+    if emb_name == "hash" or not model:
         embedder = HashEmbedder()
     else:
         from synth.llm import Ledger
