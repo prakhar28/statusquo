@@ -203,6 +203,10 @@ class LocalClient:
         self.http = httpx.Client(timeout=timeout_s or float(os.environ.get("LOCAL_LLM_TIMEOUT_S", "900")))
         self.temperature = float(os.environ.get("LOCAL_LLM_TEMPERATURE", "0.2"))
         self.max_tokens = int(os.environ.get("LOCAL_LLM_MAX_TOKENS", "8192"))
+        # Thinking models (Qwen4) can spend the whole token budget thinking, and with a JSON
+        # schema LM Studio then puts the JSON in reasoning_content. "none" turns thinking off
+        # (measured Dec 20 on qwen/qwen4-35b-a3b); set it empty to send nothing.
+        self.reasoning_effort = os.environ.get("LOCAL_LLM_REASONING_EFFORT", "none").strip()
         self._model = model or settings.local_model or None
         self.last_usage = Usage()
 
@@ -256,6 +260,8 @@ class LocalClient:
                     "temperature": self.temperature, "max_tokens": self.max_tokens, "stream": False,
                     "response_format": {"type": "json_schema",
                                         "json_schema": {"name": "result", "strict": True, "schema": used_schema}}}
+            if self.reasoning_effort:
+                body["reasoning_effort"] = self.reasoning_effort
             t0 = time.time()
             try:
                 resp = self._post("/chat/completions", body)
@@ -273,7 +279,8 @@ class LocalClient:
             self.last_usage = u
             self.ledger.record(purpose, artifact, f"local:{self.model}", u, time.time() - t0, cost_usd=0.0)
             choice = (resp.get("choices") or [{}])[0]
-            text = (choice.get("message") or {}).get("content") or ""
+            msg = choice.get("message") or {}
+            text = msg.get("content") or msg.get("reasoning_content") or ""
             try:
                 return _parse_json(text)
             except json.JSONDecodeError as e:

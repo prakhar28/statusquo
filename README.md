@@ -47,6 +47,8 @@ Every model step (status answers, ticket drafts, embeddings, even synthetic text
    docker compose -f docker-compose.yml -f docker-compose.local.yml up -d --build
    ```
 
+Measured Dec 20, 2026 on an M4 Pro MacBook Pro (48 GB), `qwen/qwen4-35b-a3b` at 32768 context with thinking off (`LOCAL_LLM_REASONING_EFFORT=none`, the default; with thinking on it used all 8,192 output tokens thinking and wrote no answer): local embeddings for all 1,387 chunks took 16 s; one "status of everything" answer took 3 min 11 s (25,307 tokens in, 4,292 out); `agent.evals --model --limit 3` scored 3 / 3 questions, 3 / 3 verdicts, 2 / 2 traps, 17 / 17 refusals, 0 dropped citations in 2 min 29 s; one meeting's ticket drafts took 10 s. All at $0. This is a 3-question sample, not the full eval.
+
 `LOCAL_LLM_MODEL` picks a model by id (default: the first chat model the server has loaded). Results are saved apart from Gemini's (`*_results_local.json`). For the demo, unset `LLM_PROVIDER` and `EMBED_MODEL`, and `db load` goes back to the committed Gemini vectors.
 
 Without Docker for the API: `docker compose up -d db auth`, then `python -m statusquo db load --if-needed` and `python -m statusquo serve` (settings in `config/.env.example`).

@@ -129,3 +129,18 @@ def test_embedder_follows_the_stored_vectors():
     assert is_vertex_model("gemini-embedding-2") and not is_vertex_model("text-embedding-nomic-embed-text-v1.5")
     assert isinstance(make_embedder("text-embedding-nomic-embed-text-v1.5"), LocalEmbedder)
     assert VertexEmbedder is not None
+
+
+def test_thinking_off_and_json_in_reasoning_content(tmp_path):
+    srv = FakeServer(replies=[""])
+    c = client_for(srv, tmp_path)
+
+    def handler(req):
+        if req.url.path.endswith("/models"):
+            return srv(req)
+        srv.requests.append(json.loads(req.content))
+        return httpx.Response(200, json={"choices": [{"message": {"content": "", "reasoning_content": '{"a": 3}'},
+                                                      "finish_reason": "stop"}], "usage": {}})
+    c.http = httpx.Client(transport=httpx.MockTransport(handler))
+    assert c.generate_json("p", {}, purpose="x", artifact="y") == {"a": 3}
+    assert srv.requests[0]["reasoning_effort"] == "none"
