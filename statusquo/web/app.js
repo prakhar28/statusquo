@@ -237,7 +237,7 @@ function renderMeeting(m, d, run) {
   const useModel = el("input");
   useModel.type = "checkbox";
   const lab = el("label");
-  lab.append(useModel, document.createTextNode(" with Gemini (costs money)"));
+  lab.append(useModel, document.createTextNode(` with ${CFG.model_label || "Gemini (costs money)"}`));
   lab.hidden = !CFG.gemini;
   row.append(go, lab);
   if (run) {
@@ -606,6 +606,7 @@ async function boot() {
   $("as-of").max = CFG.as_of.max;
   $("as-of").value = CFG.as_of.default;
   $("model-label").hidden = !CFG.gemini;
+  if (CFG.model_label) $("model-label-text").textContent = ` Answer with ${CFG.model_label}`;
 
   $("login-form").addEventListener("submit", (e) => {
     e.preventDefault();

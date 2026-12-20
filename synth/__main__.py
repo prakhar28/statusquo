@@ -85,7 +85,7 @@ def cmd_build(a) -> None:
 
 def cmd_text(a) -> None:
     from .artifacts import text as T
-    from .llm import GeminiClient, Ledger
+    from .llm import Ledger, make_client
     world, truth = read_json(DATA / "world.json"), load_truth()
     sel = T.select(truth, a.only, a.ids, a.limit, a.force)
     if not sel:
@@ -101,7 +101,7 @@ def cmd_text(a) -> None:
     if a.dry_run:
         return
     ledger = Ledger()
-    client = GeminiClient(ledger)
+    client = make_client(ledger)
     res = T.run(client, ledger, world, truth, sel, workers=a.workers)
     summary = ledger.close({"command": "text", "passed": len(res["passed"]), "failed": len(res["failed"]),
                             "stopped_for_budget": res["stopped_for_budget"]})
@@ -116,11 +116,11 @@ def cmd_text(a) -> None:
 def cmd_validate(a) -> None:
     from .artifacts import text as T
     from . import validate as V
-    from .llm import GeminiClient, Ledger
+    from .llm import Ledger, make_client
     world, truth = read_json(DATA / "world.json"), load_truth()
     known = T.known_ticket_keys(world, truth)
     ledger = Ledger()
-    client = GeminiClient(ledger)
+    client = make_client(ledger)
     n_ok = n_bad = 0
     for kind, item in T.all_items(truth):
         if a.only and kind not in a.only or a.ids and item["id"] not in a.ids:

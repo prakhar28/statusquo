@@ -2,7 +2,8 @@
 written by the synthetic data generator from the truth timeline).
 
     python -m statusquo.tickets.evals              rules baseline, free
-    python -m statusquo.tickets.evals --model      Gemini (costs money; logged like every run)
+    python -m statusquo.tickets.evals --model      the model from LLM_PROVIDER (Gemini costs money; local is free;
+                                                   logged like every run)
     python -m statusquo.tickets.evals --save       also write data/evals/tickets_results*.json
 
 Each meeting runs as the EM of its team, who may see all of it. Scores:
@@ -24,6 +25,8 @@ import argparse
 import json
 import sys
 import time
+
+from synth.config import SETTINGS
 
 from ..corpus import DATA
 from ..db import APP_URL, connect
@@ -50,9 +53,9 @@ def run(model: bool = False) -> dict:
     if model:
         from synth.llm import Ledger
 
-        from .extract import GeminiExtractor
+        from .extract import make_extractor
         ledger = Ledger()
-        extractor = GeminiExtractor(ledger)
+        extractor = make_extractor(ledger)
     repo = TicketRepo(connect(APP_URL, autocommit=True))
     flow = TicketFlow(repo, w, store.manifest["ticket_feature"], extractor, save=False, ledger=ledger)
     em = {t["id"]: t["em"] for t in w["teams"]}
@@ -165,13 +168,14 @@ def report(r: dict) -> str:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="python -m statusquo.tickets.evals")
-    ap.add_argument("--model", action="store_true", help="Gemini extractor (costs money)")
+    ap.add_argument("--model", action="store_true", help="model extractor (LLM_PROVIDER: Gemini costs money, local is free)")
     ap.add_argument("--save", action="store_true")
     a = ap.parse_args(argv)
     r = run(a.model)
     print(report(r))
     if a.save:
-        name = "tickets_results_gemini.json" if a.model else "tickets_results_rules.json"
+        name = (f"tickets_results_{'local' if SETTINGS.llm_provider == 'local' else 'gemini'}.json"
+                if a.model else "tickets_results_rules.json")
         (DATA / "evals" / name).write_text(json.dumps(r, indent=1) + "\n")
         print(f"wrote data/evals/{name}")
     return 0

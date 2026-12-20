@@ -32,6 +32,23 @@ gcloud auth application-default login
 docker compose -f docker-compose.yml -f docker-compose.gemini.yml up -d
 ```
 
+### Developing with a local model (free)
+
+Every model step (status answers, ticket drafts, embeddings, even synthetic text) can run on a model served by [LM Studio](https://lmstudio.ai) or any OpenAI-compatible server instead of Gemini. Set `LLM_PROVIDER=local`; nothing else changes (same prompts, same JSON schemas, same permission checks, and every call is still logged with its tokens, at $0). Gemini stays the default.
+
+1. In LM Studio, load a chat model with **Context Length 32768** or more (a status question's prompt is about 14k-19k tokens) and the embedding model `text-embedding-nomic-embed-text-v1.5`, then start the server (Developer tab, port 1234).
+2. Once, make free local vectors and load them (about 1,400 chunks):
+   ```bash
+   export LLM_PROVIDER=local EMBED_MODEL=text-embedding-nomic-embed-text-v1.5
+   python -m statusquo embed && python -m statusquo db load
+   ```
+3. Use `--model` as before (`python -m statusquo agent --as elena "..." --model`, `python -m statusquo.tickets.evals --model`), or the Docker stack:
+   ```bash
+   docker compose -f docker-compose.yml -f docker-compose.local.yml up -d --build
+   ```
+
+`LOCAL_LLM_MODEL` picks a model by id (default: the first chat model the server has loaded). Results are saved apart from Gemini's (`*_results_local.json`). For the demo, unset `LLM_PROVIDER` and `EMBED_MODEL`, and `db load` goes back to the committed Gemini vectors.
+
 Without Docker for the API: `docker compose up -d db auth`, then `python -m statusquo db load --if-needed` and `python -m statusquo serve` (settings in `config/.env.example`).
 
 Measured Dec 20, 2026, rules baseline, Postgres 16 + pgvector in a Linux container (`pytest -q`: 57 passed):

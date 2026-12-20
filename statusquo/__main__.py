@@ -47,12 +47,12 @@ def main(argv=None) -> int:
     ag.add_argument("question")
     ag.add_argument("--as", dest="asker", required=True)
     ag.add_argument("--as-of", default="2026-10-30")
-    ag.add_argument("--model", action="store_true", help="answer with Gemini (costs money); default: rules baseline")
+    ag.add_argument("--model", action="store_true", help="answer with the model from LLM_PROVIDER (gemini costs money, local is free); default: rules baseline")
     ag.add_argument("--json", action="store_true")
     tk = sub.add_parser("tickets", help="draft tickets from a meeting (Postgres must be loaded)")
     tk.add_argument("meeting", help="meeting id, e.g. M-standup-mobile-d06")
     tk.add_argument("--as", dest="asker", required=True)
-    tk.add_argument("--model", action="store_true", help="draft with Gemini (costs money); default: rules baseline")
+    tk.add_argument("--model", action="store_true", help="draft with the model from LLM_PROVIDER (gemini costs money, local is free); default: rules baseline")
     tk.add_argument("--save", action="store_true", help="save the drafts for review in the web app")
     args = ap.parse_args(argv)
 
@@ -66,9 +66,9 @@ def main(argv=None) -> int:
         if args.model:
             from synth.llm import Ledger
 
-            from .tickets.extract import GeminiExtractor
+            from .tickets.extract import make_extractor
             ledger = Ledger()
-            extractor = GeminiExtractor(ledger)
+            extractor = make_extractor(ledger)
         flow = TicketFlow(TicketRepo(connect(APP_URL, autocommit=True)), st.world, st.manifest["ticket_feature"],
                           extractor, save=args.save, ledger=ledger)
         s = flow.run(args.asker, args.meeting)

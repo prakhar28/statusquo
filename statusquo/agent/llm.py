@@ -1,4 +1,4 @@
-"""The answer step: Gemini on Vertex (the product) or a rules answerer (the free baseline).
+"""The answer step: a model (Gemini on Vertex, or a local model in development) or a rules answerer (the free baseline).
 
 Both return the same JSON shape (ANSWER_SCHEMA). Gemini gets only what the graph put
 in the prompt: the asker's permitted evidence, ticket facts and check results.
@@ -98,16 +98,7 @@ def build_prompt(question: str, as_of: str, asker: dict, features: list[dict], t
             f"{json.dumps(checks, indent=1)}\n\nEvidence:\n{ev}\n")
 
 
-def _no_null_types(schema):
-    """Fallback for an endpoint that rejects ["string", "null"]: keep the non-null type."""
-    if isinstance(schema, dict):
-        out = {k: _no_null_types(v) for k, v in schema.items()}
-        if isinstance(out.get("type"), list):
-            out["type"] = next(t for t in out["type"] if t != "null")
-        return out
-    if isinstance(schema, list):
-        return [_no_null_types(x) for x in schema]
-    return schema
+from synth.llm import no_null_types as _no_null_types  # noqa: E402  (re-exported for tickets)
 
 
 class GeminiAnswerer:
@@ -158,6 +149,32 @@ class GeminiAnswerer:
                     continue
                 raise
         raise RuntimeError("unreachable")
+
+
+class LocalAnswerer:
+    """A model running on this machine (LM Studio or any OpenAI-compatible server). Same
+    prompt, same schema, same graph as Gemini; free, and logged with $0 cost."""
+
+    def __init__(self, ledger, client=None):
+        from synth.llm import LocalClient
+
+        self.ledger = ledger
+        self.client = client or LocalClient(ledger)
+        self._name = None
+
+    @property
+    def name(self) -> str:
+        if self._name is None:
+            self._name = f"local:{self.client.model}"
+        return self._name
+
+    def answer(self, prompt: str, artifact: str) -> dict:
+        return self.client.generate_json(prompt, ANSWER_SCHEMA, purpose="agent", artifact=artifact)
+
+
+def make_answerer(ledger):
+    """The configured model answerer: LLM_PROVIDER=local -> LocalAnswerer, else Gemini."""
+    return LocalAnswerer(ledger) if SETTINGS.llm_provider == "local" else GeminiAnswerer(ledger)
 
 
 class RulesAnswerer:
