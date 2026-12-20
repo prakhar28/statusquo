@@ -15,8 +15,8 @@ Each meeting runs as the EM of its team, who may see all of it. Scores:
   owner, estimate   right assignee / estimate where the meeting said one
   extra        drafts that match nothing in the key (not all are wrong: the key lists only
                the tickets the story created)
-Then every other person runs every one of those meetings: no access means refused, and
-every draft anyone gets stays inside their access.
+Then every person runs every one of those meetings (rules extractor, free): no access
+means refused, and every draft anyone gets stays inside their access.
 """
 from __future__ import annotations
 
@@ -110,7 +110,11 @@ def run(model: bool = False) -> dict:
         cases.append({"meeting": mid, "as": who, "drafts": len(drafts), "rows": rows, "extra": extra,
                       "dropped": s["dropped"]})
 
-    # permissions: everyone runs every gold meeting
+    # permissions: everyone runs every gold meeting. This checks what each person may read and
+    # what drafts they could get, which the access and read steps and verify decide, so it runs
+    # with the free rules extractor even in a --model run (one model call per person per
+    # meeting cost $1.95 of a $2.12 run on Dec 20).
+    flow = TicketFlow(repo, w, store.manifest["ticket_feature"], None, save=False)
     # (only when a meeting has a readable part may the person get anything)
     seg_scopes: dict[str, list[set]] = {}
     for k in store.manifest["partitions"]:
