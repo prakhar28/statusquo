@@ -4,6 +4,45 @@ The real status, quoted with sources. An AI agent that turns engineering meeting
 
 Decisions and rationale: [docs/DECISIONS.md](docs/DECISIONS.md).
 
+## Try it: the web app
+
+```bash
+docker compose up -d --build        # Postgres + pgvector, Firebase Auth emulator, loader, API + web app
+open http://localhost:8000          # pick anyone under "Sign in as"
+```
+
+Sign in as **Elena Ruiz** (director) and ask "What's blocking the Mobile team right now?": you get each feature's verdict, the APNs blocker flagged **NO TICKET**, a ticket that's In Progress with no activity, and the dates that disagree, each with a clickable source. Switch to **Omar Haddad** (Mobile EM) and ask about usage-based billing: refused, with zero database queries.
+
+How it fits together:
+
+```
+browser ──email+password──> Firebase Auth emulator (:9099)  ──ID token──┐
+   │                                                                     │
+   └──POST /api/ask {question}  + Authorization: Bearer <ID token> ──────┘
+            │
+   FastAPI (:8000)  verify token (firebase-admin) → person = the token's `person` claim
+            │       (the body can't name an asker: unknown fields are rejected)
+            └─> LangGraph status agent ──> Postgres as statusquo_app, under row-level security
+```
+
+The 20 demo users are seeded into the emulator when the API starts (`<id>@kestrel.test`, password `kestrel-demo`; local only). The API docs are at http://localhost:8000/api/docs. Answers come from the free rules baseline; to let users ask for Gemini answers (costs money, capped at `API_MAX_COST_USD`, every answer's tokens and cost logged in `var/`):
+
+```bash
+gcloud auth application-default login
+docker compose -f docker-compose.yml -f docker-compose.gemini.yml up -d
+```
+
+Without Docker for the API: `docker compose up -d db auth`, then `python -m statusquo db load --if-needed` and `python -m statusquo serve` (settings in `config/.env.example`).
+
+Measured Dec 20, 2026, rules baseline, Postgres 16 + pgvector in a Linux container (`pytest -q`: 57 passed):
+
+| Check | Result |
+|---|---|
+| Every person × every feature through `/api/ask` (120 requests) | 46 answered, 74 refused. Refusals: 0 database queries, 0 sources. Answers returned 419 sources, 0 outside the asker's access |
+| Identity | No token, a forged token, or an unknown account: 401 / 403. A body naming `asker`, `person`, `viewer` or `user`: 422. A real emulator account with no `person` claim: 403 |
+| Model citing a source it wasn't given (faked model) | Citation dropped and counted; its text is not returned |
+| Latency, rules baseline | Answered questions about 75–470 ms; refusals under 20 ms |
+
 ## Permission-filtered retrieval
 
 StatusQuo works out what the asker may see before it reads any evidence, then opens only that. The evidence index (`data/index/`) is split by feature, so a request never loads anything outside the asker's access. The rules come from `data/world.json`: the director sees every feature, EMs and devs see their team's features, PMs and designers see the features they're assigned to. Meetings that cover several features are split sentence by sentence, so a designer gets their feature's part of the director review and nothing else. Details: [docs/DECISIONS.md](docs/DECISIONS.md#permission-filtered-retrieval-statusquo).

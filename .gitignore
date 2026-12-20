@@ -21,3 +21,6 @@ application_default_credentials.json
 
 # Generator scratch (generated data under data/ IS committed)
 data/_tmp/
+
+# API runtime (cost logs)
+var/

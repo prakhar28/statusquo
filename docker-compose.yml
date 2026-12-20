@@ -1,7 +1,7 @@
-# Local stack. Today: Postgres 17 + pgvector. Later steps add the API, web app and
-# Firebase Auth emulator here.
-#   docker compose up -d db
-#   python -m statusquo db load
+# Local stack: Postgres 17 + pgvector, the Firebase Auth emulator, and the API + web app.
+#   docker compose up -d --build        then open http://localhost:8000
+# The loader runs once per `up` and does nothing if the dataset is already loaded.
+# Gemini answers are off here; to turn them on see docker-compose.gemini.yml.
 services:
   db:
     image: pgvector/pgvector:pg17
@@ -20,6 +20,45 @@ services:
       interval: 2s
       timeout: 3s
       retries: 30
+
+  auth:
+    build: docker/auth-emulator
+    container_name: statusquo-auth
+    ports:
+      - "9099:9099"                     # the browser signs in here directly
+
+  loader:                               # schema + data + vectors, as the owner role
+    build: .
+    image: statusquo-app
+    command: ["python", "-m", "statusquo", "db", "load", "--if-needed"]
+    environment:
+      DATABASE_URL: postgresql://statusquo:statusquo@db:5432/statusquo
+    depends_on:
+      db: { condition: service_healthy }
+    restart: "no"
+
+  api:
+    image: statusquo-app             # built by the loader service above
+    pull_policy: never
+    container_name: statusquo-api
+    environment:
+      # Answers as the non-owner app role, so row-level security applies. No owner URL here.
+      APP_DATABASE_URL: postgresql://statusquo_app:statusquo_app@db:5432/statusquo
+      FIREBASE_PROJECT_ID: demo-statusquo
+      FIREBASE_AUTH_EMULATOR_HOST: auth:9099
+      FIREBASE_AUTH_PUBLIC_URL: http://localhost:9099
+      STATUSQUO_DEMO: "1"
+      STATUSQUO_ALLOW_GEMINI: "0"
+    ports:
+      - "8000:8000"
+    depends_on:
+      loader: { condition: service_completed_successfully }
+      auth: { condition: service_healthy, restart: true }   # emulator users live in memory: re-seed on restart
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/api/health').status==200 else 1)"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
 
 volumes:
   pgdata:
