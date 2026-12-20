@@ -246,8 +246,10 @@ def render(state: State) -> str:
                 f"[{', '.join(b['citations'][:4])}]" for b in a["blockers"]]
     if a.get("stale_tickets"):
         out += ["", "Stale tickets:"]
-        out += [f"- {x['ticket']} ({x.get('owner')}): idle {x.get('idle_working_days')} working days since "
-                f"{x.get('last_activity')}. {x.get('note', '')} [{', '.join(x['citations'])}]" for x in a["stale_tickets"]]
+        out += [f"- {x['ticket']} ({x.get('owner') or 'no owner'}): "
+                + (f"idle {x['idle_working_days']} working days" if x.get("idle_working_days") is not None else "idle")
+                + (f" since {x['last_activity']}" if x.get("last_activity") else " (no activity on record)")
+                + f". {x.get('note', '')} [{', '.join(x['citations'])}]" for x in a["stale_tickets"]]
     if a.get("contradictions"):
         out += ["", "Sources disagree:"]
         for c in a["contradictions"]:
