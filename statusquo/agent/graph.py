@@ -1,0 +1,258 @@
+"""The status-answer agent, as a LangGraph graph.
+
+    access ──refused──> refuse ──> END
+       │
+       └─> gather ─> cross_check ─> answer ─> verify ─> END
+
+access       resolves the asker (from graph input, never from the model) and the
+             question's topic. Refuses before any data is read.
+gather       reads, as the app role under row-level security: the asker's on-topic
+             evidence, ticket facts, and the top chunks by vector similarity for a few
+             sub-questions (filtered by access in SQL before the similarity ordering).
+cross_check  deterministic checks (checks.py) over what gather returned.
+answer       Gemini (or the rules baseline) writes a structured answer from the
+             permitted evidence, ticket facts and check results.
+verify       drops any citation that isn't evidence this asker was given, and re-runs
+             the leak guard on the answer text. Records what it dropped.
+"""
+from __future__ import annotations
+
+import json
+import os
+from datetime import date
+from typing import Any, TypedDict
+
+from langgraph.graph import END, StateGraph
+
+from ..access import Viewer
+from ..corpus import Tagger
+from ..db_retrieval import DbRetriever
+from ..retrieval import REFUSAL
+from . import checks as C
+from .llm import GeminiAnswerer, RulesAnswerer, build_prompt
+
+SNIPPET_CHARS = int(os.environ.get("AGENT_SNIPPET_CHARS", "36000"))
+SUBQUERIES = ["{name}: blocked, blocker, waiting on, can't test",
+              "{name}: realistic ship date, timeline slipping, lands later",
+              "{name}: status update, on track, at risk, behind"]
+
+
+class State(TypedDict, total=False):
+    asker: str
+    question: str
+    as_of: str
+    viewer: Viewer
+    refused: bool
+    reason: str | None
+    wanted: list[str]
+    evidence: dict[str, Any]          # id -> Evidence, everything released to this request
+    tickets: list[dict]
+    hits: list[dict]
+    checks: dict
+    prompt: str
+    answer: dict
+    verify: dict
+    audit: dict
+
+
+class StatusAgent:
+    def __init__(self, retriever: DbRetriever | None = None, answerer=None, embedder=None):
+        self.r = retriever or DbRetriever()
+        self.answerer = answerer or RulesAnswerer()
+        self.embedder = embedder
+        w = self.r.store.world
+        self.world = w
+        self.tagger = Tagger(w, self.r.store.ticket_feature)
+        self.names = {}
+        for p in w["people"]:
+            self.names[p["name"].lower()] = p["id"]
+            self.names[p["name"].split()[0].lower()] = p["id"]
+        self.people_words = {x for p in w["people"] for x in p["name"].lower().split()}
+        self.graph = self._build()
+
+    # ------------------------------------------------------------------ nodes
+    def access(self, s: State) -> State:
+        viewer, wanted, _ = self.r.plan(s["asker"], s["question"])
+        if not wanted:
+            return {"viewer": viewer, "refused": True, "reason": REFUSAL, "wanted": []}
+        return {"viewer": viewer, "refused": False, "reason": None, "wanted": sorted(wanted)}
+
+    def refuse(self, s: State) -> State:
+        return {"answer": {"summary": REFUSAL, "features": [], "blockers": [], "stale_tickets": [], "dates": [],
+                           "contradictions": []}, "evidence": {}, "verify": {"dropped_citations": 0, "guard_hits": []},
+                "audit": {"db_queries": 0}}
+
+    def gather(self, s: State) -> State:
+        v, wanted = s["viewer"], set(s["wanted"])
+        q0 = self.r.queries
+        res = self.r.retrieve(s["asker"], s["question"], as_of=s["as_of"])
+        ev = {e.id: e for e in res.evidence}
+        tickets = self.r.tickets(v, v.features)   # all visible tickets: "what is the owner doing instead?"
+        hits: list[dict] = []
+        if self.embedder is not None:
+            fname = {f["id"]: f["name"] for f in self.world["features"]}
+            queries = [s["question"]] + [t.format(name=fname[f]) for f in sorted(wanted) for t in SUBQUERIES]
+            vecs = self.embedder.embed(queries, purpose="agent-query")
+            for qv in vecs:
+                hits += self.r.search(v, qv, wanted, s["as_of"], k=8, sources=["meeting", "slack", "figma"])
+        # Only evidence that the access-filtered read released may be used.
+        hits = [h for h in hits if h["evidence_id"] in ev]
+        return {"evidence": ev, "tickets": tickets, "hits": hits,
+                "audit": {"db_queries": self.r.queries - q0, "evidence_released": len(ev),
+                          "vector_hits": len(hits), **res.audit}}
+
+    def cross_check(self, s: State) -> State:
+        as_of = date.fromisoformat(s["as_of"])
+        wanted = set(s["wanted"])
+        ev = [e for e in s["evidence"].values()]
+        tickets = s["tickets"]
+        mine = [t for t in tickets if set(t["scope"]) & wanted]
+        stale = C.stale_tickets(tickets, as_of)
+        stale = [x for x in stale if x["feature"] in wanted]
+        claims = C.date_claims(ev, mine, wanted, self.tagger, as_of, self.names)
+        blk = C.blockers(ev, mine, wanted, self.tagger, as_of, self.names, self.people_words)
+        proj = [C.projection(f, mine, as_of, any(b["feature"] == f and b["status"] == "active" and not b["tracked_in_jira"]
+                                                  for b in blk), stale)
+                for f in sorted(wanted)]
+        return {"checks": {"projections": proj, "stale_tickets": stale, "blockers": blk,
+                           "date_claims": claims, "date_conflicts": C.date_conflicts(claims)}}
+
+    def answer(self, s: State) -> State:
+        feats = [f for f in self.world["features"] if f["id"] in s["wanted"]]
+        if isinstance(self.answerer, RulesAnswerer):
+            return {"answer": self.answerer.answer_from_checks(s["checks"], feats)}
+        prompt = self._prompt(s, feats)
+        return {"prompt": prompt, "answer": self.answerer.answer(prompt, artifact=f"{s['asker']}: {s['question'][:60]}")}
+
+    def verify(self, s: State) -> State:
+        allowed = set(s["evidence"]) | {f"jira:{t['key']}" for t in s["tickets"]}
+        a = s["answer"]
+        dropped: list[str] = []
+
+        def keep(ids):
+            out = []
+            for i in ids or []:
+                (out if i in allowed else dropped).append(i)
+            return out
+
+        for sec in ("features", "blockers", "stale_tickets"):
+            for item in a.get(sec, []):
+                item["citations"] = keep(item.get("citations"))
+        a["dates"] = [x for x in a.get("dates", []) if x.get("citation") in allowed or dropped.append(x.get("citation"))]
+        for c in a.get("contradictions", []):
+            c["claims"] = [x for x in c.get("claims", []) if x.get("citation") in allowed or dropped.append(x.get("citation"))]
+        # every finding must still have a source
+        uncited = [f"{sec}:{i}" for sec in ("blockers", "stale_tickets") for i, x in enumerate(a.get(sec, []))
+                   if not x.get("citations")]
+        hidden = set(self.tagger.features(json.dumps(a))) - s["viewer"].features
+        guard = [m for m, f in self.tagger.matches(json.dumps(a)) if f in hidden]
+        if guard:  # never return an answer that names something the asker can't see
+            a = {"summary": "Answer withheld: it referred to data outside your access.", "features": [],
+                 "blockers": [], "stale_tickets": [], "dates": [], "contradictions": []}
+        return {"answer": a, "verify": {"dropped_citations": len(dropped), "dropped": dropped[:20],
+                                        "uncited_findings": uncited, "guard_hits": guard}}
+
+    # ------------------------------------------------------------------ helpers
+    def _prompt(self, s: State, feats: list[dict]) -> str:
+        as_of = date.fromisoformat(s["as_of"])
+        wanted = set(s["wanted"])
+        rows = ["key | feature | type | summary | status | assignee | estimate_d | due | last_activity"]
+        for t in s["tickets"]:
+            if not set(t["scope"]) & wanted:
+                continue
+            acts = C.activity_until(t, as_of)
+            rows.append(f"{t['key']} | {','.join(t['scope'])} | {t['issuetype']} | {t['summary']} | "
+                        f"{C.status_at(t, as_of)} | {t['assignee']} | {t['estimate_days']} | {t['duedate']} | "
+                        f"{acts[-1]['at'][:10] + ' ' + acts[-1]['what'] if acts else 'none'}")
+        # Evidence for the prompt: everything the checks cite, then vector hits by rank,
+        # then the newest status-meeting segments, up to the character budget.
+        want_ids: list[str] = []
+        ch = s["checks"]
+        for b in ch["blockers"]:
+            want_ids += b["citations"] + [x["citation"] for x in b["downplayed"]]
+        for c in ch["date_conflicts"]:
+            want_ids += [x["citation"] for x in c["claims"]]
+        for x in ch["stale_tickets"]:
+            want_ids += x["citations"]
+        want_ids += [h["evidence_id"] for h in sorted(s["hits"], key=lambda h: h["distance"])]
+        recent = sorted((e for e in s["evidence"].values() if e.source == "meeting" and
+                         ("director_review" in e.id or "empm_sync" in e.id)), key=lambda e: e.at, reverse=True)
+        want_ids += [e.id for e in recent[:12]]
+        chosen, total = [], 0
+        for i in dict.fromkeys(want_ids):
+            e = s["evidence"].get(i)
+            if e is None or i.startswith("jira:"):
+                continue
+            if total + len(e.text) > SNIPPET_CHARS:
+                continue
+            chosen.append(e)
+            total += len(e.text)
+        chosen.sort(key=lambda e: (e.at, e.id))
+        snippets = [{"id": e.id, "source": e.source, "at": e.at, "text": e.text} for e in chosen]
+        asker = next((p for p in self.world["people"] if p["id"] == s["asker"]), {"name": s["asker"], "role": "unknown"})
+        slim = {**ch, "date_claims": {f: cs[-8:] for f, cs in ch["date_claims"].items()}}
+        return build_prompt(s["question"], s["as_of"], asker, feats, "\n".join(rows), slim, snippets)
+
+    def _build(self):
+        g = StateGraph(State)
+        g.add_node("access", self.access)
+        g.add_node("refuse", self.refuse)
+        g.add_node("gather", self.gather)
+        g.add_node("cross_check", self.cross_check)
+        g.add_node("answer", self.answer)
+        g.add_node("verify", self.verify)
+        g.set_entry_point("access")
+        g.add_conditional_edges("access", lambda s: "refuse" if s["refused"] else "gather",
+                                {"refuse": "refuse", "gather": "gather"})
+        g.add_edge("refuse", END)
+        g.add_edge("gather", "cross_check")
+        g.add_edge("cross_check", "answer")
+        g.add_edge("answer", "verify")
+        g.add_edge("verify", END)
+        return g.compile()
+
+    def ask(self, asker: str, question: str, as_of: str = "2026-10-30") -> State:
+        return self.graph.invoke({"asker": asker, "question": question, "as_of": as_of})
+
+
+def make_agent(model: bool = False, ledger=None) -> StatusAgent:
+    """model=False: rules baseline, free. Query vectors come from the offline hash embedder
+    (the rules answerer doesn't use vector hits, and this keeps it free and offline).
+    model=True: Gemini answers; query vectors use the same model as the stored vectors."""
+    from ..embed import HashEmbedder, VertexEmbedder
+
+    r = DbRetriever()
+    emb_name = r.embedder_name()
+    if emb_name == "hash" or not model:
+        embedder = HashEmbedder()
+    else:
+        from synth.llm import Ledger
+        ledger = ledger or Ledger()
+        embedder = VertexEmbedder(ledger, model=emb_name)
+    answerer = GeminiAnswerer(ledger) if model else RulesAnswerer()
+    return StatusAgent(r, answerer, embedder)
+
+
+def render(state: State) -> str:
+    a = state["answer"]
+    if state.get("refused"):
+        return a["summary"]
+    out = [a["summary"], ""]
+    for f in a.get("features", []):
+        out.append(f"- **{f['feature']}**: {f['verdict']} (projected {f.get('projected_date')}, due {f.get('jira_due')}). "
+                   f"{f['reason']} [{', '.join(f['citations'])}]")
+    if a.get("blockers"):
+        out += ["", "Blockers:"]
+        out += [f"- {b['feature']}: {b['summary']} ({b['status']}, {'ticket ' + b['ticket'] if b.get('ticket') else 'NO TICKET'}) "
+                f"[{', '.join(b['citations'][:4])}]" for b in a["blockers"]]
+    if a.get("stale_tickets"):
+        out += ["", "Stale tickets:"]
+        out += [f"- {x['ticket']} ({x.get('owner')}): idle {x.get('idle_working_days')} working days since "
+                f"{x.get('last_activity')}. {x.get('note', '')} [{', '.join(x['citations'])}]" for x in a["stale_tickets"]]
+    if a.get("contradictions"):
+        out += ["", "Sources disagree:"]
+        for c in a["contradictions"]:
+            out.append(f"- {c['feature']} ({c['topic']}): {c['what']}")
+            out += [f"    - {x['claim']} [{x['citation']}]" for x in c["claims"]]
+            out.append(f"    - Assessment: {c['assessment']}")
+    return "\n".join(out)

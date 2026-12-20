@@ -11,7 +11,7 @@ Target: ship by Dec 31, 2026. This file records what was decided and why, so lat
 | Write side | Transcript → draft Jira tickets (owner, due date) → human approves → created | AI acts, a human approves. That is the trust story. |
 | Read side | Director asks "what's the status of X?" → permission check → fetch only allowed data → cross-check sources → answer with citations and contradictions | Jira shows what people typed. The other sources show what actually happened. |
 | Differentiator | Verified status, not reported status | The obvious version (meeting → tickets, summarize a ticket) already exists in Atlassian Rovo. |
-| Approval UI | React Native app | Phone approvals stand out from web-chat demos and use Prakhar's strongest skill. |
+| Approval UI | Web app (mobile app dropped Dec 19, 2026) | Web first; one client to build and demo. |
 
 ## Hard rules
 
@@ -22,7 +22,7 @@ Target: ship by Dec 31, 2026. This file records what was decided and why, so lat
 
 ## Stack
 
-- Python 3.12 in a `.venv`, FastAPI backend, Postgres, React Native approval app.
+- Python 3.12 in a `.venv`, FastAPI backend, web app, Postgres 17 + pgvector, LangGraph, Firebase Auth (emulator), all in local Docker Compose.
 - Gemini on Vertex AI: project `statusquo-518219`, location `global`, model `gemini-3.5-flash`.
   - `us-central1` returned 404 for this model; `global` works (tested Dec 19, 2026).
   - Billing: the Firebase Payment account's $10/month Google Developer Program credit. Budget alert "Gemini credit guard" emails at $5, $8 and $10. Alerts are not a cap.
@@ -88,9 +88,28 @@ The first stage of the read side. Given an asker and a question, it returns only
 
 Known limits: an unnamed sentence inherits its topic, so a sentence that is really about another feature but never names it would be filed under the running topic. The answer-key test found no such case in the dataset. Retrieval returns every in-scope item (median ~99K characters per answerable eval question); ranking and trimming come with the answering agent.
 
+## Postgres + pgvector and the status agent
+
+| Decision | Choice | Why |
+|---|---|---|
+| Vector store | pgvector inside the same Postgres (`pgvector/pgvector:pg17` in `docker-compose.yml`) | One database for evidence, vectors, tickets and access. The access filter and the similarity search are one SQL query |
+| Embedding restricted text | Allowed at indexing time. Every chunk and its vector carry the scope of the evidence item it came from | Indexing involves no user; what matters is that no request can surface a vector's text to someone outside its scope |
+| Filter before search | Vector search puts `scope <@ <asker's features>` in a `MATERIALIZED` CTE, then orders that set by cosine distance | Similarity is only ever computed over permitted rows, and a top-k can't come back short because restricted rows crowded it out. No ANN index yet: at 1,387 chunks an exact scan is milliseconds. At scale, the next step is pgvector's HNSW with iterative scans, or per-scope partial indexes, keeping the same filter |
+| Second layer in the database | Row-level security on `sq.evidence`, `sq.chunks`, `sq.tickets`, keyed on a transaction-local `sq.viewer` setting. The agent connects as `statusquo_app` (not owner, not superuser) | A query that forgets its WHERE clause still can't read outside the asker's access. Tested: with no viewer every table is empty; with the policy alone each person sees exactly their permitted chunks |
+| Chunks | One per evidence item; items over 1,800 characters split on line boundaries, meeting header kept on each piece | Evidence items are already small (median 237 characters), so splitting is rare (1,387 chunks from 1,360 items) |
+| Embedding model | `gemini-embedding-2` on Vertex, cut to 768 dimensions and normalized. Price used: $0.20 / 1M input tokens (checked Dec 20, 2026) | Same Vertex project and credit. Configurable in `config/.env` (`EMBED_MODEL`, `EMBED_LOCATION`, `EMBED_DIM`) |
+| Embedding cache | `data/embeddings/<model>-<dim>.npz`, keyed by a hash of chunk text, float16, committed | Same rule as the rest of the generated data: generate once, commit, rebuild for free. Only new or changed chunks are re-embedded |
+| Offline stand-in | `HashEmbedder` (hashed words and bigrams), used when there is no cache | Tests and the baseline run without credentials. It is not semantic, and results are labelled with the embedder used |
+| Agent framework | LangGraph: `access → gather → cross_check → answer → verify`, refusal short-circuits after `access` | Each step is inspectable and testable. The asker comes from graph input, never from model output |
+| What the model sees | Ticket facts table, deterministic check results, and up to ~36K characters of evidence: everything the checks cite, then the top vector hits, then the newest status-meeting segments. All drawn from the access-filtered read | Median prompt ~32K characters (~8K tokens) instead of ~99K characters of raw evidence |
+| Deterministic checks | Stale tickets, every stated delivery date with who/where/when, blocker mentions grouped into issues with tracked/resolved status, and a projection using the agreed method | Exact where code can be exact; the model decides what they mean and writes the answer |
+| Verification | After the model answers: drop any citation that isn't evidence this asker was given (counted), and re-run the leak guard on the answer text. If it names a hidden feature the whole answer is withheld | The model can't cite or name what the asker can't see, even if it hallucinates |
+| Baseline | A rules answerer turns the check results straight into an answer, no model | The bar the model has to clear, and what CI runs. Its heuristics were written while looking at this dataset, so its score is not evidence it generalizes |
+
 ## Cost control
 
 - Pricing used by the cost counter (Vertex AI, global endpoint, standard tier, checked Dec 19, 2026): Gemini 3.5 Flash input $1.50 / 1M tokens, output $9.00 / 1M tokens. Thinking tokens bill as output. Source: https://cloud.google.com/vertex-ai/generative-ai/pricing
 - Thinking level defaults to `low` for generation and validation to keep output tokens down.
 - `--dry-run` prints an estimate without calling Gemini. `MAX_COST_USD` stops a run before it spends more.
-- Every call is logged to `data/generation_log.jsonl` with tokens and cost.
+- Every call is logged to `data/generation_log.jsonl` with tokens and cost, including embedding calls (`purpose: embed`, `agent-query`) and agent answers (`purpose: agent`).
+- The agent eval stops before it would spend more than `AGENT_MAX_COST_USD` (default $1.50).

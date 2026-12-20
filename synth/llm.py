@@ -59,8 +59,10 @@ class Ledger:
                 f"run cost ${self.cost_usd:.4f} + next call ~${next_estimate_usd:.4f} would exceed "
                 f"MAX_COST_USD=${self.settings.max_cost_usd:.2f}")
 
-    def record(self, purpose: str, artifact: str, model: str, u: Usage, latency_s: float) -> float:
-        c = u.cost(self.settings)
+    def record(self, purpose: str, artifact: str, model: str, u: Usage, latency_s: float,
+               cost_usd: float | None = None) -> float:
+        """cost_usd overrides the Flash price, e.g. for embedding calls."""
+        c = u.cost(self.settings) if cost_usd is None else cost_usd
         row = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "run_id": self.run_id,
                "purpose": purpose, "artifact": artifact, "model": model,
                "input_tokens": u.input_tokens, "output_tokens": u.output_tokens,

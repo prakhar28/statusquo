@@ -1,0 +1,120 @@
+"""Load the dataset into Postgres.
+
+    docker compose up -d db
+    python -m statusquo db load            # schema + data + vectors from the committed cache
+    python -m statusquo db load --hash     # use the offline HashEmbedder instead (tests, no cache)
+
+Runs as the owner role (DATABASE_URL). It reads everything once, like `index`: it's the
+indexing step, not a request. Loads:
+  synth.*      the raw tool data (db/schema.sql + data/seed.sql), for reference and the UI
+  sq.evidence  every tagged evidence item from data/index/
+  sq.chunks    chunks of each item with their vector, same scope as the item
+  sq.tickets   per-ticket facts (status, due, estimate, every activity timestamp)
+"""
+from __future__ import annotations
+
+import json
+import re
+from collections import defaultdict
+
+from .corpus import DATA
+from .db import OWNER_URL, connect
+from .embed import EmbeddingCache, HashEmbedder, chunks_of
+from .store import IndexStore
+
+ROOT = DATA.parent
+
+
+def ticket_rows(store: IndexStore, ev_scope: dict[str, frozenset]) -> list[dict]:
+    jira = json.loads((DATA / "artifacts" / "jira.json").read_text())["issues"]
+    gh = json.loads((DATA / "artifacts" / "github.json").read_text())
+    acts: dict[str, list[dict]] = defaultdict(list)
+    for c in gh["commits"]:
+        if c.get("ticket"):
+            acts[c["ticket"]].append({"at": c["at"], "what": "commit", "by": c["author"],
+                                      "evidence_id": f"github:commit:{c['repo']}@{c['sha'][:10]}"})
+    for pr in gh["pull_requests"]:
+        if not pr.get("ticket"):
+            continue
+        eid = f"github:pr:{pr['repo']}#{pr['number']}"
+        acts[pr["ticket"]].append({"at": pr["created_at"], "what": "pr_opened", "by": pr["author"], "evidence_id": eid})
+        if pr.get("merged_at"):
+            acts[pr["ticket"]].append({"at": pr["merged_at"], "what": "pr_merged", "by": pr["author"], "evidence_id": eid})
+        for r in pr.get("reviews", []):
+            acts[pr["ticket"]].append({"at": r["at"], "what": f"review_{r['state']}", "by": r["reviewer"], "evidence_id": eid})
+    rows = []
+    for i in jira:
+        scope = ev_scope.get(f"jira:{i['key']}")
+        if not scope:
+            continue
+        a = list(acts[i["key"]])
+        a += [{"at": c["at"], "what": f"{c['field']}: {c['from']} -> {c['to']}", "by": c["author"],
+               "evidence_id": f"jira:{i['key']}"} for c in i["changelog"]]
+        a += [{"at": c["at"], "what": "comment", "by": c["author"], "evidence_id": f"jira:{i['key']}"}
+              for c in i["comments"] if c["author"] != "github-bot"]  # bot comments mirror PR events
+        a.sort(key=lambda x: x["at"])
+        m = re.search(r"Estimate:\s*([\d.]+)d", i.get("description") or "")
+        rows.append({"key": i["key"], "scope": sorted(scope), "issuetype": i["issuetype"], "summary": i["summary"],
+                     "status": i["status"], "assignee": i["assignee"], "duedate": i.get("duedate"),
+                     "estimate_days": float(m.group(1)) if m else None, "epic": i.get("epic"),
+                     "created": i["created"], "activity": a, "last_activity": a[-1]["at"] if a else None})
+    return rows
+
+
+def load(url: str | None = None, use_hash: bool = False, with_raw: bool = True) -> dict:
+    store = IndexStore()
+    w = store.world
+    items = [e for k in store.manifest["partitions"] for e in store.load(k)]
+    chunks = chunks_of(items)
+
+    cache = None if use_hash else EmbeddingCache()
+    if cache is not None and cache.missing(chunks):
+        n = len(cache.missing(chunks))
+        if cache.vecs:
+            raise SystemExit(f"{n} chunks have no cached vector. Run: python -m statusquo embed  (or pass --hash)")
+        cache = None  # no cache at all: fall back to the hash embedder, and say so
+    if cache is None:
+        embedder = HashEmbedder()
+        vecs = embedder.embed([c.text for c in chunks])
+        embedder_name, dim = "hash", embedder.dim
+    else:
+        vecs = [cache.get(c) for c in chunks]
+        embedder_name, dim = cache.model, cache.dim
+
+    with connect(url or OWNER_URL, autocommit=False) as conn:
+        cur = conn.cursor()
+        if with_raw:
+            cur.execute((ROOT / "db" / "schema.sql").read_text())
+            cur.execute((DATA / "seed.sql").read_text().replace("BEGIN;", "").replace("COMMIT;", ""))
+        cur.execute("SET search_path = public")
+        cur.execute((ROOT / "db" / "app_schema.sql").read_text())
+        conn.commit()
+        from pgvector.psycopg import register_vector
+        register_vector(conn)
+
+        cur.executemany("INSERT INTO sq.people VALUES (%s,%s,%s,%s)",
+                        [(p["id"], p["name"], p["role"], p.get("team")) for p in w["people"]])
+        cur.executemany("INSERT INTO sq.features VALUES (%s,%s,%s,%s)",
+                        [(f["id"], f["name"], f["team"], f.get("target_date")) for f in w["features"]])
+        cur.executemany("INSERT INTO sq.feature_access VALUES (%s,%s)",
+                        [(pid, fid) for pid, fs in w["access"].items() for fid in fs])
+        cur.executemany(
+            "INSERT INTO sq.evidence (id, source, kind, at, at_raw, day, scope, people, title, text) "
+            "VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)",
+            [(e.id, e.source, e.kind, e.at if "T" in (e.at or "") else None, e.at or "", (e.at or "")[:10],
+              sorted(e.scope), sorted(e.people), e.title, e.text) for e in items])
+        cur.executemany(
+            "INSERT INTO sq.chunks (id, evidence_id, seq, day, scope, text, sha, embedding) "
+            "VALUES (%s,%s,%s,%s,%s,%s,%s,%s)",
+            [(c.id, c.evidence_id, c.seq, c.day, sorted(c.scope), c.text, c.sha, v) for c, v in zip(chunks, vecs)])
+        tickets = ticket_rows(store, {e.id: e.scope for e in items})
+        cur.executemany(
+            "INSERT INTO sq.tickets (key, scope, issuetype, summary, status, assignee, duedate, estimate_days, epic, "
+            "created, activity, last_activity) VALUES (%(key)s,%(scope)s,%(issuetype)s,%(summary)s,%(status)s,"
+            "%(assignee)s,%(duedate)s,%(estimate_days)s,%(epic)s,%(created)s,%(activity)s,%(last_activity)s)",
+            [{**t, "activity": json.dumps(t["activity"])} for t in tickets])
+        meta = {"embedder": embedder_name, "dim": dim, "evidence": len(items), "chunks": len(chunks),
+                "tickets": len(tickets), "index_version": store.manifest["version"]}
+        cur.execute("INSERT INTO sq.meta VALUES ('load', %s)", (json.dumps(meta),))
+        conn.commit()
+    return meta
