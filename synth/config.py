@@ -35,6 +35,11 @@ class Settings:
     price_output_per_m: float = _f("PRICE_OUTPUT_PER_M", "9.00")
     max_cost_usd: float = _f("MAX_COST_USD", "6.00")
     seed: int = int(os.environ.get("SYNTH_SEED", "20261005"))
+    # Which model answers: "gemini" (Vertex, costs money) or "local" (any OpenAI-compatible
+    # server on this machine, e.g. LM Studio; free, logged with $0 cost).
+    llm_provider: str = os.environ.get("LLM_PROVIDER", "gemini").strip().lower()
+    local_base_url: str = os.environ.get("LOCAL_LLM_BASE_URL", "http://localhost:1234/v1").rstrip("/")
+    local_model: str = os.environ.get("LOCAL_LLM_MODEL", "")   # empty: the first chat model the server has loaded
 
 
 SETTINGS = Settings()

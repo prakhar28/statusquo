@@ -32,6 +32,25 @@ gcloud auth application-default login
 docker compose -f docker-compose.yml -f docker-compose.gemini.yml up -d
 ```
 
+### Developing with a local model (free)
+
+Every model step (status answers, ticket drafts, embeddings, even synthetic text) can run on a model served by [LM Studio](https://lmstudio.ai) or any OpenAI-compatible server instead of Gemini. Set `LLM_PROVIDER=local`; nothing else changes (same prompts, same JSON schemas, same permission checks, and every call is still logged with its tokens, at $0). Gemini stays the default.
+
+1. In LM Studio, load a chat model with **Context Length 32768** or more (a status question's prompt is about 14k-19k tokens) and the embedding model `text-embedding-nomic-embed-text-v1.5`, then start the server (Developer tab, port 1234).
+2. Once, make free local vectors and load them (about 1,400 chunks):
+   ```bash
+   export LLM_PROVIDER=local EMBED_MODEL=text-embedding-nomic-embed-text-v1.5
+   python -m statusquo embed && python -m statusquo db load
+   ```
+3. Use `--model` as before (`python -m statusquo agent --as elena "..." --model`, `python -m statusquo.tickets.evals --model`), or the Docker stack:
+   ```bash
+   docker compose -f docker-compose.yml -f docker-compose.local.yml up -d --build
+   ```
+
+Measured Dec 20, 2026 on an M4 Pro MacBook Pro (48 GB), `qwen/qwen4-35b-a3b` at 32768 context with thinking off (`LOCAL_LLM_REASONING_EFFORT=none`, the default; with thinking on it used all 8,192 output tokens thinking and wrote no answer): local embeddings for all 1,387 chunks took 16 s; one "status of everything" answer took 3 min 11 s (25,307 tokens in, 4,292 out); `agent.evals --model --limit 3` scored 3 / 3 questions, 3 / 3 verdicts, 2 / 2 traps, 17 / 17 refusals, 0 dropped citations in 2 min 29 s; one meeting's ticket drafts took 10 s. All at $0. This is a 3-question sample, not the full eval.
+
+`LOCAL_LLM_MODEL` picks a model by id (default: the first chat model the server has loaded). Results are saved apart from Gemini's (`*_results_local.json`). For the demo, unset `LLM_PROVIDER` and `EMBED_MODEL`, and `db load` goes back to the committed Gemini vectors.
+
 Without Docker for the API: `docker compose up -d db auth`, then `python -m statusquo db load --if-needed` and `python -m statusquo serve` (settings in `config/.env.example`).
 
 Measured Dec 20, 2026, rules baseline, Postgres 16 + pgvector in a Linux container (`pytest -q`: 57 passed):

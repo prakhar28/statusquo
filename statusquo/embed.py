@@ -9,6 +9,8 @@ keeps its chunk's scope and is filtered on it before any search):
 
     python -m statusquo embed --dry-run     # count chunks not yet cached, estimate cost
     python -m statusquo embed               # Vertex AI, needs ADC (run on the Mac)
+    EMBED_MODEL=text-embedding-nomic-embed-text-v1.5 python -m statusquo embed
+                                            # free, from LM Studio on this machine
 
 Vectors are cached in data/embeddings/<model>-<dim>.npz keyed by a hash of the chunk
 text, and committed like the rest of the generated data, so loading the database
@@ -154,6 +156,12 @@ class VertexEmbedder:
                 break
             except Exception as e:
                 msg = str(e)
+                if type(e).__name__ == "DefaultCredentialsError":
+                    raise RuntimeError(
+                        f"The database holds {self.name} vectors, so questions are embedded with Vertex AI, and no "
+                        "Google credentials were found. Either `gcloud auth application-default login`, or switch to "
+                        "free local vectors: EMBED_MODEL=text-embedding-nomic-embed-text-v1.5 python -m statusquo embed, "
+                        "then python -m statusquo db load with the same EMBED_MODEL.") from e
                 if attempt < 5 and any(x in msg for x in ("429", "RESOURCE_EXHAUSTED", "503", "500", "UNAVAILABLE")):
                     time.sleep(delay)
                     delay *= 2
@@ -189,6 +197,74 @@ class VertexEmbedder:
         return _normalize(np.vstack([first, *rest]))
 
 
+def is_vertex_model(name: str) -> bool:
+    return name.startswith(("gemini-", "text-embedding-00", "text-multilingual-embedding"))
+
+
+class LocalEmbedder:
+    """Embeddings from a server on this machine (LM Studio /v1/embeddings, e.g.
+    text-embedding-nomic-embed-text-v1.5, 768 dims). Free; logged with $0 cost.
+
+    Nomic models expect task prefixes; they're added by purpose (a query vs a stored
+    chunk). Override with EMBED_QUERY_PREFIX / EMBED_DOC_PREFIX for another model."""
+
+    def __init__(self, ledger=None, model: str = EMBED_MODEL, dim: int = EMBED_DIM, base_url: str | None = None):
+        import httpx
+
+        from synth.llm import Ledger
+
+        self.name, self.dim = model, dim
+        self.ledger = ledger or Ledger()
+        self.base_url = (base_url or SETTINGS.local_base_url).rstrip("/")
+        self.http = httpx.Client(timeout=float(os.environ.get("LOCAL_LLM_TIMEOUT_S", "900")))
+        nomic = "nomic" in model.lower()
+        self.query_prefix = os.environ.get("EMBED_QUERY_PREFIX", "search_query: " if nomic else "")
+        self.doc_prefix = os.environ.get("EMBED_DOC_PREFIX", "search_document: " if nomic else "")
+        self.batch = int(os.environ.get("EMBED_BATCH_LOCAL", "16"))
+
+    def _call(self, texts: list[str], purpose: str) -> np.ndarray:
+        import httpx
+
+        from synth.llm import LocalModelError, Usage
+
+        prefix = self.query_prefix if "query" in purpose else self.doc_prefix
+        t0 = time.time()
+        try:
+            r = self.http.post(self.base_url + "/embeddings", json={"model": self.name, "input": [prefix + t for t in texts]})
+        except httpx.HTTPError as e:
+            raise LocalModelError(f"Can't reach a local model server at {self.base_url} ({type(e).__name__}). "
+                                  f"In LM Studio: start the server and load the embedding model {self.name}.") from e
+        if r.status_code >= 400:
+            raise LocalModelError(f"{r.status_code} from {self.base_url}/embeddings: {r.text[:300]}")
+        body = r.json()
+        rows = sorted(body.get("data", []), key=lambda d: d.get("index", 0))
+        if len(rows) != len(texts):
+            raise EmbeddingCountMismatch(f"sent {len(texts)} texts, got {len(rows)} vectors")
+        m = np.array([d["embedding"] for d in rows], dtype=np.float32)
+        if m.shape[1] < self.dim:
+            raise LocalModelError(f"{self.name} returns {m.shape[1]}-dim vectors; the database stores {self.dim}. "
+                                  "Pick a model with at least that many dimensions, e.g. nomic-embed-text-v1.5 (768).")
+        tokens = int((body.get("usage") or {}).get("prompt_tokens") or sum(estimate_tokens(t) for t in texts))
+        self.ledger.record(purpose, f"{len(texts)} texts", f"local:{self.name}", Usage(input_tokens=tokens),
+                           time.time() - t0, cost_usd=0.0)
+        return m[:, :self.dim]   # Matryoshka models (nomic v1.5) keep meaning when cut
+
+    def embed(self, texts: list[str], *, purpose: str = "embed") -> np.ndarray:
+        if not texts:
+            return np.zeros((0, self.dim), dtype=np.float32)
+        parts = [self._call(texts[i:i + self.batch], purpose) for i in range(0, len(texts), self.batch)]
+        return _normalize(np.vstack(parts))
+
+
+def make_embedder(name: str, ledger=None):
+    """The embedder that produced vectors called `name`: hash, Vertex (gemini-*), or local."""
+    if name == "hash":
+        return HashEmbedder()
+    if is_vertex_model(name):
+        return VertexEmbedder(ledger, model=name)
+    return LocalEmbedder(ledger, model=name)
+
+
 def _usage_tokens(resp) -> int:
     for attr in ("usage_metadata", "metadata"):
         m = getattr(resp, attr, None)
@@ -204,7 +280,7 @@ def _usage_tokens(resp) -> int:
 
 class EmbeddingCache:
     def __init__(self, model: str = EMBED_MODEL, dim: int = EMBED_DIM, directory: Path = EMB_DIR):
-        self.path = Path(directory) / f"{model}-{dim}.npz"
+        self.path = Path(directory) / f"{re.sub(r'[^A-Za-z0-9._-]+', '_', model)}-{dim}.npz"
         self.model, self.dim = model, dim
         self.vecs: dict[str, np.ndarray] = {}
         if self.path.exists():
@@ -253,13 +329,13 @@ def run_embed(dry_run: bool = False, limit: int | None = None) -> dict:
     if limit is not None:
         todo = todo[:limit]
     tokens = sum(estimate_tokens(c.text) for c in todo)
-    est = tokens * EMBED_PRICE_PER_M / 1_000_000
+    est = tokens * EMBED_PRICE_PER_M / 1_000_000 if is_vertex_model(EMBED_MODEL) else 0.0
     report = {"model": EMBED_MODEL, "dim": EMBED_DIM, "chunks": len(chunks), "cached": len(chunks) - len(cache.missing(chunks)),
               "to_embed": len(todo), "est_tokens": tokens, "est_cost_usd": round(est, 4)}
     if dry_run or not todo:
         return report
     ledger = Ledger()
-    emb = VertexEmbedder(ledger)
+    emb = make_embedder(EMBED_MODEL, ledger)
     for i in range(0, len(todo), 200):  # save as we go
         part = todo[i:i + 200]
         cache.add(part, emb.embed([c.text for c in part]))
