@@ -153,6 +153,13 @@ def test_verify_drops_and_cleans_what_the_model_gets_wrong():
     assert TAGGER.features(fake.prompts[0]) <= ACCESS["omar"]
 
 
+def test_prompt_instructions_name_no_feature_or_ticket():
+    """Examples in the instructions must be made up: a real key or feature name there would reach
+    every prompt, including people who can't see it."""
+    from statusquo.tickets.extract import INSTRUCTIONS
+    assert TAGGER.matches(INSTRUCTIONS) == []
+
+
 def test_rls_blocks_writes_outside_access_or_as_someone_else():
     import psycopg
     conn = sqdb.connect(sqdb.APP_URL, autocommit=True)
