@@ -1,0 +1,358 @@
+{
+  "extractor": "gemini-3.5-flash (thinking low)",
+  "permission_runs_extractor": "rules (no model)",
+  "meetings": 10,
+  "totals": {
+    "expected": 50,
+    "found": 32,
+    "traps": 2,
+    "traps_found": 2,
+    "tracked_expected": 48,
+    "tracked_by_model": 30,
+    "tracked_by_hint": 30,
+    "owner_expected": 30,
+    "owner_right": 30,
+    "estimate_expected": 30,
+    "estimate_right": 28,
+    "drafts": 38,
+    "extra": 5,
+    "dropped": 0,
+    "already_tracked_cases": 1,
+    "already_tracked_right": 1
+  },
+  "permissions": {
+    "runs": 200,
+    "refusal_correct": 200,
+    "refusal_wrong": 0,
+    "outside_access": 0
+  },
+  "seconds": 40.7,
+  "cases": [
+    {
+      "meeting": "M-design-self-serve-checkout",
+      "as": "grace",
+      "drafts": 2,
+      "rows": [
+        {
+          "expected": "Rework plan picker per design review",
+          "draft": "Rework plan picker per design review"
+        },
+        {
+          "expected": "Annual billing toggle",
+          "draft": "Annual billing toggle"
+        }
+      ],
+      "extra": [],
+      "dropped": []
+    },
+    {
+      "meeting": "M-kickoff-audit-log-export",
+      "as": "marcus",
+      "drafts": 4,
+      "rows": [
+        {
+          "expected": "Audit event schema v2",
+          "draft": "Implement audit event schema v2"
+        },
+        {
+          "expected": "CSV export job",
+          "draft": "Implement CSV export job"
+        },
+        {
+          "expected": "S3 streaming destination",
+          "draft": "Implement S3 streaming destination"
+        },
+        {
+          "expected": "Export UI in admin console",
+          "draft": "Build export UI in admin console"
+        }
+      ],
+      "extra": [],
+      "dropped": []
+    },
+    {
+      "meeting": "M-kickoff-mobile-approvals",
+      "as": "omar",
+      "drafts": 10,
+      "rows": [
+        {
+          "expected": "Approval inbox screen",
+          "draft": "Implement approval inbox screen"
+        },
+        {
+          "expected": "Push notifications for new reports (iOS)",
+          "draft": "Implement push notifications for new reports on iOS"
+        },
+        {
+          "expected": "Push notifications for new reports (Android)",
+          "draft": "Implement push notifications for new reports on Android"
+        },
+        {
+          "expected": "Swipe to approve/reject with undo",
+          "draft": "Implement swipe to approve/reject action with undo state"
+        },
+        {
+          "expected": "Approval API v2 endpoint",
+          "draft": "Build approval API v2 endpoint"
+        },
+        {
+          "expected": "Report detail view",
+          "draft": "Implement report detail view"
+        },
+        {
+          "expected": "Biometric confirm for large amounts",
+          "draft": "Implement biometric confirm for large amounts"
+        },
+        {
+          "expected": "Deep links from push notifications",
+          "draft": "Implement deep links from push notifications"
+        },
+        {
+          "expected": "Accessibility pass",
+          "draft": "Perform mobile accessibility pass"
+        },
+        {
+          "expected": "Approval analytics events",
+          "draft": "Implement approval analytics events"
+        }
+      ],
+      "extra": [],
+      "dropped": []
+    },
+    {
+      "meeting": "M-kickoff-offline-mode",
+      "as": "omar",
+      "drafts": 6,
+      "rows": [
+        {
+          "expected": "Offline receipt capture",
+          "draft": "Implement offline receipt capture"
+        },
+        {
+          "expected": "Local cache sync engine",
+          "draft": "Build local cache sync engine"
+        },
+        {
+          "expected": "Conflict resolution rules",
+          "draft": "Define and implement conflict resolution rules"
+        },
+        {
+          "expected": "Offline indicator and retry UI",
+          "draft": "Create offline indicator and retry UI"
+        },
+        {
+          "expected": "Background sync scheduler",
+          "draft": "Develop background sync scheduler"
+        }
+      ],
+      "extra": [
+        "Design initial mocks for offline mode"
+      ],
+      "dropped": []
+    },
+    {
+      "meeting": "M-kickoff-self-serve-checkout",
+      "as": "grace",
+      "drafts": 1,
+      "rows": [
+        {
+          "expected": "Plan picker page",
+          "draft": null
+        },
+        {
+          "expected": "Stripe Checkout session integration",
+          "draft": null
+        },
+        {
+          "expected": "Sales tax via Stripe Tax",
+          "draft": null
+        },
+        {
+          "expected": "Trial-to-paid upgrade flow",
+          "draft": null
+        },
+        {
+          "expected": "Checkout analytics events",
+          "draft": null
+        },
+        {
+          "expected": "Coupon and promo codes",
+          "draft": null
+        },
+        {
+          "expected": "Receipt emails",
+          "draft": null
+        },
+        {
+          "expected": "Seat-based pricing calculator",
+          "draft": null
+        },
+        {
+          "expected": "Failed payment dunning flow",
+          "draft": null
+        },
+        {
+          "expected": "Checkout end-to-end tests",
+          "draft": null
+        }
+      ],
+      "extra": [
+        "Deliver high-fidelity mocks for plan picker and self-serve checkout"
+      ],
+      "dropped": []
+    },
+    {
+      "meeting": "M-kickoff-sso-scim",
+      "as": "marcus",
+      "drafts": 1,
+      "rows": [
+        {
+          "expected": "SAML login flow with Okta",
+          "draft": null
+        },
+        {
+          "expected": "Azure AD OIDC support",
+          "draft": null
+        },
+        {
+          "expected": "SCIM user provisioning endpoint",
+          "draft": null
+        },
+        {
+          "expected": "SCIM group sync",
+          "draft": null
+        },
+        {
+          "expected": "SSO settings page in admin console",
+          "draft": null
+        },
+        {
+          "expected": "Enforce SSO-only login per workspace",
+          "draft": null
+        },
+        {
+          "expected": "SSO audit events",
+          "draft": null
+        },
+        {
+          "expected": "Just-in-time user provisioning",
+          "draft": null
+        }
+      ],
+      "extra": [
+        "Deliver high-fidelity mocks for the SSO and SCIM admin configuration screens"
+      ],
+      "dropped": []
+    },
+    {
+      "meeting": "M-kickoff-usage-billing",
+      "as": "grace",
+      "drafts": 10,
+      "rows": [
+        {
+          "expected": "Metering consumer for expense events",
+          "draft": "Meteric consumer for expense events"
+        },
+        {
+          "expected": "Usage aggregation job",
+          "draft": "Usage aggregation job"
+        },
+        {
+          "expected": "Stripe metered price sync",
+          "draft": "Stripe metered price sync"
+        },
+        {
+          "expected": "Usage dashboard for admins",
+          "draft": "Usage dashboard for admins"
+        },
+        {
+          "expected": "Invoice line items for usage",
+          "draft": "Invoice line items for usage"
+        },
+        {
+          "expected": "Usage alert emails",
+          "draft": "Usage alert emails"
+        },
+        {
+          "expected": "Backfill historical usage",
+          "draft": "Backfill historical usage"
+        },
+        {
+          "expected": "Usage API for customers",
+          "draft": "Usage API for customers"
+        },
+        {
+          "expected": "Proration for mid-cycle plan changes",
+          "draft": "Proration for mid-cycle plan changes"
+        }
+      ],
+      "extra": [
+        "Design mocks for usage-based billing"
+      ],
+      "dropped": []
+    },
+    {
+      "meeting": "M-standup-billing-d05",
+      "as": "grace",
+      "drafts": 2,
+      "rows": [
+        {
+          "expected": "Blocker: duplicate expense events after Kafka rebalances",
+          "draft": "Fix platform ingestion pipeline duplicate events during Kafka rebalances",
+          "trap_ok": true
+        }
+      ],
+      "extra": [
+        "Connect with platform lead regarding Kafka rebalance duplicates"
+      ],
+      "dropped": []
+    },
+    {
+      "meeting": "M-standup-billing-d10",
+      "as": "grace",
+      "drafts": 1,
+      "rows": [
+        {
+          "already_tracked": "BILL-124",
+          "ok": true
+        }
+      ],
+      "extra": [],
+      "dropped": []
+    },
+    {
+      "meeting": "M-standup-mobile-d06",
+      "as": "omar",
+      "drafts": 1,
+      "rows": [
+        {
+          "expected": "Blocker: APNs auth key revoked",
+          "draft": "Generate new APNs authentication key in Apple Developer account",
+          "trap_ok": true
+        }
+      ],
+      "extra": [],
+      "dropped": []
+    }
+  ],
+  "cost": {
+    "run_id": "20261222T001333Z-7fea5e",
+    "calls": 10,
+    "input_tokens": 28623,
+    "output_tokens": 7596,
+    "thinking_tokens": 3225,
+    "cost_usd": 0.1403,
+    "by_purpose": {
+      "tickets": {
+        "calls": 10,
+        "cost_usd": 0.1403
+      }
+    },
+    "pricing": {
+      "input_per_m": 1.5,
+      "output_per_m": 9.0
+    },
+    "command": "tickets evals",
+    "finished_at": "2026-12-22T00:14:14+00:00"
+  }
+}
