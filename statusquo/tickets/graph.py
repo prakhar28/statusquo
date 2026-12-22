@@ -38,7 +38,11 @@ from .repo import TicketRepo
 REFUSAL = "No part of that meeting is about features you can see."
 WORD = re.compile(r"[a-z0-9]+")
 STOPWORDS = {"the", "a", "an", "for", "and", "or", "of", "to", "in", "on", "with", "from", "by", "per", "new", "add",
-             "fix", "build", "implement", "support", "blocker", "create"}
+             "fix", "build", "implement", "support", "blocker", "create", "develop", "establish", "deliver", "write",
+             "integrate", "handle", "make", "set", "up", "enable", "using", "via", "our", "it", "be", "is", "do"}
+
+
+MATCH_HINT = 0.5
 
 
 class State(TypedDict, total=False):
@@ -59,7 +63,8 @@ class State(TypedDict, total=False):
 
 
 def words(s: str) -> set[str]:
-    return {w for w in WORD.findall((s or "").lower()) if w not in STOPWORDS and len(w) > 1}
+    """Content words cut to 5 letters, so "sync" ~ "synchronization" and "calculations" ~ "calculator"."""
+    return {w[:5] for w in WORD.findall((s or "").lower()) if w not in STOPWORDS and len(w) > 1}
 
 
 def similarity(a: str, b: str) -> float:
@@ -113,7 +118,7 @@ class TicketFlow:
                 "names": self.names, "tagger": self.tagger, "ticket_feature": self.ticket_feature})}
         people = [p for p in self.world["people"] if set(self.world["access"].get(p["id"], [])) & set(feats)
                   and p["role"] != "director"]
-        prompt = build_prompt(s["meeting"], [self.features[f] for f in feats], people, s["issues"], s["segments"])
+        prompt = build_prompt(s["meeting"], [self.features[f] for f in feats], people, s["segments"])
         return {"raw": self.extractor.extract(prompt, {"artifact": f"{s['asker']}: {s['meeting_id']}"})}
 
     def verify(self, s: State) -> State:
@@ -158,10 +163,10 @@ class TicketFlow:
                 notes.append("existing ticket key isn't a ticket you can see")
                 existing = None
             hint = None
-            if not existing:
+            if not existing:   # the extractor isn't shown existing tickets; match here, deterministically
                 best = max(((similarity(summary, i["summary"]), i["key"]) for i in visible.values()
                             if feature in i["scope"]), default=(0.0, None))
-                hint = best[1] if best[0] >= 0.5 else None
+                hint = best[1] if best[0] >= MATCH_HINT else None
             est = t.get("estimate_days")
             est = float(est) if isinstance(est, (int, float)) and 0 < est <= 60 else None
             due = t.get("due_date")
