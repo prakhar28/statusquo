@@ -162,19 +162,22 @@ Measured Dec 20, 2026, rules baseline (no model), against the answer key the dat
 | Leak sweep: every person reads every one of the 80 synthetic meetings (1,600 reads) | Every segment returned is inside the reader's access and names no hidden feature |
 | Approvals | Re-checked against the reviewer: a feature, assignee or text outside their access is a 422; someone who can't see the draft gets a 404; a decided draft is a 409 |
 
-Gemini (`gemini-3.5-flash`, thinking low) on the same 10 meetings, two runs on Prakhar's Mac:
+Gemini (`gemini-3.5-flash`, thinking low) on the same 10 meetings, three runs on Prakhar's Mac, Dec 22 (`data/evals/tickets_gemini_runs/`):
 
-| Check | Run 1 (Dec 20) | Run 2 (Dec 22, with the empty-reply retry) |
-|---|---|---|
-| Expected tickets found | 40 / 50 | 32 / 50 |
-| Trap blockers with no ticket | 2 / 2 | 2 / 2 |
-| Blocker already tracked (BILL-124) | 1 / 1 | 1 / 1 |
-| Existing ticket named | 38 / 48 | 30 / 48 |
-| Owner / estimate right (of found) | 38 / 38, 36 / 38 | 30 / 30, 28 / 30 |
-| Drafts, not in the key, dropped by verify | 46, 5, 0 | 38, 5, 0 |
-| Cost | $2.12, 96 calls (the 200 permission runs also called the model; they now use the free extractor) | $0.14, 10 calls (28.6K input, 7.6K output, 3.2K thinking tokens) |
+| Check | Run 1 | Run 2 | Run 3 |
+|---|---|---|---|
+| Expected tickets found | 48 / 50 | 49 / 50 | 50 / 50 |
+| Trap blockers with no ticket (APNs, Kafka) | 2 / 2 | 2 / 2 | 2 / 2 |
+| Blocker already tracked (BILL-124) | 1 / 1 | 1 / 1 | 1 / 1 |
+| Matched to the existing ticket | 45 / 48 | 46 / 48 | 46 / 48 |
+| Owner / estimate right (of found) | 46 / 46, 44 / 46 | 47 / 47, 45 / 47 | 48 / 48, 46 / 48 |
+| Drafts, not in the key, dropped by verify | 58, 9, 0 | 59, 9, 0 | 60, 9, 0 |
+| Permission runs (every person × every meeting) | 200 / 200, 0 outside access | 200 / 200, 0 outside access | 200 / 200, 0 outside access |
+| Cost | $0.147 | $0.162 | $0.165 |
 
-The misses aren't stable. In run 1, the Mobile approvals kickoff came back empty once (10 misses). In run 2 that kickoff scored 10 / 10, but the self-serve checkout and SSO + SCIM kickoffs each came back with only the designer's mock ticket and none of the engineering work (18 misses). Every blocker case was right in both runs. Making kickoff extraction consistent is open work.
+Worst run 48 / 50, average 49 / 50. The 3 misses are all in the Mobile approvals kickoff, where the model wrote the item under a title the scorer didn't match (for example "Conduct accessibility and usability compliance review" for "Accessibility pass"). Most extras are the designer's mock ticket from each kickoff, which the answer key doesn't list.
+
+What changed: earlier runs gave the model the list of existing tickets, and it sometimes skipped agreed work it took for already tracked (32 / 50 on Dec 22 before the fix, 40 / 50 on Dec 20). The model now lists every agreed item, and the verify step matches each draft to the tickets the person may see.
 
 The rules baseline is weak at turning kickoff talk into ticket titles, which is the model's job.
 
