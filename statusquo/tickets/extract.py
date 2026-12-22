@@ -1,4 +1,4 @@
-"""The extract step: Gemini on Vertex (the product) or a rules extractor (the free baseline).
+"""The extract step: a model (Gemini on Vertex, or a local model in development) or a rules extractor (the free baseline).
 
 Both return {"tickets": [...]} in EXTRACT_SCHEMA's shape. Gemini sees only what the flow
 put in the prompt: the meeting segments this person may read, the existing tickets they
@@ -132,6 +132,39 @@ class GeminiExtractor:
                     continue
                 raise
         raise RuntimeError("unreachable")
+
+
+class LocalExtractor:
+    """A model on this machine (LM Studio or any OpenAI-compatible server). Same prompt
+    and schema as Gemini; free, logged with $0 cost."""
+
+    def __init__(self, ledger, client=None):
+        from synth.llm import LocalClient
+
+        self.ledger = ledger
+        self.client = client or LocalClient(ledger)
+        self._name = None
+
+    @property
+    def name(self) -> str:
+        if self._name is None:
+            self._name = f"local:{self.client.model}"
+        return self._name
+
+    def extract(self, prompt: str, ctx: dict) -> dict:
+        out = {}
+        for _ in range(2):   # one retry on a near-empty reply, as for Gemini
+            out = self.client.generate_json(prompt, EXTRACT_SCHEMA, purpose="tickets",
+                                            artifact=ctx.get("artifact", "meeting"))
+            out = out if isinstance(out, dict) else {"tickets": []}
+            if out.get("tickets") or self.client.last_usage.output_tokens >= 20:
+                return out
+        return out
+
+
+def make_extractor(ledger):
+    """The configured model extractor: LLM_PROVIDER=local -> LocalExtractor, else Gemini."""
+    return LocalExtractor(ledger) if SETTINGS.llm_provider == "local" else GeminiExtractor(ledger)
 
 
 # --------------------------------------------------------------------------- rules baseline
