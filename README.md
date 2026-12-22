@@ -32,6 +32,25 @@ gcloud auth application-default login
 docker compose -f docker-compose.yml -f docker-compose.gemini.yml up -d
 ```
 
+### Developing with a local model (free)
+
+Every model step (status answers, ticket drafts, embeddings, even synthetic text) can run on a model served by [LM Studio](https://lmstudio.ai) or any OpenAI-compatible server instead of Gemini. Set `LLM_PROVIDER=local`; nothing else changes (same prompts, same JSON schemas, same permission checks, and every call is still logged with its tokens, at $0). Gemini stays the default.
+
+1. In LM Studio, load a chat model with **Context Length 32768** or more (a status question's prompt is about 14k-19k tokens) and the embedding model `text-embedding-nomic-embed-text-v1.5`, then start the server (Developer tab, port 1234).
+2. Once, make free local vectors and load them (about 1,400 chunks):
+   ```bash
+   export LLM_PROVIDER=local EMBED_MODEL=text-embedding-nomic-embed-text-v1.5
+   python -m statusquo embed && python -m statusquo db load
+   ```
+3. Use `--model` as before (`python -m statusquo agent --as elena "..." --model`, `python -m statusquo.tickets.evals --model`), or the Docker stack:
+   ```bash
+   docker compose -f docker-compose.yml -f docker-compose.local.yml up -d --build
+   ```
+
+Measured Dec 20, 2026 on an M4 Pro MacBook Pro (48 GB), `qwen/qwen4-35b-a3b` at 32768 context with thinking off (`LOCAL_LLM_REASONING_EFFORT=none`, the default; with thinking on it used all 8,192 output tokens thinking and wrote no answer): local embeddings for all 1,387 chunks took 16 s; one "status of everything" answer took 3 min 11 s (25,307 tokens in, 4,292 out); `agent.evals --model --limit 3` scored 3 / 3 questions, 3 / 3 verdicts, 2 / 2 traps, 17 / 17 refusals, 0 dropped citations in 2 min 29 s; one meeting's ticket drafts took 10 s. All at $0. This is a 3-question sample, not the full eval.
+
+`LOCAL_LLM_MODEL` picks a model by id (default: the first chat model the server has loaded). Results are saved apart from Gemini's (`*_results_local.json`). For the demo, unset `LLM_PROVIDER` and `EMBED_MODEL`, and `db load` goes back to the committed Gemini vectors.
+
 Without Docker for the API: `docker compose up -d db auth`, then `python -m statusquo db load --if-needed` and `python -m statusquo serve` (settings in `config/.env.example`).
 
 Measured Dec 20, 2026, rules baseline, Postgres 16 + pgvector in a Linux container (`pytest -q`: 57 passed):
@@ -106,6 +125,46 @@ Measured on the committed dataset (Dec 20, 2026). Retrieval rows: local Postgres
 | Agent, rules baseline (no model, offline hash vectors) | 18 / 18 questions; 12 / 12 verdicts; 20 / 20 traps; 0 false alarms; projection within 3 working days on 10 / 12; 17 / 17 refusals |
 
 The rules baseline's heuristics were written while looking at this dataset, so its score shows the checks work here, not that they generalize. Gemini gets the same check results plus the evidence, and also scored 18 / 18. It corrected the checks' projection for SSO + SCIM (Nov 9, matching the answer key, where the rules said Nov 16). Both miss on Offline mode: the answer key says no date can be projected because nobody is working on it, and both still give one. There is no held-out dataset yet. Full per-question results: `data/evals/agent_results.json`.
+
+## Meeting to tickets
+
+Open **Meetings to tickets** in the web app, pick a meeting (or upload a transcript), and press **Draft tickets**. StatusQuo proposes Jira tickets from what was said: work someone took on, with owner and estimate when they were stated, and every blocker raised, as a Bug that blocks the right ticket. Each draft quotes the line it came from and says when the work is already tracked ("already tracked as BILL-124", or "looks like MOB-119"). You edit, approve or reject each one. Approving creates the ticket in the mock Jira (Postgres, `tix.issues`, next key in the team's project), with you as reporter, the blocked-ticket link and the source meeting.
+
+Sign in as **Omar Haddad** (Mobile EM), open the Oct 12 Mobile standup and draft tickets: you get the APNs blocker that never got a ticket. On the Oct 16 Billing standup (as **Grace Kim**), the Stripe Tax blocker comes back as already tracked as BILL-124, because Grace said so in the meeting.
+
+```
+access ──refused──> refuse          (no features: nothing read; meeting with no readable part: same answer as one that doesn't exist)
+   └─> read ─> extract ─> verify ─> save
+        │        │          │         └ the run and its drafts, written as the signed-in person under RLS
+        │        │          └ drops drafts that cite nothing it was given, file on a feature outside access or outside
+        │        │            the cited segments, or name a hidden feature; clears assignees who can't see the feature
+        │        └ Gemini (or the rules baseline) proposes drafts from only what read returned
+        └ the meeting's segments this person may read + the tickets they may see, as the app role under RLS
+approve / reject ─> checked again against the reviewer's access ─> tix.issues (mock Jira)
+```
+
+The permission rule is the one the status chat uses. A cross-team meeting is split into segments by topic, and a person reads only the segments about their features: being in the director review doesn't let the Mobile EM draft tickets from the Billing part of it. Uploads are split the same way, and parts about features outside the uploader's access aren't saved. Drafts and tickets carry the same access tags and are filtered by row-level security on read and write.
+
+```bash
+python -m statusquo tickets --as omar M-standup-mobile-d06          # rules baseline, free
+python -m statusquo tickets --as omar M-standup-mobile-d06 --model  # Gemini (costs money, logged)
+python -m statusquo.tickets.evals [--model] [--save]                # score against data/evals/extraction.json
+```
+
+Measured Dec 20, 2026, rules baseline (no model), against the answer key the data generator wrote for 10 meetings (`pytest -q`: 68 passed):
+
+| Check | Result |
+|---|---|
+| The 2 planted blockers that never got a ticket (APNs key, Kafka duplicate events) | 2 / 2 proposed as new Bug tickets blocking MOB-103 and BILL-102 |
+| Blocker the meeting said is tracked (Stripe Tax, BILL-124) | 1 / 1 marked already tracked, no new ticket proposed |
+| Expected tickets from kickoffs and design reviews found | 19 / 50; owner right on 11 / 17 found, estimate right on 15 / 17 |
+| Permissions: every person runs every one of the 10 meetings (200 runs) | Refused exactly when no part is readable, 200 / 200; 0 segments or drafts outside the person's access |
+| Leak sweep: every person reads every one of the 80 synthetic meetings (1,600 reads) | Every segment returned is inside the reader's access and names no hidden feature |
+| Approvals | Re-checked against the reviewer: a feature, assignee or text outside their access is a 422; someone who can't see the draft gets a 404; a decided draft is a 409 |
+
+Gemini (`gemini-3.5-flash`, thinking low) on the same 10 meetings, run Dec 20 on Prakhar's Mac: 40 / 50 expected tickets found, 2 / 2 trap blockers, 1 / 1 already-tracked blocker, existing ticket named for 38 / 48, owner right on 38 / 38 found, estimate right on 36 / 38, 46 drafts of which 5 aren't in the key (4 design-mock tickets, 1 follow-up), 0 dropped by verify. All 10 misses are one meeting (the Mobile approvals kickoff), where the model returned an empty reply once; the extractor now retries that once. That run cost $2.12 for 96 calls (260K input, 94K output, 98K thinking tokens). Most of the calls were the 200 permission runs, which also called the model; they now use the free extractor.
+
+The rules baseline is weak at turning kickoff talk into ticket titles, which is the model's job.
 
 ## Synthetic data
 

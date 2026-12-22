@@ -10,7 +10,9 @@
     FIREBASE_API_KEY                 web API key. Any string works against the emulator.
     STATUSQUO_DEMO                   1: seed the 20 demo users and show the "sign in as" switcher.
     DEMO_PASSWORD                    the demo users' shared password (local only).
-    STATUSQUO_ALLOW_GEMINI           1: a request may ask for a Gemini answer (costs money).
+    STATUSQUO_ALLOW_GEMINI           1: a request may ask for a model answer (Gemini costs money).
+    STATUSQUO_ALLOW_MODEL            same, under a name that fits LLM_PROVIDER=local too.
+    LLM_PROVIDER                     gemini (default) or local (LM Studio etc., see synth/config.py).
     API_MAX_COST_USD                 Gemini spend allowed per API process, then it refuses.
     API_POOL_SIZE                    database connections for answering, one per concurrent request.
 """
@@ -34,7 +36,7 @@ class ApiSettings:
     firebase_api_key: str = field(default_factory=lambda: os.environ.get("FIREBASE_API_KEY", "demo-key"))
     demo: bool = field(default_factory=lambda: _b("STATUSQUO_DEMO", "1"))
     demo_password: str = field(default_factory=lambda: os.environ.get("DEMO_PASSWORD", "kestrel-demo"))
-    allow_gemini: bool = field(default_factory=lambda: _b("STATUSQUO_ALLOW_GEMINI"))
+    allow_gemini: bool = field(default_factory=lambda: _b("STATUSQUO_ALLOW_MODEL") or _b("STATUSQUO_ALLOW_GEMINI"))
     max_cost_usd: float = field(default_factory=lambda: float(os.environ.get("API_MAX_COST_USD", "1.00")))
     pool_size: int = field(default_factory=lambda: int(os.environ.get("API_POOL_SIZE", "4")))
     as_of_default: str = "2026-10-30"

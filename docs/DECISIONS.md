@@ -122,6 +122,19 @@ Known limits: an unnamed sentence inherits its topic, so a sentence that is real
 | Loading data in Compose | A one-shot `loader` service (owner role) runs `db load --if-needed`; the API only gets the app-role URL | The API process never holds owner credentials |
 | Chat history | Each question is answered on its own; the thread is display only | Follow-up questions that depend on earlier turns are a later step |
 
+## Meeting to tickets (`statusquo/tickets/`)
+
+| Decision | Choice | Why |
+|---|---|---|
+| Flow | LangGraph: access → read → extract → verify → save. Nothing reaches the mock Jira until a person approves a draft | Same shape as the status agent: access before any read, deterministic checks after the model |
+| What a person may draft from | Only the meeting segments inside their access, read as the app role under RLS. A meeting with no readable part gets the same answer as a missing one | Attendance grants nothing. Not revealing that a meeting exists is part of not leaking it |
+| Uploads | Parsed (`Speaker: text` lines or JSON), split and tagged exactly like the synthetic meetings. The uploader picks one of their features or their team as the topic for talk that names none. Parts about features outside their access are not saved | One tagging rule for every meeting. No privileged write path: the app role can't insert what the uploader couldn't read |
+| Already tracked | The model names the existing ticket (only keys from the visible ticket list survive verify); a deterministic word-overlap check adds a "looks like" hint | Re-running a meeting shouldn't create duplicates, and the reviewer sees why |
+| Verify | Drop a draft that cites no segment it was given, files on a feature outside access or outside the cited segments, or names a hidden feature (its summary is withheld in the drop list). Clear an assignee who can't see the feature | The model can be wrong or prompted by the transcript; none of that can widen access |
+| Approval | Anyone who can see the draft's feature can approve, edit or reject it, recorded as themselves. Edits are checked again (feature, assignee, text) against the reviewer's access, in the same transaction as the insert | Review is the human gate. Restricting it to EMs and PMs is a one-line change if wanted |
+| Mock Jira | `tix.issues`, seeded from the synthetic Jira, next key per project from `tix.counters`; links the blocked ticket and records the source meeting and approver. Schema `tix` survives `db load` | Approved tickets shouldn't vanish on a reload. A real Jira sandbox is the stretch goal |
+| Status chat and new tickets | Not connected yet: the status agent still reads the original ticket facts | Keeps the measured agent results stable; connecting them is a later step |
+
 ## Cost control
 
 - Pricing used by the cost counter (Vertex AI, global endpoint, standard tier, checked Dec 19, 2026): Gemini 3.5 Flash input $1.50 / 1M tokens, output $9.00 / 1M tokens. Thinking tokens bill as output. Source: https://cloud.google.com/vertex-ai/generative-ai/pricing
@@ -129,4 +142,5 @@ Known limits: an unnamed sentence inherits its topic, so a sentence that is real
 - `--dry-run` prints an estimate without calling Gemini. `MAX_COST_USD` stops a run before it spends more.
 - Every call is logged to `data/generation_log.jsonl` with tokens and cost, including embedding calls (`purpose: embed`, `agent-query`) and agent answers (`purpose: agent`).
 - The agent eval stops before it would spend more than `AGENT_MAX_COST_USD` (default $1.50).
+- Ticket drafting logs every Gemini call with `purpose: tickets` (CLI and evals to `data/generation_log.jsonl`, the API to `var/`), and the API's drafts count against the same `API_MAX_COST_USD`.
 - The API's Gemini answers log to `var/api_generation_log.jsonl` (git-ignored) and stop at `API_MAX_COST_USD` per API process (default $1.00).
