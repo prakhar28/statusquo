@@ -162,7 +162,19 @@ Measured Dec 20, 2026, rules baseline (no model), against the answer key the dat
 | Leak sweep: every person reads every one of the 80 synthetic meetings (1,600 reads) | Every segment returned is inside the reader's access and names no hidden feature |
 | Approvals | Re-checked against the reviewer: a feature, assignee or text outside their access is a 422; someone who can't see the draft gets a 404; a decided draft is a 409 |
 
-Gemini (`gemini-3.5-flash`, thinking low) on the same 10 meetings, run Dec 20 on Prakhar's Mac: 40 / 50 expected tickets found, 2 / 2 trap blockers, 1 / 1 already-tracked blocker, existing ticket named for 38 / 48, owner right on 38 / 38 found, estimate right on 36 / 38, 46 drafts of which 5 aren't in the key (4 design-mock tickets, 1 follow-up), 0 dropped by verify. All 10 misses are one meeting (the Mobile approvals kickoff), where the model returned an empty reply once; the extractor now retries that once. That run cost $2.12 for 96 calls (260K input, 94K output, 98K thinking tokens). Most of the calls were the 200 permission runs, which also called the model; they now use the free extractor.
+Gemini (`gemini-3.5-flash`, thinking low) on the same 10 meetings, two runs on Prakhar's Mac:
+
+| Check | Run 1 (Dec 20) | Run 2 (Dec 22, with the empty-reply retry) |
+|---|---|---|
+| Expected tickets found | 40 / 50 | 32 / 50 |
+| Trap blockers with no ticket | 2 / 2 | 2 / 2 |
+| Blocker already tracked (BILL-124) | 1 / 1 | 1 / 1 |
+| Existing ticket named | 38 / 48 | 30 / 48 |
+| Owner / estimate right (of found) | 38 / 38, 36 / 38 | 30 / 30, 28 / 30 |
+| Drafts, not in the key, dropped by verify | 46, 5, 0 | 38, 5, 0 |
+| Cost | $2.12, 96 calls (the 200 permission runs also called the model; they now use the free extractor) | $0.14, 10 calls (28.6K input, 7.6K output, 3.2K thinking tokens) |
+
+The misses aren't stable. In run 1, the Mobile approvals kickoff came back empty once (10 misses). In run 2 that kickoff scored 10 / 10, but the self-serve checkout and SSO + SCIM kickoffs each came back with only the designer's mock ticket and none of the engineering work (18 misses). Every blocker case was right in both runs. Making kickoff extraction consistent is open work.
 
 The rules baseline is weak at turning kickoff talk into ticket titles, which is the model's job.
 
