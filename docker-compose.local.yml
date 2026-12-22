@@ -1,0 +1,26 @@
+# Model answers from a model running on this Mac (LM Studio), instead of Gemini. Free:
+# every answer's tokens are still logged in var/api_generation_log.jsonl, at $0.
+#   1. LM Studio > Developer: load a chat model (Context Length 32768+) and an embedding
+#      model (text-embedding-nomic-embed-text-v1.5), then Start Server (port 1234).
+#   2. Once, for local vectors:  EMBED_MODEL=text-embedding-nomic-embed-text-v1.5 python -m statusquo embed
+#   3. docker compose -f docker-compose.yml -f docker-compose.local.yml up -d --build
+# The loader reloads the database when EMBED_MODEL's vectors differ from what it holds.
+x-local: &local
+  LLM_PROVIDER: local
+  LOCAL_LLM_BASE_URL: http://host.docker.internal:1234/v1   # LM Studio on the Mac, seen from Docker
+  LOCAL_LLM_MODEL: ${LOCAL_LLM_MODEL:-}                      # empty: the first chat model LM Studio has loaded
+  EMBED_MODEL: ${EMBED_MODEL:-text-embedding-nomic-embed-text-v1.5}
+services:
+  loader:
+    environment:
+      DATABASE_URL: postgresql://statusquo:statusquo@db:5432/statusquo
+      EMBED_MODEL: ${EMBED_MODEL:-text-embedding-nomic-embed-text-v1.5}
+  api:
+    environment:
+      <<: *local
+      STATUSQUO_ALLOW_MODEL: "1"
+      API_COST_DIR: /app/var
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./var:/app/var

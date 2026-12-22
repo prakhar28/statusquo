@@ -117,7 +117,57 @@ def load(url: str | None = None, use_hash: bool = False, with_raw: bool = True) 
                 "tickets": len(tickets), "index_version": store.manifest["version"]}
         cur.execute("INSERT INTO sq.meta VALUES ('load', %s)", (json.dumps(meta),))
         conn.commit()
+        meta["mock_jira"] = load_tickets_schema(conn, {e.id: e.scope for e in items})
     return meta
+
+
+def load_tickets_schema(conn, ev_scope: dict[str, frozenset]) -> dict:
+    """Schema tix (meeting-to-tickets and the mock Jira). Kept across reloads: it seeds the
+    synthetic Jira issues only where missing, and never removes approved tickets."""
+    cur = conn.cursor()
+    cur.execute((ROOT / "db" / "tickets_schema.sql").read_text())
+    jira = json.loads((DATA / "artifacts" / "jira.json").read_text())["issues"]
+    rows, nxt = [], {}
+    for i in jira:
+        n = int(i["key"].split("-")[1])
+        nxt[i["project"]] = max(nxt.get(i["project"], 0), n + 1)
+        scope = ev_scope.get(f"jira:{i['key']}")
+        if not scope:
+            continue
+        m = re.search(r"Estimate:\s*([\d.]+)d", i.get("description") or "")
+        rows.append((i["key"], i["project"], sorted(scope), i["issuetype"], i["summary"], i.get("description") or "",
+                     i["status"], i["assignee"], i["reporter"], i["labels"], float(m.group(1)) if m else None,
+                     i.get("duedate"), json.dumps(i.get("links") or []), i["created"]))
+    cur.executemany(
+        "INSERT INTO tix.issues (key, project, scope, issuetype, summary, description, status, assignee, reporter, "
+        "labels, estimate_days, duedate, links, created) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) "
+        "ON CONFLICT (key) DO NOTHING", rows)
+    cur.executemany("INSERT INTO tix.counters VALUES (%s, %s) ON CONFLICT (project) DO UPDATE "
+                    "SET next = GREATEST(tix.counters.next, excluded.next)", sorted(nxt.items()))
+    cur.execute("SELECT count(*) FILTER (WHERE origin = 'seed'), count(*) FILTER (WHERE origin <> 'seed') FROM tix.issues")
+    seeded, approved = cur.fetchone()
+    conn.commit()
+    return {"seeded_issues": seeded, "approved_issues": approved}
+
+
+def ensure_tickets(url: str | None = None) -> dict:
+    """Apply schema tix to an already loaded database (e.g. a Docker volume from before it existed)."""
+    store = IndexStore()
+    scope = {e.id: e.scope for k in store.manifest["partitions"] for e in store.load(k)}
+    with connect(url or OWNER_URL, autocommit=False) as conn:
+        return load_tickets_schema(conn, scope)
+
+
+def reset_tickets(url: str | None = None) -> None:
+    """Remove every upload, run, draft and approved ticket (tests, demo reset)."""
+    with connect(url or OWNER_URL) as conn, conn.cursor() as cur:
+        cur.execute("DELETE FROM tix.issues WHERE origin <> 'seed'")
+        cur.execute("DELETE FROM tix.drafts")
+        cur.execute("DELETE FROM tix.runs")
+        cur.execute("DELETE FROM tix.meetings")
+        cur.execute("UPDATE tix.counters c SET next = coalesce((SELECT max(split_part(key, '-', 2)::int) + 1 "
+                    "FROM tix.issues i WHERE i.project = c.project), c.next)")
+        conn.commit()
 
 
 def needs_load(url: str | None = None) -> bool:

@@ -30,7 +30,14 @@
 
 <div id="app" class="screen" hidden>
   <header>
-    <div class="brand">StatusQuo</div>
+    <div class="brand-row">
+      <div class="brand">StatusQuo</div>
+      <nav class="tabs" role="tablist">
+        <button type="button" class="tab active" data-view="chat" role="tab">Status chat</button>
+        <button type="button" class="tab" data-view="meetings" role="tab">Meetings to tickets</button>
+        <button type="button" class="tab" data-view="jira" role="tab">Mock Jira</button>
+      </nav>
+    </div>
     <div class="who">
       <span id="who-name"></span>
       <span id="who-role" class="badge"></span>
@@ -43,16 +50,44 @@
   <div class="layout">
     <main>
       <div id="scope" class="scope"></div>
+      <section id="view-meetings" class="view" hidden>
+        <div class="meetings-layout">
+          <div class="meeting-list">
+            <div class="list-head"><strong>Meetings</strong><button id="upload-open" type="button" class="ghost small">Upload transcript</button></div>
+            <form id="upload-form" class="upload" hidden>
+              <input id="up-title" placeholder="Meeting title" maxlength="120" required>
+              <div class="row"><input id="up-date" type="date" required>
+                <select id="up-context" aria-label="What the meeting is about"></select></div>
+              <textarea id="up-text" rows="8" placeholder="[00:01] Jae Park: I'm blocked on MOB-105 because…&#10;Ravi Iyer: I can take the empty state, about two days." required></textarea>
+              <div class="row"><input id="up-file" type="file" accept=".txt,.json,.vtt,text/plain,application/json">
+                <button type="submit" id="up-btn">Upload</button></div>
+              <p class="muted small">Only the parts about features you can see are saved. Talk that names no feature counts as the topic you pick above.</p>
+              <p id="up-msg" class="small" role="status"></p>
+            </form>
+            <div id="meeting-items"></div>
+          </div>
+          <div id="meeting-detail" class="meeting-detail">
+            <p class="muted">Pick a meeting to draft tickets from it.</p>
+          </div>
+        </div>
+      </section>
+      <section id="view-jira" class="view" hidden>
+        <div class="list-head"><strong>Mock Jira</strong>
+          <label class="small muted"><input id="jira-all" type="checkbox"> Show the existing tickets too</label></div>
+        <div id="jira-table"></div>
+      </section>
+      <section id="view-chat" class="view">
       <div id="thread" class="thread" aria-live="polite"></div>
       <div id="suggestions" class="suggestions"></div>
       <form id="ask-form" class="ask">
         <textarea id="question" rows="2" maxlength="500" placeholder="Ask about status, blockers or dates…" required></textarea>
         <div class="ask-row">
           <label>As of <input id="as-of" type="date"></label>
-          <label id="model-label" hidden><input id="use-model" type="checkbox"> Answer with Gemini (costs money)</label>
+          <label id="model-label" hidden><input id="use-model" type="checkbox"><span id="model-label-text"> Answer with Gemini (costs money)</span></label>
           <button id="ask-btn" type="submit">Ask</button>
         </div>
       </form>
+      </section>
     </main>
     <aside id="source-panel" hidden>
       <div class="panel-head"><strong id="source-title"></strong><button id="source-close" class="ghost" aria-label="Close">×</button></div>
