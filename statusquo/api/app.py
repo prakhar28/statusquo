@@ -432,11 +432,21 @@ def create_app(settings: ApiSettings | None = None, verifier: Verifier | None = 
 
     # -------------------------------------------------------------- web app
     if WEB.exists():
-        app.mount("/static", StaticFiles(directory=WEB), name="static")
+        # no-cache: browsers may keep a copy but must check it (ETag) on every load. Without it
+        # they can run last week's app.js against today's API after an upgrade.
+        fresh = {"Cache-Control": "no-cache"}
+
+        class FreshStatic(StaticFiles):
+            def file_response(self, *args, **kw):
+                resp = super().file_response(*args, **kw)
+                resp.headers.update(fresh)
+                return resp
+
+        app.mount("/static", FreshStatic(directory=WEB), name="static")
 
         @app.get("/", include_in_schema=False)
         def index():
-            return FileResponse(WEB / "index.html")
+            return FileResponse(WEB / "index.html", headers=fresh)
 
     return app
 
