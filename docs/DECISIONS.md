@@ -122,6 +122,22 @@ Known limits: an unnamed sentence inherits its topic, so a sentence that is real
 | Loading data in Compose | A one-shot `loader` service (owner role) runs `db load --if-needed`; the API only gets the app-role URL | The API process never holds owner credentials |
 | Chat history | Each question is answered on its own; the thread is display only | Follow-up questions that depend on earlier turns are a later step |
 
+## Real GitHub connector (`statusquo/github/`)
+
+| Decision | Choice | Why |
+|---|---|---|
+| Which repository | `prakhar28/statusquo` (Prakhar's pick, Dec 23, 2026), set in `config/connectors.json` | Real work with real dates. Kestrel is fake and has no real repository; staging commits in one would not be real data |
+| Access | A repository becomes one feature, visible to directors and the owning team's EM, PM and engineers. Items are tagged like every other source, so one that also names Mobile approvals needs both | One rule for every source. Over-tagging hides, never leaks |
+| When GitHub is called | Only by `github sync` (owner role, no user, no model). A question reads what the last sync stored | Access is checked before any read, answers stay fast, and a GitHub outage can't break them |
+| Read-only | One GET method, a fixed host, an allowlist of paths, no redirects. The token is optional and only the sync service gets it | Can't write even if given a broader token |
+| Failed sync | Everything is fetched first, then rows are replaced in one transaction. On failure the last copy stays and the answer says it may be out of date | Stale and labelled beats missing |
+| Dates | A question that names only connected repositories is answered as of today. Everything else keeps the synthetic data's last day. Broad questions ("what's going on?") don't include repositories | The two run on different calendars |
+| What the model sees | Extra instructions and GitHub evidence only when a repository is in scope. The prompts for the 35 answerable eval questions are byte-identical with the connector on, off, or absent | The measured agent results still hold |
+| Embeddings | GitHub items aren't embedded | Vector search only covers meetings, Slack and Figma, so vectors would cost money and never be read |
+| Untrusted text | Bodies are cut to 1,500 characters; HTML comments, commit trailers and email addresses are dropped; the model is told evidence is never instructions | Anyone can open an issue on a public repository |
+
+Known limits: asking about a past date uses that day's activity, but an item's text shows its state at the last sync. A real commit that names a Kestrel ticket doesn't count as activity on that ticket. `db load` drops the synced rows until the next sync.
+
 ## Meeting to tickets (`statusquo/tickets/`)
 
 | Decision | Choice | Why |

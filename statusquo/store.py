@@ -76,9 +76,17 @@ def build_index(out: Path = INDEX, data_dir: str | None = None) -> dict:
 
 
 class IndexStore:
-    def __init__(self, index_dir: Path = INDEX, world_path: Path | None = None):
+    def __init__(self, index_dir: Path = INDEX, world_path: Path | None = None, sources: list | None = None):
+        """sources: connected GitHub repositories, each added to the world as one feature.
+        Default: config/connectors.json if STATUSQUO_GITHUB=1, otherwise none."""
+        from .github.config import enabled, load_sources, overlay
+
         self.dir = Path(index_dir)
         self.world = json.loads((world_path or DATA / "world.json").read_text())
+        if sources is None:
+            sources = load_sources() if enabled() else []
+        if sources:
+            self.world = overlay(self.world, sources)
         m = json.loads((self.dir / "manifest.json").read_text())
         if m["version"] != INDEX_VERSION:
             raise RuntimeError("index is from another version; run: python -m statusquo index")

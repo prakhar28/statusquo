@@ -126,6 +126,21 @@ Measured on the committed dataset (Dec 20, 2026). Retrieval rows: local Postgres
 
 The rules baseline's heuristics were written while looking at this dataset, so its score shows the checks work here, not that they generalize. Gemini gets the same check results plus the evidence, and also scored 18 / 18. It corrected the checks' projection for SSO + SCIM (Nov 9, matching the answer key, where the rules said Nov 16). Both miss on Offline mode: the answer key says no date can be projected because nobody is working on it, and both still give one. There is no held-out dataset yet. Full per-question results: `data/evals/agent_results.json`.
 
+## Real GitHub data (read-only)
+
+StatusQuo also reads one real repository: this one. `docker compose up -d --build` starts a `github-sync` service that copies its pull requests, reviews, commits and issues into Postgres every 30 minutes. Sign in as **Elena Ruiz** and ask "What's happening in the StatusQuo repo?": you get the open pull requests and how long they've waited, what merged in the last 7 days, and a link to each on GitHub. Switch to **Omar Haddad** and the same question is refused with zero database queries.
+
+```bash
+python -m statusquo github sync                                                # one sync (no token needed for a public repo)
+STATUSQUO_GITHUB=1 python -m statusquo agent --as elena "What's the status of the StatusQuo repo?"
+```
+
+- **Read-only:** the client sends only GET requests, and only to the commit, pull request, review and issue paths of the repositories in `config/connectors.json`.
+- **Same permission rule:** each repository is one feature. Directors and the owning team's EM, PM and engineers can see it. An item that also names a Kestrel feature needs access to that feature too. GitHub is never called while someone waits; a question reads the last sync, under row-level security.
+- **No verdict:** a repository has no Jira tickets or due date here, so StatusQuo reports what GitHub shows and says it can't judge on track or late.
+
+Measured Dec 23, 2026: one sync of this repository took 6.6 s and 11 API requests, and stored 6 pull requests, 28 commits and 0 issues.
+
 ## Meeting to tickets
 
 Open **Meetings to tickets** in the web app, pick a meeting (or upload a transcript), and press **Draft tickets**. StatusQuo proposes Jira tickets from what was said: work someone took on, with owner and estimate when they were stated, and every blocker raised, as a Bug that blocks the right ticket. Each draft quotes the line it came from and says when the work is already tracked ("already tracked as BILL-124", or "looks like MOB-119"). You edit, approve or reject each one. Approving creates the ticket in the mock Jira (Postgres, `tix.issues`, next key in the team's project), with you as reporter, the blocked-ticket link and the source meeting.

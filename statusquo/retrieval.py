@@ -66,7 +66,11 @@ class Retriever:
         self.guard = LeakGuard(self.store)
         w = self.store.world
         self.tagger = Tagger(w, self.store.ticket_feature)
-        self.team_features = {t["id"]: {f["id"] for f in w["features"] if f["team"] == t["id"]} for t in w["teams"]}
+        # A connected repository runs on today's date, the synthetic data on October's, so it
+        # is only read when the question names it: not for "the Platform team" or "everything".
+        self.connected = {f["id"] for f in w["features"] if f.get("connected")}
+        self.team_features = {t["id"]: {f["id"] for f in w["features"] if f["team"] == t["id"]} - self.connected
+                              for t in w["teams"]}
         self.names: dict[str, str] = {}
         for p in w["people"]:
             self.names[p["name"].lower()] = p["id"]
@@ -115,7 +119,7 @@ class Retriever:
                 wanted |= shared
                 person_filter.add(pid)
         if not named_any:
-            wanted = set(visible)          # "what's going on?" -> everything they can see
+            wanted = set(visible) - self.connected   # "what's going on?" -> everything they can see
         return viewer, wanted, person_filter
 
     def retrieve(self, asker: str, question: str, as_of: str | None = None,

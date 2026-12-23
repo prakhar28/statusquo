@@ -13,6 +13,8 @@ Same contract as retrieval.Retriever (and the same evals pass against it):
 """
 from __future__ import annotations
 
+from datetime import timezone
+
 import numpy as np
 
 from .access import Viewer
@@ -119,6 +121,32 @@ class DbRetriever(Retriever):
         for r in rows:
             r["estimate_days"] = float(r["estimate_days"]) if r["estimate_days"] is not None else None
         return rows
+
+    def github(self, viewer: Viewer, wanted: set[str]) -> dict[str, dict]:
+        """Connected repositories by feature: when each was last synced, and the facts about
+        every item in it this person may see."""
+        feats = sorted(wanted & viewer.features & self.connected)
+        out: dict[str, dict] = {f: {"synced_at": None, "error": None, "cut_short": [], "items": []} for f in feats}
+        if not feats:
+            return out
+        with self._session(viewer) as cur:
+            cur.execute("SELECT to_regclass('sq.github_items') IS NOT NULL")
+            if not cur.fetchone()[0]:
+                return out          # never synced
+            cur.execute("SELECT feature, synced_at, error, cut_short FROM sq.github_sync WHERE feature = ANY(%s)", (feats,))
+            for f, at, err, cut in cur.fetchall():
+                out[f].update(synced_at=at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") if at else None,
+                              error=err, cut_short=cut)
+            cur.execute("SELECT i.feature, i.id, i.kind, i.number, i.author, i.draft, i.url, i.activity, i.scope, e.title "
+                        "FROM sq.github_items i JOIN sq.evidence e USING (id) "
+                        "WHERE i.scope <@ %(visible)s AND i.feature = ANY(%(feats)s)",
+                        {"visible": sorted(viewer.features), "feats": feats})
+            cols = [d.name for d in cur.description]
+            rows = [dict(zip(cols, r)) for r in cur.fetchall()]
+        self._note({frozenset(r["scope"]) for r in rows})
+        for r in rows:
+            out[r["feature"]]["items"].append(r)
+        return out
 
     def embedder_name(self) -> str:
         with self.conn.cursor() as cur:

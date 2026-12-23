@@ -329,3 +329,51 @@ def projection(feature: str, tickets: list[dict], as_of: date, open_blocker: boo
         verdict = "off_track"
     res.update(projected_date=str(proj), verdict=verdict, slack_working_days=slack)
     return res
+
+
+# ------------------------------------------------------------------ connected GitHub repositories
+
+RECENT_DAYS = 7
+
+
+def github_activity(feature: str, repo: str, data: dict, released: set[str], as_of: date) -> dict:
+    """What a real repository shows as of a day: open pull requests with how long they've
+    waited, what merged in the last 7 days, open issues, and the last activity. `released`
+    limits it to items the access-filtered read returned, so everything here can be cited."""
+    since = as_of - timedelta(days=RECENT_DAYS)
+    open_prs, merged, issues, commits, last = [], [], [], [], None
+    for i in data["items"]:
+        acts = [a for a in i["activity"] if d(a["at"]) <= as_of]
+        if i["id"] not in released or not acts:
+            continue
+        if last is None or acts[-1]["at"] > last["at"]:
+            last = {"at": acts[-1]["at"], "citation": i["id"]}
+        what = {a["what"] for a in acts}
+        row = {"number": i["number"], "title": i["title"], "author": i["author"], "opened": acts[0]["at"][:10],
+               "url": i["url"], "citation": i["id"]}
+        if i["kind"] == "commit":
+            if i["number"] is None and d(acts[-1]["at"]) > since:   # on the default branch
+                commits.append(i["id"])
+        elif "pr_merged" in what:
+            at = next(a["at"] for a in acts if a["what"] == "pr_merged")
+            if d(at) > since:
+                merged.append({**row, "merged": at[:10]})
+        elif "closed" in what:
+            continue
+        elif i["kind"] == "issue":
+            issues.append(row)
+        else:
+            # Commits can be older than the pull request; what counts is the latest of either.
+            opened = next(a["at"] for a in acts if a["what"] == "pr_opened")
+            idle = working_days_between(d(acts[-1]["at"]), as_of)
+            open_prs.append({**row, "opened": opened[:10], "draft": i["draft"],
+                             "reviews": sum(w["what"].startswith("review_") for w in acts),
+                             "idle_working_days": idle, "stale": idle >= STALE_DAYS})
+    open_prs.sort(key=lambda x: (x["opened"], x["number"]))
+    merged.sort(key=lambda x: (x["merged"], x["number"]), reverse=True)
+    issues.sort(key=lambda x: (x["opened"], x["number"]))
+    cites = [x["citation"] for x in open_prs + merged[:3]] + ([last["citation"]] if last else [])
+    return {"feature": feature, "repo": repo, "synced_at": data["synced_at"], "sync_error": data["error"],
+            "cut_short": data["cut_short"], "open_pull_requests": open_prs, "merged_last_7_days": merged,
+            "commits_last_7_days": len(commits), "open_issues": issues,
+            "last_activity": last["at"][:10] if last else None, "citations": list(dict.fromkeys(cites))}
