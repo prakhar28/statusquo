@@ -19,7 +19,7 @@ from __future__ import annotations
 
 import json
 import os
-from datetime import date
+from datetime import date, datetime, timezone
 from typing import Any, TypedDict
 
 from langgraph.graph import END, StateGraph
@@ -32,6 +32,7 @@ from . import checks as C
 from .llm import RulesAnswerer, build_prompt, make_answerer
 
 SNIPPET_CHARS = int(os.environ.get("AGENT_SNIPPET_CHARS", "36000"))
+DATASET_AS_OF = "2026-10-30"   # the synthetic data's last day
 SUBQUERIES = ["{name}: blocked, blocker, waiting on, can't test",
               "{name}: realistic ship date, timeline slipping, lands later",
               "{name}: status update, on track, at risk, behind"]
@@ -40,7 +41,8 @@ SUBQUERIES = ["{name}: blocked, blocker, waiting on, can't test",
 class State(TypedDict, total=False):
     asker: str
     question: str
-    as_of: str
+    as_of: str | None
+    default_as_of: str
     viewer: Viewer
     refused: bool
     reason: str | None
@@ -48,6 +50,7 @@ class State(TypedDict, total=False):
     evidence: dict[str, Any]          # id -> Evidence, everything released to this request
     tickets: list[dict]
     hits: list[dict]
+    github: dict[str, dict]           # connected repositories only
     checks: dict
     prompt: str
     answer: dict
@@ -74,8 +77,12 @@ class StatusAgent:
     def access(self, s: State) -> State:
         viewer, wanted, _ = self.r.plan(s["asker"], s["question"])
         if not wanted:
-            return {"viewer": viewer, "refused": True, "reason": REFUSAL, "wanted": []}
-        return {"viewer": viewer, "refused": False, "reason": None, "wanted": sorted(wanted)}
+            return {"viewer": viewer, "refused": True, "reason": REFUSAL, "wanted": [],
+                    "as_of": s["as_of"] or s["default_as_of"]}
+        # Real repositories are asked about as of today, the synthetic company as of its last day.
+        live = wanted <= self.r.connected
+        as_of = s["as_of"] or (datetime.now(timezone.utc).date().isoformat() if live else s["default_as_of"])
+        return {"viewer": viewer, "refused": False, "reason": None, "wanted": sorted(wanted), "as_of": as_of}
 
     def refuse(self, s: State) -> State:
         return {"answer": {"summary": REFUSAL, "features": [], "blockers": [], "stale_tickets": [], "dates": [],
@@ -89,15 +96,18 @@ class StatusAgent:
         ev = {e.id: e for e in res.evidence}
         tickets = self.r.tickets(v, v.features)   # all visible tickets: "what is the owner doing instead?"
         hits: list[dict] = []
-        if self.embedder is not None:
+        synthetic = wanted - self.r.connected
+        # Vector search covers meetings, Slack and Figma, which a repository has none of.
+        if self.embedder is not None and synthetic:
             fname = {f["id"]: f["name"] for f in self.world["features"]}
-            queries = [s["question"]] + [t.format(name=fname[f]) for f in sorted(wanted) for t in SUBQUERIES]
+            queries = [s["question"]] + [t.format(name=fname[f]) for f in sorted(synthetic) for t in SUBQUERIES]
             vecs = self.embedder.embed(queries, purpose="agent-query")
             for qv in vecs:
                 hits += self.r.search(v, qv, wanted, s["as_of"], k=8, sources=["meeting", "slack", "figma"])
         # Only evidence that the access-filtered read released may be used.
         hits = [h for h in hits if h["evidence_id"] in ev]
-        return {"evidence": ev, "tickets": tickets, "hits": hits,
+        github = self.r.github(v, wanted) if wanted & self.r.connected else {}
+        return {"evidence": ev, "tickets": tickets, "hits": hits, "github": github,
                 "audit": {"db_queries": self.r.queries - q0, "evidence_released": len(ev),
                           "vector_hits": len(hits), **res.audit}}
 
@@ -113,9 +123,14 @@ class StatusAgent:
         blk = C.blockers(ev, mine, wanted, self.tagger, as_of, self.names, self.people_words)
         proj = [C.projection(f, mine, as_of, any(b["feature"] == f and b["status"] == "active" and not b["tracked_in_jira"]
                                                   for b in blk), stale)
-                for f in sorted(wanted)]
-        return {"checks": {"projections": proj, "stale_tickets": stale, "blockers": blk,
-                           "date_claims": claims, "date_conflicts": C.date_conflicts(claims)}}
+                for f in sorted(wanted - self.r.connected)]
+        out = {"projections": proj, "stale_tickets": stale, "blockers": blk,
+               "date_claims": claims, "date_conflicts": C.date_conflicts(claims)}
+        if s["github"]:
+            repo = {f["id"]: f.get("repo") for f in self.world["features"]}
+            out["github"] = [C.github_activity(f, repo[f], g, set(s["evidence"]), as_of)
+                             for f, g in sorted(s["github"].items())]
+        return {"checks": out}
 
     def answer(self, s: State) -> State:
         feats = [f for f in self.world["features"] if f["id"] in s["wanted"]]
@@ -174,6 +189,10 @@ class StatusAgent:
             want_ids += [x["citation"] for x in c["claims"]]
         for x in ch["stale_tickets"]:
             want_ids += x["citations"]
+        for g in ch.get("github", []):
+            want_ids += g["citations"] + [x["citation"] for x in g["merged_last_7_days"] + g["open_issues"]]
+            want_ids += [e.id for e in sorted((e for e in s["evidence"].values() if e.source == "github" and
+                                               g["feature"] in e.scope), key=lambda e: e.at, reverse=True)[:15]]
         want_ids += [h["evidence_id"] for h in sorted(s["hits"], key=lambda h: h["distance"])]
         recent = sorted((e for e in s["evidence"].values() if e.source == "meeting" and
                          ("director_review" in e.id or "empm_sync" in e.id)), key=lambda e: e.at, reverse=True)
@@ -211,8 +230,11 @@ class StatusAgent:
         g.add_edge("verify", END)
         return g.compile()
 
-    def ask(self, asker: str, question: str, as_of: str = "2026-10-30") -> State:
-        return self.graph.invoke({"asker": asker, "question": question, "as_of": as_of})
+    def ask(self, asker: str, question: str, as_of: str | None = None,
+            default_as_of: str = DATASET_AS_OF) -> State:
+        """as_of None: today for a question about a connected repository, else default_as_of."""
+        return self.graph.invoke({"asker": asker, "question": question, "as_of": as_of,
+                                  "default_as_of": default_as_of})
 
 
 def make_agent(model: bool = False, ledger=None) -> StatusAgent:

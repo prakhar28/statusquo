@@ -137,12 +137,14 @@ class Tagger:
     def __init__(self, world: dict, ticket_feature: dict[str, str]):
         self.world = world
         self.ticket_feature = ticket_feature
-        self.team_features = {t["id"]: frozenset(f["id"] for f in world["features"] if f["team"] == t["id"])
+        self.team_features = {t["id"]: frozenset(f["id"] for f in world["features"]
+                                                 if f["team"] == t["id"] and not f.get("connected"))
                               for t in world["teams"]}
         phrases: dict[str, list[str]] = {}
         for f in world["features"]:
             ps = {f["name"].lower(), f["id"].replace("-", " "), f["id"]}
             ps.update(a.lower() for a in ALIASES.get(f["id"], []))
+            ps.update(a.lower() for a in f.get("aliases", []))   # connected repositories
             phrases[f["id"]] = sorted(ps, key=len, reverse=True)
         self.phrases = phrases
         pairs = [(p, fid) for fid, ps in phrases.items() for p in ps] + [(p, None) for p in NOT_FEATURES]

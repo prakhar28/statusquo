@@ -136,11 +136,12 @@ async function enterApp() {
   const scope = $("scope");
   scope.replaceChildren(el("span", "muted", "You can see: "));
   if (!ME.features.length) scope.append(el("span", "chip none", "no features"));
-  for (const f of ME.features) scope.append(el("span", "chip", f.name));
+  for (const f of ME.features) scope.append(el("span", "chip", f.connected ? `${f.name} (live GitHub)` : f.name));
 
   const sg = $("suggestions");
   sg.replaceChildren();
-  for (const q of (ME.role === "director" ? SUGGEST.director : SUGGEST.default)) {
+  const live = ME.features.filter((f) => f.connected).map((f) => `What's happening in the ${f.name} repo?`);
+  for (const q of [...(ME.role === "director" ? SUGGEST.director : SUGGEST.default), ...live]) {
     const b = el("button", "suggest", q);
     b.type = "button";
     b.addEventListener("click", () => { $("question").value = q; $("question").focus(); });
@@ -153,7 +154,7 @@ async function enterApp() {
   const ctx = $("up-context");
   ctx.replaceChildren();
   if (ME.team) { const o = el("option", null, `Team: ${ME.team}`); o.value = ME.team; ctx.append(o); }
-  for (const f of ME.features) { const o = el("option", null, f.name); o.value = f.id; ctx.append(o); }
+  for (const f of ticketFeatures()) { const o = el("option", null, f.name); o.value = f.id; ctx.append(o); }
   showView(VIEW);
 }
 
@@ -172,6 +173,8 @@ function showView(v) {
   if (v === "jira") loadJira();
 }
 
+// Connected GitHub repositories have no Jira project, so tickets can't be filed on them.
+function ticketFeatures() { return ME.features.filter((f) => !f.connected); }
 function featureName(fid) {
   const f = (ME.features || []).find((x) => x.id === fid);
   return f ? f.name : fid;
@@ -308,7 +311,7 @@ function renderDraft(x, segById, m) {
   const type = el("select");
   for (const t of ["Story", "Task", "Bug"]) { const o = el("option", null, t); o.value = t; o.selected = t === x.issuetype; type.append(o); }
   const feat = el("select");
-  for (const f of ME.features) { const o = el("option", null, f.name); o.value = f.id; o.selected = f.id === x.feature; feat.append(o); }
+  for (const f of ticketFeatures()) { const o = el("option", null, f.name); o.value = f.id; o.selected = f.id === x.feature; feat.append(o); }
   const who = el("select");
   const fillWho = () => {
     const cur = who.value || x.assignee || "";
@@ -445,6 +448,10 @@ async function loadJira() {
   }
 }
 
+// Until someone picks a date the server chooses: today for a connected repository, otherwise
+// the last day of the synthetic data.
+let AS_OF_PICKED = false;
+
 async function ask(ev) {
   ev.preventDefault();
   const q = $("question").value.trim();
@@ -461,7 +468,7 @@ async function ask(ev) {
   $("question").value = "";
   $("ask-btn").disabled = true;
   try {
-    const body = { question: q, as_of: $("as-of").value || null, model: $("use-model").checked };
+    const body = { question: q, as_of: AS_OF_PICKED ? $("as-of").value || null : null, model: $("use-model").checked };
     const res = await api("/api/ask", { method: "POST", headers: { "content-type": "application/json" },
                                         body: JSON.stringify(body) });
     bot.replaceChildren(renderAnswer(res));
@@ -492,6 +499,8 @@ function shortSource(id, s) {
   const day = (s.at || "").slice(5, 10);
   const label = { meeting: "Meeting", slack: "Slack", jira: "Jira", github: "GitHub", figma: "Figma", calendar: "Calendar" }[s.source] || s.source;
   if (s.source === "jira") return id.replace("jira:", "");
+  const live = s.url && id.match(/^github:(pr|issue):.*#(\d+)$/);
+  if (live) return `${live[1] === "pr" ? "PR" : "Issue"} #${live[2]}`;
   return `${label} ${day}`;
 }
 
@@ -509,16 +518,33 @@ function renderAnswer(res) {
   for (const f of a.features || []) {
     const row = el("div", "feature");
     const head = el("div", "feature-head");
-    head.append(el("strong", null, nameOf(res, f.feature)), el("span", `verdict ${f.verdict}`, VERDICT[f.verdict] || f.verdict));
+    const gh = (res.github || []).find((g) => g.feature === f.feature);
+    head.append(el("strong", null, nameOf(res, f.feature)),
+                el("span", `verdict ${f.verdict}`, gh ? "No due date to judge" : VERDICT[f.verdict] || f.verdict));
     row.append(head);
     const dates = el("div", "dates muted");
-    dates.textContent = `Projected ${f.projected_date || "can't project"} · Jira due ${f.jira_due || "none"}`;
+    dates.textContent = gh
+      ? `Live from ${gh.repo} · as of ${res.as_of} · synced ${gh.synced_at ? new Date(gh.synced_at).toLocaleString() : "never"}`
+      : `Projected ${f.projected_date || "can't project"} · Jira due ${f.jira_due || "none"}`;
     row.append(dates);
     if (f.reported_status) row.append(el("div", "reported", `Reported: ${f.reported_status}`));
     const reason = el("div", "reason", f.reason);
     reason.append(cites(f.citations, res.sources));
     row.append(reason);
     card.append(row);
+  }
+
+  for (const g of res.github || []) {
+    const item = (label) => (p) => {
+      const li = el("li");
+      li.append(ghLink(p.url, `#${p.number}`), el("span", null, ` ${p.title} (${p.author}, ${label(p)})`));
+      return li;
+    };
+    section(card, "Open pull requests", g.open_pull_requests, item((p) =>
+      `${p.draft ? "draft, " : ""}opened ${p.opened}, ${p.reviews || "no"} review${p.reviews === 1 ? "" : "s"}` +
+      `${p.stale ? `, idle ${p.idle_working_days} working days` : ""}`));
+    section(card, "Merged in the last 7 days", g.merged_last_7_days, item((p) => `merged ${p.merged}`));
+    section(card, "Open issues", g.open_issues, item((p) => `opened ${p.opened}`));
   }
 
   section(card, "Blockers", a.blockers, (b) => {
@@ -591,10 +617,17 @@ function section(card, title, items, render) {
   card.append(ul);
 }
 
+function ghLink(url, text) {
+  const a = el("a", null, text);
+  if (/^https:\/\/github\.com\//.test(url || "")) { a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer"; }
+  return a;
+}
+
 function openSource(id, s) {
   $("source-panel").hidden = false;
   $("source-title").textContent = s ? s.title : id;
   $("source-meta").textContent = s ? `${s.source} · ${s.at || ""} · ${id}` : id;
+  if (s && s.url) $("source-meta").append(document.createTextNode(" · "), ghLink(s.url, "Open on GitHub"));
   $("source-text").textContent = s ? s.text : "(source text not returned)";
 }
 function closeSource() { $("source-panel").hidden = true; }
@@ -605,6 +638,7 @@ async function boot() {
   $("as-of").min = CFG.as_of.min;
   $("as-of").max = CFG.as_of.max;
   $("as-of").value = CFG.as_of.default;
+  $("as-of").addEventListener("change", () => { AS_OF_PICKED = true; });
   $("model-label").hidden = !CFG.gemini;
   if (CFG.model_label) $("model-label-text").textContent = ` Answer with ${CFG.model_label}`;
 

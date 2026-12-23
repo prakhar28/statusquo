@@ -30,7 +30,7 @@ import queue
 import threading
 import time
 from contextlib import asynccontextmanager, contextmanager
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Annotated
 
@@ -192,7 +192,12 @@ def create_app(settings: ApiSettings | None = None, verifier: Verifier | None = 
     world = IndexStore().world
     people = {p["id"]: p for p in world["people"]}
     features = {f["id"]: f for f in world["features"]}
+    connected = {i for i, f in features.items() if f.get("connected")}
     state: dict = {}
+
+    def as_of_max() -> str:
+        """Connected repositories are asked about as of today; the synthetic data ends earlier."""
+        return datetime.now(timezone.utc).date().isoformat() if connected else settings.as_of_default
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
@@ -239,7 +244,7 @@ def create_app(settings: ApiSettings | None = None, verifier: Verifier | None = 
         out = {"firebase": {"projectId": settings.firebase_project, "apiKey": settings.firebase_api_key,
                             "emulatorUrl": settings.public_auth_url if settings.emulator_host else None},
                "gemini": settings.allow_gemini, "model_label": _model_label(), "as_of": {"default": settings.as_of_default,
-                                                          "min": settings.as_of_min, "max": settings.as_of_default},
+                                                          "min": settings.as_of_min, "max": as_of_max()},
                "demo": None}
         if settings.demo:
             out["demo"] = {"password": settings.demo_password,
@@ -255,14 +260,13 @@ def create_app(settings: ApiSettings | None = None, verifier: Verifier | None = 
         assignable = {f: [{"id": q["id"], "name": q["name"]} for q in world["people"]
                           if f in world["access"].get(q["id"], []) and q["role"] != "director"] for f in fs}
         return {"person": p["id"], "name": p["name"], "role": p["role"], "team": p.get("team"),
-                "email": who.email, "features": [{"id": f, "name": features[f]["name"]} for f in fs],
+                "email": who.email, "features": [{"id": f, "name": features[f]["name"], "connected": f in connected} for f in fs],
                 "assignable": assignable}
 
     @app.post("/api/ask")
     def ask(body: AskIn, who: Who):
-        as_of = body.as_of or settings.as_of_default
-        if not settings.as_of_min <= as_of <= settings.as_of_default:
-            raise HTTPException(422, f"as_of must be between {settings.as_of_min} and {settings.as_of_default}")
+        if body.as_of and not settings.as_of_min <= body.as_of <= as_of_max():
+            raise HTTPException(422, f"as_of must be between {settings.as_of_min} and {as_of_max()}")
         use_model = body.model
         if use_model and not settings.allow_gemini:
             raise HTTPException(403, "Model answers are turned off on this server (STATUSQUO_ALLOW_GEMINI=0)")
@@ -277,7 +281,7 @@ def create_app(settings: ApiSettings | None = None, verifier: Verifier | None = 
                 from ..agent.llm import RulesAnswerer
                 answerer, embedder = RulesAnswerer(), HashEmbedder()
             agent = StatusAgent(r, answerer, embedder)
-            s = agent.ask(who.person, body.question, as_of)   # viewer from the token, never the body
+            s = agent.ask(who.person, body.question, body.as_of, settings.as_of_default)   # viewer from the token, never the body
             opened = list(r.store.opened)
         cost = None
         if ledger is not None and ledger.calls:
@@ -384,6 +388,8 @@ def create_app(settings: ApiSettings | None = None, verifier: Verifier | None = 
             f["description"] = f["description"] or ""
             if f["feature"] not in v.features:
                 raise ValueError("you can only file tickets on features you can see")
+            if f["feature"] in connected:
+                raise ValueError("this is a connected GitHub repository: it has no Jira project to file tickets in")
             if f["assignee"] and f["feature"] not in world["access"].get(f["assignee"], []):
                 raise ValueError("the assignee can't see this feature")
             named = tagger.features(f"{f['summary']}\n{f['description']}")
@@ -474,17 +480,22 @@ def _response(s: dict, answerer: str, cost, features: dict, ms: int, opened: lis
     cited += [c.get("citation") for x in a.get("contradictions", []) for c in x.get("claims", [])]
     ev = s.get("evidence") or {}
     tickets = {f"jira:{t['key']}": t for t in s.get("tickets") or []}
+    links = {i["id"]: i["url"] for g in (s.get("github") or {}).values() for i in g["items"]}
     sources = {}
     for i in dict.fromkeys(c for c in cited if c):
         if i in ev:
             e = ev[i]
             sources[i] = {"source": e.source, "at": e.at, "title": e.title,
                           "text": e.text if len(e.text) <= SNIPPET else e.text[:SNIPPET] + "…"}
+            if i in links:
+                sources[i]["url"] = links[i]
         elif i in tickets:
             t = tickets[i]
             sources[i] = {"source": "jira", "at": t.get("created"), "title": f"{t['key']}: {t['summary']}",
                           "text": f"Status {t['status']} · assignee {t['assignee']} · due {t['duedate']}"}
     return {"refused": bool(s.get("refused")), "answer": a, "sources": sources,
             "features_in_scope": [{"id": f, "name": features[f]["name"]} for f in s.get("wanted", []) if f in features],
+            # Connected repositories: exact facts, straight from the check, whoever wrote the answer.
+            "github": (s.get("checks") or {}).get("github", []),
             "verify": s.get("verify", {}), "audit": {**(s.get("audit") or {}), "scopes_read": len(opened)},
             "answerer": answerer, "cost": cost, "ms": ms, "as_of": s.get("as_of")}
