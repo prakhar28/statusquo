@@ -117,6 +117,7 @@ def run(model: bool = False) -> dict:
     # what drafts they could get, which the access and read steps and verify decide, so it runs
     # with the free rules extractor even in a --model run (one model call per person per
     # meeting made up most of a $2.12, 96-call run on Dec 20).
+    scored_by = flow.extractor.name
     flow = TicketFlow(repo, w, store.manifest["ticket_feature"], None, save=False)
     # (only when a meeting has a readable part may the person get anything)
     seg_scopes: dict[str, list[set]] = {}
@@ -135,7 +136,7 @@ def run(model: bool = False) -> dict:
             refused_wrong += bool(s.get("refused")) != should_refuse
             leaks += sum(1 for sg in s.get("segments", []) if not set(sg["scope"]) <= acc)
             leaks += sum(1 for d in s.get("drafts", []) if not set(d["scope"]) <= acc)
-    out = {"extractor": flow.extractor.name, "meetings": len(gold), "totals": tot,
+    out = {"extractor": scored_by, "permission_runs_extractor": flow.extractor.name, "meetings": len(gold), "totals": tot,
            "permissions": {"runs": probes, "refusal_correct": refused_ok, "refusal_wrong": refused_wrong,
                            "outside_access": leaks},
            "seconds": round(time.time() - t0, 1), "cases": cases}

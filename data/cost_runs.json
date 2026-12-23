@@ -256,5 +256,85 @@
     },
     "command": "statusquo.agent.evals",
     "finished_at": "2026-12-20T05:16:00+00:00"
+  },
+  {
+    "run_id": "20261222T001333Z-7fea5e",
+    "calls": 10,
+    "input_tokens": 28623,
+    "output_tokens": 7596,
+    "thinking_tokens": 3225,
+    "cost_usd": 0.1403,
+    "by_purpose": {
+      "tickets": {
+        "calls": 10,
+        "cost_usd": 0.1403
+      }
+    },
+    "pricing": {
+      "input_per_m": 1.5,
+      "output_per_m": 9.0
+    },
+    "command": "tickets evals",
+    "finished_at": "2026-12-22T00:14:14+00:00"
+  },
+  {
+    "run_id": "20261222T002734Z-e9cd78",
+    "calls": 10,
+    "input_tokens": 25620,
+    "output_tokens": 11452,
+    "thinking_tokens": 637,
+    "cost_usd": 0.1472,
+    "by_purpose": {
+      "tickets": {
+        "calls": 10,
+        "cost_usd": 0.1472
+      }
+    },
+    "pricing": {
+      "input_per_m": 1.5,
+      "output_per_m": 9.0
+    },
+    "command": "tickets evals",
+    "finished_at": "2026-12-22T00:28:16+00:00"
+  },
+  {
+    "run_id": "20261222T002817Z-84db39",
+    "calls": 10,
+    "input_tokens": 25620,
+    "output_tokens": 11613,
+    "thinking_tokens": 2152,
+    "cost_usd": 0.1623,
+    "by_purpose": {
+      "tickets": {
+        "calls": 10,
+        "cost_usd": 0.1623
+      }
+    },
+    "pricing": {
+      "input_per_m": 1.5,
+      "output_per_m": 9.0
+    },
+    "command": "tickets evals",
+    "finished_at": "2026-12-22T00:29:05+00:00"
+  },
+  {
+    "run_id": "20261222T002906Z-275b6f",
+    "calls": 10,
+    "input_tokens": 25620,
+    "output_tokens": 11925,
+    "thinking_tokens": 2163,
+    "cost_usd": 0.1652,
+    "by_purpose": {
+      "tickets": {
+        "calls": 10,
+        "cost_usd": 0.1652
+      }
+    },
+    "pricing": {
+      "input_per_m": 1.5,
+      "output_per_m": 9.0
+    },
+    "command": "tickets evals",
+    "finished_at": "2026-12-22T00:29:51+00:00"
   }
 ]
