@@ -37,6 +37,18 @@ services:
       db: { condition: service_healthy }
     restart: "no"
 
+  github-sync:                          # reads the connected repositories every 30 minutes (config/connectors.json)
+    image: statusquo-app
+    pull_policy: never
+    container_name: statusquo-github-sync
+    command: ["python", "-m", "statusquo", "github", "sync", "--every", "1800"]
+    environment:
+      DATABASE_URL: postgresql://statusquo:statusquo@db:5432/statusquo
+      STATUSQUO_GITHUB_TOKEN: ${STATUSQUO_GITHUB_TOKEN:-}   # optional for public repositories
+    depends_on:
+      loader: { condition: service_completed_successfully }
+    restart: unless-stopped
+
   api:
     image: statusquo-app             # built by the loader service above
     pull_policy: never
@@ -49,6 +61,7 @@ services:
       FIREBASE_AUTH_PUBLIC_URL: http://localhost:9099
       STATUSQUO_DEMO: "1"
       STATUSQUO_ALLOW_GEMINI: "0"
+      STATUSQUO_GITHUB: ${STATUSQUO_GITHUB:-1}      # 0 turns the connected repositories off
     ports:
       - "8000:8000"
     depends_on:

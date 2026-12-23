@@ -130,3 +130,4 @@ button.reject { background: transparent; color: var(--bad); border-color: var(--
 table.jira { border-collapse: collapse; width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 12px; font-size: 13px; }
 table.jira th, table.jira td { text-align: left; border-bottom: 1px solid var(--line); padding: 6px 8px; vertical-align: top; }
 @media (max-width: 900px) { .meetings-layout { grid-template-columns: 1fr; } .meeting-list { position: static; max-height: none; } }
+#source-text { overflow-wrap: anywhere; }

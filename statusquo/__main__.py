@@ -8,6 +8,7 @@
     python -m statusquo db load --if-needed                skip if this dataset is already loaded
     python -m statusquo users seed                         demo users in the Firebase Auth emulator
     python -m statusquo serve [--port 8000]                API + web app
+    python -m statusquo github sync [--every SECONDS]      copy the connected GitHub repositories (read-only)
     python -m statusquo tickets --as <person> <meeting id> [--model] [--save]   draft tickets from a meeting
 """
 from __future__ import annotations
@@ -38,6 +39,9 @@ def main(argv=None) -> int:
     db.add_argument("action", choices=["load"])
     db.add_argument("--hash", action="store_true", help="offline hash vectors instead of the committed cache")
     db.add_argument("--if-needed", action="store_true", help="do nothing if this dataset is already loaded")
+    gh = sub.add_parser("github", help="the read-only GitHub connector (config/connectors.json)")
+    gh.add_argument("action", choices=["sync"])
+    gh.add_argument("--every", type=int, default=None, help="keep syncing, this many seconds apart (60 or more)")
     us = sub.add_parser("users", help="Firebase Auth emulator users")
     us.add_argument("action", choices=["seed"])
     sv = sub.add_parser("serve", help="run the API and web app")
@@ -46,7 +50,7 @@ def main(argv=None) -> int:
     ag = sub.add_parser("agent", help="ask the status agent (Postgres must be loaded)")
     ag.add_argument("question")
     ag.add_argument("--as", dest="asker", required=True)
-    ag.add_argument("--as-of", default="2026-10-30")
+    ag.add_argument("--as-of", default=None, help="YYYY-MM-DD; default: today for a connected repository, else 2026-10-30")
     ag.add_argument("--model", action="store_true", help="answer with the model from LLM_PROVIDER (gemini costs money, local is free); default: rules baseline")
     ag.add_argument("--json", action="store_true")
     tk = sub.add_parser("tickets", help="draft tickets from a meeting (Postgres must be loaded)")
@@ -98,6 +102,11 @@ def main(argv=None) -> int:
             return 0
         print(json.dumps(load(use_hash=args.hash), indent=2))
         return 0
+    if args.cmd == "github":
+        if args.every is not None and args.every < 60:
+            ap.error("--every must be 60 or more")
+        from .github.sync import main_sync
+        return main_sync(args.every)
     if args.cmd == "users":
         from .api.auth import seed_users
         from .api.settings import ApiSettings

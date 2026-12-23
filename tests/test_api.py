@@ -70,6 +70,15 @@ def test_demo_mode_needs_the_emulator():
         settings(emulator_host=None).check()
 
 
+def test_browsers_recheck_the_web_app_on_every_load():
+    c = client()
+    for path in ("/", "/static/app.js", "/static/style.css"):
+        assert c.get(path).headers["cache-control"] == "no-cache", path
+    etag = c.get("/static/app.js").headers["etag"]
+    again = c.get("/static/app.js", headers={"if-none-match": etag})
+    assert again.status_code == 304 and again.headers["cache-control"] == "no-cache"
+
+
 def test_production_settings_pass():
     settings(firebase_project="statusquo-518219", emulator_host=None, demo=False).check()
 
