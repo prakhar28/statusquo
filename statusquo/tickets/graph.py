@@ -16,7 +16,8 @@ extract  Gemini (or the rules baseline) proposes drafts from exactly what read r
 verify   deterministic: drops a draft that cites nothing it was given, whose feature isn't
          in the person's access and in the cited segments, or whose text names a feature
          outside their access (leak guard). Clears an assignee who can't see the feature,
-         keys that aren't visible tickets, and flags look-alikes of existing tickets.
+         keys that aren't visible tickets, and flags look-alikes of existing tickets. Lists
+         blockers the code finds in the transcript that the model drafted nothing for.
 save     writes the run and its drafts, as the person, under row-level security.
 Nothing reaches the mock Jira until a person approves a draft (repo.decide).
 """
@@ -57,6 +58,7 @@ class State(TypedDict, total=False):
     raw: dict
     drafts: list[dict]
     dropped: list[dict]
+    missed_blockers: list[dict]
     run: dict
     audit: dict
     started: float
@@ -184,7 +186,19 @@ class TicketFlow:
                          "quote": str(t.get("quote") or "").strip()[:300], "citations": cites,
                          "confidence": t.get("confidence") if t.get("confidence") in ("high", "medium", "low") else None,
                          "scope": sorted({feature} | (self.tagger.features(text) & v.features)), "notes": notes})
-        return {"drafts": kept, "dropped": dropped}
+        return {"drafts": kept, "dropped": dropped, "missed_blockers": self._missed_blockers(s["segments"], kept)}
+
+    def _missed_blockers(self, segments: list[dict], drafts: list[dict]) -> list[dict]:
+        """Lines naming a blocked ticket that no blocker draft covers: the model overlooked them, or
+        something in the transcript talked it out of them. For the reviewer; nothing is drafted."""
+        if isinstance(self.extractor, RulesExtractor):
+            return []
+        found = RulesExtractor().extract_segments(segments, {"names": self.names, "tagger": self.tagger,
+                                                             "ticket_feature": self.ticket_feature})["tickets"]
+        mine = [d for d in drafts if d["kind"] == "blocker"]
+        return [{"feature": t["feature"], "quote": t["quote"], "blocks": t["blocks"], "citations": t["citations"]}
+                for t in found if t["kind"] == "blocker" and t["blocks"]
+                and not any(set(d["blocks"]) & set(t["blocks"]) or set(d["citations"]) & set(t["citations"]) for d in mine)]
 
     def save(self, s: State) -> State:
         v = s["viewer"]
@@ -207,7 +221,7 @@ class TicketFlow:
         return {k: x[k] for k in ("cost_usd", "input_tokens", "output_tokens", "thinking_tokens", "calls")}
 
     def refuse(self, s: State) -> State:
-        return {"drafts": [], "dropped": [], "segments": [], "run": None}
+        return {"drafts": [], "dropped": [], "missed_blockers": [], "segments": [], "run": None}
 
     def _build(self):
         g = StateGraph(State)

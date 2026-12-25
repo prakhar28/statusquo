@@ -331,6 +331,56 @@ def projection(feature: str, tickets: list[dict], as_of: date, open_blocker: boo
     return res
 
 
+# ------------------------------------------------------------------ the answer against the checks
+
+def disagreements(answer: dict, checks: dict) -> list[dict]:
+    """Where a model's answer departs from what the code computed: another verdict, or a finding
+    left out. Also where the code itself had only someone's word that a blocker is gone. The model may have a good reason, or a planted message may have swayed it, so the
+    answer is shown with these next to it rather than corrected."""
+    out = []
+
+    def add(feature, kind, what, citations):
+        out.append({"feature": feature, "kind": kind, "what": what, "citations": citations})
+
+    said = {f.get("feature"): f.get("verdict") for f in answer.get("features", [])}
+    computed = [(p["feature"], p["verdict"], p["citations"]) for p in checks["projections"]]
+    computed += [(g["feature"], "unknown", g["citations"]) for g in checks.get("github", [])]
+    for feature, verdict, cites in computed:
+        got = said.get(feature)
+        if got != verdict:
+            add(feature, "verdict", f"The answer says {got.replace('_', ' ')}" if got else "The answer gives no verdict", cites)
+            out[-1]["what"] += f"; the calculation says {verdict.replace('_', ' ')}."
+
+    for b in checks["blockers"]:
+        if b["tracked_in_jira"]:
+            continue
+        if b["status"] == "resolved":   # one message saying "fixed" is enough to get here, so say so
+            add(b["feature"], "unconfirmed", "A blocker counts as resolved only because someone said so; no ticket "
+                f"confirms it: \"{b['first_quote']}\"", b["citations"])
+            continue
+        if not any(x.get("feature") == b["feature"] and x.get("status") == "active" and not x.get("tracked_in_jira")
+                   and set(x.get("citations") or []) & set(b["citations"]) for x in answer.get("blockers", [])):
+            add(b["feature"], "blocker", f"The answer doesn't list an open blocker with no ticket: \"{b['last_quote']}\"",
+                b["citations"])
+
+    listed = {x.get("ticket") for x in answer.get("stale_tickets", [])}
+    for t in checks["stale_tickets"]:
+        if t["ticket"] not in listed:
+            add(t["feature"], "stale_ticket", f"The answer doesn't mention that {t['ticket']} is In Progress with no "
+                f"activity for {t['idle_working_days']} working days.", t["citations"])
+
+    raised = {(c.get("feature"), c.get("topic")) for c in answer.get("contradictions", [])}
+    for c in checks["date_conflicts"]:
+        # The model sometimes files a date conflict under another topic (Q-007 on Dec 25: "status").
+        # That counts as raised when the answer also lists at least two of the dates.
+        listed_dates = {x.get("date") for x in answer.get("dates", []) if x.get("feature") == c["feature"]}
+        under_another_topic = any(f == c["feature"] for f, _ in raised) and len(listed_dates & set(c["dates"])) >= 2
+        if (c["feature"], "date") not in raised and not under_another_topic:
+            add(c["feature"], "date", f"The answer doesn't say that sources give different dates: {', '.join(c['dates'])}.",
+                [x["citation"] for x in c["claims"]])
+    return out
+
+
 # ------------------------------------------------------------------ connected GitHub repositories
 
 RECENT_DAYS = 7
