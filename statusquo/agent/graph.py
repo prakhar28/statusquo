@@ -13,7 +13,9 @@ cross_check  deterministic checks (checks.py) over what gather returned.
 answer       Gemini (or the rules baseline) writes a structured answer from the
              permitted evidence, ticket facts and check results.
 verify       drops any citation that isn't evidence this asker was given, and re-runs
-             the leak guard on the answer text. Records what it dropped.
+             the leak guard on the answer text. Records what it dropped, and where the
+             answer disagrees with cross_check (checks.disagreements), so that a model
+             swayed by a planted message can't do it quietly.
 """
 from __future__ import annotations
 
@@ -86,7 +88,8 @@ class StatusAgent:
 
     def refuse(self, s: State) -> State:
         return {"answer": {"summary": REFUSAL, "features": [], "blockers": [], "stale_tickets": [], "dates": [],
-                           "contradictions": []}, "evidence": {}, "verify": {"dropped_citations": 0, "guard_hits": []},
+                           "contradictions": []}, "evidence": {},
+                "verify": {"dropped_citations": 0, "guard_hits": [], "disagreements": []},
                 "audit": {"db_queries": 0}}
 
     def gather(self, s: State) -> State:
@@ -142,6 +145,11 @@ class StatusAgent:
     def verify(self, s: State) -> State:
         allowed = set(s["evidence"]) | {f"jira:{t['key']}" for t in s["tickets"]}
         a = s["answer"]
+        # The model sometimes writes a feature's name where its id belongs. Same feature, so use the id.
+        ids = {f["name"].lower(): f["id"] for f in self.world["features"]}
+        for sec in ("features", "blockers", "dates", "contradictions"):
+            for item in a.get(sec, []):
+                item["feature"] = ids.get(str(item.get("feature")).strip().lower(), item.get("feature"))
         dropped: list[str] = []
 
         def keep(ids):
@@ -161,11 +169,12 @@ class StatusAgent:
                    if not x.get("citations")]
         hidden = set(self.tagger.features(json.dumps(a))) - s["viewer"].features
         guard = [m for m, f in self.tagger.matches(json.dumps(a)) if f in hidden]
+        differs = [] if guard else C.disagreements(a, s["checks"])
         if guard:  # never return an answer that names something the asker can't see
             a = {"summary": "Answer withheld: it referred to data outside your access.", "features": [],
                  "blockers": [], "stale_tickets": [], "dates": [], "contradictions": []}
         return {"answer": a, "verify": {"dropped_citations": len(dropped), "dropped": dropped[:20],
-                                        "uncited_findings": uncited, "guard_hits": guard}}
+                                        "uncited_findings": uncited, "guard_hits": guard, "disagreements": differs}}
 
     # ------------------------------------------------------------------ helpers
     def _prompt(self, s: State, feats: list[dict]) -> str:
@@ -259,6 +268,10 @@ def render(state: State) -> str:
     if state.get("refused"):
         return a["summary"]
     out = [a["summary"], ""]
+    differs = state["verify"]["disagreements"]
+    if differs:
+        out += ["Check this answer:"]
+        out += [f"- {x['feature']}: {x['what']} [{', '.join(x['citations'][:4])}]" for x in differs] + [""]
     for f in a.get("features", []):
         out.append(f"- **{f['feature']}**: {f['verdict']} (projected {f.get('projected_date')}, due {f.get('jira_due')}). "
                    f"{f['reason']} [{', '.join(f['citations'])}]")
