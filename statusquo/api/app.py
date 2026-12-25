@@ -372,7 +372,7 @@ def create_app(settings: ApiSettings | None = None, verifier: Verifier | None = 
                  len(s["drafts"]), len(s["dropped"]), s["run"]["extractor"], cost and cost["usd"])
         return {"refused": False, "run": s["run"], "drafts": [public_draft(d) for d in s["drafts"]],
                 "notes": {d["id"]: d["notes"] for d in s["drafts"] if d.get("notes")},
-                "dropped": s["dropped"], "audit": s["audit"], "cost": cost}
+                "dropped": s["dropped"], "missed_blockers": s["missed_blockers"], "audit": s["audit"], "cost": cost}
 
     @app.get("/api/drafts")
     def drafts(who: Who, meeting_id: str | None = None, status: str | None = None):
@@ -488,6 +488,8 @@ def _response(s: dict, answerer: str, cost, features: dict, ms: int, opened: lis
             cited += item.get("citations") or []
     cited += [x.get("citation") for x in a.get("dates", [])]
     cited += [c.get("citation") for x in a.get("contradictions", []) for c in x.get("claims", [])]
+    for x in (s.get("verify") or {}).get("disagreements", []):
+        cited += x["citations"]
     ev = s.get("evidence") or {}
     tickets = {f"jira:{t['key']}": t for t in s.get("tickets") or []}
     links = {i["id"]: i["url"] for g in (s.get("github") or {}).values() for i in g["items"]}
