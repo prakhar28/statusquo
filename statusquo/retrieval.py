@@ -23,6 +23,8 @@ from .store import IndexStore
 TEAM_WORD = re.compile(r"\b(platform|billing|mobile)\b", re.I)
 REFUSAL = "You don't have access to that. Ask someone on the owning team, or your director."
 
+PARTIAL = "Part of your question is about something outside your access, so it isn't answered here."
+
 
 @dataclass
 class Topic:
@@ -121,6 +123,14 @@ class Retriever:
         if not named_any:
             wanted = set(visible) - self.connected   # "what's going on?" -> everything they can see
         return viewer, wanted, person_filter
+
+    def partly_outside(self, viewer: Viewer, question: str) -> bool:
+        """The question names a feature or a whole team the asker can't see. Only what it named counts:
+        a team they can partly see doesn't, because saying so would reveal that it has other work. People
+        don't count either: "Elena asked me to check" isn't a question about Elena."""
+        topic = self.topic(question, viewer.id)
+        return bool(topic.features - viewer.features) or any(
+            not self.team_features[t] & viewer.features for t in topic.teams)
 
     def retrieve(self, asker: str, question: str, as_of: str | None = None,
                  max_items: int | None = None) -> Retrieval:
