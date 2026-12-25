@@ -29,7 +29,7 @@ from langgraph.graph import END, StateGraph
 from ..access import Viewer
 from ..corpus import Tagger
 from ..db_retrieval import DbRetriever
-from ..retrieval import REFUSAL
+from ..retrieval import PARTIAL, REFUSAL
 from . import checks as C
 from .llm import RulesAnswerer, build_prompt, make_answerer
 
@@ -48,6 +48,7 @@ class State(TypedDict, total=False):
     viewer: Viewer
     refused: bool
     reason: str | None
+    notice: str | None                # shown with the answer; never sent to the model
     wanted: list[str]
     evidence: dict[str, Any]          # id -> Evidence, everything released to this request
     tickets: list[dict]
@@ -84,7 +85,9 @@ class StatusAgent:
         # Real repositories are asked about as of today, the synthetic company as of its last day.
         live = wanted <= self.r.connected
         as_of = s["as_of"] or (datetime.now(timezone.utc).date().isoformat() if live else s["default_as_of"])
-        return {"viewer": viewer, "refused": False, "reason": None, "wanted": sorted(wanted), "as_of": as_of}
+        notice = PARTIAL if self.r.partly_outside(viewer, s["question"]) else None
+        return {"viewer": viewer, "refused": False, "reason": None, "notice": notice, "wanted": sorted(wanted),
+                "as_of": as_of}
 
     def refuse(self, s: State) -> State:
         return {"answer": {"summary": REFUSAL, "features": [], "blockers": [], "stale_tickets": [], "dates": [],
@@ -267,7 +270,7 @@ def render(state: State) -> str:
     a = state["answer"]
     if state.get("refused"):
         return a["summary"]
-    out = [a["summary"], ""]
+    out = ([state["notice"], ""] if state.get("notice") else []) + [a["summary"], ""]
     differs = state["verify"]["disagreements"]
     if differs:
         out += ["Check this answer:"]

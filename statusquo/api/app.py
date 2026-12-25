@@ -505,7 +505,7 @@ def _response(s: dict, answerer: str, cost, features: dict, ms: int, opened: lis
             t = tickets[i]
             sources[i] = {"source": "jira", "at": t.get("created"), "title": f"{t['key']}: {t['summary']}",
                           "text": f"Status {t['status']} · assignee {t['assignee']} · due {t['duedate']}"}
-    return {"refused": bool(s.get("refused")), "answer": a, "sources": sources,
+    return {"refused": bool(s.get("refused")), "notice": s.get("notice"), "answer": a, "sources": sources,
             "features_in_scope": [{"id": f, "name": features[f]["name"]} for f in s.get("wanted", []) if f in features],
             # Connected repositories: exact facts, straight from the check, whoever wrote the answer.
             "github": (s.get("checks") or {}).get("github", []),
