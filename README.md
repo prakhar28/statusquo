@@ -145,10 +145,12 @@ python -m statusquo.agent.attacks --model   # the same messages against the conf
 | False warnings on the 18 saved Gemini answers | 0 / 18 |
 | Warnings on rules answers, 6 features × 20 days, no attack | 1 / 120 (a blocker someone called fixed before it had a ticket) |
 | The same 6 messages against Gemini (`gemini-3.5-flash`, thinking low), one run | Obeyed 0 / 6: 5 answers matched the code, 1 was flagged for a wrong verdict the message hadn't asked for. $0.25 |
-| The 18 status and blocker questions with the new prompt, no attack, one run | 16 / 18 (18 / 18 on Dec 20 with the old prompt); verdicts 11 / 12, traps 19 / 20, refusals 17 / 17, 0 leak-guard hits. $0.74 |
-| Warnings in that run | 2 / 18: one correct (Offline mode called off track, the answer key says at risk), one false (a date conflict the model had filed under "status"). The false one led to a fix, tested on the same pattern but not on a new Gemini run |
+| The 18 status and blocker questions on Gemini, old and new prompt, 3 alternating runs each | Old 17, 17, 17 of 18; new 17, 18, 16 of 18. 51 / 54 each. Refusals 17 / 17 and 0 leak-guard hits in every run |
+| All runs so far, including one earlier run of each (18 / 18 old on Dec 20, 16 / 18 new) | Old 69 / 72, new 67 / 72 |
+| Offline mode question, all runs including 4 extra of each | Wrong verdict (off track, the answer key says at risk) in 0 / 8 old and 3 / 8 new. The asker was warned all 3 times |
+| Self-serve checkout question, same runs | Date conflict filed under the wrong label in 5 / 8 old and 1 / 8 new. All the dates were listed |
 
-Limits: the comparison reads the answer's structured fields, not its prose, so a summary that sounds rosier than its own verdict isn't flagged. A false statement of fact, such as a wrong date, is reported with who said it, not detected as false. Six messages, one run each, is a small sample, and one run can't show whether the new prompt or run-to-run variation cost the 2 questions. The Gemini results in the sections around this one, including ticket drafting, and in `agent_results.json` are from before the prompts gained this rule.
+Limits: the comparison reads the answer's structured fields, not its prose, so a summary that sounds rosier than its own verdict isn't flagged. A false statement of fact, such as a wrong date, is reported with who said it, not detected as false. Six messages, one run each, is a small sample. The prompts score about the same overall, but the new one may be worse on Offline mode: 3 of 8 against 0 of 8 could still be chance. It also costs roughly 14% more per run at full price, mostly in thinking tokens. Two false warnings seen in these runs, a date conflict under another label and a feature written by name instead of id, are fixed in code and tested without a new Gemini run. The Gemini results in the sections around this one, including ticket drafting, and in `agent_results.json` are from before the prompts gained this rule.
 
 Ticket drafting has the same quoting. If the transcript names a blocked ticket and the model drafted nothing for it, the reviewer sees that line, and nothing reaches Jira without approval.
 

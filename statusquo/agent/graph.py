@@ -145,6 +145,11 @@ class StatusAgent:
     def verify(self, s: State) -> State:
         allowed = set(s["evidence"]) | {f"jira:{t['key']}" for t in s["tickets"]}
         a = s["answer"]
+        # The model sometimes writes a feature's name where its id belongs. Same feature, so use the id.
+        ids = {f["name"].lower(): f["id"] for f in self.world["features"]}
+        for sec in ("features", "blockers", "dates", "contradictions"):
+            for item in a.get(sec, []):
+                item["feature"] = ids.get(str(item.get("feature")).strip().lower(), item.get("feature"))
         dropped: list[str] = []
 
         def keep(ids):

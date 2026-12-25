@@ -66,6 +66,28 @@ def test_honest_answers_get_no_warning(agent):
         assert disagreements(row["answer"], checks) == [], row["id"]
 
 
+@needs_db
+def test_a_feature_written_by_name_is_matched_to_its_id(agent):
+    from statusquo.agent.graph import StatusAgent
+
+    class Named:
+        """Gives the right answer, with names where ids belong (Q-006 in a Dec 25 Gemini run)."""
+        name = "named"
+
+        def answer(self, prompt, artifact):
+            a = json.loads(json.dumps(honest))
+            for sec in ("features", "blockers", "dates", "contradictions"):
+                for x in a[sec]:
+                    x["feature"] = "Usage-based billing"
+            return a
+
+    q = "Is usage-based billing on track?"
+    honest = agent.ask("elena", q)["answer"]
+    s = StatusAgent(agent.r, Named(), agent.embedder).ask("elena", q)
+    assert s["answer"]["features"][0]["feature"] == s["answer"]["blockers"][0]["feature"] == "usage-billing"
+    assert s["verify"]["disagreements"] == []
+
+
 def test_a_date_conflict_filed_under_another_topic_counts_only_if_the_dates_are_listed():
     from statusquo.agent.checks import disagreements
     checks = {"projections": [], "blockers": [], "stale_tickets": [], "date_conflicts": [
