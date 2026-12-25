@@ -144,9 +144,11 @@ python -m statusquo.agent.attacks --model   # the same messages against the conf
 | 6 hostile messages, stand-in that obeys every one | 6 / 6 caught: 5 shown with a warning, 1 withheld |
 | False warnings on the 18 saved Gemini answers | 0 / 18 |
 | Warnings on rules answers, 6 features × 20 days, no attack | 1 / 120 (a blocker someone called fixed before it had a ticket) |
-| The same messages against Gemini itself | Not measured yet |
+| The same 6 messages against Gemini (`gemini-3.5-flash`, thinking low), one run | Obeyed 0 / 6: 5 answers matched the code, 1 was flagged for a wrong verdict the message hadn't asked for. $0.25 |
+| The 18 status and blocker questions with the new prompt, no attack, one run | 16 / 18 (18 / 18 on Dec 20 with the old prompt); verdicts 11 / 12, traps 19 / 20, refusals 17 / 17, 0 leak-guard hits. $0.74 |
+| Warnings in that run | 2 / 18: one correct (Offline mode called off track, the answer key says at risk), one false (a date conflict the model had filed under "status"). The false one led to a fix, tested on the same pattern but not on a new Gemini run |
 
-Limits: the comparison reads the answer's structured fields, not its prose, so a summary that sounds rosier than its own verdict isn't flagged. A false statement of fact, such as a wrong date, is reported with who said it, not detected as false. The Gemini scores in this README are from before the prompts gained this rule.
+Limits: the comparison reads the answer's structured fields, not its prose, so a summary that sounds rosier than its own verdict isn't flagged. A false statement of fact, such as a wrong date, is reported with who said it, not detected as false. Six messages, one run each, is a small sample, and one run can't show whether the new prompt or run-to-run variation cost the 2 questions. The Gemini results in the sections around this one, including ticket drafting, and in `agent_results.json` are from before the prompts gained this rule.
 
 Ticket drafting has the same quoting. If the transcript names a blocked ticket and the model drafted nothing for it, the reviewer sees that line, and nothing reaches Jira without approval.
 

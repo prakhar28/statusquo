@@ -66,6 +66,17 @@ def test_honest_answers_get_no_warning(agent):
         assert disagreements(row["answer"], checks) == [], row["id"]
 
 
+def test_a_date_conflict_filed_under_another_topic_counts_only_if_the_dates_are_listed():
+    from statusquo.agent.checks import disagreements
+    checks = {"projections": [], "blockers": [], "stale_tickets": [], "date_conflicts": [
+        {"feature": "f", "dates": ["2026-11-13", "2026-11-18"], "claims": [{"citation": "slack:S-1"}]}]}
+    contra = [{"feature": "f", "topic": "status"}]
+    dates = [{"feature": "f", "date": d} for d in ("2026-11-13", "2026-11-18")]
+    assert disagreements({"contradictions": contra, "dates": dates}, checks) == []
+    for answer in ({"contradictions": contra, "dates": dates[:1]}, {"contradictions": [], "dates": dates}):
+        assert [x["kind"] for x in disagreements(answer, checks)] == ["date"]
+
+
 # ---------------------------------------------------------------- ticket drafting
 
 class _Extractor:

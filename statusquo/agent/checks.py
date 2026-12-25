@@ -369,9 +369,13 @@ def disagreements(answer: dict, checks: dict) -> list[dict]:
             add(t["feature"], "stale_ticket", f"The answer doesn't mention that {t['ticket']} is In Progress with no "
                 f"activity for {t['idle_working_days']} working days.", t["citations"])
 
-    raised = {c.get("feature") for c in answer.get("contradictions", []) if c.get("topic") == "date"}
+    raised = {(c.get("feature"), c.get("topic")) for c in answer.get("contradictions", [])}
     for c in checks["date_conflicts"]:
-        if c["feature"] not in raised:
+        # The model sometimes files a date conflict under another topic (Q-007 on Dec 25: "status").
+        # That counts as raised when the answer also lists at least two of the dates.
+        listed_dates = {x.get("date") for x in answer.get("dates", []) if x.get("feature") == c["feature"]}
+        under_another_topic = any(f == c["feature"] for f, _ in raised) and len(listed_dates & set(c["dates"])) >= 2
+        if (c["feature"], "date") not in raised and not under_another_topic:
             add(c["feature"], "date", f"The answer doesn't say that sources give different dates: {', '.join(c['dates'])}.",
                 [x["citation"] for x in c["claims"]])
     return out
