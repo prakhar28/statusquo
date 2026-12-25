@@ -250,6 +250,12 @@ function renderMeeting(m, d, run) {
     row.append(el("span", null, parts.join(" · ")));
   }
   head.append(row);
+  if (run?.missed_blockers?.length) {
+    const box = el("div", "differs");
+    section(box, "Blockers in the transcript with no draft", run.missed_blockers, (b) =>
+      el("li", null, `"${b.quote}" (${b.blocks.join(", ")})`));
+    head.append(box);
+  }
   go.addEventListener("click", async () => {
     go.disabled = true;
     go.textContent = "Drafting…";
@@ -514,6 +520,17 @@ function renderAnswer(res) {
     return card;
   }
   card.append(el("p", "summary", a.summary));
+
+  const differs = res.verify?.disagreements || [];
+  if (differs.length) {
+    const box = el("div", "differs");
+    section(box, "Check this answer", differs, (x) => {
+      const li = el("li", null, `${nameOf(res, x.feature)}: ${x.what}`);
+      li.append(cites(x.citations, res.sources));
+      return li;
+    });
+    card.append(box);
+  }
 
   for (const f of a.features || []) {
     const row = el("div", "feature");
