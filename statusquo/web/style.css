@@ -57,6 +57,7 @@ main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px; 
 .bubble.error { border-color: var(--bad); color: var(--bad); }
 .refused { border-color: var(--warn); }
 .differs { border: 1px solid var(--warn); background: var(--warnbg); border-radius: 8px; padding: 2px 12px; margin: 10px 0; }
+.notice { color: var(--warn); font-weight: 600; margin-top: 0; }
 .refusal-title { font-weight: 600; color: var(--warn); }
 .summary { margin-top: 0; font-size: 16px; }
 .feature { border-top: 1px solid var(--line); padding: 10px 0; }
