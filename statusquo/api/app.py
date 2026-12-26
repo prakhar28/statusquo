@@ -483,7 +483,7 @@ def _response(s: dict, answerer: str, cost, features: dict, ms: int, opened: lis
     access-filtered read released for this request (state evidence and tickets)."""
     a = s["answer"]
     cited: list[str] = []
-    for sec in ("features", "blockers", "stale_tickets"):
+    for sec in ("next_steps", "features", "blockers", "stale_tickets"):
         for item in a.get(sec, []):
             cited += item.get("citations") or []
     cited += [x.get("citation") for x in a.get("dates", [])]

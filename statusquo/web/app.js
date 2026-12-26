@@ -13,9 +13,9 @@ const ROLE = { director: "Director", em: "Eng manager", pm: "Product manager", d
 const VERDICT = { on_track: "On track", at_risk: "At risk", off_track: "Off track", shipped: "Shipped",
                   shipped_late: "Shipped late", unknown: "Unknown" };
 const SUGGEST = {
-  director: ["Give me a status check on Mobile approvals", "What's blocking the Billing team right now?",
+  director: ["What needs my attention first?", "Give me a status check on Mobile approvals", "What's blocking the Billing team right now?",
              "Is SSO + SCIM on track?", "Which features will miss their dates?"],
-  default: ["What's the status of my features?", "What's blocking us right now?", "Are any dates slipping?"],
+  default: ["What should I work on first?", "What's the status of my features?", "What's blocking us right now?", "Are any dates slipping?"],
 };
 
 function el(tag, cls, text) {
@@ -526,11 +526,22 @@ function renderAnswer(res) {
   if (differs.length) {
     const box = el("div", "differs");
     section(box, "Check this answer", differs, (x) => {
-      const li = el("li", null, `${nameOf(res, x.feature)}: ${x.what}`);
+      const li = el("li", null, `${x.feature ? nameOf(res, x.feature) + ": " : ""}${x.what}`);
       li.append(cites(x.citations, res.sources));
       return li;
     });
     card.append(box);
+  }
+
+  if ((a.next_steps || []).length) {
+    const ol = el("ol", "steps");
+    for (const x of a.next_steps) {
+      const li = el("li");
+      li.append(el("strong", null, x.action), el("div", null, x.why));
+      li.append(cites(x.citations, res.sources));
+      ol.append(li);
+    }
+    card.append(el("h4", null, "In this order"), ol);
   }
 
   for (const f of a.features || []) {
