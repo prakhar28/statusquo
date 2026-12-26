@@ -519,6 +519,7 @@ function renderAnswer(res) {
                 el("div", "foot muted", "Nothing was read from the database for this question (0 queries)."));
     return card;
   }
+  if (res.notice) card.append(el("p", "notice", res.notice));
   card.append(el("p", "summary", a.summary));
 
   const differs = res.verify?.disagreements || [];
