@@ -88,7 +88,7 @@ Measured on the committed dataset (Dec 19, 2026):
 
 The same permission rule, enforced in the database. Evidence, chunks, their vectors and ticket facts live in Postgres with pgvector. Every row carries its access tags. Vector search filters by the asker's access in a `MATERIALIZED` CTE before it orders by similarity, and row-level security enforces the same rule underneath, for the non-owner role the agent connects as.
 
-On top of that, a LangGraph agent answers status and blocker questions:
+On top of that, a LangGraph agent answers status and blocker questions, and "what should I work on first?":
 
 ```
 access ──refused──> refuse            (no database query at all)
@@ -125,6 +125,15 @@ Measured on the committed dataset (Dec 20, 2026). Retrieval rows: local Postgres
 | Agent, rules baseline (no model, offline hash vectors) | 18 / 18 questions; 12 / 12 verdicts; 20 / 20 traps; 0 false alarms; projection within 3 working days on 10 / 12; 17 / 17 refusals |
 
 The rules baseline's heuristics were written while looking at this dataset, so its score shows the checks work here, not that they generalize. Gemini gets the same check results plus the evidence, and also scored 18 / 18. It corrected the checks' projection for SSO + SCIM (Nov 9, matching the answer key, where the rules said Nov 16). Both miss on Offline mode: the answer key says no date can be projected because nobody is working on it, and both still give one. There is no held-out dataset yet. Full per-question results: `data/evals/agent_results.json`.
+
+### "What should I work on first?"
+
+Anyone can ask it, in their own words ("what's my priority?", "what needs my attention?"), and for somebody else ("What should Chloe work on next?"). The answer is an ordered list with a reason and sources for each step, instead of a status report. The code works out the order (`statusquo/agent/next_steps.py`), only from what the asker may see:
+
+- **Someone with open tickets** gets their own: blocked ones to unblock first, then reviews to answer, work in progress, work not started, and last what is waiting for a reviewer. Within each group, the feature furthest behind its Jira due date comes first.
+- **Someone without** (the director, managers, designers, an engineer who is done) gets what needs attention in their features, furthest behind first: blockers, conflicting dates, idle tickets.
+
+With a model on, it gets this list and the evidence and writes the answer. If it changes what comes first, drops a step or adds one, the "Check this answer" box says so. The order is a rule of thumb, not measured against an answer key, and this path hasn't been run on Gemini yet. Tickets approved from meetings aren't in the list yet. Without a model, a question that is neither about status nor about what to do next gets the status report with a line saying so.
 
 ### When someone writes a message to steer the answer
 

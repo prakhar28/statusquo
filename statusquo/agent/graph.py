@@ -9,7 +9,8 @@ access       resolves the asker (from graph input, never from the model) and the
 gather       reads, as the app role under row-level security: the asker's on-topic
              evidence, ticket facts, and the top chunks by vector similarity for a few
              sub-questions (filtered by access in SQL before the similarity ordering).
-cross_check  deterministic checks (checks.py) over what gather returned.
+cross_check  deterministic checks (checks.py) over what gather returned. When the question is
+             "what should I work on first?" (next_steps.intent), also the ordered list of steps.
 answer       Gemini (or the rules baseline) writes a structured answer from the
              permitted evidence, ticket facts and check results.
 verify       drops any citation that isn't evidence this asker was given, and re-runs
@@ -31,13 +32,16 @@ from ..corpus import Tagger
 from ..db_retrieval import DbRetriever
 from ..retrieval import PARTIAL, REFUSAL
 from . import checks as C
-from .llm import RulesAnswerer, build_prompt, make_answerer
+from . import next_steps as N
+from .llm import NEXT_STEPS_SCHEMA, RulesAnswerer, build_next_steps_prompt, build_prompt, make_answerer
 
 SNIPPET_CHARS = int(os.environ.get("AGENT_SNIPPET_CHARS", "36000"))
 DATASET_AS_OF = "2026-10-30"   # the synthetic data's last day
 SUBQUERIES = ["{name}: blocked, blocker, waiting on, can't test",
               "{name}: realistic ship date, timeline slipping, lands later",
               "{name}: status update, on track, at risk, behind"]
+ONLY_REPORTS = ("Without an AI model I can only give a status report or a list of what to work on first, so this is "
+                "the status report. Your question needs a model answer.")
 
 
 class State(TypedDict, total=False):
@@ -50,6 +54,7 @@ class State(TypedDict, total=False):
     reason: str | None
     notice: str | None                # shown with the answer; never sent to the model
     wanted: list[str]
+    next_for: dict | None             # "what should I work on first?": {"subject": person id or None}
     evidence: dict[str, Any]          # id -> Evidence, everything released to this request
     tickets: list[dict]
     hits: list[dict]
@@ -73,6 +78,7 @@ class StatusAgent:
         for p in w["people"]:
             self.names[p["name"].lower()] = p["id"]
             self.names[p["name"].split()[0].lower()] = p["id"]
+        self.people = {p["id"]: p for p in w["people"]}
         self.people_words = {x for p in w["people"] for x in p["name"].lower().split()}
         self.graph = self._build()
 
@@ -85,8 +91,14 @@ class StatusAgent:
         # Real repositories are asked about as of today, the synthetic company as of its last day.
         live = wanted <= self.r.connected
         as_of = s["as_of"] or (datetime.now(timezone.utc).date().isoformat() if live else s["default_as_of"])
-        notice = PARTIAL if self.r.partly_outside(viewer, s["question"]) else None
-        return {"viewer": viewer, "refused": False, "reason": None, "notice": notice, "wanted": sorted(wanted),
+        # A repository has no Jira tickets to put in order, so there it stays a status question.
+        next_for = None if live else N.intent(s["question"], s["asker"], self.names)
+        notices = [PARTIAL] if self.r.partly_outside(viewer, s["question"]) else []
+        about_status = N.is_status_question(s["question"]) or self.r.topic(s["question"], s["asker"]).features
+        if isinstance(self.answerer, RulesAnswerer) and not next_for and not about_status:
+            notices.append(ONLY_REPORTS)
+        notice = " ".join(notices) or None
+        return {"next_for": next_for, "viewer": viewer, "refused": False, "reason": None, "notice": notice, "wanted": sorted(wanted),
                 "as_of": as_of}
 
     def refuse(self, s: State) -> State:
@@ -136,14 +148,32 @@ class StatusAgent:
             repo = {f["id"]: f.get("repo") for f in self.world["features"]}
             out["github"] = [C.github_activity(f, repo[f], g, set(s["evidence"]), as_of)
                              for f, g in sorted(s["github"].items())]
+        if s.get("next_for"):
+            out["next_steps"] = N.plan(s["next_for"]["subject"], s["asker"], tickets, ev, out, wanted - self.r.connected,
+                                       as_of, self.people, {f["id"]: f["name"] for f in self.world["features"]})
         return {"checks": out}
 
     def answer(self, s: State) -> State:
         feats = [f for f in self.world["features"] if f["id"] in s["wanted"]]
+        todo = s["checks"].get("next_steps")
+        empty = {"features": [], "blockers": [], "stale_tickets": [], "dates": [], "contradictions": []}
         if isinstance(self.answerer, RulesAnswerer):
+            if todo:
+                all_of_it = set(s["wanted"]) >= s["viewer"].features - self.r.connected
+                where = "the features you can see" if all_of_it else " and ".join(f["name"] for f in feats)
+                return {"answer": {"summary": N.summary(todo, s["asker"], self.people, where), **empty,
+                                   "next_steps": [dict(x) for x in todo["steps"]]}}
             return {"answer": self.answerer.answer_from_checks(s["checks"], feats)}
         prompt = self._prompt(s, feats)
-        return {"prompt": prompt, "answer": self.answerer.answer(prompt, artifact=f"{s['asker']}: {s['question'][:60]}")}
+        artifact = f"{s['asker']}: {s['question'][:60]}"
+        if todo:
+            a = self.answerer.answer(prompt, artifact=artifact, schema=NEXT_STEPS_SCHEMA)
+            known = {x["step"]: x for x in todo["steps"]}
+            # The model orders and explains the steps. Which ticket a step is about comes from the code.
+            steps = [{**x, **{k: known.get(x.get("step"), {}).get(k) for k in ("kind", "feature", "ticket")}}
+                     for x in a.get("next_steps", [])]
+            return {"prompt": prompt, "answer": {"summary": a.get("summary", ""), **empty, "next_steps": steps}}
+        return {"prompt": prompt, "answer": self.answerer.answer(prompt, artifact=artifact)}
 
     def verify(self, s: State) -> State:
         allowed = set(s["evidence"]) | {f"jira:{t['key']}" for t in s["tickets"]}
@@ -161,18 +191,19 @@ class StatusAgent:
                 (out if i in allowed else dropped).append(i)
             return out
 
-        for sec in ("features", "blockers", "stale_tickets"):
+        for sec in ("features", "blockers", "stale_tickets", "next_steps"):
             for item in a.get(sec, []):
                 item["citations"] = keep(item.get("citations"))
         a["dates"] = [x for x in a.get("dates", []) if x.get("citation") in allowed or dropped.append(x.get("citation"))]
         for c in a.get("contradictions", []):
             c["claims"] = [x for x in c.get("claims", []) if x.get("citation") in allowed or dropped.append(x.get("citation"))]
         # every finding must still have a source
-        uncited = [f"{sec}:{i}" for sec in ("blockers", "stale_tickets") for i, x in enumerate(a.get(sec, []))
+        uncited = [f"{sec}:{i}" for sec in ("blockers", "stale_tickets", "next_steps") for i, x in enumerate(a.get(sec, []))
                    if not x.get("citations")]
         hidden = set(self.tagger.features(json.dumps(a))) - s["viewer"].features
         guard = [m for m, f in self.tagger.matches(json.dumps(a)) if f in hidden]
-        differs = [] if guard else C.disagreements(a, s["checks"])
+        todo = s["checks"].get("next_steps")
+        differs = [] if guard else N.disagreements(a, todo) if todo else C.disagreements(a, s["checks"])
         if guard:  # never return an answer that names something the asker can't see
             a = {"summary": "Answer withheld: it referred to data outside your access.", "features": [],
                  "blockers": [], "stale_tickets": [], "dates": [], "contradictions": []}
@@ -195,6 +226,9 @@ class StatusAgent:
         # then the newest status-meeting segments, up to the character budget.
         want_ids: list[str] = []
         ch = s["checks"]
+        todo = ch.get("next_steps")
+        for x in todo["steps"] if todo else []:
+            want_ids += x["citations"]
         for b in ch["blockers"]:
             want_ids += b["citations"] + [x["citation"] for x in b["downplayed"]]
         for c in ch["date_conflicts"]:
@@ -221,6 +255,10 @@ class StatusAgent:
         chosen.sort(key=lambda e: (e.at, e.id))
         snippets = [{"id": e.id, "source": e.source, "at": e.at, "text": e.text} for e in chosen]
         asker = next((p for p in self.world["people"] if p["id"] == s["asker"]), {"name": s["asker"], "role": "unknown"})
+        if todo:
+            subject = self.people.get(todo["subject"])
+            return build_next_steps_prompt(s["question"], s["as_of"], asker, subject, feats, "\n".join(rows),
+                                           {"next_steps": todo, "projections": ch["projections"]}, snippets)
         slim = {**ch, "date_claims": {f: cs[-8:] for f, cs in ch["date_claims"].items()}}
         return build_prompt(s["question"], s["as_of"], asker, feats, "\n".join(rows), slim, snippets)
 
@@ -274,7 +312,9 @@ def render(state: State) -> str:
     differs = state["verify"]["disagreements"]
     if differs:
         out += ["Check this answer:"]
-        out += [f"- {x['feature']}: {x['what']} [{', '.join(x['citations'][:4])}]" for x in differs] + [""]
+        out += [f"- {x['feature'] + ': ' if x['feature'] else ''}{x['what']} [{', '.join(x['citations'][:4])}]" for x in differs] + [""]
+    for i, x in enumerate(a.get("next_steps", []), 1):
+        out.append(f"{i}. {x['action']}. {x['why']} [{', '.join(x['citations'][:4])}]")
     for f in a.get("features", []):
         out.append(f"- **{f['feature']}**: {f['verdict']} (projected {f.get('projected_date')}, due {f.get('jira_due')}). "
                    f"{f['reason']} [{', '.join(f['citations'])}]")

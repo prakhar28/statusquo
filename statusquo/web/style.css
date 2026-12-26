@@ -71,6 +71,8 @@ main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px; 
 h4 { margin: 14px 0 4px; font-size: 14px; }
 ul.items { margin: 0; padding-left: 18px; }
 ul.items > li { margin: 6px 0; }
+ol.steps { margin: 0; padding-left: 22px; }
+ol.steps > li { margin: 10px 0; }
 .tag { border-radius: 6px; padding: 0 6px; font-size: 11px; font-weight: 700; margin-right: 4px; text-transform: uppercase; }
 .tag.ok { background: var(--okbg); color: var(--ok); }
 .tag.warn { background: var(--warnbg); color: var(--warn); }
