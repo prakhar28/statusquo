@@ -13,13 +13,14 @@ Same contract as retrieval.Retriever (and the same evals pass against it):
 """
 from __future__ import annotations
 
+import copy
 from datetime import timezone
 
 import numpy as np
 
 from .access import Viewer
 from .corpus import Evidence
-from .db import APP_URL, connect, viewer_session
+from .db import APP_URL, borrow, connect, viewer_session
 from .retrieval import Retriever
 from .store import IndexStore, scope_key
 
@@ -50,9 +51,18 @@ class DbStore(IndexStore):
 
 class DbRetriever(Retriever):
     def __init__(self, conn=None, url: str | None = None):
+        """conn: a connection, or a pool (db.make_pool)."""
         super().__init__(DbStore())
         self.conn = conn or connect(url or APP_URL, autocommit=True)
         self.queries = 0  # number of evidence queries sent; refusals must leave this at 0
+
+    def for_request(self) -> "DbRetriever":
+        """The same retriever with its own audit counters. Everything else is shared and read-only."""
+        r = copy.copy(self)
+        r.store = copy.copy(self.store)
+        r.store.opened = []
+        r.queries = 0
+        return r
 
     def _session(self, viewer: Viewer):
         self.queries += 1
@@ -122,6 +132,26 @@ class DbRetriever(Retriever):
             r["estimate_days"] = float(r["estimate_days"]) if r["estimate_days"] is not None else None
         return rows
 
+    def approved_tickets(self, viewer: Viewer, today: str) -> list[dict]:
+        """Tickets approved from meetings, in the same shape as tickets(). `today` is the
+        company's current day. The synthetic company's calendar stops in October, so a ticket
+        approved later than that counts as created on its last day."""
+        if not viewer.features:
+            return []
+        with self._session(viewer) as cur:
+            cur.execute(
+                "SELECT key, scope, issuetype, summary, status, assignee, duedate::text, estimate_days::float, "
+                "NULL AS epic, least(created, (%(today)s::date + 1)::timestamptz - interval '1 second')::text AS created, links "
+                "FROM tix.issues WHERE origin = 'statusquo' AND scope <@ %(visible)s ORDER BY key",
+                {"visible": sorted(viewer.features), "today": today})
+            cols = [d.name for d in cur.description]
+            rows = [dict(zip(cols, r)) for r in cur.fetchall()]
+        self._note({frozenset(r["scope"]) for r in rows})
+        for r in rows:
+            r["blocks"] = [x["key"] for x in r.pop("links") if x.get("type") == "blocks"]
+            r["activity"] = []        # filing a ticket isn't work on it
+        return rows
+
     def github(self, viewer: Viewer, wanted: set[str]) -> dict[str, dict]:
         """Connected repositories by feature: when each was last synced, and the facts about
         every item in it this person may see."""
@@ -149,7 +179,12 @@ class DbRetriever(Retriever):
         return out
 
     def embedder_name(self) -> str:
-        with self.conn.cursor() as cur:
+        with borrow(self.conn) as conn:
+            return self.stored_embedder(conn)
+
+    @staticmethod
+    def stored_embedder(conn) -> str:
+        with conn.cursor() as cur:
             cur.execute("SELECT value->>'embedder' FROM sq.meta WHERE key = 'load'")
             row = cur.fetchone()
         return row[0] if row else "unknown"

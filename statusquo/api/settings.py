@@ -16,7 +16,10 @@
                                      local, which is free, and 0 for gemini, which costs money.
     STATUSQUO_ALLOW_GEMINI           older name for STATUSQUO_ALLOW_MODEL=1.
     API_MAX_COST_USD                 Gemini spend allowed per API process, then it refuses.
-    API_POOL_SIZE                    database connections for answering, one per concurrent request.
+    API_POOL_SIZE                    database connections. One is held only while a query runs, never
+                                     while a model is writing.
+    API_MAX_MODEL_CALLS              answers a model may be writing at once; above that, the rules
+                                     answer. Keep it well under the server's 40 request threads.
 """
 from __future__ import annotations
 
@@ -47,6 +50,7 @@ class ApiSettings:
     allow_model: bool = field(default_factory=_allow_model)
     max_cost_usd: float = field(default_factory=lambda: float(os.environ.get("API_MAX_COST_USD", "1.00")))
     pool_size: int = field(default_factory=lambda: int(os.environ.get("API_POOL_SIZE", "4")))
+    max_model_calls: int = field(default_factory=lambda: int(os.environ.get("API_MAX_MODEL_CALLS", "16")))
     as_of_default: str = "2026-10-30"
     as_of_min: str = "2026-10-05"
 

@@ -149,7 +149,7 @@ class Tagger:
         self.phrases = phrases
         pairs = [(p, fid) for fid, ps in phrases.items() for p in ps] + [(p, None) for p in NOT_FEATURES]
         pairs.sort(key=lambda x: -len(x[0]))
-        self._re = re.compile("|".join(r"(?<![\w-])" + re.escape(p) + r"(?![\w-])" for p, _ in pairs))
+        self._re = re.compile(r"(?<![\w-])(?:" + "|".join(re.escape(p) for p, _ in pairs) + r")(?![\w-])")
         self._phrase_to_feature = {p: fid for p, fid in pairs}
         self._team_res = [re.compile(r, re.I) for r in TEAM_CUES]
 
