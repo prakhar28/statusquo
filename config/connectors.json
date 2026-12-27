@@ -17,6 +17,7 @@
     },
     "owner_field": "Owner",
     "estimate_field": "Estimate (days)",
-    "created_field": "Original created"
+    "created_field": "Original created",
+    "last_activity_field": "Original last activity"
   }
 }

@@ -58,7 +58,7 @@ class Connection:
     def learn(self) -> Builder:
         names: dict[str, str] = {}
         for f in self.client.call("GET", "/field"):
-            if f["name"] in (self.source.owner_field, self.source.estimate_field, self.source.created_field) and f["name"] in names:
+            if f["name"] in self.source.field_names and f["name"] in names:
                 raise JiraError(f"the site has two fields named {f['name']!r}: rename one of them", 400)
             names.setdefault(f["name"], f["id"])
         self.builder = Builder(self.source, self.store.world, self.tagger, self.client.site, names,

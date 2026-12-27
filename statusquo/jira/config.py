@@ -37,6 +37,13 @@ class JiraSource:
     owner_field: str = "Owner"              # text field with the owner's name, for owners without a Jira account
     estimate_field: str = "Estimate (days)"
     created_field: str = "Original created"     # date field: when an imported ticket was really first created
+    # date field: when an imported ticket was really last worked on. Written once the import is finished with the
+    # ticket: every change up to that moment is the import's own.
+    last_activity_field: str = "Original last activity"
+
+    @property
+    def field_names(self) -> tuple[str, ...]:
+        return self.owner_field, self.estimate_field, self.created_field, self.last_activity_field
 
 
 def enabled() -> bool:
@@ -46,7 +53,7 @@ def enabled() -> bool:
 def load_source(world: dict, path: Path | None = None) -> JiraSource:
     c = json.loads((path or PATH).read_text()).get("jira") or {}
     s = JiraSource(dict(c.get("projects", {})), c.get("owner_field", "Owner"), c.get("estimate_field", "Estimate (days)"),
-                   c.get("created_field", "Original created"))
+                   c.get("created_field", "Original created"), c.get("last_activity_field", "Original last activity"))
     teams = {t["id"] for t in world["teams"]}
     for key, team in s.projects.items():
         if not KEY_RE.fullmatch(key):

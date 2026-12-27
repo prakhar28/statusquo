@@ -167,6 +167,8 @@ Known limits: asking about a past date uses that day's activity, but an item's t
 | Access | Labels that are feature ids, plus features the text names, else all the team's features. Enforced in StatusQuo with row-level security | Jira's Free plan has no permissions to rely on. A label can add a feature, not remove one the text names |
 | Owner | A text field, `Owner`, before Jira's own assignee | A free site has 10 users; the fictional company has 20 people |
 | Account | Service account with the User role, two scopes. The fill script uses the administrator's own short-lived token | The running app can't administer the site |
+| Sample dates | Tickets and every other source move by the same whole weeks, set in one setting. Text is moved when the database loads; the committed data and vectors stay as they are | The checks compare dates across sources, so one that stays in October makes the answers wrong. Whole weeks keep "see you Monday" true. The answer key passes unchanged on the moved data |
+| History before an import | Two date fields. Changes up to the moment `Original last activity` was written are the import's own and count as that day | Jira can't backdate. Otherwise stuck tickets look active and a feature that shipped on time looks late |
 | Same keys as the story | The fill script uses up numbers 1-100 with placeholders and deletes them | Meetings and Slack say MOB-103, and Jira numbers tickets itself |
 
 ## Cost control

@@ -5,6 +5,13 @@
 # gets the token; the API never holds it. Run plain `docker compose up -d --remove-orphans` to go
 # back to the mock Jira.
 services:
+  loader:                               # moves the meetings and Slack threads to the tickets' dates
+    env_file:                           # STATUSQUO_STORY_SHIFT_DAYS, as `jira fill` printed it
+      - path: config/.env
+        required: true
+    environment:
+      STATUSQUO_JIRA: "1"
+
   jira-sync:                            # reads changes every minute, delivers approvals every 2 seconds
     image: statusquo-app
     pull_policy: never
