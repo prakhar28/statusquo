@@ -126,6 +126,7 @@ def load_tickets_schema(conn, ev_scope: dict[str, frozenset]) -> dict:
     synthetic Jira issues only where missing, and never removes approved tickets."""
     cur = conn.cursor()
     cur.execute((ROOT / "db" / "tickets_schema.sql").read_text())
+    cur.execute((ROOT / "db" / "jira_schema.sql").read_text())
     jira = json.loads((DATA / "artifacts" / "jira.json").read_text())["issues"]
     rows, nxt = [], {}
     for i in jira:
@@ -162,6 +163,7 @@ def reset_tickets(url: str | None = None) -> None:
     """Remove every upload, run, draft and approved ticket (tests, demo reset)."""
     with connect(url or OWNER_URL) as conn, conn.cursor() as cur:
         cur.execute("DELETE FROM tix.issues WHERE origin <> 'seed'")
+        cur.execute("DELETE FROM jira.outbox")
         cur.execute("DELETE FROM tix.drafts")
         cur.execute("DELETE FROM tix.runs")
         cur.execute("DELETE FROM tix.meetings")

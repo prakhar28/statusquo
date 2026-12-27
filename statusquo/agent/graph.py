@@ -48,6 +48,7 @@ class State(TypedDict, total=False):
     question: str
     as_of: str | None
     default_as_of: str
+    jira: dict | None                 # with the real Jira connected: when it was last read
     viewer: Viewer
     refused: bool
     reason: str | None
@@ -63,6 +64,18 @@ class State(TypedDict, total=False):
     answer: dict
     verify: dict
     audit: dict
+
+
+JIRA_LATE_S = 15 * 60
+
+
+def _late(jira: dict) -> str | None:
+    """A line for the reader when what we hold may no longer be what Jira says."""
+    if not jira["synced_at"]:
+        return "Jira hasn't been read yet, so this answer knows about no tickets."
+    if jira["age_s"] > JIRA_LATE_S:
+        return f"Jira was last read at {jira['synced_at'][:16].replace('T', ' ')} UTC, so ticket changes since then are missing here."
+    return None
 
 
 class StatusAgent:
@@ -89,19 +102,24 @@ class StatusAgent:
     def access(self, s: State) -> State:
         viewer, wanted, _ = self.r.plan(s["asker"], s["question"])
         if not wanted:
-            return {"viewer": viewer, "refused": True, "reason": REFUSAL, "wanted": [],
+            return {"viewer": viewer, "refused": True, "reason": REFUSAL, "wanted": [], "jira": None,
                     "as_of": s["as_of"] or s["default_as_of"]}
         # Real repositories are asked about as of today, the synthetic company as of its last day.
         live = wanted <= self.r.connected
-        as_of = s["as_of"] or (datetime.now(timezone.utc).date().isoformat() if live else s["default_as_of"])
+        # The real Jira too: its tickets are as they are now.
+        today = live or self.r.jira
+        as_of = s["as_of"] or (datetime.now(timezone.utc).date().isoformat() if today else s["default_as_of"])
         # A repository has no Jira tickets to put in order, so there it stays a status question.
         next_for = None if live else N.intent(s["question"], s["asker"], self.names)
         notices = [PARTIAL] if self.r.partly_outside(viewer, s["question"]) else []
         about_status = N.is_status_question(s["question"]) or self.r.topic(s["question"], s["asker"]).features
         if isinstance(self.answerer, RulesAnswerer) and not next_for and not about_status:
             notices.append(ONLY_REPORTS)
+        jira = self.r.jira_state(viewer) if self.r.jira and not live else None
+        if jira and (late := _late(jira)):
+            notices.append(late)
         notice = " ".join(notices) or None
-        return {"next_for": next_for, "viewer": viewer, "refused": False, "reason": None, "notice": notice, "wanted": sorted(wanted),
+        return {"jira": jira, "next_for": next_for, "viewer": viewer, "refused": False, "reason": None, "notice": notice, "wanted": sorted(wanted),
                 "as_of": as_of}
 
     def refuse(self, s: State) -> State:
@@ -150,7 +168,7 @@ class StatusAgent:
         out = {"projections": proj, "stale_tickets": stale, "blockers": blk,
                "date_claims": claims, "date_conflicts": C.date_conflicts(claims)}
         filed = [{"ticket": t["key"], "feature": f, "summary": t["summary"], "status": t["status"], "owner": t["assignee"],
-                  "citations": [f"jira:{t['key']}"]} for t in mine if "blocks" in t for f in t["scope"] if f in wanted]
+                  "citations": [f"jira:{t['key']}"]} for t in mine if t.get("from_meeting") for f in t["scope"] if f in wanted]
         if filed:       # only when there are any, so other prompts don't change
             out["filed_from_meetings"] = filed
         if s["github"]:

@@ -35,7 +35,7 @@
       <nav class="tabs" role="tablist">
         <button type="button" class="tab active" data-view="chat" role="tab">Status chat</button>
         <button type="button" class="tab" data-view="meetings" role="tab">Meetings to tickets</button>
-        <button type="button" class="tab" data-view="jira" role="tab">Mock Jira</button>
+        <button type="button" class="tab" data-view="jira" role="tab" id="jira-tab">Mock Jira</button>
       </nav>
     </div>
     <div class="who">
@@ -72,8 +72,9 @@
         </div>
       </section>
       <section id="view-jira" class="view" hidden>
-        <div class="list-head"><strong>Mock Jira</strong>
+        <div class="list-head"><strong id="jira-title">Mock Jira</strong>
           <label class="small muted"><input id="jira-all" type="checkbox"> Show the existing tickets too</label></div>
+        <p id="jira-sync" class="muted small" hidden></p>
         <div id="jira-table"></div>
       </section>
       <section id="view-chat" class="view">

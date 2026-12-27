@@ -255,7 +255,8 @@ def blockers(evidence: list[Evidence], tickets: list[dict], features: set[str], 
         # at least two specific words with what people said, and isn't the blocked work itself.
         # A ticket approved from a meeting also says which work it blocks.
         tracking = None
-        for t in tickets:
+        # Look at links first: a shared word or two is a guess, a link isn't.
+        for t in sorted(tickets, key=lambda t: not set(t.get("blocks") or []) & set(blocked)):
             if t["key"] in blocked or t["issuetype"] == "Epic" or d(t["created"]) > as_of:
                 continue
             if d(t["created"]) < d(first["said_on"]) - timedelta(days=1):

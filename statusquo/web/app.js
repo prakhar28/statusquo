@@ -295,7 +295,7 @@ function renderDraft(x, segById, m) {
              el("span", "chip", featureName(x.feature)));
   if (x.existing_ticket) top.append(el("span", "tag warn", `already tracked as ${x.existing_ticket}`));
   else if (x.duplicate_hint) top.append(el("span", "tag warn", `looks like ${x.duplicate_hint}`));
-  if (x.kind === "blocker" && !x.existing_ticket) top.append(el("span", "tag bad", "no ticket yet"));
+  if (x.kind === "blocker" && !x.existing_ticket && x.status !== "approved") top.append(el("span", "tag bad", "no ticket yet"));
   if (x.blocks && x.blocks.length) top.append(el("span", "muted small", `blocks ${x.blocks.join(", ")}`));
   if (x.confidence) top.append(el("span", "muted small", `${x.confidence} confidence`));
   card.append(top);
@@ -303,7 +303,8 @@ function renderDraft(x, segById, m) {
   if (x.status !== "draft") {
     card.append(el("strong", null, x.summary));
     const who = personName(x.decided_by);
-    card.append(el("div", "decided", x.status === "approved"
+    if (x.status === "approved" && x.jira) card.append(jiraProgress(x, who, m));
+    else card.append(el("div", "decided", x.status === "approved"
       ? `Approved by ${who} as ${x.issue_key}${x.edits ? " (edited: " + Object.keys(x.edits).join(", ") + ")" : ""}`
       : `Rejected by ${who}${x.decision_note ? ": " + x.decision_note : ""}`));
     return card;
@@ -371,7 +372,7 @@ function renderDraft(x, segById, m) {
     try {
       const r = await api(`/api/drafts/${encodeURIComponent(x.id)}/approve`, {
         method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
-      msg.textContent = `Created ${r.issue.key}`;
+      msg.textContent = r.issue ? `Created ${r.issue.key}` : "Approved";
       openMeeting(m);
       loadMeetings();
     } catch (e) {
@@ -395,6 +396,47 @@ function renderDraft(x, segById, m) {
     }
   });
   return card;
+}
+
+// Real Jira only: the ticket is created in the background, so say how that is going.
+function jiraProgress(x, who, m) {
+  const j = x.jira;
+  const box = el("div", "decided", `Approved by ${who}${x.edits ? " (edited: " + Object.keys(x.edits).join(", ") + ")" : ""}. `);
+  if (j.state === "created") {
+    box.append("Created in Jira as ", jiraLink(x.issue_key, j.url), ".");
+    if (j.warning) box.append(el("div", "small error", j.warning));
+  } else if (j.state === "failed") {
+    box.append(el("div", "small error", `Jira refused the ticket: ${j.error}`));
+    const again = el("button", "reject", "Try again");
+    again.type = "button";
+    again.addEventListener("click", async () => {
+      again.disabled = true;
+      try { await api(`/api/drafts/${encodeURIComponent(x.id)}/retry`, { method: "POST" }); } catch { /* shown on reload */ }
+      openMeeting(m);
+    });
+    box.append(again);
+  } else {
+    box.append(j.error ? `Not in Jira yet, still trying: ${j.error}` : "Creating it in Jira…");
+    // Look again while this is on screen. Only this line is redrawn: other drafts may have unsaved edits.
+    const look = async () => {
+      if (!box.isConnected) return;
+      try {
+        const { drafts } = await api(`/api/drafts?meeting_id=${encodeURIComponent(m.id)}`);
+        const now = drafts.find((d) => d.id === x.id);
+        if (now?.jira && box.isConnected) box.replaceWith(jiraProgress(now, who, m));
+      } catch { setTimeout(look, 20000); }
+    };
+    setTimeout(look, j.error ? 20000 : 3000);
+  }
+  return box;
+}
+
+// Only our own Jira site's address, which the server built, becomes a link.
+function jiraLink(key, url) {
+  if (!/^https:\/\/[a-z0-9-]+\.atlassian\.net\/browse\/[A-Z0-9]+-\d+$/.test(url || "")) return el("span", null, key);
+  const a = el("a", null, key);
+  a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer";
+  return a;
 }
 
 async function upload(ev) {
@@ -430,8 +472,14 @@ async function loadJira() {
   box.replaceChildren(el("p", "muted", "Loading…"));
   try {
     const q = $("jira-all").checked ? "" : "?origin=statusquo";
-    const { issues } = await api(`/api/jira${q}`);
+    const { issues, sync } = await api(`/api/jira${q}`);
     box.replaceChildren();
+    $("jira-sync").hidden = !sync;
+    if (sync) {
+      $("jira-sync").className = `small ${sync.error ? "error" : "muted"}`;
+      $("jira-sync").textContent = (sync.synced_at ? `Last read from Jira ${new Date(sync.synced_at).toLocaleString()}.` : "Jira hasn't been read yet.")
+        + (sync.error ? ` The latest attempt failed: ${sync.error}` : "");
+    }
     if (!issues.length) {
       box.append(el("p", "muted", "No tickets created from meetings yet. Approve a draft under Meetings to tickets."));
       return;
@@ -443,9 +491,13 @@ async function loadJira() {
     for (const i of issues) {
       const tr = el("tr");
       const src = i.source ? i.source.meeting_id : "";
-      for (const v of [i.key, i.issuetype, i.summary, i.scope.map(featureName).join(", "), i.status,
+      for (const v of [i.url ? jiraLink(i.key, i.url) : i.key, i.issuetype, i.summary, i.scope.map(featureName).join(", "), i.status,
                        i.assignee ? personName(i.assignee) : "Unassigned", i.estimate_days ?? "", i.reporter ? personName(i.reporter) : "",
-                       (i.created || "").slice(0, 10), src]) tr.append(el("td", null, v));
+                       (i.created || "").slice(0, 10), src]) {
+        const td = el("td");
+        td.append(v);
+        tr.append(td);
+      }
       t.append(tr);
     }
     box.append(t);
@@ -691,7 +743,8 @@ function openSource(id, s) {
   $("source-panel").hidden = false;
   $("source-title").textContent = s ? s.title : id;
   $("source-meta").textContent = s ? `${s.source} · ${s.at || ""} · ${id}` : id;
-  if (s && s.url) $("source-meta").append(document.createTextNode(" · "), ghLink(s.url, "Open on GitHub"));
+  if (s && s.url) $("source-meta").append(document.createTextNode(" · "),
+    s.source === "jira" ? jiraLink("Open in Jira", s.url) : ghLink(s.url, "Open on GitHub"));
   $("source-text").textContent = s ? s.text : "(source text not returned)";
 }
 function closeSource() { $("source-panel").hidden = true; }
@@ -704,6 +757,7 @@ async function boot() {
   $("as-of").value = CFG.as_of.default;
   $("as-of").addEventListener("change", () => { AS_OF_PICKED = true; });
   setInterval(() => { if (!document.hidden) loadEngine(); }, 15000);
+  if (CFG.jira === "real") $("jira-tab").textContent = $("jira-title").textContent = "Jira";
 
   $("login-form").addEventListener("submit", (e) => {
     e.preventDefault();
