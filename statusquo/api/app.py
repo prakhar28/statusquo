@@ -2,8 +2,11 @@
 
     GET  /api/health    database reachable, which embedder the vectors came from
     GET  /api/config    what the sign-in page needs (Firebase settings; the demo people)
+    GET  /api/engine    what would write the next answer: the local model, Gemini, or the rules
     GET  /api/me        the signed-in person and the features they may see
     POST /api/ask       ask the status agent {question, as_of?, model?}
+                        model left out: a model if one can be used, else the rules (engine.py).
+                        false: the rules. true: the model or an error, never the rules.
 
     Meeting-to-tickets (statusquo/tickets):
     GET  /api/meetings                  meetings with a part this person may read
@@ -40,6 +43,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from ..agent.graph import StatusAgent
+from ..agent.llm import RulesAnswerer
 from ..embed import HashEmbedder
 from ..store import IndexStore
 from ..corpus import Tagger
@@ -48,6 +52,7 @@ from ..tickets.extract import TYPES
 from ..tickets.graph import TicketFlow
 from ..tickets.repo import Conflict, NotFound, TicketRepo
 from .auth import AuthError, FirebaseVerifier, Principal, Verifier, demo_users, seed_users
+from .engine import Engine, query_embedder
 from .settings import ApiSettings
 
 log = logging.getLogger("statusquo.api")
@@ -61,7 +66,7 @@ class AskIn(BaseModel):
     model_config = ConfigDict(extra="forbid")   # no "asker", "viewer", "person"... ever
     question: str = Field(min_length=3, max_length=500)
     as_of: str | None = None
-    model: bool = False
+    model: bool | None = None    # None: decided by the server on each request (engine.py)
 
     @field_validator("as_of")
     @classmethod
@@ -87,7 +92,7 @@ class UploadIn(BaseModel):
 
 class RunIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    model: bool = False
+    model: bool | None = None    # as in AskIn
 
 
 class ApproveIn(BaseModel):
@@ -182,9 +187,9 @@ class Spend:
 
 # ------------------------------------------------------------------ the app
 def create_app(settings: ApiSettings | None = None, verifier: Verifier | None = None,
-               retriever_factory=None, gemini_factory=None, extractor_factory=None) -> FastAPI:
-    """verifier / retriever_factory / gemini_factory are for tests; production builds
-    them from settings."""
+               retriever_factory=None, gemini_factory=None, extractor_factory=None, engine_probe=None) -> FastAPI:
+    """verifier and the factories and engine_probe are for tests; production builds them
+    from settings."""
     settings = settings or ApiSettings()
     settings.check()
     if not log.handlers and not logging.getLogger().handlers:
@@ -208,6 +213,8 @@ def create_app(settings: ApiSettings | None = None, verifier: Verifier | None = 
             factory = retriever_factory
         state["pool"] = RetrieverPool(settings.pool_size, factory)
         state["spend"] = Spend(settings.max_cost_usd)
+        state["engine"] = Engine(settings.allow_model, state["spend"].ok, probe=engine_probe)
+        log.info("answers: %s", state["engine"].status())
         state["verify"] = verifier or FirebaseVerifier(settings, set(people))
         if settings.demo and verifier is None:
             res = seed_users(settings, world)
@@ -243,8 +250,7 @@ def create_app(settings: ApiSettings | None = None, verifier: Verifier | None = 
     def config():
         out = {"firebase": {"projectId": settings.firebase_project, "apiKey": settings.firebase_api_key,
                             "emulatorUrl": settings.public_auth_url if settings.emulator_host else None},
-               "gemini": settings.allow_gemini, "model_label": _model_label(), "as_of": {"default": settings.as_of_default,
-                                                          "min": settings.as_of_min, "max": as_of_max()},
+               "as_of": {"default": settings.as_of_default, "min": settings.as_of_min, "max": as_of_max()},
                "demo": None}
         if settings.demo:
             out["demo"] = {"password": settings.demo_password,
@@ -263,35 +269,77 @@ def create_app(settings: ApiSettings | None = None, verifier: Verifier | None = 
                 "email": who.email, "features": [{"id": f, "name": features[f]["name"], "connected": f in connected} for f in fs],
                 "assignable": assignable}
 
+    @app.get("/api/engine")
+    def engine(who: Who):
+        return state["engine"].status().public()
+
+    def pick(model: bool | None, what: str) -> tuple[bool, str | None]:
+        """(use the model?, why not when one is configured). model=True keeps the strict rules:
+        the caller asked for the model, so it gets the model or an error."""
+        if model:
+            if not settings.allow_model:
+                raise HTTPException(403, f"Model {what} is turned off on this server (STATUSQUO_ALLOW_MODEL=0)")
+            if not state["spend"].ok():
+                raise HTTPException(429, f"this server's model budget (${settings.max_cost_usd:.2f}) is used up")
+            return True, None
+        if model is False:
+            return False, None
+        s = state["engine"].status()
+        return s.active != "rules", s.reason
+
+    def charge(ledger, extra: dict) -> dict | None:
+        """Log what a request's model calls cost and count it against the budget. Also for calls
+        that failed: they were paid for."""
+        if ledger is None or not ledger.calls:
+            return None
+        summ = ledger.close(extra)
+        state["spend"].add(summ["cost_usd"])
+        return {"usd": summ["cost_usd"], "input_tokens": summ["input_tokens"],
+                "output_tokens": summ["output_tokens"], "thinking_tokens": summ["thinking_tokens"]}
+
+    def model_or_rules(picked: tuple[bool, str | None], strict: bool, extra: dict, with_model, with_rules):
+        """Run one request on the engine that can answer it. with_model gets a list to put its
+        ledger in, so its cost is counted even if it fails. Returns (result, fallback, cost)."""
+        use, fallback = picked
+        if not use:
+            return with_rules(), fallback, None
+        ledgers: list = []
+        try:
+            res = with_model(ledgers)
+        except Exception:
+            cost = charge(ledgers[0] if ledgers else None, {**extra, "failed": True})
+            if strict:
+                raise
+            log.exception("the model failed on %s; using the rules instead", extra["command"])
+            return with_rules(), state["engine"].failed(), cost
+        return res, None, charge(ledgers[0] if ledgers else None, extra)
+
     @app.post("/api/ask")
     def ask(body: AskIn, who: Who):
         if body.as_of and not settings.as_of_min <= body.as_of <= as_of_max():
             raise HTTPException(422, f"as_of must be between {settings.as_of_min} and {as_of_max()}")
-        use_model = body.model
-        if use_model and not settings.allow_gemini:
-            raise HTTPException(403, "Model answers are turned off on this server (STATUSQUO_ALLOW_GEMINI=0)")
-        if use_model and not state["spend"].ok():
-            raise HTTPException(429, f"this server's model budget (${settings.max_cost_usd:.2f}) is used up")
+        picked = pick(body.model, "answers")
         t0 = time.time()
-        ledger = None
+
+        def run(r, answerer, embedder):
+            r.store.opened.clear()
+            s = StatusAgent(r, answerer, embedder).ask(who.person, body.question, body.as_of,
+                                                       settings.as_of_default)   # viewer from the token, never the body
+            return s, answerer.name, list(r.store.opened)
+
+        def with_model(ledgers):
+            answerer, embedder, ledger = (gemini_factory or _gemini)(r)
+            ledgers.append(ledger)
+            return run(r, answerer, embedder)
+
         with state["pool"].get() as r:
-            if use_model:
-                answerer, embedder, ledger = (gemini_factory or _gemini)(r)
-            else:
-                from ..agent.llm import RulesAnswerer
-                answerer, embedder = RulesAnswerer(), HashEmbedder()
-            agent = StatusAgent(r, answerer, embedder)
-            s = agent.ask(who.person, body.question, body.as_of, settings.as_of_default)   # viewer from the token, never the body
-            opened = list(r.store.opened)
-        cost = None
-        if ledger is not None and ledger.calls:
-            summ = ledger.close({"command": "api ask", "person": who.person})
-            cost = {"usd": summ["cost_usd"], "input_tokens": summ["input_tokens"],
-                    "output_tokens": summ["output_tokens"], "thinking_tokens": summ["thinking_tokens"]}
-            state["spend"].add(summ["cost_usd"])
-        out = _response(s, answerer.name, cost, features, int((time.time() - t0) * 1000), opened)
+            (s, answerer, opened), fallback, cost = model_or_rules(
+                picked, bool(body.model), {"command": "api ask", "person": who.person}, with_model,
+                lambda: run(r, RulesAnswerer(), HashEmbedder()))
+        out = _response(s, answerer, cost, features, int((time.time() - t0) * 1000), opened)
+        out["fallback"] = None if out["refused"] else fallback
         log.info("ask person=%s refused=%s db_queries=%s answerer=%s cost=%s ms=%s", who.person, out["refused"],
-                 out["audit"].get("db_queries"), answerer.name, cost and cost["usd"], out["ms"])
+                 out["audit"].get("db_queries"), answerer, cost and cost["usd"], out["ms"])
         return out
 
     # -------------------------------------------------------------- meeting-to-tickets
@@ -349,30 +397,29 @@ def create_app(settings: ApiSettings | None = None, verifier: Verifier | None = 
 
     @app.post("/api/meetings/{meeting_id}/drafts")
     def run_flow(meeting_id: str, body: RunIn, who: Who):
-        if body.model and not settings.allow_gemini:
-            raise HTTPException(403, "Model drafting is turned off on this server (STATUSQUO_ALLOW_GEMINI=0)")
-        if body.model and not state["spend"].ok(0.03):
-            raise HTTPException(429, f"this server's model budget (${settings.max_cost_usd:.2f}) is used up")
-        ledger = None
+        picked = pick(body.model, "drafting")
+
+        def run(r, extractor, ledger=None):
+            return TicketFlow(TicketRepo(r.conn), world, ticket_feature, extractor, ledger=ledger).run(
+                who.person, meeting_id)   # the person comes from the token, never the body
+
+        def with_model(ledgers):
+            extractor, ledger = (extractor_factory or _extractor)()
+            ledgers.append(ledger)
+            return run(r, extractor, ledger)
+
         with state["pool"].get() as r:
-            extractor = None
-            if body.model:
-                extractor, ledger = (extractor_factory or _extractor)()
-            flow = TicketFlow(TicketRepo(r.conn), world, ticket_feature, extractor, ledger=ledger)
-            s = flow.run(who.person, meeting_id)   # the person comes from the token, never the body
-        cost = None
-        if ledger is not None and ledger.calls:
-            summ = ledger.close({"command": "api drafts", "person": who.person, "meeting": meeting_id})
-            cost = {"usd": summ["cost_usd"], "input_tokens": summ["input_tokens"],
-                    "output_tokens": summ["output_tokens"], "thinking_tokens": summ["thinking_tokens"]}
-            state["spend"].add(summ["cost_usd"])
+            s, fallback, cost = model_or_rules(
+                picked, bool(body.model), {"command": "api drafts", "person": who.person, "meeting": meeting_id},
+                with_model, lambda: run(r, None))
         if s.get("refused"):
             return JSONResponse({"refused": True, "detail": s["reason"], "audit": s.get("audit")}, status_code=404)
         log.info("drafts person=%s meeting=%s drafts=%s dropped=%s extractor=%s cost=%s", who.person, meeting_id,
                  len(s["drafts"]), len(s["dropped"]), s["run"]["extractor"], cost and cost["usd"])
         return {"refused": False, "run": s["run"], "drafts": [public_draft(d) for d in s["drafts"]],
                 "notes": {d["id"]: d["notes"] for d in s["drafts"] if d.get("notes")},
-                "dropped": s["dropped"], "missed_blockers": s["missed_blockers"], "audit": s["audit"], "cost": cost}
+                "dropped": s["dropped"], "missed_blockers": s["missed_blockers"], "audit": s["audit"], "cost": cost,
+                "fallback": fallback}
 
     @app.get("/api/drafts")
     def drafts(who: Who, meeting_id: str | None = None, status: str | None = None):
@@ -451,21 +498,14 @@ def create_app(settings: ApiSettings | None = None, verifier: Verifier | None = 
     return app
 
 
-def _model_label() -> str:
-    from synth.config import SETTINGS
-
-    return "a local model (free)" if SETTINGS.llm_provider == "local" else "Gemini (costs money)"
-
-
 def _gemini(r):
     from synth.llm import Ledger
 
     from ..agent.llm import make_answerer
-    from ..embed import make_embedder
 
     COST_DIR.mkdir(parents=True, exist_ok=True)
     ledger = Ledger(log_path=COST_DIR / "api_generation_log.jsonl", runs_path=COST_DIR / "api_cost_runs.json")
-    return make_answerer(ledger), make_embedder(r.embedder_name(), ledger), ledger
+    return make_answerer(ledger), query_embedder(r.embedder_name(), ledger), ledger
 
 
 def _extractor():
