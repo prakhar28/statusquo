@@ -20,6 +20,7 @@ import numpy as np
 
 from .access import Viewer
 from .corpus import Evidence
+from .jira.config import enabled as jira_enabled
 from .db import APP_URL, borrow, connect, viewer_session
 from .retrieval import Retriever
 from .store import IndexStore, scope_key
@@ -40,6 +41,16 @@ LIMIT %(k)s
 """
 
 
+# With the real Jira connected, its tickets stand in for the synthetic Jira's. Row-level security
+# applies to both tables, and callers filter this on scope like the plain table.
+JIRA_EVIDENCE = """(
+    SELECT id, source, kind, at_raw, day, scope, people, title, text FROM sq.evidence WHERE source <> 'jira'
+    UNION ALL
+    SELECT 'jira:' || key, 'jira', 'issue', to_char(updated AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"'),
+           (updated AT TIME ZONE 'UTC')::date, scope, people, summary, text FROM jira.issues
+) AS evidence"""
+
+
 class DbStore(IndexStore):
     """Metadata from data/index/manifest.json (no evidence text); evidence from Postgres.
     `opened` records the scope of every row read, so evals can prove nothing outside
@@ -54,6 +65,7 @@ class DbRetriever(Retriever):
         """conn: a connection, or a pool (db.make_pool)."""
         super().__init__(DbStore())
         self.conn = conn or connect(url or APP_URL, autocommit=True)
+        self.jira = jira_enabled()     # tickets come from the real Jira, not the synthetic one
         self.queries = 0  # number of evidence queries sent; refusals must leave this at 0
 
     def for_request(self) -> "DbRetriever":
@@ -74,12 +86,16 @@ class DbRetriever(Retriever):
             if k not in self.store.opened:
                 self.store.opened.append(k)
 
+    @property
+    def _evidence_rows(self) -> str:
+        return JIRA_EVIDENCE if self.jira else "sq.evidence"
+
     # ---------------------------------------------------------------- Retriever hook
     def _read(self, viewer: Viewer, wanted: set[str], as_of: str | None):
         with self._session(viewer) as cur:
             cur.execute(
-                "SELECT id, source, kind, at_raw, day, scope, people, title, text "
-                "FROM sq.evidence WHERE scope <@ %(visible)s AND scope && %(wanted)s "
+                f"SELECT id, source, kind, at_raw, day, scope, people, title, text "
+                f"FROM {self._evidence_rows} WHERE scope <@ %(visible)s AND scope && %(wanted)s "
                 "AND day <= %(as_of)s",
                 {"visible": sorted(viewer.features), "wanted": sorted(wanted), "as_of": as_of or "9999-12-31"})
             rows = cur.fetchall()
@@ -108,7 +124,7 @@ class DbRetriever(Retriever):
         with self._session(viewer) as cur:
             cur.execute(
                 "SELECT id, source, kind, at_raw, day, scope, people, title, text "
-                "FROM sq.evidence WHERE scope <@ %(visible)s AND day <= %(as_of)s "
+                f"FROM {self._evidence_rows} WHERE scope <@ %(visible)s AND day <= %(as_of)s "
                 "AND (id = ANY(%(ids)s) OR id LIKE ANY(%(like)s))",
                 {"visible": sorted(viewer.features), "as_of": as_of or "9999-12-31",
                  "ids": ids or [], "like": like or []})
@@ -122,7 +138,9 @@ class DbRetriever(Retriever):
         with self._session(viewer) as cur:
             cur.execute(
                 "SELECT key, scope, issuetype, summary, status, assignee, duedate::text, estimate_days, epic, "
-                "created::text, activity FROM sq.tickets WHERE scope <@ %(visible)s AND scope && %(wanted)s "
+                + ("created::text, activity, blocks, draft_id IS NOT NULL AS from_meeting, url FROM jira.issues " if self.jira else
+                   "created::text, activity FROM sq.tickets ") +
+                "WHERE scope <@ %(visible)s AND scope && %(wanted)s "
                 "ORDER BY key",
                 {"visible": sorted(viewer.features), "wanted": sorted(wanted & viewer.features)})
             cols = [d.name for d in cur.description]
@@ -136,7 +154,7 @@ class DbRetriever(Retriever):
         """Tickets approved from meetings, in the same shape as tickets(). `today` is the
         company's current day. The synthetic company's calendar stops in October, so a ticket
         approved later than that counts as created on its last day."""
-        if not viewer.features:
+        if not viewer.features or self.jira:       # with the real Jira, tickets() already has them
             return []
         with self._session(viewer) as cur:
             cur.execute(
@@ -150,7 +168,16 @@ class DbRetriever(Retriever):
         for r in rows:
             r["blocks"] = [x["key"] for x in r.pop("links") if x.get("type") == "blocks"]
             r["activity"] = []        # filing a ticket isn't work on it
+            r["from_meeting"] = True
         return rows
+
+    def jira_state(self, viewer: Viewer) -> dict:
+        """When Jira was last read, and why the latest attempt failed if it did."""
+        with viewer_session(self.conn, viewer.id) as cur:
+            cur.execute("SELECT synced_at, error, extract(epoch FROM now() - synced_at)::float FROM jira.sync")
+            at, err, age = cur.fetchone() or (None, None, None)
+        return {"synced_at": at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") if at else None,
+                "error": err, "age_s": age}
 
     def github(self, viewer: Viewer, wanted: set[str]) -> dict[str, dict]:
         """Connected repositories by feature: when each was last synced, and the facts about

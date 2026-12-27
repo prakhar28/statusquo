@@ -234,6 +234,34 @@ What changed: earlier runs gave the model the list of existing tickets, and it s
 
 The rules baseline is weak at turning kickoff talk into ticket titles, which is the model's job.
 
+## The real Jira
+
+By default tickets are the synthetic ones and approvals go to a mock Jira in Postgres. With `docker-compose.jira.yml`, both use your Jira Cloud site instead. It needs nothing beyond Jira's Free plan.
+
+- **Reading:** a `jira-sync` worker reads what changed every minute, and everything once an hour, into schema `jira`. Every ticket gets access tags like any other source: the features in its labels plus any its text names, and with neither, all of its team's features. Jira is never called while someone waits. If the copy is more than 15 minutes old, the answer says so.
+- **Creating:** approving a draft saves the approval and the order to create the ticket in one transaction. The worker creates it, usually within seconds, links the ticket it blocks, and the page shows the key. If Jira is down it keeps trying. If Jira refuses, the reviewer sees Jira's reason and a **Try again** button. A lost connection never makes two tickets: each one carries a label with its draft's id, and the worker looks for it before trying again.
+- **Credentials:** only the worker gets the token, never the API or the browser. The site address and token stay out of the repository.
+
+Set it up once, with a new, empty site (`STATUSQUO_JIRA_SITE=https://your-name.atlassian.net` in `config/.env`):
+
+| Token | Made where | Scopes | Used for |
+|---|---|---|---|
+| The app's, on a service account whose only role is Jira **User** | admin.atlassian.com, Directory, Service accounts | `read:jira-work`, `write:jira-work` | the worker |
+| Your own, as the site's administrator, set to expire the next day | id.atlassian.com, Security, API tokens, with scopes | those two plus `read:jira-user`, `manage:jira-project`, `manage:jira-configuration` | `jira fill`, once; then revoke it |
+
+```bash
+python -m statusquo jira login --setup     # your own token, at a hidden prompt
+python -m statusquo jira fill              # says what it would create
+python -m statusquo jira fill --apply      # 3 projects, 3 fields, 59 tickets of the fictional company
+python -m statusquo jira login             # the service account's token
+python -m statusquo jira check             # can it do its job, and no more?
+docker compose -f docker-compose.yml -f docker-compose.jira.yml up -d --build
+```
+
+Known limits: the tickets' dates move to the day of loading, but the meetings and Slack threads still say October, so until those move too the status chat's date and blocker checks don't line up with the real Jira (it can take an older ticket for one that tracks a blocker). Status changes carry the time of loading, so no ticket looks idle until 5 working days later. Everyone with an account on the Jira site can see every ticket there: StatusQuo's access rules apply in StatusQuo.
+
+Tested against a stand-in Jira written from Atlassian's documentation (`tests/fake_jira.py`), not yet against a real site.
+
 ## Synthetic data
 
 There's no real company to test against, so StatusQuo ships its own: **Kestrel**, a fake B2B SaaS with 3 teams, 20 people and 6 features, over 4 weeks (Oct 5 – Oct 30, 2026). The answer key is written first, in code, and the messy text is generated from it, so every eval has a known correct answer.
