@@ -184,6 +184,21 @@ def _parse_json(text: str) -> Any:
     return json.loads(t)
 
 
+def loaded_chat_models(http, base_url: str) -> list[tuple[str, int | None]] | None:
+    """(id, context length) of each chat model LM Studio holds in memory, from its native API.
+    None if the server has no such API (Ollama, llama.cpp, an older LM Studio). /v1/models
+    can't tell: with just-in-time loading it lists every downloaded model."""
+    import httpx
+
+    try:
+        r = http.get(base_url.removesuffix("/v1") + "/api/v1/models")
+        r.raise_for_status()
+        return [(i["id"], (i.get("config") or {}).get("context_length"))
+                for m in r.json()["models"] if m.get("type") == "llm" for i in m.get("loaded_instances") or []]
+    except (httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError):
+        return None
+
+
 class LocalClient:
     """Any OpenAI-compatible chat server on this machine: LM Studio (default
     http://localhost:1234/v1), Ollama, llama.cpp. Free, so every call is logged with its
@@ -213,8 +228,11 @@ class LocalClient:
     @property
     def model(self) -> str:
         if not self._model:
-            ids = [m["id"] for m in self._get("/models").get("data", [])]
-            chat = [i for i in ids if "embed" not in i.lower()]
+            loaded = loaded_chat_models(self.http, self.base_url)
+            if loaded is None:
+                chat = [m["id"] for m in self._get("/models").get("data", []) if "embed" not in m["id"].lower()]
+            else:
+                chat = [i for i, _ in loaded]
             if not chat:
                 raise LocalModelError(f"No chat model is loaded in the server at {self.base_url}. "
                                       "Load one in LM Studio (Developer tab), or set LOCAL_LLM_MODEL.")
