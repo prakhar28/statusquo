@@ -260,9 +260,12 @@ class RulesAnswerer:
                       f"{p['remaining_dev_days']} dev-days left, {len(p['people_active'])} people active")
             if p.get("note"):
                 reason += f"; {p['note']}"
+            filed = [x for x in checks.get("filed_from_meetings", []) if x["feature"] == p["feature"]]
+            if filed:
+                reason += "; filed from meetings: " + ", ".join(f"{x['ticket']} {x['summary']} ({x['status']})" for x in filed)
             feats.append({"feature": p["feature"], "verdict": p["verdict"], "projected_date": p.get("projected_date"),
                           "jira_due": p.get("jira_due"), "reported_status": None, "reason": reason,
-                          "citations": p["citations"]})
+                          "citations": p["citations"] + [c for x in filed for c in x["citations"]]})
             parts.append(f"{names.get(p['feature'], p['feature'])}: {p['verdict'].replace('_', ' ')}")
         for g in checks.get("github", []):
             reason = _github_reason(g)

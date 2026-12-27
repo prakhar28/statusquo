@@ -29,14 +29,14 @@ the app role under row-level security, citations checked against what was releas
 # the route parameters, which are defined inside create_app().
 import logging
 import os
-import queue
 import threading
 import time
-from contextlib import asynccontextmanager, contextmanager
+from contextlib import asynccontextmanager
 from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Annotated
 
+import psycopg
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -44,7 +44,8 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from ..agent.graph import StatusAgent
 from ..agent.llm import RulesAnswerer
-from ..embed import HashEmbedder
+from ..db import make_pool
+from ..db_retrieval import DbRetriever
 from ..store import IndexStore
 from ..corpus import Tagger
 from ..tickets import upload as up
@@ -127,58 +128,21 @@ class RejectIn(BaseModel):
     note: str | None = Field(default=None, max_length=500)
 
 
-class RetrieverPool:
-    """One app-role connection per concurrent request. A psycopg connection runs one
-    transaction at a time, and every read is a viewer_session() transaction."""
-
-    def __init__(self, size: int, factory):
-        self.size, self.factory = size, factory
-        self.q: queue.Queue = queue.Queue()
-        self.made = 0
-        self.lock = threading.Lock()
-
-    @contextmanager
-    def get(self, timeout: float = 30.0):
-        try:
-            r = self.q.get_nowait()
-        except queue.Empty:
-            with self.lock:
-                make = self.made < self.size
-                if make:
-                    self.made += 1
-            if make:
-                try:
-                    r = self.factory()
-                except Exception:
-                    with self.lock:
-                        self.made -= 1
-                    raise
-            else:
-                r = self.q.get(timeout=timeout)
-        r.store.opened.clear()
-        try:
-            yield r
-        except Exception:
-            try:  # a broken connection is replaced, not reused
-                r.conn.close()
-            finally:
-                with self.lock:
-                    self.made -= 1
-            raise
-        else:
-            self.q.put(r)
-
-
 class Spend:
     """Gemini spend by this API process. Requests stop being allowed a model answer once
     it would pass API_MAX_COST_USD."""
 
     def __init__(self, cap: float):
         self.cap, self.usd, self.lock = cap, 0.0, threading.Lock()
+        self.running = 0         # answers being written now: their cost isn't known yet
 
-    def ok(self, estimate: float = 0.02) -> bool:
+    def ok(self, estimate: float = 0.03) -> bool:
         with self.lock:
-            return self.usd + estimate <= self.cap
+            return self.usd + estimate * (self.running + 1) <= self.cap
+
+    def started(self, n: int = 1) -> None:
+        with self.lock:
+            self.running += n
 
     def add(self, usd: float) -> None:
         with self.lock:
@@ -187,7 +151,7 @@ class Spend:
 
 # ------------------------------------------------------------------ the app
 def create_app(settings: ApiSettings | None = None, verifier: Verifier | None = None,
-               retriever_factory=None, gemini_factory=None, extractor_factory=None, engine_probe=None) -> FastAPI:
+               gemini_factory=None, extractor_factory=None, engine_probe=None) -> FastAPI:
     """verifier and the factories and engine_probe are for tests; production builds them
     from settings."""
     settings = settings or ApiSettings()
@@ -206,12 +170,10 @@ def create_app(settings: ApiSettings | None = None, verifier: Verifier | None = 
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
-        if retriever_factory is None:
-            from ..db_retrieval import DbRetriever
-            factory = DbRetriever
-        else:
-            factory = retriever_factory
-        state["pool"] = RetrieverPool(settings.pool_size, factory)
+        state["db"] = make_pool(size=settings.pool_size)
+        state["db"].open()       # connects in the background: the server starts even if the database is still down
+        state["retriever"] = DbRetriever(state["db"])
+        state["ai_slots"] = threading.BoundedSemaphore(settings.max_model_calls)
         state["spend"] = Spend(settings.max_cost_usd)
         state["engine"] = Engine(settings.allow_model, state["spend"].ok, probe=engine_probe)
         log.info("answers: %s", state["engine"].status())
@@ -219,7 +181,10 @@ def create_app(settings: ApiSettings | None = None, verifier: Verifier | None = 
         if settings.demo and verifier is None:
             res = seed_users(settings, world)
             log.info("demo users in the Auth emulator: %s", res)
-        yield
+        try:
+            yield
+        finally:
+            state["db"].close()
 
     app = FastAPI(title="StatusQuo", version="0.2.0", lifespan=lifespan,
                   docs_url="/api/docs", openapi_url="/api/openapi.json")
@@ -228,6 +193,12 @@ def create_app(settings: ApiSettings | None = None, verifier: Verifier | None = 
     async def _auth_error(_: Request, e: AuthError):
         return JSONResponse({"detail": e.detail}, status_code=e.status,
                             headers={"WWW-Authenticate": "Bearer"} if e.status == 401 else None)
+
+    @app.exception_handler(psycopg.OperationalError)      # also PoolTimeout: no connection came free
+    async def _db_error(_: Request, e: psycopg.OperationalError):
+        log.error("database unavailable: %s", type(e).__name__)
+        return JSONResponse({"detail": "The database isn't available right now. Try again in a moment."},
+                            status_code=503, headers={"Retry-After": "5"})
 
     def principal(authorization: Annotated[str | None, Header()] = None) -> Principal:
         if not authorization or not authorization.lower().startswith("bearer "):
@@ -240,8 +211,8 @@ def create_app(settings: ApiSettings | None = None, verifier: Verifier | None = 
     @app.get("/api/health")
     def health():
         try:
-            with state["pool"].get(timeout=5) as r:
-                emb = r.embedder_name()
+            with state["db"].connection(timeout=5) as conn:
+                emb = DbRetriever.stored_embedder(conn)
             return {"ok": True, "db": True, "embedder": emb}
         except Exception as e:
             return JSONResponse({"ok": False, "db": False, "error": type(e).__name__}, status_code=503)
@@ -292,7 +263,11 @@ def create_app(settings: ApiSettings | None = None, verifier: Verifier | None = 
         that failed: they were paid for."""
         if ledger is None or not ledger.calls:
             return None
-        summ = ledger.close(extra)
+        try:
+            summ = ledger.close(extra)
+        except OSError:          # the answer is written and paid for: a full disk mustn't lose it
+            log.exception("couldn't write the cost log")
+            summ = ledger.summary()
         state["spend"].add(summ["cost_usd"])
         return {"usd": summ["cost_usd"], "input_tokens": summ["input_tokens"],
                 "output_tokens": summ["output_tokens"], "thinking_tokens": summ["thinking_tokens"]}
@@ -303,7 +278,12 @@ def create_app(settings: ApiSettings | None = None, verifier: Verifier | None = 
         use, fallback = picked
         if not use:
             return with_rules(), fallback, None
+        if not state["ai_slots"].acquire(blocking=False):
+            if strict:
+                raise HTTPException(429, "too many AI answers are being written right now; try again in a moment")
+            return with_rules(), "Too many AI answers are being written right now", None
         ledgers: list = []
+        state["spend"].started()
         try:
             res = with_model(ledgers)
         except Exception:
@@ -312,6 +292,9 @@ def create_app(settings: ApiSettings | None = None, verifier: Verifier | None = 
                 raise
             log.exception("the model failed on %s; using the rules instead", extra["command"])
             return with_rules(), state["engine"].failed(), cost
+        finally:
+            state["spend"].started(-1)
+            state["ai_slots"].release()
         return res, None, charge(ledgers[0] if ledgers else None, extra)
 
     @app.post("/api/ask")
@@ -321,21 +304,20 @@ def create_app(settings: ApiSettings | None = None, verifier: Verifier | None = 
         picked = pick(body.model, "answers")
         t0 = time.time()
 
-        def run(r, answerer, embedder):
-            r.store.opened.clear()
+        def run(answerer, embedder):
+            r = state["retriever"].for_request()
             s = StatusAgent(r, answerer, embedder).ask(who.person, body.question, body.as_of,
                                                        settings.as_of_default)   # viewer from the token, never the body
             return s, answerer.name, list(r.store.opened)
 
         def with_model(ledgers):
-            answerer, embedder, ledger = (gemini_factory or _gemini)(r)
+            answerer, embedder, ledger = (gemini_factory or _gemini)(state["retriever"])
             ledgers.append(ledger)
-            return run(r, answerer, embedder)
+            return run(answerer, embedder)
 
-        with state["pool"].get() as r:
-            (s, answerer, opened), fallback, cost = model_or_rules(
-                picked, bool(body.model), {"command": "api ask", "person": who.person}, with_model,
-                lambda: run(r, RulesAnswerer(), HashEmbedder()))
+        (s, answerer, opened), fallback, cost = model_or_rules(
+            picked, bool(body.model), {"command": "api ask", "person": who.person}, with_model,
+            lambda: run(RulesAnswerer(), None))
         out = _response(s, answerer, cost, features, int((time.time() - t0) * 1000), opened)
         out["fallback"] = None if out["refused"] else fallback
         log.info("ask person=%s refused=%s db_queries=%s answerer=%s cost=%s ms=%s", who.person, out["refused"],
@@ -359,8 +341,7 @@ def create_app(settings: ApiSettings | None = None, verifier: Verifier | None = 
     @app.get("/api/meetings")
     def meetings(who: Who):
         v = viewer_of(who)
-        with state["pool"].get() as r:
-            return {"meetings": TicketRepo(r.conn).meetings(v)}
+        return {"meetings": TicketRepo(state["db"]).meetings(v)}
 
     @app.post("/api/meetings")
     def upload(body: UploadIn, who: Who):
@@ -376,9 +357,8 @@ def create_app(settings: ApiSettings | None = None, verifier: Verifier | None = 
         if not seg.kept:
             raise HTTPException(422, "nothing to save: no part of this transcript is about features you can see. "
                                      "Pick a context (one of your features or your team) for talk that names none.")
-        with state["pool"].get() as r:
-            TicketRepo(r.conn).save_upload(v, seg.meeting_id, body.title.strip(), f"{body.date}T12:00:00+00:00",
-                                           ctx, seg.kept, seg.dropped, seg.lines)
+        TicketRepo(state["db"]).save_upload(v, seg.meeting_id, body.title.strip(), f"{body.date}T12:00:00+00:00",
+                                            ctx, seg.kept, seg.dropped, seg.lines)
         log.info("upload person=%s meeting=%s lines=%s saved=%s dropped=%s", v.id, seg.meeting_id, seg.lines,
                  len(seg.kept), seg.dropped)
         return {"meeting_id": seg.meeting_id, "lines": seg.lines, "saved_segments": len(seg.kept),
@@ -387,31 +367,29 @@ def create_app(settings: ApiSettings | None = None, verifier: Verifier | None = 
     @app.get("/api/meetings/{meeting_id}")
     def meeting(meeting_id: str, who: Who):
         v = viewer_of(who)
-        with state["pool"].get() as r:
-            repo = TicketRepo(r.conn)
-            segs = repo.segments(v, meeting_id) if v.features else []
-            if not segs:
-                raise HTTPException(404, "No part of that meeting is about features you can see.")
-            drafts = repo.drafts(v, meeting_id=meeting_id)
+        repo = TicketRepo(state["db"])
+        segs = repo.segments(v, meeting_id) if v.features else []
+        if not segs:
+            raise HTTPException(404, "No part of that meeting is about features you can see.")
+        drafts = repo.drafts(v, meeting_id=meeting_id)
         return {"id": meeting_id, "segments": segs, "drafts": [public_draft(d) for d in drafts]}
 
     @app.post("/api/meetings/{meeting_id}/drafts")
     def run_flow(meeting_id: str, body: RunIn, who: Who):
         picked = pick(body.model, "drafting")
 
-        def run(r, extractor, ledger=None):
-            return TicketFlow(TicketRepo(r.conn), world, ticket_feature, extractor, ledger=ledger).run(
+        def run(extractor, ledger=None):
+            return TicketFlow(TicketRepo(state["db"]), world, ticket_feature, extractor, ledger=ledger).run(
                 who.person, meeting_id)   # the person comes from the token, never the body
 
         def with_model(ledgers):
             extractor, ledger = (extractor_factory or _extractor)()
             ledgers.append(ledger)
-            return run(r, extractor, ledger)
+            return run(extractor, ledger)
 
-        with state["pool"].get() as r:
-            s, fallback, cost = model_or_rules(
-                picked, bool(body.model), {"command": "api drafts", "person": who.person, "meeting": meeting_id},
-                with_model, lambda: run(r, None))
+        s, fallback, cost = model_or_rules(
+            picked, bool(body.model), {"command": "api drafts", "person": who.person, "meeting": meeting_id},
+            with_model, lambda: run(None))
         if s.get("refused"):
             return JSONResponse({"refused": True, "detail": s["reason"], "audit": s.get("audit")}, status_code=404)
         log.info("drafts person=%s meeting=%s drafts=%s dropped=%s extractor=%s cost=%s", who.person, meeting_id,
@@ -424,8 +402,7 @@ def create_app(settings: ApiSettings | None = None, verifier: Verifier | None = 
     @app.get("/api/drafts")
     def drafts(who: Who, meeting_id: str | None = None, status: str | None = None):
         v = viewer_of(who)
-        with state["pool"].get() as r:
-            return {"drafts": [public_draft(d) for d in TicketRepo(r.conn).drafts(v, meeting_id, status)]}
+        return {"drafts": [public_draft(d) for d in TicketRepo(state["db"]).drafts(v, meeting_id, status)]}
 
     def finalize_with(v, body: ApproveIn):
         def finalize(d: dict) -> dict:
@@ -449,8 +426,7 @@ def create_app(settings: ApiSettings | None = None, verifier: Verifier | None = 
     def decide(draft_id: str, who: Principal, approve: bool, finalize, note):
         v = viewer_of(who)
         try:
-            with state["pool"].get() as r:
-                res = TicketRepo(r.conn).decide(v, draft_id, approve, finalize, note, project_of)
+            res = TicketRepo(state["db"]).decide(v, draft_id, approve, finalize, note, project_of)
         except NotFound:
             raise HTTPException(404, "no such draft") from None
         except Conflict as e:
@@ -474,8 +450,7 @@ def create_app(settings: ApiSettings | None = None, verifier: Verifier | None = 
     @app.get("/api/jira")
     def jira(who: Who, origin: str | None = None):
         v = viewer_of(who)
-        with state["pool"].get() as r:
-            return {"issues": [public_draft(i) for i in TicketRepo(r.conn).issues(v, origin=origin)]}
+        return {"issues": [public_draft(i) for i in TicketRepo(state["db"]).issues(v, origin=origin)]}
 
     # -------------------------------------------------------------- web app
     if WEB.exists():
@@ -504,7 +479,7 @@ def _gemini(r):
     from ..agent.llm import make_answerer
 
     COST_DIR.mkdir(parents=True, exist_ok=True)
-    ledger = Ledger(log_path=COST_DIR / "api_generation_log.jsonl", runs_path=COST_DIR / "api_cost_runs.json")
+    ledger = Ledger(log_path=COST_DIR / "api_generation_log.jsonl", runs_path=COST_DIR / "api_cost_runs.jsonl")
     return make_answerer(ledger), query_embedder(r.embedder_name(), ledger), ledger
 
 
@@ -514,7 +489,7 @@ def _extractor():
     from ..tickets.extract import make_extractor
 
     COST_DIR.mkdir(parents=True, exist_ok=True)
-    ledger = Ledger(log_path=COST_DIR / "api_generation_log.jsonl", runs_path=COST_DIR / "api_cost_runs.json")
+    ledger = Ledger(log_path=COST_DIR / "api_generation_log.jsonl", runs_path=COST_DIR / "api_cost_runs.jsonl")
     return make_extractor(ledger), ledger
 
 
