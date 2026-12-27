@@ -121,15 +121,23 @@ def _line_speaker(line: str) -> str | None:
     return m.group(1) if m else None
 
 
-def _parse_date(m: re.Match, year: int) -> date | None:
-    try:
-        if m.group(1):
-            mon = MONTHS[m.group(1)[:3].lower()]
-            return date(year, mon, int(m.group(2)))
-        mon, day = int(m.group(3)), int(m.group(4))
-        return date(year, mon, day) if 1 <= mon <= 12 else None
-    except ValueError:
-        return None
+def nearest(month: int, day: int, to: date) -> date | None:
+    """The date with this month and day closest to `to`: people leave the year out, and in
+    December "Jan 8" means next month."""
+    found = []
+    for y in (to.year - 1, to.year, to.year + 1):
+        try:
+            found.append(date(y, month, day))
+        except ValueError:               # Feb 29, or a number that is no day
+            pass
+    return min(found, key=lambda d: abs(d - to), default=None)
+
+
+def _parse_date(m: re.Match, said: date) -> date | None:
+    """The date meant by someone who left the year out, on the day they said it."""
+    if m.group(1):
+        return nearest(MONTHS[m.group(1)[:3].lower()], int(m.group(2)), said)
+    return nearest(int(m.group(3)), int(m.group(4)), said)
 
 
 def date_claims(evidence: list[Evidence], tickets: list[dict], features: set[str], tagger: Tagger,
@@ -144,8 +152,9 @@ def date_claims(evidence: list[Evidence], tickets: list[dict], features: set[str
     for e in evidence:
         if e.source not in ("meeting", "slack", "figma"):
             continue
+        said = d(e.at) if e.at else as_of
         dated = [(ln, found) for ln in e.text.splitlines()
-                 if (found := [_parse_date(m, as_of.year) for m in DATE_RE.finditer(ln)])]
+                 if (found := [_parse_date(m, said) for m in DATE_RE.finditer(ln)])]
         # a date first given for a design review stays a design-review date in this item
         other = {dt for ln, found in dated if NOT_DELIVERY.search(ln) for dt in found}
         for line, found in dated:

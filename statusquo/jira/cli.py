@@ -8,6 +8,7 @@ import sys
 
 from ..db import OWNER_URL, connect
 from ..store import IndexStore
+from ..story_dates import shift_from_env
 from .client import DELIVER, SETUP, JiraClient, JiraError
 from .config import ConfigError, load_source, read_token, save_secret, setup_file, site, token_file
 
@@ -55,12 +56,13 @@ def login(setup: bool) -> int:
 
 def check() -> int:
     """The app's credential: can it do its job, and can it do more than it should?"""
+    from .fill import filled_shift
     source = load_source(IndexStore(sources=[]).world)
     c = JiraClient(site(), DELIVER, read_token())
     ok = True
     try:
         names = [f["name"] for f in c.call("GET", "/field")]
-        for want in (source.owner_field, source.estimate_field):
+        for want in source.field_names[:2]:
             if want not in names:
                 print(f"  - no field named {want!r}: that detail will go into the description")
         for p in source.projects:
@@ -74,6 +76,11 @@ def check() -> int:
             missing = [v for k, v in NEEDS.items() if not have.get(k, {}).get("havePermission")]
             ok &= not missing
             print(f"  ✗ {p}: the account can't {', '.join(missing)}" if missing else f"  ✓ {p}: can {', '.join(NEEDS.values())}")
+        moved = filled_shift(c, source) if ok else None
+        if moved is not None and moved != (here := shift_from_env(jira=True).days):
+            ok = False
+            print(f"  ✗ the sample tickets were moved by {moved} days and the meetings by {here}: "
+                  f"put STATUSQUO_STORY_SHIFT_DAYS={moved} in config/.env")
         glob = c.call("GET", "/mypermissions", {"permissions": "ADMINISTER"})["permissions"]
         if glob.get("ADMINISTER", {}).get("havePermission"):
             print("  - the account is a Jira administrator, which the app doesn't need: set its Jira Administration role to None")

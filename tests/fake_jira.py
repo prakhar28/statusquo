@@ -240,6 +240,17 @@ class FakeJira:
         "GET /issue/([\\w-]+)/comment"
         return {"comments": self.find(k)["comments"][::-1][:int(q["maxResults"])]}
 
+    def do_edit(self, k, q, b):
+        "PUT /issue/([\\w-]+)"
+        i, at = self.find(k), self.stamp()
+        for fid, v in b["fields"].items():
+            if fid not in self.screens[k.split("-")[0]]:
+                return 400, {fid: f"Field '{fid}' cannot be set. It is not on the appropriate screen, or unknown."}
+            i["log"].append({"id": at, "created": at, "author": self.who(), "items": [
+                {"field": self.fields[fid], "fieldId": fid, "from": None, "fromString": i["fields"].get(fid), "to": None, "toString": v}]})
+            i["fields"][fid] = v
+        i["updated"] = at
+
     def do_delete(self, k, q, b):
         "DELETE /issue/([\\w-]+)"
         self.issues.pop(self.find(k)["id"])

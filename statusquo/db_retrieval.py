@@ -209,6 +209,13 @@ class DbRetriever(Retriever):
         with borrow(self.conn) as conn:
             return self.stored_embedder(conn)
 
+    def story_shift_days(self) -> int:
+        """How far `db load` moved the sample work's dates (0: as written)."""
+        with borrow(self.conn) as conn, conn.cursor() as cur:
+            cur.execute("SELECT coalesce((value->>'story_shift_days')::int, 0) FROM sq.meta WHERE key = 'load'")
+            row = cur.fetchone()
+        return row[0] if row else 0
+
     @staticmethod
     def stored_embedder(conn) -> str:
         with conn.cursor() as cur:

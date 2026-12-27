@@ -3,17 +3,18 @@
     python -m statusquo jira fill            say what it would do; changes nothing
     python -m statusquo jira fill --apply    do it (safe to run again: it finishes what is missing)
 
-What it makes: three projects (PLAT, BILL, MOB), three fields (Owner, Estimate (days), Original
-created), and the 59 tickets of data/artifacts/jira.json with their status, owner, estimate, epic,
+What it makes: three projects (PLAT, BILL, MOB), four fields (Owner, Estimate (days), Original
+created, Original last activity), and the 59 tickets of data/artifacts/jira.json with their status, owner, estimate, epic,
 due date and link.
 
   Same keys     The meetings and Slack threads say MOB-103, so Jira's ticket has to be MOB-103. Jira
                 numbers tickets itself, from 1, so numbers 1-100 are used up by placeholders, which
                 are deleted once the real tickets exist.
   Shifted dates The story's last day, Fri Oct 30 2026, becomes the last Friday up to the day of
-                loading. Due dates move by the same whole number of weeks. Created times can't be
-                set in Jira, so the moved one goes in the Original created field, which the sync
-                reads. Status changes carry the time of loading.
+                loading. Due dates move by the same whole number of weeks. Jira stamps everything
+                with the time of loading, so when a ticket was really created and last worked on
+                go in two fields, which the sync reads. The meetings and Slack move by the same
+                weeks when `db load` runs with STATUSQUO_STORY_SHIFT_DAYS (story_dates.py).
   Owners        Names in the Owner field. The 20 people don't exist, and a free site allows 10 users.
 
 It touches a project only if it created it (the description says so), and stops otherwise.
@@ -26,6 +27,7 @@ import re
 from datetime import date, timedelta
 
 from ..corpus import DATA
+from ..loader import ticket_activity
 from ..store import IndexStore
 from .adf import from_text
 from .client import SETUP, JiraClient, JiraError
@@ -43,6 +45,7 @@ FIELD_TYPES = {"owner": ("com.atlassian.jira.plugin.system.customfieldtypes:text
                             "com.atlassian.jira.plugin.system.customfieldtypes:exactnumber"),
                "created": ("com.atlassian.jira.plugin.system.customfieldtypes:datepicker",
                            "com.atlassian.jira.plugin.system.customfieldtypes:daterange")}
+FIELD_TYPES["worked"] = FIELD_TYPES["created"]
 
 
 def shift_for(today: date) -> timedelta:
@@ -61,6 +64,7 @@ class Fill:
         self.names = {p["id"]: p["name"] for p in world["people"]}
         self.team = {t["id"]: t for t in world["teams"]}
         issues = json.loads((DATA / "artifacts" / "jira.json").read_text())["issues"]
+        self.activity = ticket_activity(issues)
         self.story = {p: sorted((i for i in issues if i["project"] == p), key=lambda i: _num(i["key"])) for p in source.projects}
 
     # ------------------------------------------------------------ look
@@ -103,7 +107,7 @@ class Fill:
                 out.append(f"create project {p} ({self.team[team]['name']})")
             if todo:
                 out.append(f"create {len(todo)} tickets in {p}: {todo[0]['key']} to {todo[-1]['key']}")
-        s = shift_for(self.today)
+        s = self._shift(found)
         out.append(f"dates move by {s.days} days: the story's Oct 30 becomes {STORY_END + s:%b %d}")
         return out
 
@@ -128,6 +132,7 @@ class Fill:
             self._clear_placeholders(p)
             self._statuses(p, report)
         self._links(report)
+        self._last_worked(fields["worked"], shift)      # last: it marks where the import ends
         report["problems"] = self.check(fields, shift)
         return report
 
@@ -136,8 +141,7 @@ class Fill:
         for f in self.c.call("GET", "/field"):
             have.setdefault(f["name"], []).append(f["id"])
         out = {}
-        for kind, name in (("owner", self.s.owner_field), ("estimate", self.s.estimate_field),
-                           ("created", self.s.created_field)):
+        for kind, name in zip(("owner", "estimate", "created", "worked"), self.s.field_names):
             ids = have.get(name, [])
             if len(ids) > 1:
                 raise JiraError(f"the site has {len(ids)} fields named {name!r}: rename or delete the extra ones", 400)
@@ -236,6 +240,20 @@ class Fill:
     def _first_made(i: dict, shift: timedelta) -> str:
         return (date.fromisoformat(i["created"][:10]) + shift).isoformat()
 
+    def _worked(self, i: dict, shift: timedelta) -> str | None:
+        """The day a finished ticket was finished, or an open one last touched. None: never."""
+        acts = self.activity.get(i["key"], [])
+        if i["status"] == "Done":
+            acts = [a for a in acts if a["what"].endswith("-> Done")]
+        return (date.fromisoformat(acts[-1]["at"][:10]) + shift).isoformat() if acts else None
+
+    def _last_worked(self, field: str, shift: timedelta) -> None:
+        for issues in self.story.values():
+            for i in issues:
+                day = self._worked(i, shift)
+                if day and not self.c.call("GET", f"/issue/{i['key']}", {"fields": field})["fields"].get(field):
+                    self.c.call("PUT", f"/issue/{i['key']}", body={"fields": {field: day}})
+
     def _placeholder(self, p: str, types: dict) -> dict:
         return {"fields": {"project": {"key": p}, "issuetype": {"id": types["Task"]}, "labels": [BURN_LABEL],
                            "summary": "Placeholder: uses up a number, about to be deleted"}}
@@ -297,6 +315,7 @@ class Fill:
                                         ("owner", f.get(fields["owner"]), self.names.get(i["assignee"])),
                                         ("due date", f["duedate"], due),
                                         ("original created", f.get(fields["created"]), self._first_made(i, shift)),
+                                        ("original last activity", f.get(fields["worked"]), self._worked(i, shift)),
                                         ("epic", (f.get("parent") or {}).get("key"), i["epic"])):
                     if got != want:
                         bad.append(f"{i['key']}: {what} is {got!r}, the story says {want!r}")
@@ -307,6 +326,23 @@ class Fill:
                     if x["key"] not in self._blockers(i["key"]):
                         bad.append(f"{i['key']} isn't shown as blocked by {x['key']}")
         return bad
+
+
+def filled_shift(c: JiraClient, source: JiraSource) -> int | None:
+    """How many days the sample tickets on this site were moved. None: it holds no sample tickets."""
+    for i in json.loads((DATA / "artifacts" / "jira.json").read_text())["issues"]:
+        if i["issuetype"] == "Epic" and i["duedate"] and i["project"] in source.projects:
+            try:
+                f = c.call("GET", f"/issue/{i['key']}", {"fields": "summary,duedate"})["fields"]
+            except JiraError as e:
+                if e.status != 404:
+                    raise
+                continue
+            if f["summary"] == i["summary"] and f["duedate"]:
+                days = (date.fromisoformat(f["duedate"]) - date.fromisoformat(i["duedate"])).days
+                if days % 7 == 0:             # otherwise someone has changed that date
+                    return days
+    return None
 
 
 def main_fill(apply: bool) -> int:
@@ -322,6 +358,8 @@ def main_fill(apply: bool) -> int:
             return 0
         rep = fill.apply()
         print(json.dumps(rep, indent=2))
+        print("The meetings and Slack threads have to move by the same amount. Put this line in config/.env:\n"
+              f"    STATUSQUO_STORY_SHIFT_DAYS={rep['shift_days']}")
         return 1 if rep["problems"] else 0
     finally:
         c.close()

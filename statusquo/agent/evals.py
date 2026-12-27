@@ -131,11 +131,16 @@ def score_question(q: dict, state: dict, traps: dict[str, dict], viewer_features
     return row
 
 
-def run(model: bool = False, limit: int | None = None, ids: list[str] | None = None) -> dict:
+def run(model: bool = False, limit: int | None = None, ids: list[str] | None = None,
+        shift_days: int = 0) -> dict:
+    """shift_days: how far the caller has moved the answer key's dates."""
     from synth.llm import Ledger
 
     ledger = Ledger(settings=_agent_settings())
     agent = make_agent(model=model, ledger=ledger, approved=False)
+    if (moved := agent.r.story_shift_days()) != shift_days:
+        raise SystemExit(f"The database holds the sample work moved by {moved} days, for the real Jira. The answer key has "
+                         "the original dates: run STATUSQUO_JIRA=0 python -m statusquo db load first")
     qs = _load("evals/questions.json")["questions"]
     traps = {t["id"]: t for t in _load("truth/traps.json")}
     answerable = [q for q in qs if q["type"] in ("status", "blockers")]

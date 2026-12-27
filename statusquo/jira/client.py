@@ -29,7 +29,7 @@ DELIVER = READ + [("POST", "/issue"), ("POST", "/issueLink")]
 SETUP = DELIVER + [("GET", "/myself"), ("POST", "/project"), ("POST", "/field"), ("GET", "/screens"),
                    ("GET", r"/screens/\d+/tabs(/\d+/fields)?"), ("POST", r"/screens/\d+/tabs/\d+/fields"),
                    ("POST", "/issue/bulk"), ("GET", rf"/issue/{_ID}/transitions"), ("POST", rf"/issue/{_ID}/transitions"),
-                   ("DELETE", rf"/issue/{_ID}")]
+                   ("PUT", rf"/issue/{_ID}"), ("DELETE", rf"/issue/{_ID}")]
 _SAFE_POSTS = {"/search/jql", "/changelog/bulkfetch"}      # reads that happen to be POSTs
 
 

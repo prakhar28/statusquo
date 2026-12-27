@@ -23,6 +23,7 @@ FIELDS = ["summary", "description", "status", "issuetype", "labels", "assignee",
           "parent", "issuelinks", "comment", "project"]
 DRAFT_LABEL = "statusquo-"           # + the draft's id: which approval a ticket came from
 MAX_COMMENTS = 100
+BEFORE_IMPORT = "last activity before the import into Jira"
 _EST = re.compile(r"Estimate:\s*([\d.]+)d")
 _NAMED = {s.lower(): s for s in ("To Do", "In Progress", "In Review", "Done")}
 
@@ -86,18 +87,17 @@ class Builder:
         """field_ids: name -> id of every field on the site."""
         self.s, self.tag, self.site, self.statuses = source, tagger, site, statuses
         self.features = {f["id"] for f in world["features"] if not f.get("connected")}
-        self.owner, self.estimate, self.first_made = (field_ids.get(n) for n in (
-            source.owner_field, source.estimate_field, source.created_field))
+        self.owner, self.estimate, self.first_made, self.last_worked = (field_ids.get(n) for n in source.field_names)
         self.people = {p["name"].lower(): p["id"] for p in world["people"]}
         self.ids = {p["id"] for p in world["people"]}
 
     @property
     def fields(self) -> list[str]:
-        return FIELDS + [f for f in (self.owner, self.estimate, self.first_made) if f]
+        return FIELDS + [f for f in (self.owner, self.estimate, self.first_made, self.last_worked) if f]
 
     @property
     def history_fields(self) -> list[str]:
-        return ["status", "assignee", "duedate"] + ([self.owner] if self.owner else [])
+        return ["status", "assignee", "duedate"] + [f for f in (self.owner, self.last_worked) if f]
 
     def person(self, name: str | None) -> str | None:
         name = _clean(name)
@@ -124,11 +124,19 @@ class Builder:
             created = min(created, f"{day[:10]}T12:00:00Z")
         epic = (f.get("parent") or {}).get("key")
 
-        acts = []
+        # The same goes for work done before the import: a ticket finished in October and imported in
+        # December would look finished in December, and one nobody has touched for weeks would look busy.
+        acts, before = [], (f.get(self.last_worked) or "")[:10] if self.last_worked else ""
+        imported = min((utc(h["created"]) for h in histories if any(self._marks_import(c) for c in h.get("items", []))),
+                       default=utc(f["created"])) if before else ""
         for h in histories:
+            at = utc(h["created"])
             for c in h.get("items", []):
-                acts.append({"at": utc(h["created"]), "by": self._user(h.get("author")), "evidence_id": eid,
-                             "what": self._change(c)})
+                if not self._marks_import(c):
+                    acts.append({"at": min(at, f"{before}T12:00:00Z") if at <= imported else at,
+                                 "by": self._user(h.get("author")), "evidence_id": eid, "what": self._change(c)})
+        if before:
+            acts.append({"at": f"{before}T12:00:00Z", "by": None, "evidence_id": eid, "what": BEFORE_IMPORT})
         said = [(utc(c["created"]), self._user(c.get("author")), _body(to_text(c.get("body")))) for c in comments]
         acts += [{"at": at, "what": "comment", "by": by, "evidence_id": eid} for at, by, _ in said]
         acts.sort(key=lambda a: a["at"])
@@ -148,7 +156,8 @@ class Builder:
             f"Created: {created} | Updated: {updated}",
             f"Description: {description}",
             *([f"Links: {', '.join(links)}"] if links else []),
-            *(f"{a['at']} {a['by']} changed {a['what']}" for a in acts if a["what"] != "comment"),
+            *(f"{a['at']} {a['what']}" if a["what"] == BEFORE_IMPORT else f"{a['at']} {a['by']} changed {a['what']}"
+              for a in acts if a["what"] != "comment"),
             *(f"{at} comment by {by}: {body}" for at, by, body in said)])
         scope = (set(labels) & self.features) | self.tag.features(f"{summary}\n{text}")
         if not scope:
@@ -160,6 +169,9 @@ class Builder:
         return Ticket(str(i["id"]), ev, project, f["issuetype"]["name"], summary, description, status, assignee, reporter,
                       labels, f.get("duedate"), float(est) if est is not None else None, epic, created, updated, acts, blocks,
                       draft, f"{self.site}/browse/{key}")
+
+    def _marks_import(self, c: dict) -> bool:
+        return self.last_worked is not None and c.get("fieldId") == self.last_worked
 
     def _change(self, c: dict) -> str:
         if c.get("fieldId") == "status" or c.get("field") == "status":

@@ -194,10 +194,11 @@ def connection(f: FakeJira):
 
 @pytest.fixture(scope="module")
 def _loaded():
-    from statusquo.loader import ensure_tickets, load, needs_load
-    if needs_load():
-        load()
-    ensure_tickets()
+    """The sample work as it is loaded next to a real Jira: moved by the same weeks as the tickets."""
+    from statusquo.loader import load
+    load(shift=shift_for(TODAY))
+    yield
+    load()
 
 
 @pytest.fixture()
@@ -486,17 +487,43 @@ def test_the_chat_reads_the_real_jira_as_of_today(jira):
 
 
 @needs_db
-def test_the_planted_blocker_has_no_ticket_when_tickets_and_meetings_share_a_calendar(jira):
-    """Loaded on the story's last day, nothing moves, so the original created dates fit the meetings.
-    Without that field every ticket would look younger than the blocker, and one would seem to track it."""
+def test_the_chat_gets_the_answer_key_right_on_the_real_jira(jira):
+    """The story's last day, asked today: every trap, verdict and blocker, with tickets from Jira and
+    the meetings and Slack moved to fit them."""
+    from statusquo.agent import evals
     from statusquo.agent.graph import StatusAgent
-    from statusquo.jira.sync import forget, sync
-    q = "What's blocking Mobile approvals?"
-    moved = lambda: next(b for b in StatusAgent().ask("omar", q)["checks"]["blockers"] if "apns" in json.dumps(b).lower())  # noqa: E731
-    assert moved()["tracked_in_jira"]          # known limit: the meetings aren't moved yet, only the tickets
-    forget()
-    assert sync(connection(filled(today=date(2026, 10, 30))))["ok"]
-    assert not moved()["tracked_in_jira"]
+    from statusquo.story_dates import move_stamp
+    s = shift_for(TODAY)
+    moved = lambda name: json.loads(re.sub(r"\b2026-\d\d-\d\d\b", lambda m: move_stamp(m[0], s), json.dumps(evals._load(name))))  # noqa: E731
+    traps, agent = {t["id"]: t for t in moved("truth/traps.json")}, StatusAgent()
+    qs = [q for q in moved("evals/questions.json")["questions"] if q["type"] in ("status", "blockers") and q["as_of"] == "2026-12-25"]
+    assert len(qs) == 18
+    monday = "2026-12-28"         # fixed, so the marks don't depend on the day the tests run
+    got = [evals.score_question(q, a := agent.ask(q["asker"], q["question"], monday), traps, a["viewer"].features) for q in qs]
+    assert [(r["question"], r["notes"], r["checks"]) for r in got if not r["pass"]] == []
+
+
+@needs_db
+def test_work_after_the_import_counts_as_new(jira):
+    jira.move("MOB-103", "In Progress")
+    before = rows("SELECT activity FROM jira.issues WHERE key = 'MOB-103'")[0][0]
+    assert before and max(a["at"] for a in before) < "2026-12-26"
+    jira.sync(full=False)
+    after = rows("SELECT activity FROM jira.issues WHERE key = 'MOB-103'")[0][0]
+    assert after[:-1] == before and after[-1]["at"] == rows(
+        "SELECT to_char(updated AT TIME ZONE 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"') FROM jira.issues WHERE key = 'MOB-103'")[0][0]
+
+
+def test_check_compares_the_tickets_dates_with_the_meetings(monkeypatch, capsys):
+    from statusquo.jira import cli
+    f = filled()
+    monkeypatch.setattr(cli, "site", lambda: SITE)
+    monkeypatch.setattr(cli, "read_token", lambda: "app-token")
+    monkeypatch.setattr(cli, "JiraClient", lambda *a: f.client(DELIVER))
+    monkeypatch.setenv("STATUSQUO_STORY_SHIFT_DAYS", "")
+    assert cli.check() == 1 and "STATUSQUO_STORY_SHIFT_DAYS=56" in capsys.readouterr().out
+    monkeypatch.setenv("STATUSQUO_STORY_SHIFT_DAYS", "56")
+    assert cli.check() == 0
 
 
 @needs_db
@@ -519,4 +546,4 @@ def test_switched_off_nothing_changes(jira, monkeypatch):
     r = DbRetriever()
     v = Viewer.of(r.store, "omar")
     assert "url" not in r.tickets(v, v.features)[0]
-    assert r.evidence(v, ids=["jira:MOB-103"])[0].at.startswith("2026-10")
+    assert r.evidence(v, ids=["jira:MOB-103"])[0].at.startswith("2026-12-03")   # the synthetic ticket
