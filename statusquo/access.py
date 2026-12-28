@@ -20,6 +20,7 @@ Two layers:
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import lru_cache
 
 from .corpus import Evidence, Tagger
 
@@ -53,7 +54,9 @@ class LeakGuard:
 
     def __init__(self, source):
         self.tagger = Tagger(source.world, source.ticket_feature)
+        # The markers in a text don't depend on who is asking; the comparison below does.
+        self._markers = lru_cache(maxsize=8192)(self.tagger.matches)
 
     def check(self, viewer: Viewer, item: Evidence) -> list[str]:
-        return [marker for marker, fid in self.tagger.matches(item.title + "\n" + item.text)
+        return [marker for marker, fid in self._markers(item.title + "\n" + item.text)
                 if fid not in viewer.features]

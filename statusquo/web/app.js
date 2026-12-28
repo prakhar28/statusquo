@@ -156,6 +156,7 @@ async function enterApp() {
   if (ME.team) { const o = el("option", null, `Team: ${ME.team}`); o.value = ME.team; ctx.append(o); }
   for (const f of ticketFeatures()) { const o = el("option", null, f.name); o.value = f.id; ctx.append(o); }
   showView(VIEW);
+  loadEngine();
 }
 
 // ------------------------------------------------------------------ views
@@ -237,12 +238,7 @@ function renderMeeting(m, d, run) {
   const row = el("div", "run-row");
   const go = el("button", null, "Draft tickets");
   go.type = "button";
-  const useModel = el("input");
-  useModel.type = "checkbox";
-  const lab = el("label");
-  lab.append(useModel, document.createTextNode(` with ${CFG.model_label || "Gemini (costs money)"}`));
-  lab.hidden = !CFG.gemini;
-  row.append(go, lab);
+  row.append(go);
   if (run) {
     const parts = [`${run.run.extractor}`, `${run.drafts.length} draft(s)`, `${run.dropped.length} dropped by checks`,
                    `${run.audit.db_queries} DB reads`, `${run.audit.ms} ms`];
@@ -250,6 +246,7 @@ function renderMeeting(m, d, run) {
     row.append(el("span", null, parts.join(" · ")));
   }
   head.append(row);
+  if (run?.fallback) head.append(el("p", "fallback", fallbackText(run.fallback, "drafts")));
   if (run?.missed_blockers?.length) {
     const box = el("div", "differs");
     section(box, "Blockers in the transcript with no draft", run.missed_blockers, (b) =>
@@ -258,10 +255,10 @@ function renderMeeting(m, d, run) {
   }
   go.addEventListener("click", async () => {
     go.disabled = true;
-    go.textContent = "Drafting…";
+    const stop = waiting(go, "Drafting…");
     try {
       const r = await api(`/api/meetings/${encodeURIComponent(m.id)}/drafts`, {
-        method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ model: useModel.checked }) });
+        method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
       const fresh = await api(`/api/meetings/${encodeURIComponent(m.id)}`);
       renderMeeting(m, fresh, r);
       loadMeetings();
@@ -269,6 +266,9 @@ function renderMeeting(m, d, run) {
       go.disabled = false;
       go.textContent = "Draft tickets";
       row.append(el("span", "error", `Error: ${e.message}`));
+    } finally {
+      stop();
+      loadEngine();
     }
   });
   box.append(head);
@@ -454,6 +454,37 @@ async function loadJira() {
   }
 }
 
+// What writes the next answer: the local model, Gemini, or the rules. The server decides on each
+// request; this only shows it. Checked again while the page is open, so starting or stopping
+// LM Studio shows up without a reload.
+let ENGINE = null;
+
+async function loadEngine() {
+  if (!ME) return;
+  try { ENGINE = await api("/api/engine"); } catch { ENGINE = null; }
+  const box = $("engine");
+  box.className = `engine ${ENGINE && ENGINE.active !== "rules" ? "on" : ""}`;
+  box.textContent = ENGINE ? `Next answer: ${ENGINE.label}` : "";
+  box.title = ENGINE?.reason || "";
+}
+
+function fallbackText(reason, what) {
+  return `${reason}, so ${what === "drafts" ? "these drafts were" : "this answer was"} made without AI.`;
+}
+
+// Counts the seconds on a pending element. A local model can take minutes on a broad question.
+function waiting(node, text) {
+  const t0 = Date.now();
+  const show = () => {
+    const s = Math.round((Date.now() - t0) / 1000);
+    const slow = s >= 5 && ENGINE?.active === "local" ? " The local model can take a few minutes on a broad question." : "";
+    node.textContent = s >= 5 ? `${text} ${s} s.${slow}` : text;
+  };
+  show();
+  const timer = setInterval(show, 1000);
+  return () => clearInterval(timer);
+}
+
 // Until someone picks a date the server chooses: today for a connected repository, otherwise
 // the last day of the synthetic data.
 let AS_OF_PICKED = false;
@@ -467,20 +498,23 @@ async function ask(ev) {
   you.append(el("div", "bubble", q));
   thread.append(you);
   const bot = el("div", "msg bot");
-  const pending = el("div", "bubble pending", "Checking the sources you can see…");
+  const pending = el("div", "bubble pending");
+  const stop = waiting(pending, "Checking the sources you can see…");
   bot.append(pending);
   thread.append(bot);
   bot.scrollIntoView({ behavior: "smooth", block: "end" });
   $("question").value = "";
   $("ask-btn").disabled = true;
   try {
-    const body = { question: q, as_of: AS_OF_PICKED ? $("as-of").value || null : null, model: $("use-model").checked };
+    const body = { question: q, as_of: AS_OF_PICKED ? $("as-of").value || null : null };
     const res = await api("/api/ask", { method: "POST", headers: { "content-type": "application/json" },
                                         body: JSON.stringify(body) });
     bot.replaceChildren(renderAnswer(res));
   } catch (e) {
     bot.replaceChildren(el("div", "bubble error", `Error: ${e.message}`));
   } finally {
+    stop();
+    loadEngine();
     $("ask-btn").disabled = false;
     bot.scrollIntoView({ behavior: "smooth", block: "end" });
   }
@@ -520,6 +554,7 @@ function renderAnswer(res) {
     return card;
   }
   if (res.notice) card.append(el("p", "notice", res.notice));
+  if (res.fallback) card.append(el("p", "fallback", fallbackText(res.fallback, "answer")));
   card.append(el("p", "summary", a.summary));
 
   const differs = res.verify?.disagreements || [];
@@ -668,8 +703,7 @@ async function boot() {
   $("as-of").max = CFG.as_of.max;
   $("as-of").value = CFG.as_of.default;
   $("as-of").addEventListener("change", () => { AS_OF_PICKED = true; });
-  $("model-label").hidden = !CFG.gemini;
-  if (CFG.model_label) $("model-label-text").textContent = ` Answer with ${CFG.model_label}`;
+  setInterval(() => { if (!document.hidden) loadEngine(); }, 15000);
 
   $("login-form").addEventListener("submit", (e) => {
     e.preventDefault();

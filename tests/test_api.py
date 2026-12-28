@@ -39,14 +39,14 @@ def fake_verifier(token: str) -> Principal:
 
 
 def settings(**kw) -> ApiSettings:
-    base = dict(firebase_project="demo-statusquo", emulator_host="localhost:9099", demo=True, allow_gemini=False)
+    base = dict(firebase_project="demo-statusquo", emulator_host="localhost:9099", demo=True, allow_model=False)
     return ApiSettings(**{**base, **kw})
 
 
 def client(**kw) -> TestClient:
     from statusquo.api.app import create_app
-    gem = kw.pop("gemini_factory", None)
-    return TestClient(create_app(settings(**kw), verifier=fake_verifier, gemini_factory=gem))
+    fakes = {k: kw.pop(k, None) for k in ("gemini_factory", "extractor_factory", "engine_probe")}
+    return TestClient(create_app(settings(**kw), verifier=fake_verifier, **fakes))
 
 
 def H(person: str) -> dict:
@@ -210,7 +210,7 @@ class FakeGemini:
     """Answers like a model that cites one real source and one it was never given."""
     name = "fake-gemini"
 
-    def answer(self, prompt, artifact):
+    def answer(self, prompt, artifact, schema=None):
         return {"summary": "ok", "features": [{"feature": "mobile-approvals", "verdict": "at_risk", "projected_date": None,
                                                "reason": "r", "citations": ["jira:MOB-101", "jira:BILL-101"]}],
                 "blockers": [], "stale_tickets": [], "dates": [], "contradictions": []}
@@ -223,7 +223,7 @@ def test_model_citations_outside_what_was_released_are_dropped_and_spend_is_capp
     def gem(_r):
         return FakeGemini(), HashEmbedder(), FakeLedger()
 
-    with client(allow_gemini=True, max_cost_usd=1.0, gemini_factory=gem) as c:
+    with client(allow_model=True, max_cost_usd=1.0, gemini_factory=gem) as c:
         q = {"question": "Status of Mobile approvals?", "model": True}
         r = c.post("/api/ask", headers=H("omar"), json=q).json()
         assert r["answer"]["features"][0]["citations"] == ["jira:MOB-101"]
@@ -232,6 +232,82 @@ def test_model_citations_outside_what_was_released_are_dropped_and_spend_is_capp
         assert r["cost"]["usd"] == 0.5 and r["answerer"] == "fake-gemini"
         assert c.post("/api/ask", headers=H("omar"), json=q).status_code == 200   # $1.00 spent
         assert c.post("/api/ask", headers=H("omar"), json=q).status_code == 429   # cap reached
+
+
+# ---------------------------------------------------------------- picking the engine by itself
+
+class BrokenModel:
+    name = "broken"
+
+    def answer(self, prompt, artifact, schema=None):
+        raise RuntimeError("model crashed")
+
+    def extract(self, prompt, ctx):
+        raise RuntimeError("model crashed")
+
+
+def fake_model(_r=None):
+    from statusquo.embed import HashEmbedder
+    return FakeGemini(), HashEmbedder(), FakeLedger()
+
+
+ASK = {"question": "Status of Mobile approvals?"}
+
+
+@needs_db
+def test_a_model_answers_when_it_is_up_and_the_rules_when_it_is_not():
+    from statusquo.api import engine
+    why = [None]
+    with client(allow_model=True, gemini_factory=fake_model, engine_probe=lambda: why[0]) as c:
+        ask = lambda: c.post("/api/ask", headers=H("omar"), json=ASK).json()  # noqa: E731
+        eng = lambda: c.get("/api/engine", headers=H("omar")).json()  # noqa: E731
+        engine_keep, engine.KEEP_S = engine.KEEP_S, {"local": -1, "gemini": -1}   # check every time
+        try:
+            assert ask()["answerer"] == "fake-gemini" and eng()["active"] != "rules"
+            why[0] = "It isn't running"
+            r = ask()
+            assert r["answerer"] == "rules (no model)" and r["fallback"] == "It isn't running" and r["cost"] is None
+            assert eng()["active"] == "rules" and eng()["reason"] == "It isn't running"
+            refused = c.post("/api/ask", headers=H("omar"), json={"question": "Is usage-based billing on track?"}).json()
+            assert refused["refused"] and refused["fallback"] is None
+            why[0] = None
+            r = ask()
+            assert r["answerer"] == "fake-gemini" and r["fallback"] is None
+        finally:
+            engine.KEEP_S = engine_keep
+
+
+@needs_db
+def test_a_model_that_fails_falls_back_and_its_cost_still_counts():
+    from statusquo.embed import HashEmbedder
+    with client(allow_model=True, max_cost_usd=1.0, engine_probe=lambda: None,
+                gemini_factory=lambda r: (BrokenModel(), HashEmbedder(), FakeLedger())) as c:
+        want = c.post("/api/ask", headers=H("omar"), json={**ASK, "model": False}).json()
+        for _ in range(2):
+            r = c.post("/api/ask", headers=H("omar"), json=ASK).json()
+            assert r["answer"] == want["answer"] and "couldn't finish" in r["fallback"] and r["cost"]["usd"] == 0.5
+        r = c.post("/api/ask", headers=H("omar"), json=ASK).json()          # $1.00 spent: not tried again
+        assert "budget" in r["fallback"] and r["cost"] is None
+        with pytest.raises(RuntimeError, match="crashed"):                  # asked for the model by name: no fallback
+            with client(allow_model=True, gemini_factory=lambda r: (BrokenModel(), HashEmbedder(), FakeLedger())) as c2:
+                c2.post("/api/ask", headers=H("omar"), json={**ASK, "model": True})
+
+
+@needs_db
+def test_drafting_falls_back_to_the_rules():
+    with client(allow_model=True, engine_probe=lambda: None, extractor_factory=lambda: (BrokenModel(), FakeLedger())) as c:
+        m = c.get("/api/meetings", headers=H("omar")).json()["meetings"][0]["id"]
+        r = c.post(f"/api/meetings/{m}/drafts", headers=H("omar"), json={})
+        assert r.status_code == 200 and "rules" in r.json()["run"]["extractor"]
+        assert "couldn't finish" in r.json()["fallback"]
+
+
+@needs_db
+def test_nothing_to_explain_when_models_are_turned_off():
+    with client(engine_probe=lambda: pytest.fail("a server with models off must not look for one")) as c:
+        assert c.get("/api/engine", headers=H("omar")).json() == {"active": "rules", "label": "No AI (rules)", "reason": None}
+        assert c.post("/api/ask", headers=H("omar"), json=ASK).json()["fallback"] is None
+        assert c.get("/api/engine").status_code == 401
 
 
 # ---------------------------------------------------------------- real Firebase Auth emulator
