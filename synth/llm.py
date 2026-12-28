@@ -98,7 +98,11 @@ class Ledger:
     def close(self, extra: dict[str, Any] | None = None) -> dict[str, Any]:
         s = {**self.summary(), **(extra or {}),
              "finished_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
-        if self.calls and not self.dry_run:
+        if self.calls and not self.dry_run and self.runs_path.suffix == ".jsonl":
+            # One appended line, so requests that finish together can't damage each other's.
+            with self.runs_path.open("a") as fh:
+                fh.write(json.dumps(s) + "\n")
+        elif self.calls and not self.dry_run:
             runs = json.loads(self.runs_path.read_text()) if self.runs_path.exists() else []
             runs.append(s)
             self.runs_path.write_text(json.dumps(runs, indent=2) + "\n")

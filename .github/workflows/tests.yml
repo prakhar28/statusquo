@@ -1,0 +1,49 @@
+# Every pull request, and main after a merge. No secrets and no model calls: the tests use
+# stand-in models, the committed vectors, and the database and sign-in emulator from
+# docker-compose.yml.
+name: Tests
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: pip install -r requirements.txt
+      - name: Start Postgres and the sign-in emulator
+        run: docker compose up -d --build --wait db auth
+      - name: Load the dataset
+        run: python -m statusquo db load
+      - name: Tests
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m pytest -q -rs | tee result.txt
+          # Tests that need the database or the emulator skip without them. Here that is a failure.
+          if grep -q '^SKIPPED' result.txt; then echo "::error::some tests were skipped"; exit 1; fi
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Start the whole app as the README says
+        run: docker compose up -d --build
+      - name: The app answers and can reach its database
+        run: curl --fail --silent --show-error --retry 30 --retry-delay 3 --retry-all-errors http://localhost:8000/api/health
+      - if: failure()
+        run: docker compose logs --tail 100

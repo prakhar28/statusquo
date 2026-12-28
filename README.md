@@ -282,7 +282,7 @@ python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
 python -m synth build              # Layers 1-2, Jira/GitHub/calendar, evals, seed SQL (free, deterministic)
-pytest -q                          # offline tests
+pytest -q                          # all tests; the ones that need the database or sign-in emulator skip without them (docker compose up -d db auth). GitHub runs everything on each pull request
 ```
 
 Gemini text (Layers 3b + 4) runs on Vertex AI with Application Default Credentials:
