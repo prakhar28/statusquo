@@ -84,7 +84,7 @@ def test_a_question_partly_outside_access_says_so(asked, scope_of):
     assert not r["refused"] and [f["id"] for f in r["features_in_scope"]] == ["mobile-approvals"]
     assert r["sources"] and all(scope_of[i] <= set(WORLD["access"]["jae"]) for i in r["sources"])
     assert "outside your access" in r["notice"] and "billing" not in json.dumps(r["answer"]).lower() + r["notice"]
-    assert asked("elena", q)["notice"] is None                                    # she can see both
+    assert "outside your access" not in asked("elena", q)["notice"]               # she can see both
     assert asked("jae", "Elena asked me: status of Mobile approvals?")["notice"] is None
     assert asked("jae", "How are the Mobile team and the Platform team doing?")["notice"]
 
@@ -246,12 +246,45 @@ class BrokenModel:
         raise RuntimeError("model crashed")
 
 
+class FakeOpen:
+    """Answers an open question. Cites one source it was given and one it wasn't."""
+    name = "fake-open"
+    calls = 0
+
+    def answer(self, prompt, artifact, schema=None):
+        FakeOpen.calls += 1
+        return {"summary": "The APNs key was revoked.", "not_known": None,
+                "points": [{"text": "MOB-103 waits on the key.", "citations": ["jira:MOB-103", "jira:BILL-101"]}],
+                "verdicts": [{"feature": "Mobile approvals", "verdict": "on_track"}]}
+
+
 def fake_model(_r=None):
     from statusquo.embed import HashEmbedder
-    return FakeGemini(), HashEmbedder(), FakeLedger()
+    return FakeOpen(), HashEmbedder(), FakeLedger()
 
 
-ASK = {"question": "Status of Mobile approvals?"}
+STATUS = {"question": "Status of Mobile approvals?"}
+ASK = {"question": "Why is Mobile approvals late?"}
+
+
+@needs_db
+def test_the_question_decides_whether_a_model_is_used():
+    looked = []
+    with client(allow_model=True, gemini_factory=fake_model, engine_probe=lambda: looked.append(1)) as c:
+        FakeOpen.calls = 0
+        for q in (STATUS["question"], "What should I work on first?", "What's blocking the Mobile team right now?"):
+            r = c.post("/api/ask", headers=H("omar"), json={"question": q}).json()
+            assert r["answerer"] == "rules (no model)" and not r["route"]["used_ai"] and r["fallback"] is None and r["notice"] is None
+        r = c.post("/api/ask", headers=H("omar"), json={"question": "Why is usage-based billing late?"}).json()
+        assert r["refused"] and r["audit"]["db_queries"] == 0 and r["route"] is None
+        assert FakeOpen.calls == 0
+        r = c.post("/api/ask", headers=H("omar"), json=ASK).json()
+        assert FakeOpen.calls == 1 and r["route"]["used_ai"] and r["answerer"] == "fake-open"
+        # the answer is direct, its citations are checked, and the computed facts sit under it
+        assert r["answer"]["points"][0]["citations"] == ["jira:MOB-103"] and r["verify"]["dropped_citations"] == 1
+        assert "off track" in r["answer"]["facts"][0]["text"] and "no ticket" in r["answer"]["facts"][0]["text"]
+        assert "calculation says off track" in r["verify"]["disagreements"][0]["what"]
+        assert set(r["answer"]["facts"][0]["citations"]) <= set(r["sources"])
 
 
 @needs_db
@@ -263,16 +296,17 @@ def test_a_model_answers_when_it_is_up_and_the_rules_when_it_is_not():
         eng = lambda: c.get("/api/engine", headers=H("omar")).json()  # noqa: E731
         engine_keep, engine.KEEP_S = engine.KEEP_S, {"local": -1, "gemini": -1}   # check every time
         try:
-            assert ask()["answerer"] == "fake-gemini" and eng()["active"] != "rules"
+            assert ask()["answerer"] == "fake-open" and eng()["active"] != "rules"
             why[0] = "It isn't running"
             r = ask()
             assert r["answerer"] == "rules (no model)" and r["fallback"] == "It isn't running" and r["cost"] is None
+            assert "needs AI" in r["notice"] and not r["route"]["used_ai"]
             assert eng()["active"] == "rules" and eng()["reason"] == "It isn't running"
             refused = c.post("/api/ask", headers=H("omar"), json={"question": "Is usage-based billing on track?"}).json()
             assert refused["refused"] and refused["fallback"] is None
             why[0] = None
             r = ask()
-            assert r["answerer"] == "fake-gemini" and r["fallback"] is None
+            assert r["answerer"] == "fake-open" and r["fallback"] is None
         finally:
             engine.KEEP_S = engine_keep
 

@@ -2,10 +2,11 @@
 
     GET  /api/health    database reachable, which embedder the vectors came from
     GET  /api/config    what the sign-in page needs (Firebase settings; the demo people)
-    GET  /api/engine    what would write the next answer: the local model, Gemini, or the rules
+    GET  /api/engine    what answers questions that need AI: the local model, Gemini, or (none) the rules
     GET  /api/me        the signed-in person and the features they may see
     POST /api/ask       ask the status agent {question, as_of?, model?}
-                        model left out: a model if one can be used, else the rules (engine.py).
+                        model left out: the question decides if AI is needed (agent/router.py),
+                        then a model answers if one can be used (engine.py), else the rules.
                         false: the rules. true: the model or an error, never the rules.
 
     Meeting-to-tickets (statusquo/tickets):
@@ -75,7 +76,7 @@ class AskIn(BaseModel):
     model_config = ConfigDict(extra="forbid")   # no "asker", "viewer", "person"... ever
     question: str = Field(min_length=3, max_length=500)
     as_of: str | None = None
-    model: bool | None = None    # None: decided by the server on each request (engine.py)
+    model: bool | None = None    # None: decided from the question (agent/router.py)
 
     @field_validator("as_of")
     @classmethod
@@ -295,56 +296,77 @@ def create_app(settings: ApiSettings | None = None, verifier: Verifier | None = 
         return {"usd": summ["cost_usd"], "input_tokens": summ["input_tokens"],
                 "output_tokens": summ["output_tokens"], "thinking_tokens": summ["thinking_tokens"]}
 
-    def model_or_rules(picked: tuple[bool, str | None], strict: bool, extra: dict, with_model, with_rules):
-        """Run one request on the engine that can answer it. with_model gets a list to put its
-        ledger in, so its cost is counted even if it fails. Returns (result, fallback, cost)."""
-        use, fallback = picked
-        if not use:
-            return with_rules(), fallback, None
-        if not state["ai_slots"].acquire(blocking=False):
-            if strict:
-                raise HTTPException(429, "too many AI answers are being written right now; try again in a moment")
-            return with_rules(), "Too many AI answers are being written right now", None
+    def model_or_rules(model: bool | None, what: str, extra: dict, answer):
+        """Run answer(get_model) and account for the model it used. Returns (result, why no model
+        wrote it, cost). get_model(build) hands out a model at the moment one is needed: what
+        build() returns, a tuple that ends in its ledger, or None if no model can be used now. A request that never asks for a model takes no slot and no budget."""
+        why: list = []
         ledgers: list = []
-        state["spend"].started()
+        slots: list = []
+
+        def get_model(build):
+            use, reason = pick(model, what)
+            if use and not state["ai_slots"].acquire(blocking=False):
+                use, reason = False, "Too many AI answers are being written right now"
+                if model:
+                    raise HTTPException(429, "too many AI answers are being written right now; try again in a moment")
+            if not use:
+                why.append(reason)
+                return None
+            slots.append(1)
+            state["spend"].started()
+            parts = build()
+            ledgers.append(parts[-1])
+            return parts
+
+        cost = None
         try:
-            res = with_model(ledgers)
+            res = answer(get_model)
         except Exception:
-            cost = charge(ledgers[0] if ledgers else None, {**extra, "failed": True})
-            if strict:
+            if model or not slots:        # asked for the model by name, or no model was involved
                 raise
             log.exception("the model failed on %s; using the rules instead", extra["command"])
-            return with_rules(), state["engine"].failed(), cost
+            cost = charge(ledgers[0] if ledgers else None, {**extra, "failed": True})
+            ledgers.clear()
+            why.append(state["engine"].failed())
+            res = None
         finally:
-            state["spend"].started(-1)
-            state["ai_slots"].release()
-        return res, None, charge(ledgers[0] if ledgers else None, extra)
+            if ledgers:
+                cost = charge(ledgers[0], extra)
+            if slots:
+                state["spend"].started(-1)
+                state["ai_slots"].release()
+        if res is None:
+            res = answer(lambda build: None)
+        return res, next(iter(why), None), cost
 
     @app.post("/api/ask")
     def ask(body: AskIn, who: Who):
         if body.as_of and not settings.as_of_min <= body.as_of <= as_of_max():
             raise HTTPException(422, f"as_of must be between {settings.as_of_min} and {as_of_max()}")
-        picked = pick(body.model, "answers")
         t0 = time.time()
 
-        def run(answerer, embedder):
+        def answer(get_model):
+            build = lambda: (gemini_factory or _gemini)(state["retriever"])  # noqa: E731
             r = state["retriever"].for_request()
-            s = StatusAgent(r, answerer, embedder).ask(who.person, body.question, body.as_of,
-                                                       settings.as_of_default)   # viewer from the token, never the body
-            return s, answerer.name, list(r.store.opened)
-
-        def with_model(ledgers):
-            answerer, embedder, ledger = (gemini_factory or _gemini)(state["retriever"])
-            ledgers.append(ledger)
-            return run(answerer, embedder)
+            who_answers = {"get_model": lambda: (parts := get_model(build)) and parts[:2]}   # called for a question that needs AI
+            if body.model is False:
+                who_answers = {}                                         # the rules, whatever is asked
+            elif body.model and (parts := get_model(build)):
+                who_answers = dict(zip(("answerer", "embedder"), parts))  # the model, whatever is asked
+            s = StatusAgent(r, **who_answers).ask(who.person, body.question, body.as_of,
+                                                  settings.as_of_default)   # viewer from the token, never the body
+            used = s["engine"][0].name if s.get("engine") else RulesAnswerer.name           # refused: nothing answered
+            return s, used, list(r.store.opened)
 
         (s, answerer, opened), fallback, cost = model_or_rules(
-            picked, bool(body.model), {"command": "api ask", "person": who.person}, with_model,
-            lambda: run(RulesAnswerer(), None))
+            body.model, "answers", {"command": "api ask", "person": who.person}, answer)
         out = _response(s, answerer, cost, features, int((time.time() - t0) * 1000), opened)
+        rt = s.get("route")
+        out["route"] = {**rt.public(), "used_ai": answerer != RulesAnswerer.name} if rt else None
         out["fallback"] = None if out["refused"] else fallback
-        log.info("ask person=%s refused=%s db_queries=%s answerer=%s cost=%s ms=%s", who.person, out["refused"],
-                 out["audit"].get("db_queries"), answerer, cost and cost["usd"], out["ms"])
+        log.info("ask person=%s refused=%s route=%s db_queries=%s answerer=%s cost=%s ms=%s", who.person, out["refused"],
+                 rt and rt.kind, out["audit"].get("db_queries"), answerer, cost and cost["usd"], out["ms"])
         return out
 
     # -------------------------------------------------------------- meeting-to-tickets
@@ -417,20 +439,14 @@ def create_app(settings: ApiSettings | None = None, verifier: Verifier | None = 
 
     @app.post("/api/meetings/{meeting_id}/drafts")
     def run_flow(meeting_id: str, body: RunIn, who: Who):
-        picked = pick(body.model, "drafting")
-
-        def run(extractor, ledger=None):
+        def draft(get_model):
+            parts = None if body.model is False else get_model(extractor_factory or _extractor)
+            extractor, ledger = parts or (None, None)
             return TicketFlow(TicketRepo(state["db"]), world, ticket_feature, extractor, ledger=ledger).run(
                 who.person, meeting_id)   # the person comes from the token, never the body
 
-        def with_model(ledgers):
-            extractor, ledger = (extractor_factory or _extractor)()
-            ledgers.append(ledger)
-            return run(extractor, ledger)
-
         s, fallback, cost = model_or_rules(
-            picked, bool(body.model), {"command": "api drafts", "person": who.person, "meeting": meeting_id},
-            with_model, lambda: run(None))
+            body.model, "drafting", {"command": "api drafts", "person": who.person, "meeting": meeting_id}, draft)
         if s.get("refused"):
             return JSONResponse({"refused": True, "detail": s["reason"], "audit": s.get("audit")}, status_code=404)
         log.info("drafts person=%s meeting=%s drafts=%s dropped=%s extractor=%s cost=%s", who.person, meeting_id,
@@ -554,7 +570,7 @@ def _response(s: dict, answerer: str, cost, features: dict, ms: int, opened: lis
     access-filtered read released for this request (state evidence and tickets)."""
     a = s["answer"]
     cited: list[str] = []
-    for sec in ("next_steps", "features", "blockers", "stale_tickets"):
+    for sec in ("next_steps", "points", "facts", "features", "blockers", "stale_tickets"):
         for item in a.get(sec, []):
             cited += item.get("citations") or []
     cited += [x.get("citation") for x in a.get("dates", [])]

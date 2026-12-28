@@ -31,7 +31,7 @@ _MODAL = r"(?:should|must|shall|need to|needs to|have to|has to|ought to)"
 # Status questions that also contain words like these ("anything I should worry about?") don't match.
 STATUS = re.compile(r"\bstatus|track|block|stuck|slow|\bdates?\b|\blate\b|delay|risk|slip|\bhit\b|\bmiss|\bship|launch|"
                     r"\bcheck|worr|progress|problem|issue|happening|going|update|behind|ready|\bdone\b|finish|release|"
-                    r"deadline|\bdue\b|overview|summar|health|stale|idle|disagree|contradict|\brepo|pull request|\bhow(?:'s| is| are)\b", re.I)
+                    r"deadline|\bschedule|\bstand\b|\bdue\b|overview|summar|health|stale|idle|disagree|contradict|\brepo|pull request|\bhow(?:'s| is| are)\b", re.I)
 
 
 def intent(question: str, asker: str, names: dict[str, str]) -> dict | None:
