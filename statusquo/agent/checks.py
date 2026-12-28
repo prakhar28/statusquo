@@ -240,7 +240,7 @@ def blockers(evidence: list[Evidence], tickets: list[dict], features: set[str], 
             continue
         lines = e.text.splitlines()
         for i, line in enumerate(lines):
-            if not BLOCK.search(line) or NO_BLOCK.search(line):
+            if NO_BLOCK.search(line) or not any(BLOCK.search(s) and not IF_STUCK.search(s) for s in SENTENCE.split(line)):
                 continue
             ctx = " ".join(lines[max(0, i - 1): i + 2])
             feats = (tagger.features(line) | {tix[k]["scope"][0] for k in TICKET.findall(line)
@@ -312,7 +312,10 @@ def blockers(evidence: list[Evidence], tickets: list[dict], features: set[str], 
 
 # ------------------------------------------------------------------ projection
 
-def projection(feature: str, tickets: list[dict], as_of: date, open_blocker: bool, stale: list[dict]) -> dict:
+def projection(feature: str, tickets: list[dict], as_of: date, open_blocker: bool, stale: list[dict],
+               waiting: set[str] = frozenset()) -> dict:
+    """waiting: tickets that track an open blocker. The 5 days for the blocker already cover them, so
+    one that nobody estimated isn't counted as work as well."""
     mine = [t for t in tickets if t["scope"] == [feature]]
     epic = next((t for t in mine if t["issuetype"] == "Epic"), None)
     work = [t for t in mine if t["issuetype"] != "Epic" and d(t["created"]) <= as_of]
@@ -325,6 +328,8 @@ def projection(feature: str, tickets: list[dict], as_of: date, open_blocker: boo
         if acts and working_days_between(d(acts[-1]["at"]), as_of) < STALE_DAYS and st not in ("Done",):
             active.add(t["assignee"])
         if st == "Done":
+            continue
+        if open_blocker and t["key"] in waiting and not t["estimate_days"]:
             continue
         est = t["estimate_days"] or 3.0
         if st == "In Review":
