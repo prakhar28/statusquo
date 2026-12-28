@@ -57,6 +57,10 @@ main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px; 
 .bubble.error { border-color: var(--bad); color: var(--bad); }
 .refused { border-color: var(--warn); }
 .differs { border: 1px solid var(--warn); background: var(--warnbg); border-radius: 8px; padding: 2px 12px; margin: 10px 0; }
+.engine { font-size: 13px; color: var(--muted); }
+.engine::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); margin-right: 6px; }
+.engine.on::before { background: var(--ok); }
+.fallback { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
 .notice { color: var(--warn); font-weight: 600; margin-top: 0; }
 .refusal-title { font-weight: 600; color: var(--warn); }
 .summary { margin-top: 0; font-size: 16px; }
@@ -71,6 +75,8 @@ main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px; 
 h4 { margin: 14px 0 4px; font-size: 14px; }
 ul.items { margin: 0; padding-left: 18px; }
 ul.items > li { margin: 6px 0; }
+ol.steps { margin: 0; padding-left: 22px; }
+ol.steps > li { margin: 10px 0; }
 .tag { border-radius: 6px; padding: 0 6px; font-size: 11px; font-weight: 700; margin-right: 4px; text-transform: uppercase; }
 .tag.ok { background: var(--okbg); color: var(--ok); }
 .tag.warn { background: var(--warnbg); color: var(--warn); }

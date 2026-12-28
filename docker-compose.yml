@@ -1,7 +1,9 @@
 # Local stack: Postgres 17 + pgvector, the Firebase Auth emulator, and the API + web app.
 #   docker compose up -d --build        then open http://localhost:8000
 # The loader runs once per `up` and does nothing if the dataset is already loaded.
-# Gemini answers are off here; to turn them on see docker-compose.gemini.yml.
+# Answers are written by the model LM Studio is serving on this machine (free), or by the
+# rules when it isn't running. That is decided on every request: start or stop LM Studio at
+# any time. This file never calls Gemini; for the demo add docker-compose.gemini.yml.
 services:
   db:
     image: pgvector/pgvector:pg17
@@ -33,6 +35,7 @@ services:
     command: ["python", "-m", "statusquo", "db", "load", "--if-needed"]
     environment:
       DATABASE_URL: postgresql://statusquo:statusquo@db:5432/statusquo
+      EMBED_MODEL: ${EMBED_MODEL:-text-embedding-nomic-embed-text-v1.5}   # vectors made by the local model, committed
     depends_on:
       db: { condition: service_healthy }
     restart: "no"
@@ -60,8 +63,17 @@ services:
       FIREBASE_AUTH_EMULATOR_HOST: auth:9099
       FIREBASE_AUTH_PUBLIC_URL: http://localhost:9099
       STATUSQUO_DEMO: "1"
-      STATUSQUO_ALLOW_GEMINI: "0"
+      LLM_PROVIDER: local
+      STATUSQUO_ALLOW_MODEL: ${STATUSQUO_ALLOW_MODEL:-1}             # 0: always the rules
+      LOCAL_LLM_BASE_URL: http://host.docker.internal:1234/v1        # LM Studio on this machine, seen from Docker
+      LOCAL_LLM_MODEL: ${LOCAL_LLM_MODEL:-}                          # empty: the first chat model it lists
+      LOCAL_LLM_TIMEOUT_S: ${LOCAL_LLM_TIMEOUT_S:-300}               # then the rules answer instead
+      API_COST_DIR: /app/var
       STATUSQUO_GITHUB: ${STATUSQUO_GITHUB:-1}      # 0 turns the connected repositories off
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./var:/app/var                 # token and cost log of every model call
     ports:
       - "8000:8000"
     depends_on:
