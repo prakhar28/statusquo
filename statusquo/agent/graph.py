@@ -16,7 +16,8 @@ answer       Gemini (or the rules baseline) writes a structured answer from the
 verify       drops any citation that isn't evidence this asker was given, and re-runs
              the leak guard on the answer text. Records what it dropped, and where the
              answer disagrees with cross_check (checks.disagreements), so that a model
-             swayed by a planted message can't do it quietly.
+             swayed by a planted message can't do it quietly. Corrects a sentence that says a
+             date has passed when it hasn't (passed.py), and records that too.
 """
 from __future__ import annotations
 
@@ -33,7 +34,7 @@ from ..retrieval import PARTIAL, REFUSAL
 from . import checks as C
 from . import next_steps as N
 from .llm import NEXT_STEPS_SCHEMA, RulesAnswerer, build_next_steps_prompt, build_prompt, make_answerer
-from .passed import against_today, wrongly_passed
+from .passed import against_today, correct_passed
 
 SNIPPET_CHARS = int(os.environ.get("AGENT_SNIPPET_CHARS", "36000"))
 DATASET_AS_OF = "2026-10-30"   # the synthetic data's last day
@@ -163,8 +164,10 @@ class StatusAgent:
         stale = [x for x in stale if x["feature"] in wanted]
         claims = C.date_claims(ev, mine, wanted, self.tagger, as_of, self.names)
         blk = C.blockers(ev, mine, wanted, self.tagger, as_of, self.names, self.people_words)
-        proj = [C.projection(f, mine, as_of, any(b["feature"] == f and b["status"] == "active" and not b["tracked_in_jira"]
-                                                  for b in blk), stale)
+        # A ticket for a blocker doesn't clear it: the wait counts until that ticket is Done.
+        still = [b for b in blk if b["status"] == "active"]
+        waiting = {b["tracking_ticket"] for b in still if b["tracking_ticket"]}
+        proj = [C.projection(f, mine, as_of, any(b["feature"] == f for b in still), stale, waiting)
                 for f in sorted(wanted - self.r.connected)]
         out = {"projections": proj, "stale_tickets": stale, "blockers": blk,
                "date_claims": claims, "date_conflicts": C.date_conflicts(claims)}
@@ -235,7 +238,7 @@ class StatusAgent:
         if not guard:
             due = {p["feature"]: (date.fromisoformat(p["jira_due"]), p["citations"])
                    for p in s["checks"]["projections"] if p["jira_due"]}
-            differs = differs + wrongly_passed(a, due, date.fromisoformat(s["as_of"]))
+            differs = differs + correct_passed(a, due, date.fromisoformat(s["as_of"]))
         if guard:  # never return an answer that names something the asker can't see
             a = {"summary": "Answer withheld: it referred to data outside your access.", "features": [],
                  "blockers": [], "stale_tickets": [], "dates": [], "contradictions": []}

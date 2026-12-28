@@ -198,7 +198,7 @@ async function loadMeetings() {
     for (const m of meetings) {
       const b = el("button", "meeting");
       b.type = "button";
-      if (CURRENT_MEETING === m.id) b.classList.add("active");
+      b.dataset.id = m.id;
       const d = m.drafts || {};
       const counts = [d.draft && `${d.draft} to review`, d.approved && `${d.approved} approved`].filter(Boolean).join(", ");
       b.append(el("div", "mt", m.title),
@@ -206,21 +206,31 @@ async function loadMeetings() {
       b.addEventListener("click", () => openMeeting(m));
       box.append(b);
     }
+    markCurrentMeeting();
   } catch (e) {
     box.replaceChildren(el("p", "error", `Error: ${e.message}`));
   }
 }
 
+// By id: every standup in a series has the same title.
+function markCurrentMeeting() {
+  for (const b of document.querySelectorAll(".meeting")) {
+    const on = b.dataset.id === CURRENT_MEETING;
+    b.classList.toggle("active", on);
+    if (on) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
+  }
+}
+
 async function openMeeting(m) {
   CURRENT_MEETING = m.id;
-  for (const b of document.querySelectorAll(".meeting")) b.classList.toggle("active", b.querySelector(".mt").textContent === m.title);
+  markCurrentMeeting();
   const box = $("meeting-detail");
   box.replaceChildren(el("p", "muted", "Loading…"));
   try {
     const d = await api(`/api/meetings/${encodeURIComponent(m.id)}`);
-    renderMeeting(m, d);
+    if (CURRENT_MEETING === m.id) renderMeeting(m, d);      // another one may have been picked meanwhile
   } catch (e) {
-    box.replaceChildren(el("p", "error", `Error: ${e.message}`));
+    if (CURRENT_MEETING === m.id) box.replaceChildren(el("p", "error", `Error: ${e.message}`));
   }
 }
 
@@ -260,7 +270,7 @@ function renderMeeting(m, d, run) {
       const r = await api(`/api/meetings/${encodeURIComponent(m.id)}/drafts`, {
         method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
       const fresh = await api(`/api/meetings/${encodeURIComponent(m.id)}`);
-      renderMeeting(m, fresh, r);
+      if (CURRENT_MEETING === m.id) renderMeeting(m, fresh, r);
       loadMeetings();
     } catch (e) {
       go.disabled = false;
@@ -373,7 +383,7 @@ function renderDraft(x, segById, m) {
       const r = await api(`/api/drafts/${encodeURIComponent(x.id)}/approve`, {
         method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
       msg.textContent = r.issue ? `Created ${r.issue.key}` : "Approved";
-      openMeeting(m);
+      if (CURRENT_MEETING === m.id) openMeeting(m);
       loadMeetings();
     } catch (e) {
       ok.disabled = no.disabled = false;
@@ -387,7 +397,7 @@ function renderDraft(x, segById, m) {
     try {
       await api(`/api/drafts/${encodeURIComponent(x.id)}/reject`, {
         method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ note }) });
-      openMeeting(m);
+      if (CURRENT_MEETING === m.id) openMeeting(m);
       loadMeetings();
     } catch (e) {
       ok.disabled = no.disabled = false;
@@ -412,7 +422,7 @@ function jiraProgress(x, who, m) {
     again.addEventListener("click", async () => {
       again.disabled = true;
       try { await api(`/api/drafts/${encodeURIComponent(x.id)}/retry`, { method: "POST" }); } catch { /* shown on reload */ }
-      openMeeting(m);
+      if (CURRENT_MEETING === m.id) openMeeting(m);
     });
     box.append(again);
   } else {

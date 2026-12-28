@@ -36,6 +36,11 @@ NO_BLOCK = re.compile(r"\bno blockers?\b|\bany blockers\b|don'?t have any blocke
                       r"no blockers on|not blocked", re.I)
 DOWNPLAY = re.compile(r"not (?:really )?a blocker|definitely not a blocker|isn'?t a blocker", re.I)
 RESOLVED = re.compile(r"\bunblocked\b|\bresolved\b|\bfixed\b|no longer blocked|is enabled|got enabled|sorted out", re.I)
+SENTENCE = re.compile(r"(?<=[.?!])\s+")
+TRACKED_AS = re.compile(r"\btrack\w*\b[^.?!]*?\b(?:as|under|in|by)\s+[A-Z]{2,6}-\d{1,5}\b", re.I)
+# "Priya is on BILL-106, with the Kafka thing blocking BILL-102": only the second is blocked.
+BLOCKS_IT = re.compile(r"\b(?:block(?:s|ing)|block(?:er)? on)\s+[A-Z]{2,6}-\d{1,5}(?:(?:,? and |, )[A-Z]{2,6}-\d{1,5})*")
+IF_STUCK = re.compile(r"\b(?:if|in case|unless) (?:i|we) (?:get|run|am|are) ", re.I)
 TICKET = re.compile(r"\b([A-Z]{2,6}-\d{1,5})\b")
 SPEAKER = re.compile(r"^(?:\[\d\d:\d\d\]|\d{4}-\d\d-\d\dT[\d:]+[-+]\d\d:\d\d)\s+([A-Z][\w'’-]+(?: [A-Z][\w'’-]+)?):")
 STOP = set("""the a an and or but so to of in on for with at by from is are was were be been it its this that
@@ -202,9 +207,24 @@ def _terms(text: str, drop: set[str]) -> set[str]:
 class BlockerCluster:
     feature: str
     terms: set[str] = field(default_factory=set)
-    tickets: set[str] = field(default_factory=set)
+    tickets: set[str] = field(default_factory=set)      # named near it: used to recognise the same blocker again
+    blocked: set[str] = field(default_factory=set)      # the ones said to be blocked
     mentions: list[dict] = field(default_factory=list)
     downplayed: list[dict] = field(default_factory=list)
+
+
+def said_blocked(line: str, known) -> set[str]:
+    """The tickets a line says are blocked: the ones in the sentence that says so, else in the closest
+    sentence before it. "I finished MOB-107. MOB-103 is still stuck. We are blocked by the key" is
+    about MOB-103 only. A ticket named as the one tracking the blocker isn't blocked by it."""
+    out, before = set(), set()
+    for sent in SENTENCE.split(line):
+        named = {k for k in TICKET.findall(TRACKED_AS.sub("", sent)) if k in known}
+        if BLOCK.search(sent) and not NO_BLOCK.search(sent) and not IF_STUCK.search(sent):
+            direct = {k for m in BLOCKS_IT.finditer(sent) for k in TICKET.findall(m.group())} & named
+            out |= direct or named or before
+        before = named or before
+    return out
 
 
 def blockers(evidence: list[Evidence], tickets: list[dict], features: set[str], tagger: Tagger,
@@ -220,7 +240,7 @@ def blockers(evidence: list[Evidence], tickets: list[dict], features: set[str], 
             continue
         lines = e.text.splitlines()
         for i, line in enumerate(lines):
-            if not BLOCK.search(line) or NO_BLOCK.search(line):
+            if NO_BLOCK.search(line) or not any(BLOCK.search(s) and not IF_STUCK.search(s) for s in SENTENCE.split(line)):
                 continue
             ctx = " ".join(lines[max(0, i - 1): i + 2])
             feats = (tagger.features(line) | {tix[k]["scope"][0] for k in TICKET.findall(line)
@@ -246,6 +266,7 @@ def blockers(evidence: list[Evidence], tickets: list[dict], features: set[str], 
             clusters.append(best)
         best.terms |= terms
         best.tickets |= keys
+        best.blocked |= said_blocked(line, tix)
         m = {"said_by": names.get(spk.lower(), spk) if spk else None, "said_on": e.at[:10], "source": e.source,
              "quote": line.strip()[:220], "citation": e.id}
         (best.downplayed if down else best.mentions).append(m)
@@ -259,23 +280,25 @@ def blockers(evidence: list[Evidence], tickets: list[dict], features: set[str], 
         if len(days) < 2 and not any(explicit.search(m["quote"]) for m in c.mentions):
             continue
         first, last = c.mentions[0], c.mentions[-1]
-        blocked = sorted(k for k in c.tickets if tix[k]["issuetype"] != "Epic")
+        near = {k for k in c.tickets if tix[k]["issuetype"] != "Epic"}
         # A ticket tracks the blocker if it was filed around/after it was raised and shares
         # at least two specific words with what people said, and isn't the blocked work itself.
         # A ticket approved from a meeting also says which work it blocks.
         tracking = None
         # Look at links first: a shared word or two is a guess, a link isn't.
-        for t in sorted(tickets, key=lambda t: not set(t.get("blocks") or []) & set(blocked)):
-            if t["key"] in blocked or t["issuetype"] == "Epic" or d(t["created"]) > as_of:
+        for t in sorted(tickets, key=lambda t: not set(t.get("blocks") or []) & near):
+            if t["key"] in near or t["issuetype"] == "Epic" or d(t["created"]) > as_of:
                 continue
             if d(t["created"]) < d(first["said_on"]) - timedelta(days=1):
                 continue
-            if set(t.get("blocks") or []) & set(blocked) or len(_terms(t["summary"], drop) & c.terms) >= 2:
+            if set(t.get("blocks") or []) & near or len(_terms(t["summary"], drop) & c.terms) >= 2:
                 tracking = t
                 break
         quotes = " ".join(m["quote"] for m in c.mentions[-3:])
         resolved = bool(RESOLVED.search(quotes)) or (
             tracking is not None and status_at(tracking, as_of) == "Done")
+        # Work that is finished isn't held up any more, whatever was said about it earlier.
+        blocked = sorted(k for k in c.blocked & near if resolved or status_at(tix[k], as_of) != "Done")
         cites = list(dict.fromkeys([first["citation"], *[m["citation"] for m in c.mentions[-3:]]]))
         out.append({"feature": c.feature, "blocked_tickets": blocked,
                     "tracked_in_jira": tracking is not None, "tracking_ticket": tracking["key"] if tracking else None,
@@ -289,7 +312,10 @@ def blockers(evidence: list[Evidence], tickets: list[dict], features: set[str], 
 
 # ------------------------------------------------------------------ projection
 
-def projection(feature: str, tickets: list[dict], as_of: date, open_blocker: bool, stale: list[dict]) -> dict:
+def projection(feature: str, tickets: list[dict], as_of: date, open_blocker: bool, stale: list[dict],
+               waiting: set[str] = frozenset()) -> dict:
+    """waiting: tickets that track an open blocker. The 5 days for the blocker already cover them, so
+    one that nobody estimated isn't counted as work as well."""
     mine = [t for t in tickets if t["scope"] == [feature]]
     epic = next((t for t in mine if t["issuetype"] == "Epic"), None)
     work = [t for t in mine if t["issuetype"] != "Epic" and d(t["created"]) <= as_of]
@@ -302,6 +328,8 @@ def projection(feature: str, tickets: list[dict], as_of: date, open_blocker: boo
         if acts and working_days_between(d(acts[-1]["at"]), as_of) < STALE_DAYS and st not in ("Done",):
             active.add(t["assignee"])
         if st == "Done":
+            continue
+        if open_blocker and t["key"] in waiting and not t["estimate_days"]:
             continue
         est = t["estimate_days"] or 3.0
         if st == "In Review":

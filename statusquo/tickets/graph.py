@@ -16,7 +16,9 @@ extract  Gemini (or the rules baseline) proposes drafts from exactly what read r
 verify   deterministic: drops a draft that cites nothing it was given, whose feature isn't
          in the person's access and in the cited segments, or whose text names a feature
          outside their access (leak guard). Clears an assignee who can't see the feature,
-         keys that aren't visible tickets, and flags look-alikes of existing tickets. Lists
+         keys that aren't visible tickets, and flags look-alikes of existing tickets. A ticket
+         the meeting says is blocked can't be the one tracking its blocker: it goes under
+         "blocks". Lists
          blockers the code finds in the transcript that the model drafted nothing for.
 save     writes the run and its drafts, as the person, under row-level security.
 Nothing reaches the mock Jira until a person approves a draft (repo.decide).
@@ -32,8 +34,9 @@ from typing import Any, TypedDict
 from langgraph.graph import END, StateGraph
 
 from ..access import Viewer
+from ..agent.checks import said_blocked
 from ..corpus import Tagger
-from .extract import KINDS, TYPES, RulesExtractor, build_prompt
+from .extract import KINDS, TRACK_AS, TYPES, RulesExtractor, build_prompt
 from .repo import TicketRepo
 
 REFUSAL = "No part of that meeting is about features you can see."
@@ -164,6 +167,12 @@ class TicketFlow:
             if existing and existing not in visible:
                 notes.append("existing ticket key isn't a ticket you can see")
                 existing = None
+            kind = t.get("kind") if t.get("kind") in KINDS else "action_item"
+            blocks = [k for k in t.get("blocks") or [] if k in visible]
+            if kind == "blocker":
+                existing, blocks, moved = self._stuck_not_tracking(t, existing, blocks, [segs[c]["text"] for c in cites],
+                                                                   s["segments"], visible)
+                notes += moved
             hint = None
             if not existing:   # the extractor isn't shown existing tickets; match here, deterministically
                 best = max(((similarity(summary, i["summary"]), i["key"]) for i in visible.values()
@@ -176,17 +185,33 @@ class TicketFlow:
                 due = date.fromisoformat(due).isoformat() if due else None
             except (TypeError, ValueError):
                 due = None
-            kind = t.get("kind") if t.get("kind") in KINDS else "action_item"
             itype = t.get("issuetype") if t.get("issuetype") in TYPES else ("Bug" if kind == "blocker" else "Task")
             kept.append({"feature": feature, "kind": kind, "issuetype": itype, "summary": summary,
                          "description": str(t.get("description") or "").strip()[:2000], "assignee": assignee,
                          "estimate_days": est, "due_date": due,
-                         "blocks": [k for k in t.get("blocks") or [] if k in visible],
+                         "blocks": blocks,
                          "existing_ticket": existing, "duplicate_hint": hint,
                          "quote": str(t.get("quote") or "").strip()[:300], "citations": cites,
                          "confidence": t.get("confidence") if t.get("confidence") in ("high", "medium", "low") else None,
                          "scope": sorted({feature} | (self.tagger.features(text) & v.features)), "notes": notes})
         return {"drafts": kept, "dropped": dropped, "missed_blockers": self._missed_blockers(s["segments"], kept)}
+
+    @staticmethod
+    def _stuck_not_tracking(t: dict, existing: str | None, blocks: list[str], cited: list[str], segments: list[dict],
+                            visible: dict) -> tuple[str | None, list[str], list[str]]:
+        """(existing ticket, blocked tickets, notes) for a blocker draft, held to what the meeting says.
+        Models mix up the stuck ticket and the ticket for the blocker, and an approved draft would then
+        lose its link to the stuck work."""
+        lines = [x for text in cited for x in text.splitlines()]
+        tracking = {k for sg in segments for x in sg["text"].splitlines() for k in TRACK_AS.findall(x)}
+        stuck = set().union(*(said_blocked(x, visible) for x in lines)) if lines else set()
+        if existing and existing not in tracking and (existing in stuck or existing in blocks):
+            return None, list(dict.fromkeys([*blocks, existing])), [f"{existing} is the work this blocks, not a ticket for the blocker"]
+        if not blocks:
+            quote = " ".join(str(t.get("quote") or "").split())[:60]
+            said = set().union(*(said_blocked(x, visible) for x in lines if quote and quote in " ".join(x.split())))
+            blocks = sorted(said - {existing})
+        return existing, blocks, []
 
     def _missed_blockers(self, segments: list[dict], drafts: list[dict]) -> list[dict]:
         """Lines naming a blocked ticket that no blocker draft covers: the model overlooked them, or

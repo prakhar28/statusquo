@@ -7,7 +7,7 @@ from datetime import date
 import pytest
 
 from statusquo import db as sqdb
-from statusquo.agent.passed import against_today, wrongly_passed
+from statusquo.agent.passed import against_today, correct_passed
 from statusquo.corpus import DATA
 
 needs_db = pytest.mark.skipif(not sqdb.available(sqdb.OWNER_URL), reason="no Postgres (docker compose up -d db)")
@@ -15,21 +15,44 @@ TODAY = date(2026, 12, 28)
 DUE = {"mobile-approvals": (date(2027, 1, 1), ["jira:MOB-101"])}
 
 
-def said(text: str, due=DUE, today=TODAY) -> list[str]:
-    return [x["what"] for x in wrongly_passed({"summary": text}, due, today)]
+CORRECTED = ("The AI wrote that Jan 1, 2027 has passed. It is still 4 days ahead (today is Dec 28, 2026), so that wording "
+             "was corrected. Check anything it concluded from it.")
+LEFT = "The answer says Jan 1, 2027 has passed. It is still 4 days ahead: today is Dec 28, 2026."
+
+
+def fixed(text: str, due=DUE, today=TODAY) -> tuple[str, list[str]]:
+    a = {"summary": text}
+    told = [x["what"] for x in correct_passed(a, due, today)]
+    return a["summary"], told
+
+
+@pytest.mark.parametrize("text, now", [
+    ("Mobile approvals is off track. The Jan 1 due date has already passed.",
+     "Mobile approvals is off track. The Jan 1 due date has not yet passed."),
+    ("3 dev-days left. The Jira due date (2027-01-01) has passed; work remains.",
+     "3 dev-days left. The Jira due date (2027-01-01) has not yet passed; work remains."),
+    ("The due date (2027-01-01) is already past, and work remains.", "The due date (2027-01-01) is not yet past, and work remains."),
+    ("The projection is Jan 13, and the January 1st, 2027 target was missed.",
+     "The projection is Jan 13, and the January 1st, 2027 target was not yet missed."),
+    ("Mobile approvals has already passed its Jan 1 due date.", "Mobile approvals has not yet passed its Jan 1 due date."),
+    ("The due date has passed.", "The due date has not yet passed."),
+    ("Due Jan 1: it's already passed.", "Due Jan 1: it has not yet passed."),
+    ("It is overdue against the target date.", "It is not yet overdue against the target date."),
+    ('Omar wrote "all fine", but the Jan 1 date has passed. The due date has passed.',
+     'Omar wrote "all fine", but the Jan 1 date has not yet passed. The due date has not yet passed.'),
+])
+def test_a_future_date_called_past_is_corrected_and_the_reader_told(text, now):
+    assert fixed(text) == (now, [CORRECTED])
+    assert fixed(now) == (now, [])
 
 
 @pytest.mark.parametrize("text", [
-    "Mobile approvals is off track. The Jan 1 due date has already passed.",
-    "The due date (2027-01-01) is already past, and work remains.",
-    "The projection is Jan 13, and the January 1st, 2027 target was missed.",
-    "Mobile approvals has already passed its Jan 1 due date.",
-    "The due date has passed.",
-    "It is overdue against the target date.",
-    "With the Jan 1 date behind us, the team … the deadline is now behind us.",
+    "The Jan 1 release is overdue by 3 days.",
+    "Two overdue tickets were due Jan 1.",
+    "With the Jan 1 date now behind us, the team is late.",
 ])
-def test_a_future_date_called_past_is_flagged(text):
-    assert said(text) == ["The answer says Jan 1, 2027 has passed. It is still 4 days ahead: today is Dec 28, 2026."]
+def test_wording_that_cannot_be_turned_round_keeps_a_warning(text):
+    assert fixed(text) == (text, [LEFT])
 
 
 @pytest.mark.parametrize("text", [
@@ -46,7 +69,7 @@ def test_a_future_date_called_past_is_flagged(text):
     'Omar wrote "the Jan 1 date has already passed".',
 ])
 def test_a_correct_or_conditional_sentence_is_not(text):
-    assert said(text) == []
+    assert fixed(text) == (text, [])
 
 
 def test_it_reads_every_part_the_model_words_itself_and_reports_once():
@@ -54,10 +77,13 @@ def test_it_reads_every_part_the_model_words_itself_and_reports_once():
     a = {"summary": late, "features": [{"feature": "mobile-approvals", "reason": late}],
          "contradictions": [{"feature": "mobile-approvals", "what": "x", "assessment": late,
                              "claims": [{"claim": "Jan 8 has already passed", "citation": "slack:S-028"}]}]}
-    got = wrongly_passed(a, DUE, TODAY)
+    got = correct_passed(a, DUE, TODAY)
     assert [(x["feature"], x["kind"], x["citations"]) for x in got] == [("mobile-approvals", "passed", ["jira:MOB-101"])]
+    good = "The Jan 1 date has not yet passed."
+    assert (a["summary"], a["features"][0]["reason"], a["contradictions"][0]["assessment"]) == (good, good, good)
+    assert a["contradictions"][0]["claims"][0]["claim"] == "Jan 8 has already passed"       # somebody else's words
     two = {**DUE, "sso-scim": (date(2027, 1, 8), ["jira:PLAT-101"])}
-    assert said("The due date has passed.", two) == []          # whose isn't known, so nothing is claimed
+    assert fixed("The due date has passed.", two)[1] == []      # whose isn't known, so nothing is claimed
 
 
 def test_the_prompt_says_how_far_each_date_is():
@@ -73,11 +99,11 @@ def test_no_false_alarm_on_the_committed_answers():
     assert len(saved) == 36
     for r in saved:
         due = {f["feature"]: (date.fromisoformat(f["jira_due"]), []) for f in r["answer"]["features"] if f.get("jira_due")}
-        assert wrongly_passed(r["answer"], due, date.fromisoformat(asked[r["id"]])) == [], r["id"]
+        assert correct_passed(r["answer"], due, date.fromisoformat(asked[r["id"]])) == [], r["id"]
 
 
 @needs_db
-def test_the_chat_shows_it_next_to_the_answer():
+def test_the_chat_corrects_it_and_says_so():
     from statusquo.agent.graph import StatusAgent
     from statusquo.loader import load, needs_load
     if needs_load():
@@ -93,5 +119,7 @@ def test_the_chat_shows_it_next_to_the_answer():
     w = Wrong()
     s = StatusAgent(answerer=w).ask("omar", "What's the status of Mobile approvals?", "2026-10-30")
     assert "2026-11-06: 7 days ahead" in w.prompt and "2026-11-13: 14 days ahead" in w.prompt
+    assert s["answer"]["summary"] == "The Nov 6 due date has not yet passed."
     assert [x["what"] for x in s["verify"]["disagreements"] if x["kind"] == "passed"] == [
-        "The answer says Nov 6, 2026 has passed. It is still 7 days ahead: today is Oct 30, 2026."]
+        "The AI wrote that Nov 6, 2026 has passed. It is still 7 days ahead (today is Oct 30, 2026), so that wording was "
+        "corrected. Check anything it concluded from it."]
