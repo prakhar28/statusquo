@@ -135,7 +135,7 @@ def run(model: bool = False, limit: int | None = None, ids: list[str] | None = N
     from synth.llm import Ledger
 
     ledger = Ledger(settings=_agent_settings())
-    agent = make_agent(model=model, ledger=ledger)
+    agent = make_agent(model=model, ledger=ledger, approved=False)
     qs = _load("evals/questions.json")["questions"]
     traps = {t["id"]: t for t in _load("truth/traps.json")}
     answerable = [q for q in qs if q["type"] in ("status", "blockers")]

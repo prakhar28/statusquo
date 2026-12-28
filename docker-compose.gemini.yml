@@ -1,17 +1,20 @@
-# Turns on Gemini answers in the Docker stack. Costs money: every answer is logged with
-# its token cost in var/api_generation_log.jsonl, and the API refuses model answers once
-# it has spent API_MAX_COST_USD since it started.
+# The demo setup: Gemini writes the answers instead of the local model. Costs money: every
+# answer is logged with its token cost in var/api_generation_log.jsonl. Once the API has spent
+# API_MAX_COST_USD since it started, or if Gemini can't be reached, the rules answer instead.
 #   gcloud auth application-default login
 #   docker compose -f docker-compose.yml -f docker-compose.gemini.yml up -d
+# The loader swaps in Gemini's committed vectors. Run plain `docker compose up -d` to go back.
 services:
+  loader:
+    environment:
+      EMBED_MODEL: gemini-embedding-2
   api:
     environment:
-      STATUSQUO_ALLOW_GEMINI: "1"
+      LLM_PROVIDER: gemini
+      STATUSQUO_ALLOW_MODEL: "1"
       API_MAX_COST_USD: "1.00"
       GOOGLE_CLOUD_PROJECT: statusquo-518219
       GOOGLE_CLOUD_LOCATION: global
       GEMINI_MODEL: gemini-3.5-flash
-      API_COST_DIR: /app/var
     volumes:
       - ${HOME}/.config/gcloud:/home/app/.config/gcloud:ro   # Application Default Credentials
-      - ./var:/app/var

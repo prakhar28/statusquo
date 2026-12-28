@@ -25,31 +25,32 @@ browser ──email+password──> Firebase Auth emulator (:9099)  ──ID tok
             └─> LangGraph status agent ──> Postgres as statusquo_app, under row-level security
 ```
 
-The 20 demo users are seeded into the emulator when the API starts (`<id>@kestrel.test`, password `kestrel-demo`; local only). The API docs are at http://localhost:8000/api/docs. Answers come from the free rules baseline; to let users ask for Gemini answers (costs money, capped at `API_MAX_COST_USD`, every answer's tokens and cost logged in `var/`):
+The 20 demo users are seeded into the emulator when the API starts (`<id>@kestrel.test`, password `kestrel-demo`; local only). The API docs are at http://localhost:8000/api/docs. The page shows what will write the next answer, and nobody has to choose:
+
+| Setup | What writes the answer | When that isn't available |
+|---|---|---|
+| `docker compose up -d` (developing) | The model LM Studio is serving on this machine, free | The rules, with no AI. Never Gemini |
+| plus `docker-compose.gemini.yml` (the demo) | Gemini, costs money | The rules: no credentials, an error, or `API_MAX_COST_USD` used up |
+
+The server checks on every request (`statusquo/api/engine.py`), so LM Studio can be started or stopped at any time. An answer that had to do without the model says so and why. If the model fails partway, the rules answer the same question. Every model call's tokens and cost are logged in `var/`. `STATUSQUO_ALLOW_MODEL=0` turns models off.
 
 ```bash
-gcloud auth application-default login
+gcloud auth application-default login      # Gemini, for the demo
 docker compose -f docker-compose.yml -f docker-compose.gemini.yml up -d
 ```
 
 ### Developing with a local model (free)
 
-Every model step (status answers, ticket drafts, embeddings, even synthetic text) can run on a model served by [LM Studio](https://lmstudio.ai) or any OpenAI-compatible server instead of Gemini. Set `LLM_PROVIDER=local`; nothing else changes (same prompts, same JSON schemas, same permission checks, and every call is still logged with its tokens, at $0). Gemini stays the default.
+Every model step (status answers, ticket drafts, embeddings, even synthetic text) can run on a model served by [LM Studio](https://lmstudio.ai) or any OpenAI-compatible server instead of Gemini: same prompts, same JSON schemas, same permission checks, and every call is still logged with its tokens, at $0.
 
 1. In LM Studio, load a chat model with **Context Length 32768** or more (a status question's prompt is about 14k-19k tokens) and the embedding model `text-embedding-nomic-embed-text-v1.5`, then start the server (Developer tab, port 1234).
-2. Once, make free local vectors and load them (about 1,400 chunks):
-   ```bash
-   export LLM_PROVIDER=local EMBED_MODEL=text-embedding-nomic-embed-text-v1.5
-   python -m statusquo embed && python -m statusquo db load
-   ```
-3. Use `--model` as before (`python -m statusquo agent --as elena "..." --model`, `python -m statusquo.tickets.evals --model`), or the Docker stack:
-   ```bash
-   docker compose -f docker-compose.yml -f docker-compose.local.yml up -d --build
-   ```
+2. `docker compose up -d --build`. The local model's vectors are committed, so there is nothing to generate.
+
+On the command line, set `LLM_PROVIDER=local` and `EMBED_MODEL=text-embedding-nomic-embed-text-v1.5` and use `--model` (`python -m statusquo agent --as elena "..." --model`). After the synthetic data changes, `python -m statusquo embed` with the same settings updates the local vectors. Outside Docker the provider defaults to Gemini.
 
 Measured Dec 20, 2026 on an M4 Pro MacBook Pro (48 GB), `qwen/qwen4-35b-a3b` at 32768 context with thinking off (`LOCAL_LLM_REASONING_EFFORT=none`, the default; with thinking on it used all 8,192 output tokens thinking and wrote no answer): local embeddings for all 1,387 chunks took 16 s; one "status of everything" answer took 3 min 11 s (25,307 tokens in, 4,292 out); `agent.evals --model --limit 3` scored 3 / 3 questions, 3 / 3 verdicts, 2 / 2 traps, 17 / 17 refusals, 0 dropped citations in 2 min 29 s; one meeting's ticket drafts took 10 s. All at $0. This is a 3-question sample, not the full eval.
 
-`LOCAL_LLM_MODEL` picks a model by id (default: the first chat model the server has loaded). Results are saved apart from Gemini's (`*_results_local.json`). For the demo, unset `LLM_PROVIDER` and `EMBED_MODEL`, and `db load` goes back to the committed Gemini vectors.
+`LOCAL_LLM_MODEL` picks a model by id (default: the first chat model the server has loaded). Results are saved apart from Gemini's (`*_results_local.json`).
 
 Without Docker for the API: `docker compose up -d db auth`, then `python -m statusquo db load --if-needed` and `python -m statusquo serve` (settings in `config/.env.example`).
 
@@ -281,7 +282,7 @@ python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
 python -m synth build              # Layers 1-2, Jira/GitHub/calendar, evals, seed SQL (free, deterministic)
-pytest -q                          # offline tests
+pytest -q                          # all tests; the ones that need the database or sign-in emulator skip without them (docker compose up -d db auth). GitHub runs everything on each pull request
 ```
 
 Gemini text (Layers 3b + 4) runs on Vertex AI with Application Default Credentials:
