@@ -255,7 +255,7 @@ python -m statusquo jira fill              # says what it would create
 python -m statusquo jira fill --apply      # 3 projects, 4 fields, 59 tickets of the fictional company; prints a line for config/.env
 python -m statusquo jira login             # the service account's token
 python -m statusquo jira check             # can it do its job, and no more?
-docker compose -f docker-compose.yml -f docker-compose.jira.yml up -d --build
+docker compose -p statusquo -f docker-compose.yml -f docker-compose.jira.yml up -d --build   # -p: the same database from any folder
 ```
 
 The sample work's dates move to the present: `jira fill` moves the tickets by whole weeks, so the story's last Friday is the latest one, and prints `STATUSQUO_STORY_SHIFT_DAYS=...`. With that line in `config/.env`, the database loader moves the meetings, Slack, GitHub, Figma and calendar by the same amount, including dates in what people say ("November thirteenth"). `jira check` compares the two. Jira stamps everything with the time of loading, so when a ticket was really created and last worked on are in two fields, `Original created` and `Original last activity`. A team importing its own old tickets can use the same fields.

@@ -59,8 +59,12 @@ class Ticket:
         return self.evidence.scope
 
 
-def utc(at: str) -> str:
-    """Jira writes 2026-12-27T14:05:09.123-0500."""
+def utc(at: str | int | float) -> str:
+    """Tickets and comments say 2026-12-27T14:05:09.123-0500. The change history from the bulk
+    request gives a number: milliseconds on the real site, seconds in Atlassian's example."""
+    if isinstance(at, (int, float)):
+        t = datetime.fromtimestamp(at / 1000 if at > 1e11 else at, timezone.utc)
+        return t.strftime("%Y-%m-%dT%H:%M:%SZ")
     return datetime.fromisoformat(at).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 

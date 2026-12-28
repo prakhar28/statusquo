@@ -150,7 +150,8 @@ class FakeJira:
 
     def do_perms(self, q, b):
         "GET /mypermissions"
-        return {"permissions": {p: {"havePermission": self.admin or p != "ADMINISTER"} for p in q["permissions"].split(",")}}
+        return {"permissions": {p: {"havePermission": self.who()["accountId"] in self.projects[q["projectKey"]]["admins"]
+                                        if p == "DELETE_ISSUES" else self.admin or p != "ADMINISTER"} for p in q["permissions"].split(",")}}
 
     def do_project(self, p, q, b):
         "GET /project/(\\w+)"
@@ -162,7 +163,7 @@ class FakeJira:
             return 403, "You must be an administrator"
         if b["key"] in self.projects:
             return 400, {"projectKey": "Project uses this project key."}
-        self.projects[b["key"]] = {"description": b["description"], "n": 0}
+        self.projects[b["key"]] = {"description": b["description"], "n": 0, "admins": set()}
         self.screens[b["key"]] = {"summary", "description", "labels", "parent", "issuetype", "project", "assignee"}   # no due date
         return {"key": b["key"]}
 
@@ -251,8 +252,21 @@ class FakeJira:
             i["fields"][fid] = v
         i["updated"] = at
 
+    def do_roles(self, p, q, b):
+        "GET /project/(\\w+)/role"
+        return {"Administrators": f"{SITE}/rest/api/3/project/10000/role/10002", "Viewers": f"{SITE}/rest/api/3/project/10000/role/10005"}
+
+    def do_join(self, p, role, q, b):
+        "POST /project/(\\w+)/role/(\\d+)"
+        if not self.admin or role != "10002":
+            return 403, "not allowed"
+        self.projects[p]["admins"] |= set(b["user"])
+        return {"id": 10002}
+
     def do_delete(self, k, q, b):
         "DELETE /issue/([\\w-]+)"
+        if self.who()["accountId"] not in self.projects[k.split("-")[0]]["admins"]:
+            return 403, "You do not have permission to delete issues in this project."
         self.issues.pop(self.find(k)["id"])
 
     def do_ways(self, k, q, b):
@@ -293,6 +307,7 @@ class FakeJira:
     def do_logs(self, q, b):
         "POST /changelog/bulkfetch"
         assert len(b["issueIdsOrKeys"]) <= 1000 and len(b["fieldIds"]) <= 10
-        return {"issueChangeLogs": [{"issueId": i, "changeHistories": self.issues[i]["log"]} for i in b["issueIdsOrKeys"]
+        return {"issueChangeLogs": [{"issueId": i, "changeHistories": [
+            {**h, "created": int(datetime.fromisoformat(h["created"]).timestamp() * 1000)} for h in self.issues[i]["log"]]} for i in b["issueIdsOrKeys"]
                                     if self.issues[i]["log"]]}
 
