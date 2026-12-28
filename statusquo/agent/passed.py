@@ -1,6 +1,8 @@
 """Has a date passed? Models get this wrong around New Year: on Dec 28 one said that a Jan 1 due
 date "has already passed". So the prompt says how far each date is from today, and every sentence
-of an answer that calls a date past is checked against the calendar.
+of an answer that calls a date past is checked against the calendar. Models still ignore the
+list now and then, so the wrong words are corrected ("has passed" -> "has not yet passed") and the
+reader is told. Only the words the calendar settles are touched, never a verdict or a conclusion.
 
 The check favours precision: it reads only the answer's own sentences (not quotes, claims or
 citations), and leaves alone what is conditional or about the future ("once Jan 1 has passed").
@@ -49,13 +51,16 @@ def dates_in(text: str, today: date) -> list[tuple[int, int, date]]:
 
 
 def _sentences(node, feature=None):
-    """(feature, sentence) for the prose the answer wrote itself."""
+    """(feature, item, field, offset, sentence) for the prose the answer wrote itself."""
     if isinstance(node, dict):
         feature = node.get("feature") or feature
         for k, v in node.items():
             if isinstance(v, str) and k in _OWN_WORDS:
                 text = re.sub(r'"[^"]*"|“[^”]*”', lambda m: " " * len(m[0]), v)
-                yield from ((feature, s) for s in re.split(r"(?<=[.!?;])\s+|\n+", text))
+                at = 0
+                for gap in [*re.finditer(r"(?<=[.!?;])\s+|\n+", text), None]:
+                    yield feature, node, k, at, text[at:gap.start() if gap else None]
+                    at = gap.end() if gap else at
             elif isinstance(v, (dict, list)):
                 yield from _sentences(v, feature)
     elif isinstance(node, list):
@@ -63,32 +68,59 @@ def _sentences(node, feature=None):
             yield from _sentences(v, feature)
 
 
-def wrongly_passed(answer: dict, due: dict[str, tuple[date, list[str]]], today: date) -> list[dict]:
-    """Sentences that say a date has passed when it is still ahead, once per feature and date.
-    due: each feature's Jira due date and its citations, for sentences that say only "the due date"."""
-    out, seen = [], set()
-    for feature, s in _sentences(answer):
+# "has already passed" can be turned round in place. "3 overdue tickets" or "overdue by 4 days" can't.
+_VERB = re.compile(r"(has|have|had|is|are|was|were|'s)\s+(?:(?:now|already|since|long)\s+)*(.+)", re.I | re.S)
+_BEFORE = re.compile(r"(?:\b(?:is|are|was|were)|'s)\s+(?:(?:now|already|since|long)\s+)*$", re.I)      # is ... overdue
+_HOW_LONG = re.compile(r",?\s*\(?(?:by|since|for|on|\d+|a|one|two|three|four|five|six|seven)\b", re.I)
+
+
+def _not_yet(words: str, rest: str) -> str | None:
+    """The same words saying the opposite, or None if that wouldn't read right."""
+    m = _VERB.fullmatch(words)
+    if not m or _HOW_LONG.match(rest):
+        return None
+    verb, what = m.groups()
+    if verb.lower() == "'s":
+        verb = " has" if re.match(r"passed|missed|elapsed|expired|gone|come", what, re.I) else " is"
+    return f"{verb} not yet {what}"
+
+
+def correct_passed(answer: dict, due: dict[str, tuple[date, list[str]]], today: date) -> list[dict]:
+    """Corrects, in the answer, sentences that say a date has passed when it is still ahead. Returns what
+    to tell the reader, once per feature and date. due: each feature's Jira due date and its citations,
+    for sentences that say only "the due date"."""
+    found: dict[tuple, list[tuple]] = {}
+    for feature, item, key, at, s in _sentences(answer):
         for m in _PASSED.finditer(s):
             clause = max(s.rfind(c, 0, m.start()) for c in (",", "(", ":", "—", " but ", " and ")) + 1
             if _NOT_YET.search(s, clause, m.end()):
                 continue
-            found = dates_in(s, today)
-            before = [x for x in found if x[1] <= m.start()]
+            named = dates_in(s, today)
+            before = [x for x in named if x[1] <= m.start()]
             f = feature or (next(iter(due)) if len(due) == 1 else None)
-            if before or found:
-                day = before[-1][2] if before else found[0][2]
+            if named:
+                day = before[-1][2] if before else named[0][2]
             elif _DUE.search(s) and f in due:
                 day = due[f][0]
             else:
                 continue
             f = f or next((k for k, (x, _) in due.items() if x == day), None)
-            if day <= today or (f, day) in seen:
-                continue
-            seen.add((f, day))
-            n = (day - today).days
-            out.append({"feature": f, "kind": "passed", "citations": due[f][1] if f in due else [],
-                        "what": f"The answer says {day:%b} {day.day}, {day.year} has passed. It is still {n} day{'s'[:n != 1]} "
-                                f"ahead: today is {today:%b} {today.day}, {today.year}."})
+            if day > today:
+                verb = _BEFORE.search(s, 0, m.start())
+                start = verb.start() if verb else m.start()
+                found.setdefault((f, day), []).append((item, key, at + start, at + m.end(), _not_yet(s[start:m.end()], s[m.end():])))
+    fixes = [x for hits in found.values() for x in hits if x[4]]
+    for item, key, start, end, words in sorted(fixes, key=lambda x: x[2], reverse=True):     # last first: offsets stay true
+        item[key] = item[key][:start] + words + item[key][end:]
+    out = []
+    for (f, day), hits in found.items():
+        n = (day - today).days
+        ahead = f"{n} day{'s'[:n != 1]} ahead"
+        when, now = f"{day:%b} {day.day}, {day.year}", f"today is {today:%b} {today.day}, {today.year}"
+        out.append({"feature": f, "kind": "passed", "citations": due[f][1] if f in due else [],
+                    "what": f"The AI wrote that {when} has passed. It is still {ahead} ({now}), so that wording was corrected. "
+                            "Check anything it concluded from it." if all(x[4] for x in hits) else
+                            f"The answer says {when} has passed. It is still {ahead}: {now}."})
     return out
 
 

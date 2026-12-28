@@ -61,7 +61,7 @@ def is_status_question(question: str) -> bool:
 
 # ------------------------------------------------------------------ facts
 
-_SENTENCE = re.compile(r"(?<=[.?!])\s+")
+_SENTENCE = C.SENTENCE
 
 
 def blocked_now(evidence: list[Evidence], keys: set[str]) -> set[str]:
