@@ -234,6 +234,38 @@ What changed: earlier runs gave the model the list of existing tickets, and it s
 
 The rules baseline is weak at turning kickoff talk into ticket titles, which is the model's job.
 
+## The real Jira
+
+By default tickets are the synthetic ones and approvals go to a mock Jira in Postgres. With `docker-compose.jira.yml`, both use your Jira Cloud site instead. It needs nothing beyond Jira's Free plan.
+
+- **Reading:** a `jira-sync` worker reads what changed every minute, and everything once an hour, into schema `jira`. Every ticket gets access tags like any other source: the features in its labels plus any its text names, and with neither, all of its team's features. Jira is never called while someone waits. If the copy is more than 15 minutes old, the answer says so.
+- **Creating:** approving a draft saves the approval and the order to create the ticket in one transaction. The worker creates it, usually within seconds, links the ticket it blocks, and the page shows the key. If Jira is down it keeps trying. If Jira refuses, the reviewer sees Jira's reason and a **Try again** button. A lost connection never makes two tickets: each one carries a label with its draft's id, and the worker looks for it before trying again.
+- **Credentials:** only the worker gets the token, never the API or the browser. The site address and token stay out of the repository.
+
+Set it up once, with a new, empty site (`STATUSQUO_JIRA_SITE=https://your-name.atlassian.net` in `config/.env`):
+
+| Token | Made where | Scopes | Used for |
+|---|---|---|---|
+| The app's, on a service account whose only role is Jira **User** | admin.atlassian.com, Directory, Service accounts | `read:jira-work`, `write:jira-work` | the worker |
+| Your own, as the site's administrator, set to expire the next day | id.atlassian.com, Security, API tokens, with scopes | those two plus `read:jira-user`, `manage:jira-project`, `manage:jira-configuration` | `jira fill`, once; then revoke it |
+
+```bash
+python -m statusquo jira login --setup     # your own token, at a hidden prompt
+python -m statusquo jira fill              # says what it would create
+python -m statusquo jira fill --apply      # 3 projects, 4 fields, 59 tickets of the fictional company; prints a line for config/.env
+python -m statusquo jira login             # the service account's token
+python -m statusquo jira check             # can it do its job, and no more?
+docker compose -p statusquo -f docker-compose.yml -f docker-compose.jira.yml up -d --build   # -p: the same database from any folder
+```
+
+The sample work's dates move to the present: `jira fill` moves the tickets by whole weeks, so the story's last Friday is the latest one, and prints `STATUSQUO_STORY_SHIFT_DAYS=...`. With that line in `config/.env`, the database loader moves the meetings, Slack, GitHub, Figma and calendar by the same amount, including dates in what people say ("November thirteenth"). `jira check` compares the two. Jira stamps everything with the time of loading, so when a ticket was really created and last worked on are in two fields, `Original created` and `Original last activity`. A team importing its own old tickets can use the same fields.
+
+Measured with the rules, no AI, against the stand-in below: all 18 status and blocker questions about the story's last day pass on the moved dates. Without the real Jira nothing moves, and the evals refuse to run on moved data.
+
+Known limits: the fictional company stops working on its last day, so the longer ago the site was filled, the more tickets look idle. Vectors are still those of the original sentences, so a search for a new date by its wording is slightly weaker. Everyone with an account on the Jira site can see every ticket there: StatusQuo's access rules apply in StatusQuo.
+
+Tested against a stand-in Jira written from Atlassian's documentation (`tests/fake_jira.py`), not yet against a real site.
+
 ## Synthetic data
 
 There's no real company to test against, so StatusQuo ships its own: **Kestrel**, a fake B2B SaaS with 3 teams, 20 people and 6 features, over 4 weeks (Oct 5 – Oct 30, 2026). The answer key is written first, in code, and the messy text is generated from it, so every eval has a known correct answer.
