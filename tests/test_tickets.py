@@ -304,3 +304,18 @@ def test_upload_keeps_only_parts_inside_the_uploaders_access():
         r = c.post("/api/meetings", headers=H("omar"), json={"title": "x sync", "date": "2026-10-29",
                                                              "context": "mobile", "text": "no speakers here at all"})
         assert r.status_code == 422
+
+
+def test_upload_and_drafting_work_with_a_repository_connected(monkeypatch):
+    monkeypatch.setenv("STATUSQUO_GITHUB", "1")      # as the app runs: the repository is one more feature
+    with client() as c:
+        assert any(f["connected"] for f in c.get("/api/me", headers=H("elena")).json()["features"])
+        plat = "Sofia Novak: I'm blocked on PLAT-103, the Azure test tenant expired."
+        for who, context, text, key in (("omar", "mobile", TRANSCRIPT, "MOB-105"), ("marcus", "platform", plat, "PLAT-103"),
+                                        ("elena", "mobile-approvals", TRANSCRIPT, "MOB-105")):
+            r = c.post("/api/meetings", headers=H(who), json={"title": "Team sync", "date": "2026-10-29", "context": context,
+                                                              "text": text})
+            assert r.status_code == 200, r.text
+            run = c.post(f"/api/meetings/{r.json()['meeting_id']}/drafts", headers=H(who), json={})
+            assert run.status_code == 200, run.text
+            assert [key] in [d["blocks"] for d in run.json()["drafts"]]
