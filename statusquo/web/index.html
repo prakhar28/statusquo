@@ -59,9 +59,9 @@
               <div class="row"><input id="up-date" type="date" required>
                 <select id="up-context" aria-label="What the meeting is about"></select></div>
               <textarea id="up-text" rows="8" placeholder="[00:01] Jae Park: I'm blocked on MOB-105 because…&#10;Ravi Iyer: I can take the empty state, about two days." required></textarea>
-              <div class="row"><input id="up-file" type="file" accept=".txt,.json,.vtt,text/plain,application/json">
+              <div class="row"><input id="up-file" type="file" accept=".txt,.docx,.json,.vtt,text/plain,application/json,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-label="Transcript file">
                 <button type="submit" id="up-btn">Upload</button></div>
-              <p class="muted small">Only the parts about features you can see are saved. Talk that names no feature counts as the topic you pick above.</p>
+              <p class="muted small">Google Meet transcripts work as downloaded, as plain text or Word. Only the parts about features you can see are saved. Talk that names no feature counts as the topic you pick above.</p>
               <p id="up-msg" class="small" role="status"></p>
             </form>
             <div id="meeting-items"></div>

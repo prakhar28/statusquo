@@ -198,7 +198,7 @@ access ──refused──> refuse          (no features: nothing read; meeting 
 approve / reject ─> checked again against the reviewer's access ─> tix.issues (mock Jira)
 ```
 
-The permission rule is the one the status chat uses. A cross-team meeting is split into segments by topic, and a person reads only the segments about their features: being in the director review doesn't let the Mobile EM draft tickets from the Billing part of it. Uploads are split the same way, and parts about features outside the uploader's access aren't saved. Drafts and tickets carry the same access tags and are filtered by row-level security on read and write.
+The permission rule is the one the status chat uses. A cross-team meeting is split into segments by topic, and a person reads only the segments about their features: being in the director review doesn't let the Mobile EM draft tickets from the Billing part of it. A Google Meet transcript uploads as downloaded, as plain text or Word. Uploads are split the same way, and parts about features outside the uploader's access aren't saved. Drafts and tickets carry the same access tags and are filtered by row-level security on read and write.
 
 ```bash
 python -m statusquo tickets --as omar M-standup-mobile-d06          # rules baseline, free
