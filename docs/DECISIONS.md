@@ -155,6 +155,22 @@ Known limits: asking about a past date uses that day's activity, but an item's t
 | Mock Jira | `tix.issues`, seeded from the synthetic Jira, next key per project from `tix.counters`; links the blocked ticket and records the source meeting and approver. Schema `tix` survives `db load` | Approved tickets shouldn't vanish on a reload. A real Jira sandbox is the stretch goal |
 | Status chat and new tickets | The status chat reads approved tickets under the same access rule. An approved ticket that blocks the same work as a reported blocker counts as tracking it. Uploaded meetings aren't read by the chat yet | Approving a ticket should change the answer. The evals leave approved tickets out, because the answer key doesn't know about them. The synthetic company's calendar ends Oct 30, so a later approval counts as created that day |
 
+## The real Jira (`statusquo/jira/`)
+
+| Decision | Choice | Why |
+|---|---|---|
+| Who talks to Jira | One background worker, with the only token. The API writes approvals to `jira.outbox` | A Jira outage can't slow or fail a page, and the web-facing process holds no Jira credential |
+| Creating a ticket | Transactional outbox: the approval and the order are one commit, delivered with retries | An approval is never lost, and nothing is created without one |
+| No duplicates | Each ticket is labelled `statusquo-<draft id>`. After an attempt that may have worked, wait 3 minutes (Jira's search lags behind writes), look for the label, then create | Jira has no idempotency key, and searching on issue properties needs an installed app |
+| Reading | Polling: changes each minute with a 15-minute overlap, everything each hour | Webhooks need a public address. The hourly read notices deletions |
+| Trusting a read | A project the account can't see, or an empty result where there were tickets, is an error that keeps the last copy. An older copy never replaces a newer one | A lost permission looks just like every ticket being deleted |
+| Access | Labels that are feature ids, plus features the text names, else all the team's features. Enforced in StatusQuo with row-level security | Jira's Free plan has no permissions to rely on. A label can add a feature, not remove one the text names |
+| Owner | A text field, `Owner`, before Jira's own assignee | A free site has 10 users; the fictional company has 20 people |
+| Account | Service account with the User role, two scopes. The fill script uses the administrator's own short-lived token | The running app can't administer the site |
+| Sample dates | Tickets and every other source move by the same whole weeks, set in one setting. Text is moved when the database loads; the committed data and vectors stay as they are | The checks compare dates across sources, so one that stays in October makes the answers wrong. Whole weeks keep "see you Monday" true. The answer key passes unchanged on the moved data |
+| History before an import | Two date fields. Changes up to the moment `Original last activity` was written are the import's own and count as that day | Jira can't backdate. Otherwise stuck tickets look active and a feature that shipped on time looks late |
+| Same keys as the story | The fill script uses up numbers 1-100 with placeholders and deletes them | Meetings and Slack say MOB-103, and Jira numbers tickets itself |
+
 ## Cost control
 
 - Pricing used by the cost counter (Vertex AI, global endpoint, standard tier, checked Dec 19, 2026): Gemini 3.5 Flash input $1.50 / 1M tokens, output $9.00 / 1M tokens. Thinking tokens bill as output. Source: https://cloud.google.com/vertex-ai/generative-ai/pricing

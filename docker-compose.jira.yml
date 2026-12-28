@@ -1,0 +1,39 @@
+# Connects the real Jira: tickets come from your site, and approving a draft creates one there.
+#   python -m statusquo jira login      once: stores the service account's token on this machine
+#   docker compose -p statusquo -f docker-compose.yml -f docker-compose.jira.yml up -d
+# The site's address comes from config/.env (STATUSQUO_JIRA_SITE). Only the jira-sync worker
+# gets the token; the API never holds it. Run plain `docker compose up -d --remove-orphans` to go
+# back to the mock Jira.
+services:
+  loader:                               # moves the meetings and Slack threads to the tickets' dates
+    env_file:                           # STATUSQUO_STORY_SHIFT_DAYS, as `jira fill` printed it
+      - path: config/.env
+        required: true
+    environment:
+      STATUSQUO_JIRA: "1"
+
+  jira-sync:                            # reads changes every minute, delivers approvals every 2 seconds
+    image: statusquo-app
+    pull_policy: never
+    container_name: statusquo-jira-sync
+    command: ["python", "-m", "statusquo", "jira", "run"]
+    env_file:
+      - path: config/.env
+        required: true
+    environment:                        # these win over config/.env, whose URLs are for running outside Docker
+      DATABASE_URL: postgresql://statusquo:statusquo@db:5432/statusquo
+      STATUSQUO_JIRA: "1"
+      STATUSQUO_JIRA_TOKEN_FILE: /run/secrets/jira_token
+      STATUSQUO_GITHUB: "0"
+    secrets: [jira_token]
+    depends_on:
+      loader: { condition: service_completed_successfully }
+    restart: unless-stopped
+
+  api:
+    environment:
+      STATUSQUO_JIRA: "1"
+
+secrets:
+  jira_token:
+    file: ${HOME}/.config/statusquo/jira_token

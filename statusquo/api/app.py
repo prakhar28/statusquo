@@ -14,9 +14,11 @@
     GET  /api/meetings/{id}             the parts of it this person may read, and its drafts
     POST /api/meetings/{id}/drafts      run the flow {model?}: draft tickets for review
     GET  /api/drafts                    drafts this person may see {meeting_id?, status?}
-    POST /api/drafts/{id}/approve       create the ticket in the mock Jira, with edits
+    POST /api/drafts/{id}/approve       create the ticket, with edits: in the mock Jira at once, or
+                                        in the real Jira within seconds (draft.jira says how it's going)
+    POST /api/drafts/{id}/retry         real Jira only: try again after Jira refused the ticket
     POST /api/drafts/{id}/reject        {note?}
-    GET  /api/jira                      mock Jira issues this person may see {origin?}
+    GET  /api/jira                      Jira tickets this person may see {origin?}
 
 Who is asking comes only from the verified Firebase ID token (auth.py). The request body
 has no asker field, and unknown fields are rejected, so a client can't pick a viewer.
@@ -46,6 +48,7 @@ from ..agent.graph import StatusAgent
 from ..agent.llm import RulesAnswerer
 from ..db import make_pool
 from ..db_retrieval import DbRetriever
+from ..jira.config import enabled as jira_enabled
 from ..store import IndexStore
 from ..corpus import Tagger
 from ..tickets import upload as up
@@ -162,11 +165,12 @@ def create_app(settings: ApiSettings | None = None, verifier: Verifier | None = 
     people = {p["id"]: p for p in world["people"]}
     features = {f["id"]: f for f in world["features"]}
     connected = {i for i, f in features.items() if f.get("connected")}
+    real_jira = jira_enabled()
     state: dict = {}
 
     def as_of_max() -> str:
-        """Connected repositories are asked about as of today; the synthetic data ends earlier."""
-        return datetime.now(timezone.utc).date().isoformat() if connected else settings.as_of_default
+        """Connected repositories and the real Jira are asked about as of today; the synthetic data ends earlier."""
+        return datetime.now(timezone.utc).date().isoformat() if connected or real_jira else settings.as_of_default
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
@@ -221,7 +225,8 @@ def create_app(settings: ApiSettings | None = None, verifier: Verifier | None = 
     def config():
         out = {"firebase": {"projectId": settings.firebase_project, "apiKey": settings.firebase_api_key,
                             "emulatorUrl": settings.public_auth_url if settings.emulator_host else None},
-               "as_of": {"default": settings.as_of_default, "min": settings.as_of_min, "max": as_of_max()},
+               "jira": "real" if real_jira else "mock",
+               "as_of": {"default": as_of_max() if real_jira else settings.as_of_default, "min": settings.as_of_min, "max": as_of_max()},
                "demo": None}
         if settings.demo:
             out["demo"] = {"password": settings.demo_password,
@@ -434,9 +439,9 @@ def create_app(settings: ApiSettings | None = None, verifier: Verifier | None = 
         except ValueError as e:
             raise HTTPException(422, str(e)) from None
         log.info("decision person=%s draft=%s approve=%s issue=%s", v.id, draft_id, approve,
-                 res.get("issue", {}).get("key") if approve else None)
+                 (res["issue"] or {}).get("key") if approve else None)
         if approve:
-            return {"draft": public_draft(res["draft"]), "issue": public_draft(res["issue"])}
+            return {"draft": public_draft(res["draft"]), "issue": public_draft(res["issue"]) if res["issue"] else None}
         return {"draft": public_draft(res)}
 
     @app.post("/api/drafts/{draft_id}/approve")
@@ -447,10 +452,25 @@ def create_app(settings: ApiSettings | None = None, verifier: Verifier | None = 
     def reject(draft_id: str, body: RejectIn, who: Who):
         return decide(draft_id, who, False, None, body.note)
 
+    @app.post("/api/drafts/{draft_id}/retry")
+    def retry(draft_id: str, who: Who):
+        if not real_jira:
+            raise HTTPException(404, "the real Jira isn't connected")
+        v = viewer_of(who)
+        try:
+            d = TicketRepo(state["db"]).retry(v, draft_id)
+        except NotFound:
+            raise HTTPException(404, "no such draft") from None
+        except Conflict as e:
+            raise HTTPException(409, f"this draft is {e}") from None
+        log.info("retry person=%s draft=%s", v.id, draft_id)
+        return {"draft": public_draft(d)}
+
     @app.get("/api/jira")
     def jira(who: Who, origin: str | None = None):
         v = viewer_of(who)
-        return {"issues": [public_draft(i) for i in TicketRepo(state["db"]).issues(v, origin=origin)]}
+        return {"issues": [public_draft(i) for i in TicketRepo(state["db"]).issues(v, origin=origin)],
+                "sync": state["retriever"].jira_state(v) if real_jira else None}
 
     # -------------------------------------------------------------- web app
     if WEB.exists():
@@ -520,9 +540,12 @@ def _response(s: dict, answerer: str, cost, features: dict, ms: int, opened: lis
             t = tickets[i]
             sources[i] = {"source": "jira", "at": t.get("created"), "title": f"{t['key']}: {t['summary']}",
                           "text": f"Status {t['status']} · assignee {t['assignee']} · due {t['duedate']}"}
+        if i in sources and (tickets.get(i) or {}).get("url"):
+            sources[i]["url"] = tickets[i]["url"]
     return {"refused": bool(s.get("refused")), "notice": s.get("notice"), "answer": a, "sources": sources,
             "features_in_scope": [{"id": f, "name": features[f]["name"]} for f in s.get("wanted", []) if f in features],
             # Connected repositories: exact facts, straight from the check, whoever wrote the answer.
+            "jira": s.get("jira"),
             "github": (s.get("checks") or {}).get("github", []),
             "verify": s.get("verify", {}), "audit": {**(s.get("audit") or {}), "scopes_read": len(opened)},
             "answerer": answerer, "cost": cost, "ms": ms, "as_of": s.get("as_of")}

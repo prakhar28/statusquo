@@ -10,23 +10,35 @@ indexing step, not a request. Loads:
   sq.evidence  every tagged evidence item from data/index/
   sq.chunks    chunks of each item with their vector, same scope as the item
   sq.tickets   per-ticket facts (status, due, estimate, every activity timestamp)
+
+With the real Jira on, everything in schema sq moves forward by STATUSQUO_STORY_SHIFT_DAYS, the
+same amount `jira fill` moved the tickets (see story_dates.py). synth.* and the mock Jira stay as
+written; that mode reads neither.
 """
 from __future__ import annotations
 
 import json
 import re
 from collections import defaultdict
+from dataclasses import replace
+from datetime import date, timedelta
 
-from .corpus import DATA
+from .corpus import DATA, Evidence
 from .db import OWNER_URL, connect
-from .embed import EmbeddingCache, HashEmbedder, chunks_of
+from .embed import Chunk, EmbeddingCache, HashEmbedder, chunks_of
 from .store import IndexStore
+from .story_dates import move_evidence, move_stamp, move_text, shift_from_env
 
 ROOT = DATA.parent
 
 
-def ticket_rows(store: IndexStore, ev_scope: dict[str, frozenset]) -> list[dict]:
-    jira = json.loads((DATA / "artifacts" / "jira.json").read_text())["issues"]
+def move_chunk(c: Chunk, e: Evidence, shift: timedelta, targets: dict[str, date]) -> Chunk:
+    moved = move_evidence(replace(e, text=c.text), shift, targets)
+    return replace(c, day=moved.at[:10], text=moved.text)
+
+
+def ticket_activity(issues: list[dict]) -> dict[str, list[dict]]:
+    """Everything that happened to each ticket, in Jira and GitHub, oldest first."""
     gh = json.loads((DATA / "artifacts" / "github.json").read_text())
     acts: dict[str, list[dict]] = defaultdict(list)
     for c in gh["commits"]:
@@ -42,17 +54,25 @@ def ticket_rows(store: IndexStore, ev_scope: dict[str, frozenset]) -> list[dict]
             acts[pr["ticket"]].append({"at": pr["merged_at"], "what": "pr_merged", "by": pr["author"], "evidence_id": eid})
         for r in pr.get("reviews", []):
             acts[pr["ticket"]].append({"at": r["at"], "what": f"review_{r['state']}", "by": r["reviewer"], "evidence_id": eid})
-    rows = []
-    for i in jira:
-        scope = ev_scope.get(f"jira:{i['key']}")
-        if not scope:
-            continue
-        a = list(acts[i["key"]])
+    for i in issues:
+        a = acts[i["key"]]
         a += [{"at": c["at"], "what": f"{c['field']}: {c['from']} -> {c['to']}", "by": c["author"],
                "evidence_id": f"jira:{i['key']}"} for c in i["changelog"]]
         a += [{"at": c["at"], "what": "comment", "by": c["author"], "evidence_id": f"jira:{i['key']}"}
               for c in i["comments"] if c["author"] != "github-bot"]  # bot comments mirror PR events
         a.sort(key=lambda x: x["at"])
+    return acts
+
+
+def ticket_rows(store: IndexStore, ev_scope: dict[str, frozenset]) -> list[dict]:
+    jira = json.loads((DATA / "artifacts" / "jira.json").read_text())["issues"]
+    acts = ticket_activity(jira)
+    rows = []
+    for i in jira:
+        scope = ev_scope.get(f"jira:{i['key']}")
+        if not scope:
+            continue
+        a = acts[i["key"]]
         m = re.search(r"Estimate:\s*([\d.]+)d", i.get("description") or "")
         rows.append({"key": i["key"], "scope": sorted(scope), "issuetype": i["issuetype"], "summary": i["summary"],
                      "status": i["status"], "assignee": i["assignee"], "duedate": i.get("duedate"),
@@ -61,7 +81,18 @@ def ticket_rows(store: IndexStore, ev_scope: dict[str, frozenset]) -> list[dict]
     return rows
 
 
-def load(url: str | None = None, use_hash: bool = False, with_raw: bool = True) -> dict:
+def move_tickets(rows: list[dict], shift: timedelta) -> list[dict]:
+    if not shift:
+        return rows
+    return [{**t, "duedate": move_stamp(t["duedate"], shift), "created": move_stamp(t["created"], shift),
+             "last_activity": move_stamp(t["last_activity"], shift),
+             "activity": [{**a, "at": move_stamp(a["at"], shift),
+                           "what": move_text(a["what"], date.fromisoformat(a["at"][:10]), shift)} for a in t["activity"]]}
+            for t in rows]
+
+
+def load(url: str | None = None, use_hash: bool = False, with_raw: bool = True, shift: timedelta | None = None) -> dict:
+    shift = shift_from_env() if shift is None else shift
     store = IndexStore()
     w = store.world
     items = [e for k in store.manifest["partitions"] for e in store.load(k)]
@@ -81,6 +112,14 @@ def load(url: str | None = None, use_hash: bool = False, with_raw: bool = True) 
         vecs = [cache.get(c) for c in chunks]
         embedder_name, dim = cache.model, cache.dim
 
+    # Dates move after the vectors are looked up: a vector is found by the text it was made from,
+    # and a different date in a sentence isn't worth paying to embed everything again.
+    if shift:
+        targets = {f["id"]: date.fromisoformat(f["target_date"]) for f in w["features"] if f.get("target_date")}
+        said = {e.id: e for e in items}
+        chunks = [move_chunk(c, said[c.evidence_id], shift, targets) for c in chunks]
+        items = [move_evidence(e, shift, targets) for e in items]
+
     with connect(url or OWNER_URL, autocommit=False) as conn:
         cur = conn.cursor()
         if with_raw:
@@ -95,7 +134,7 @@ def load(url: str | None = None, use_hash: bool = False, with_raw: bool = True) 
         cur.executemany("INSERT INTO sq.people VALUES (%s,%s,%s,%s)",
                         [(p["id"], p["name"], p["role"], p.get("team")) for p in w["people"]])
         cur.executemany("INSERT INTO sq.features VALUES (%s,%s,%s,%s)",
-                        [(f["id"], f["name"], f["team"], f.get("target_date")) for f in w["features"]])
+                        [(f["id"], f["name"], f["team"], move_stamp(f.get("target_date"), shift)) for f in w["features"]])
         cur.executemany("INSERT INTO sq.feature_access VALUES (%s,%s)",
                         [(pid, fid) for pid, fs in w["access"].items() for fid in fs])
         cur.executemany(
@@ -107,14 +146,15 @@ def load(url: str | None = None, use_hash: bool = False, with_raw: bool = True) 
             "INSERT INTO sq.chunks (id, evidence_id, seq, day, scope, text, sha, embedding) "
             "VALUES (%s,%s,%s,%s,%s,%s,%s,%s)",
             [(c.id, c.evidence_id, c.seq, c.day, sorted(c.scope), c.text, c.sha, v) for c, v in zip(chunks, vecs)])
-        tickets = ticket_rows(store, {e.id: e.scope for e in items})
+        tickets = move_tickets(ticket_rows(store, {e.id: e.scope for e in items}), shift)
         cur.executemany(
             "INSERT INTO sq.tickets (key, scope, issuetype, summary, status, assignee, duedate, estimate_days, epic, "
             "created, activity, last_activity) VALUES (%(key)s,%(scope)s,%(issuetype)s,%(summary)s,%(status)s,"
             "%(assignee)s,%(duedate)s,%(estimate_days)s,%(epic)s,%(created)s,%(activity)s,%(last_activity)s)",
             [{**t, "activity": json.dumps(t["activity"])} for t in tickets])
         meta = {"embedder": embedder_name, "dim": dim, "evidence": len(items), "chunks": len(chunks),
-                "tickets": len(tickets), "index_version": store.manifest["version"]}
+                "tickets": len(tickets), "index_version": store.manifest["version"],
+                "story_shift_days": shift.days}
         cur.execute("INSERT INTO sq.meta VALUES ('load', %s)", (json.dumps(meta),))
         conn.commit()
         meta["mock_jira"] = load_tickets_schema(conn, {e.id: e.scope for e in items})
@@ -126,6 +166,7 @@ def load_tickets_schema(conn, ev_scope: dict[str, frozenset]) -> dict:
     synthetic Jira issues only where missing, and never removes approved tickets."""
     cur = conn.cursor()
     cur.execute((ROOT / "db" / "tickets_schema.sql").read_text())
+    cur.execute((ROOT / "db" / "jira_schema.sql").read_text())
     jira = json.loads((DATA / "artifacts" / "jira.json").read_text())["issues"]
     rows, nxt = [], {}
     for i in jira:
@@ -162,6 +203,7 @@ def reset_tickets(url: str | None = None) -> None:
     """Remove every upload, run, draft and approved ticket (tests, demo reset)."""
     with connect(url or OWNER_URL) as conn, conn.cursor() as cur:
         cur.execute("DELETE FROM tix.issues WHERE origin <> 'seed'")
+        cur.execute("DELETE FROM jira.outbox")
         cur.execute("DELETE FROM tix.drafts")
         cur.execute("DELETE FROM tix.runs")
         cur.execute("DELETE FROM tix.meetings")
@@ -171,7 +213,7 @@ def reset_tickets(url: str | None = None) -> None:
 
 
 def needs_load(url: str | None = None) -> bool:
-    """True unless the database already holds this exact dataset (same index version,
+    """True unless the database already holds this exact dataset (same index version, dates,
     item and chunk counts, and the committed vectors if there is a complete cache)."""
     import psycopg
 
@@ -189,4 +231,5 @@ def needs_load(url: str | None = None) -> bool:
     cache = EmbeddingCache()
     want_emb = cache.model if cache.vecs and not cache.missing(chunks_of(items)) else "hash"
     return not (m.get("index_version") == store.manifest["version"] and m.get("evidence") == len(items)
+                and m.get("story_shift_days", 0) == shift_from_env().days
                 and m.get("chunks") == len(chunks_of(items)) and m.get("embedder") == want_emb)
