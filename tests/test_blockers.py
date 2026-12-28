@@ -6,7 +6,7 @@ from datetime import date
 import pytest
 
 from statusquo import db as sqdb
-from statusquo.agent.checks import _said_blocked
+from statusquo.agent.checks import said_blocked
 
 needs_db = pytest.mark.skipif(not sqdb.available(sqdb.OWNER_URL), reason="no Postgres (docker compose up -d db)")
 KNOWN = {"MOB-103", "MOB-107", "MOB-108", "BILL-102", "BILL-106", "BILL-114", "BILL-115", "BILL-124"}
@@ -24,7 +24,7 @@ KNOWN = {"MOB-103", "MOB-107", "MOB-108", "BILL-102", "BILL-106", "BILL-114", "B
     ("We are blocked by the key.", set()),
 ])
 def test_only_the_ticket_said_to_be_blocked(line, blocked):
-    assert _said_blocked(line, KNOWN) == blocked
+    assert said_blocked(line, KNOWN) == blocked
 
 
 @needs_db
