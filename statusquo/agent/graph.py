@@ -28,7 +28,6 @@ from typing import Any, TypedDict
 from langgraph.graph import END, StateGraph
 
 from ..access import Viewer
-from ..corpus import Tagger
 from ..db_retrieval import DbRetriever
 from ..retrieval import PARTIAL, REFUSAL
 from . import checks as C
@@ -67,13 +66,17 @@ class State(TypedDict, total=False):
 
 
 class StatusAgent:
-    def __init__(self, retriever: DbRetriever | None = None, answerer=None, embedder=None):
+    def __init__(self, retriever: DbRetriever | None = None, answerer=None, embedder=None,
+                 approved: bool = True):
+        """approved=False leaves out tickets approved from meetings: the evals score answers
+        against an answer key that doesn't know about them."""
+        self.approved = approved
         self.r = retriever or DbRetriever()
         self.answerer = answerer or RulesAnswerer()
         self.embedder = embedder
         w = self.r.store.world
         self.world = w
-        self.tagger = Tagger(w, self.r.store.ticket_feature)
+        self.tagger = self.r.tagger
         self.names = {}
         for p in w["people"]:
             self.names[p["name"].lower()] = p["id"]
@@ -113,6 +116,8 @@ class StatusAgent:
         res = self.r.retrieve(s["asker"], s["question"], as_of=s["as_of"])
         ev = {e.id: e for e in res.evidence}
         tickets = self.r.tickets(v, v.features)   # all visible tickets: "what is the owner doing instead?"
+        if self.approved:
+            tickets += [t for t in self.r.approved_tickets(v, s["default_as_of"]) if t["created"][:10] <= s["as_of"]]
         hits: list[dict] = []
         synthetic = wanted - self.r.connected
         # Vector search covers meetings, Slack and Figma, which a repository has none of.
@@ -144,6 +149,10 @@ class StatusAgent:
                 for f in sorted(wanted - self.r.connected)]
         out = {"projections": proj, "stale_tickets": stale, "blockers": blk,
                "date_claims": claims, "date_conflicts": C.date_conflicts(claims)}
+        filed = [{"ticket": t["key"], "feature": f, "summary": t["summary"], "status": t["status"], "owner": t["assignee"],
+                  "citations": [f"jira:{t['key']}"]} for t in mine if "blocks" in t for f in t["scope"] if f in wanted]
+        if filed:       # only when there are any, so other prompts don't change
+            out["filed_from_meetings"] = filed
         if s["github"]:
             repo = {f["id"]: f.get("repo") for f in self.world["features"]}
             out["github"] = [C.github_activity(f, repo[f], g, set(s["evidence"]), as_of)
@@ -287,7 +296,7 @@ class StatusAgent:
                                   "default_as_of": default_as_of})
 
 
-def make_agent(model: bool = False, ledger=None) -> StatusAgent:
+def make_agent(model: bool = False, ledger=None, approved: bool = True) -> StatusAgent:
     """model=False: rules baseline, free. Query vectors come from the offline hash embedder
     (the rules answerer doesn't use vector hits, and this keeps it free and offline).
     model=True: a model answers (LLM_PROVIDER: Gemini, or local); query vectors use the same
@@ -301,7 +310,7 @@ def make_agent(model: bool = False, ledger=None) -> StatusAgent:
         ledger = ledger or Ledger()
     embedder = make_embedder(emb_name, ledger) if model else HashEmbedder()
     answerer = make_answerer(ledger) if model else RulesAnswerer()
-    return StatusAgent(r, answerer, embedder)
+    return StatusAgent(r, answerer, embedder, approved)
 
 
 def render(state: State) -> str:
