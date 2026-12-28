@@ -153,6 +153,38 @@ def test_verify_drops_and_cleans_what_the_model_gets_wrong():
     assert TAGGER.features(fake.prompts[0]) <= ACCESS["omar"]
 
 
+def _blocker(who, meeting, says, **kw):
+    """One blocker draft from a model that cites the part of the meeting where `says` is."""
+    class Cites(Fake):
+        def extract(self, prompt, ctx):
+            seg = next(i for i, text in re.findall(r'<segment id="([^"]+)">\n(.*?)\n</segment>', prompt, re.S) if says in text)
+            return {"tickets": [{"summary": "Get what is missing", "description": "", "kind": "blocker", "issuetype": "Bug",
+                                 "estimate_days": None, "confidence": "high", "existing_ticket": None, "assignee": None,
+                                 "quote": says, "citations": [seg], **kw}]}
+    d, = flow(Cites(None)).run(who, meeting)["drafts"]
+    return d
+
+
+STUCK = "I have a blocker on MOB-103 though. The APNs auth key got revoked."
+
+
+def test_the_stuck_ticket_is_not_the_one_tracking_its_blocker():
+    """A local model did this on Dec 28: approved, the draft would have had no link to MOB-103."""
+    d = _blocker("omar", "M-standup-mobile-d06", STUCK, feature="mobile-approvals", existing_ticket="MOB-103", blocks=[])
+    assert d["existing_ticket"] is None and d["blocks"] == ["MOB-103"]
+    assert d["notes"] == ["MOB-103 is the work this blocks, not a ticket for the blocker"]
+
+
+def test_the_stuck_ticket_is_filled_in_from_the_quoted_line():
+    d = _blocker("omar", "M-standup-mobile-d06", STUCK, feature="mobile-approvals", blocks=[])
+    assert d["existing_ticket"] is None and d["blocks"] == ["MOB-103"]
+
+
+def test_a_blocker_that_really_is_tracked_stays_tracked():
+    d = _blocker("grace", "M-standup-billing-d10", "BILL-124", feature="self-serve-checkout", existing_ticket="BILL-124", blocks=[])
+    assert d["existing_ticket"] == "BILL-124" and "BILL-124" not in d["blocks"]
+
+
 def test_prompt_instructions_name_no_feature_or_ticket():
     """Examples in the instructions must be made up: a real key or feature name there would reach
     every prompt, including people who can't see it."""

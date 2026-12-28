@@ -213,7 +213,7 @@ class BlockerCluster:
     downplayed: list[dict] = field(default_factory=list)
 
 
-def _said_blocked(line: str, known) -> set[str]:
+def said_blocked(line: str, known) -> set[str]:
     """The tickets a line says are blocked: the ones in the sentence that says so, else in the closest
     sentence before it. "I finished MOB-107. MOB-103 is still stuck. We are blocked by the key" is
     about MOB-103 only. A ticket named as the one tracking the blocker isn't blocked by it."""
@@ -266,7 +266,7 @@ def blockers(evidence: list[Evidence], tickets: list[dict], features: set[str], 
             clusters.append(best)
         best.terms |= terms
         best.tickets |= keys
-        best.blocked |= _said_blocked(line, tix)
+        best.blocked |= said_blocked(line, tix)
         m = {"said_by": names.get(spk.lower(), spk) if spk else None, "said_on": e.at[:10], "source": e.source,
              "quote": line.strip()[:220], "citation": e.id}
         (best.downplayed if down else best.mentions).append(m)
