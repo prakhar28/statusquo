@@ -142,25 +142,28 @@ project not listed below. Plain words, no filler."""
 
 
 def build_next_steps_prompt(question: str, as_of: str, asker: dict, subject: dict | None, features: list[dict],
-                            tickets_table: str, checks: dict, snippets: list[dict]) -> str:
+                            tickets_table: str, checks: dict, snippets: list[dict], calendar: str = "") -> str:
     whose = f"{subject['name']} ({subject['role']})" if subject else "the whole team"
     return _prompt(NEXT_STEPS_INSTRUCTIONS, question, as_of, asker, features, tickets_table, checks, snippets,
-                   f"The list is for {whose}.\n")
+                   f"The list is for {whose}.\n", calendar)
 
 
 def build_prompt(question: str, as_of: str, asker: dict, features: list[dict], tickets_table: str,
-                 checks: dict, snippets: list[dict]) -> str:
+                 checks: dict, snippets: list[dict], calendar: str = "") -> str:
     rules = INSTRUCTIONS + ("\n" + GITHUB_INSTRUCTIONS if checks.get("github") else "")
-    return _prompt(rules, question, as_of, asker, features, tickets_table, checks, snippets)
+    return _prompt(rules, question, as_of, asker, features, tickets_table, checks, snippets, calendar=calendar)
 
 
 def _prompt(rules: str, question: str, as_of: str, asker: dict, features: list[dict], tickets_table: str,
-            checks: dict, snippets: list[dict], about: str = "") -> str:
+            checks: dict, snippets: list[dict], about: str = "",
+            calendar: str = "") -> str:
     feats = "\n".join(f"- {f['id']}: {f['name']} (team {f['team']})" for f in features)
     ev = "\n".join(f"<evidence id=\"{s['id']}\" source=\"{s['source']}\" at=\"{s['at']}\">\n{quoted(s['text'])}\n</evidence>"
                    for s in snippets)
+    when = (f"\nHow far these dates are from today. Say a date has passed only if it is marked \"ago\" here:\n{calendar}\n"
+            if calendar else "")
     return (f"{rules}\n\nToday is {as_of}. The person asking is {asker['name']} ({asker['role']}).\n{about}"
-            f"Question: {question}\n\nFeatures in scope:\n{feats}\n\n"
+            f"Question: {question}\n{when}\nFeatures in scope:\n{feats}\n\n"
             f"Ticket facts (status as of today; last_activity counts commits, PRs, reviews, comments, status changes):\n"
             f"{quoted(tickets_table)}\n\nCheck results (computed from the same data, deterministic):\n"
             f"{quoted(json.dumps(checks, indent=1))}\n\nEvidence:\n{ev}\n\n"
