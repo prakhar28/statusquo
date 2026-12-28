@@ -16,7 +16,8 @@ answer       Gemini (or the rules baseline) writes a structured answer from the
 verify       drops any citation that isn't evidence this asker was given, and re-runs
              the leak guard on the answer text. Records what it dropped, and where the
              answer disagrees with cross_check (checks.disagreements), so that a model
-             swayed by a planted message can't do it quietly.
+             swayed by a planted message can't do it quietly. Corrects a sentence that says a
+             date has passed when it hasn't (passed.py), and records that too.
 """
 from __future__ import annotations
 
@@ -33,7 +34,7 @@ from ..retrieval import PARTIAL, REFUSAL
 from . import checks as C
 from . import next_steps as N
 from .llm import NEXT_STEPS_SCHEMA, RulesAnswerer, build_next_steps_prompt, build_prompt, make_answerer
-from .passed import against_today, wrongly_passed
+from .passed import against_today, correct_passed
 
 SNIPPET_CHARS = int(os.environ.get("AGENT_SNIPPET_CHARS", "36000"))
 DATASET_AS_OF = "2026-10-30"   # the synthetic data's last day
@@ -235,7 +236,7 @@ class StatusAgent:
         if not guard:
             due = {p["feature"]: (date.fromisoformat(p["jira_due"]), p["citations"])
                    for p in s["checks"]["projections"] if p["jira_due"]}
-            differs = differs + wrongly_passed(a, due, date.fromisoformat(s["as_of"]))
+            differs = differs + correct_passed(a, due, date.fromisoformat(s["as_of"]))
         if guard:  # never return an answer that names something the asker can't see
             a = {"summary": "Answer withheld: it referred to data outside your access.", "features": [],
                  "blockers": [], "stale_tickets": [], "dates": [], "contradictions": []}
