@@ -164,8 +164,10 @@ class StatusAgent:
         stale = [x for x in stale if x["feature"] in wanted]
         claims = C.date_claims(ev, mine, wanted, self.tagger, as_of, self.names)
         blk = C.blockers(ev, mine, wanted, self.tagger, as_of, self.names, self.people_words)
-        proj = [C.projection(f, mine, as_of, any(b["feature"] == f and b["status"] == "active" and not b["tracked_in_jira"]
-                                                  for b in blk), stale)
+        # A ticket for a blocker doesn't clear it: the wait counts until that ticket is Done.
+        still = [b for b in blk if b["status"] == "active"]
+        waiting = {b["tracking_ticket"] for b in still if b["tracking_ticket"]}
+        proj = [C.projection(f, mine, as_of, any(b["feature"] == f for b in still), stale, waiting)
                 for f in sorted(wanted - self.r.connected)]
         out = {"projections": proj, "stale_tickets": stale, "blockers": blk,
                "date_claims": claims, "date_conflicts": C.date_conflicts(claims)}

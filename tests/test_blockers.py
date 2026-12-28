@@ -60,3 +60,39 @@ def test_finished_work_is_no_longer_held_up():
         return [b["blocked_tickets"] for b in got]
     assert on(14) == [["MOB-103", "MOB-107"]]
     assert on(21) == [["MOB-103"]]
+
+
+def test_a_ticket_for_a_blocker_does_not_make_the_work_finish_sooner():
+    """MOB-120 on Dec 28: filing the ticket for a revoked key moved the projected date a week earlier."""
+    from statusquo.agent.checks import projection
+
+    def ticket(key, status, **kw):
+        return {"key": key, "scope": ["f"], "issuetype": "Story", "summary": key, "created": "2026-10-01", "status": status,
+                "assignee": "jae", "estimate_days": 4, "duedate": None,
+                "activity": [{"at": "2026-10-13T09:00:00", "what": "comment"}], **kw}
+    work, today = ticket("MOB-103", "To Do"), date(2026, 10, 14)
+    for_it = ticket("MOB-120", "To Do", estimate_days=None, activity=[])
+
+    def day(tickets, blocked, waiting=frozenset()):
+        return projection("f", tickets, today, blocked, [], waiting)["projected_date"]
+    before = day([work], True)
+    assert day([work, for_it], True, {"MOB-120"}) == before == "2026-10-28"
+    assert day([work, {**for_it, "status": "Done"}], False) == "2026-10-21"                       # once it's done, no wait
+    assert day([work, {**for_it, "estimate_days": 2}], True, {"MOB-120"}) == "2026-10-30"         # somebody's estimate counts
+
+
+@needs_db
+def test_the_chat_keeps_the_wait_while_a_tracked_blocker_is_open():
+    """BILL-114 waited for Stripe Tax until Oct 21, and BILL-124 tracked that from Oct 16."""
+    from statusquo.agent.graph import make_agent
+    from statusquo.loader import load, needs_load
+    if needs_load():
+        load()
+    a = make_agent(approved=False)
+
+    def on(day):
+        c = a.ask("elena", "What's the status of Self-serve checkout?", day)["checks"]
+        return [(b["status"], b["tracked_in_jira"]) for b in c["blockers"]], c["projections"][0]["open_blocker"]
+    assert on("2026-10-14") == ([], False)       # "I'll let you know if I get stuck" isn't a blocker
+    assert on("2026-10-19") == ([("active", True)], True)
+    assert on("2026-10-22") == ([("resolved", True)], False)
