@@ -15,7 +15,7 @@ from statusquo.jira import adf
 from statusquo.jira.client import DELIVER, READ, SETUP, JiraError, Uncertain
 from statusquo.jira.config import ConfigError, load_source, save_secret, site
 from statusquo.jira.fill import Fill, shift_for
-from statusquo.jira.items import Builder, normal_status
+from statusquo.jira.items import Builder, normal_status, utc
 from statusquo.store import IndexStore
 
 needs_db = pytest.mark.skipif(not sqdb.available(sqdb.OWNER_URL), reason="no Postgres (docker compose up -d db)")
@@ -290,6 +290,24 @@ def test_a_failed_read_keeps_the_last_copy_and_says_why(jira, how):
     assert err == r["error"] and at
 
 
+@pytest.mark.parametrize("at", [1798434309123, 1798434309, "2026-12-28T00:05:09.123-0500"])
+def test_every_way_jira_writes_a_time(at):
+    assert utc(at) == "2026-12-28T05:05:09Z"
+
+
+@needs_db
+def test_an_answer_in_an_unknown_shape_is_recorded_and_keeps_the_last_copy(jira, monkeypatch):
+    monkeypatch.setattr(jira.conn.client, "changelogs", lambda ids, _: {i: [{"created": None, "items": [{}]}] for i in ids})
+    r = jira.sync()
+    assert not r["ok"] and "couldn't be read (TypeError)" in r["error"]
+    assert rows("SELECT error FROM jira.sync") == [(r["error"],)] and rows("SELECT count(*) FROM jira.issues") == [(59,)]
+
+
+def test_the_fill_joins_the_administrators_it_needs_to_delete_placeholders():
+    f = filled()
+    assert all(p["admins"] == {"admin"} for p in f.projects.values()) and not [i for i in f.issues.values() if i["key"].endswith("-1")]
+
+
 @needs_db
 def test_an_older_copy_never_replaces_a_newer_one(jira):
     from statusquo.jira.sync import store_tickets
@@ -512,6 +530,33 @@ def test_work_after_the_import_counts_as_new(jira):
     after = rows("SELECT activity FROM jira.issues WHERE key = 'MOB-103'")[0][0]
     assert after[:-1] == before and after[-1]["at"] == rows(
         "SELECT to_char(updated AT TIME ZONE 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"') FROM jira.issues WHERE key = 'MOB-103'")[0][0]
+
+
+@pytest.mark.parametrize("setup,body,plain,want", [
+    (True, "Unauthorized", True, "This is a plain token"),
+    (True, "Unauthorized", False, "must be the account that made the token"),
+    (False, "Unauthorized", False, "must be the service account's token"),
+    (False, "Unauthorized; scope does not match", False, "valid but lacks a scope"),
+])
+def test_login_says_why_a_token_was_rejected_and_saves_nothing(monkeypatch, tmp_path, setup, body, plain, want):
+    from statusquo.jira import cli
+    from statusquo.jira.client import JiraClient
+
+    def answer(req):
+        if req.url.path == "/_edge/tenant_info":
+            return httpx.Response(200, json={"cloudId": "11111111-2222-3333-4444-555555555555"})
+        if req.url.host == "api.atlassian.com":
+            return httpx.Response(401, json={"code": 401, "message": body})
+        assert str(req.url) == f"{SITE}/rest/api/3/myself"
+        return httpx.Response(200 if plain else 401, json={})
+    monkeypatch.setattr(cli, "site", lambda: SITE)
+    monkeypatch.setattr(cli, "JiraClient", lambda *a: JiraClient(*a, transport=httpx.MockTransport(answer)))
+    monkeypatch.setattr(cli, "save_secret", lambda *a: pytest.fail("saved"))
+    monkeypatch.setattr("builtins.input", lambda *_: "me@example.com")
+    monkeypatch.setattr(cli.getpass, "getpass", lambda *_: "s3cret-token")
+    with pytest.raises(ConfigError) as e:
+        cli.login(setup)
+    assert want in str(e.value) and "Received 12 characters" in str(e.value) and "s3cret" not in str(e.value)
 
 
 def test_check_compares_the_tickets_dates_with_the_meetings(monkeypatch, capsys):

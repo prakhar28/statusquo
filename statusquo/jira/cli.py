@@ -46,12 +46,31 @@ def login(setup: bool) -> int:
     c = JiraClient(where, SETUP if setup else DELIVER, token, email)
     try:
         c.call("GET", "/field")           # a wrong token stops here, before it is saved
+    except JiraError as e:
+        if e.status == 401:
+            raise ConfigError(f"{e}\n{_why_rejected(c, token, email)}") from None
+        raise
     finally:
         c.close()
     path = setup_file() if setup else token_file()
     save_secret(path, json.dumps({"email": email, "token": token}) if setup else token)
-    print(f"Works on {where}. Saved to {path}, readable only by you.")
+    # Atlassian answers that request even for a made-up service account token, so only `check` proves one.
+    print(f"Works on {where}. Saved to {path}, readable only by you." if setup else
+          f"Saved to {path}, readable only by you. Run `python -m statusquo jira check` to see whether it works.")
     return 0
+
+
+def _why_rejected(c: JiraClient, token: str, email: str | None) -> str:
+    """What to do next, without showing any of the token."""
+    odd = " It has a space or line break inside, so the copy went wrong." if len(token.split()) > 1 else ""
+    got = f"Received {len(token)} characters.{odd}"
+    if email and c.works_without_scopes():
+        return (f"{got} This is a plain token, made with \"Create API token\". Make one with \"Create API token with "
+                "scopes\" instead, choose Jira, and tick the scopes in the README.")
+    if email:
+        return (f"{got} The email must be the account that made the token. A token of a service account goes in "
+                "`jira login` without --setup.")
+    return f"{got} This must be the service account's token. Your own goes in `jira login --setup`."
 
 
 def check() -> int:

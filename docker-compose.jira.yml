@@ -1,6 +1,6 @@
 # Connects the real Jira: tickets come from your site, and approving a draft creates one there.
 #   python -m statusquo jira login      once: stores the service account's token on this machine
-#   docker compose -f docker-compose.yml -f docker-compose.jira.yml up -d
+#   docker compose -p statusquo -f docker-compose.yml -f docker-compose.jira.yml up -d
 # The site's address comes from config/.env (STATUSQUO_JIRA_SITE). Only the jira-sync worker
 # gets the token; the API never holds it. Run plain `docker compose up -d --remove-orphans` to go
 # back to the mock Jira.

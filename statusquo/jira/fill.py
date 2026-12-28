@@ -122,6 +122,7 @@ class Fill:
                     "projectTypeKey": "software", "projectTemplateKey": TEMPLATE, "assigneeType": "UNASSIGNED"})
                 self.say(f"created project {p}")
                 found[p] = {}
+            self._may_delete(p, me)      # before any placeholder is made
         fields = self._fields()
         shift = self._shift(found)
         report = {"site": self.c.site, "shift_days": shift.days, "created": 0, "moved": 0, "notes": []}
@@ -135,6 +136,26 @@ class Fill:
         self._last_worked(fields["worked"], shift)      # last: it marks where the import ends
         report["problems"] = self.check(fields, shift)
         return report
+
+    def _may_delete(self, p: str, me: str) -> None:
+        """Only a project's Administrators may delete its tickets. A new project has none, and being
+        the site's administrator doesn't count, so this account joins them."""
+        def allowed() -> bool:
+            got = self.c.call("GET", "/mypermissions", {"projectKey": p, "permissions": "DELETE_ISSUES"})["permissions"]
+            return bool(got.get("DELETE_ISSUES", {}).get("havePermission"))
+        if allowed():
+            return
+        role = self.c.call("GET", f"/project/{p}/role").get("Administrators", "").rsplit("/", 1)[-1]
+        if role.isdigit():
+            self.c.call("POST", f"/project/{p}/role/{role}", body={"user": [me]})
+            self.say(f"made you an administrator of {p}")
+            for _ in range(10):         # a new role takes a few seconds to count
+                if allowed():
+                    return
+                self.c.pause(3)
+        if not allowed():
+            raise JiraError(f"this account can't delete tickets in {p}, which the placeholders need: add it to the project's "
+                            "Administrators role, then run this again", 403)
 
     def _fields(self) -> dict[str, str]:
         have: dict[str, list[str]] = {}

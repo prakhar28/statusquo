@@ -26,7 +26,8 @@ READ = [("GET", rf"/project/{_ID}"), ("GET", "/field"), ("GET", "/status"), ("GE
         ("GET", rf"/issue/{_ID}"), ("GET", rf"/issue/{_ID}/comment"), ("GET", rf"/issue/createmeta/{_ID}/issuetypes(/\d+)?"),
         ("POST", "/search/jql"), ("POST", "/changelog/bulkfetch")]
 DELIVER = READ + [("POST", "/issue"), ("POST", "/issueLink")]
-SETUP = DELIVER + [("GET", "/myself"), ("POST", "/project"), ("POST", "/field"), ("GET", "/screens"),
+SETUP = DELIVER + [("GET", "/myself"), ("GET", rf"/project/{_ID}/role"), ("POST", rf"/project/{_ID}/role/\d+"),
+                   ("POST", "/project"), ("POST", "/field"), ("GET", "/screens"),
                    ("GET", r"/screens/\d+/tabs(/\d+/fields)?"), ("POST", r"/screens/\d+/tabs/\d+/fields"),
                    ("POST", "/issue/bulk"), ("GET", rf"/issue/{_ID}/transitions"), ("POST", rf"/issue/{_ID}/transitions"),
                    ("PUT", rf"/issue/{_ID}"), ("DELETE", rf"/issue/{_ID}")]
@@ -121,16 +122,30 @@ class JiraClient:
     def _error(self, r: httpx.Response, method: str, path: str) -> JiraError:
         try:
             d = r.json()
-            said = "; ".join([*d.get("errorMessages", []), *(f"{k}: {v}" for k, v in (d.get("errors") or {}).items())])
+            said = "; ".join([*d.get("errorMessages", []), *([d["message"]] if d.get("message") else []),
+                              *(f"{k}: {v}" for k, v in (d.get("errors") or {}).items())])
         except (ValueError, AttributeError, TypeError):
             said = ""
-        why = {401: "the token was rejected: it may have expired, or lack a scope",
+        scope = r.status_code == 401 and "scope" in said.lower()       # Atlassian's gateway knew the token
+        why = {401: "the token is valid but lacks a scope this needs" if scope else
+                    "the token was rejected: it may be mistyped, expired, or made without scopes",
                403: "the account isn't allowed to do this",
                404: "not found, or the account can't see it",
                429: "rate limit reached"}.get(r.status_code, "")
         after = r.headers.get("retry-after", "")
         return JiraError(f"Jira returned {r.status_code} for {method} {path}" + "".join(f": {x}" for x in (why, said[:300]) if x),
                          r.status_code, float(after) if after.isdigit() else None)
+
+    def pause(self, seconds: float) -> None:
+        self._sleep(seconds)
+
+    def works_without_scopes(self) -> bool:
+        """After a rejection: is this a person's plain API token? Those work only at the site's own
+        address, and this client uses Atlassian's gateway, where a token needs scopes."""
+        try:
+            return self._http.get(f"{self.site}/rest/api/3/myself").status_code == 200
+        except httpx.HTTPError:
+            return False
 
     # ------------------------------------------------------------ paging
     def search(self, jql: str, fields: list[str], limit: int = 20000) -> list[dict]:

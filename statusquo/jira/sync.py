@@ -147,10 +147,14 @@ def sync(conn: Connection, full: bool = True, url: str | None = None) -> dict:
             cur.execute("UPDATE jira.sync SET site = %s, synced_at = %s, full_at = CASE WHEN %s THEN %s ELSE full_at END, "
                         "error = NULL, error_at = NULL", (c.site, started, full, started))
         rep.update(tickets=len(tickets), removed=gone)
-    except JiraError as e:
-        rep.update(ok=False, error=str(e))
+    except (JiraError, TypeError, ValueError, KeyError, AttributeError) as e:
+        why = str(e)
+        if not isinstance(e, JiraError):       # Jira sent something in a shape we don't know
+            log.exception("reading Jira failed")
+            why = f"Jira's answer couldn't be read ({type(e).__name__}); the worker's log has the details"
+        rep.update(ok=False, error=why)
         with connect(url or OWNER_URL) as db, db.cursor() as cur:
-            cur.execute("UPDATE jira.sync SET error = %s, error_at = now()", (str(e),))
+            cur.execute("UPDATE jira.sync SET error = %s, error_at = now()", (why,))
     rep["requests"] = c.requests - n0
     return rep
 
