@@ -33,6 +33,7 @@ from ..retrieval import PARTIAL, REFUSAL
 from . import checks as C
 from . import next_steps as N
 from .llm import NEXT_STEPS_SCHEMA, RulesAnswerer, build_next_steps_prompt, build_prompt, make_answerer
+from .passed import against_today, wrongly_passed
 
 SNIPPET_CHARS = int(os.environ.get("AGENT_SNIPPET_CHARS", "36000"))
 DATASET_AS_OF = "2026-10-30"   # the synthetic data's last day
@@ -231,6 +232,10 @@ class StatusAgent:
         guard = [m for m, f in self.tagger.matches(json.dumps(a)) if f in hidden]
         todo = s["checks"].get("next_steps")
         differs = [] if guard else N.disagreements(a, todo) if todo else C.disagreements(a, s["checks"])
+        if not guard:
+            due = {p["feature"]: (date.fromisoformat(p["jira_due"]), p["citations"])
+                   for p in s["checks"]["projections"] if p["jira_due"]}
+            differs = differs + wrongly_passed(a, due, date.fromisoformat(s["as_of"]))
         if guard:  # never return an answer that names something the asker can't see
             a = {"summary": "Answer withheld: it referred to data outside your access.", "features": [],
                  "blockers": [], "stale_tickets": [], "dates": [], "contradictions": []}
@@ -282,12 +287,14 @@ class StatusAgent:
         chosen.sort(key=lambda e: (e.at, e.id))
         snippets = [{"id": e.id, "source": e.source, "at": e.at, "text": e.text} for e in chosen]
         asker = next((p for p in self.world["people"] if p["id"] == s["asker"]), {"name": s["asker"], "role": "unknown"})
+        days = {x for p in ch["projections"] for x in (p["jira_due"], p["projected_date"])}
+        calendar = against_today(days | {c["date"] for cs in ch["date_claims"].values() for c in cs}, as_of)
         if todo:
             subject = self.people.get(todo["subject"])
             return build_next_steps_prompt(s["question"], s["as_of"], asker, subject, feats, "\n".join(rows),
-                                           {"next_steps": todo, "projections": ch["projections"]}, snippets)
+                                           {"next_steps": todo, "projections": ch["projections"]}, snippets, calendar)
         slim = {**ch, "date_claims": {f: cs[-8:] for f, cs in ch["date_claims"].items()}}
-        return build_prompt(s["question"], s["as_of"], asker, feats, "\n".join(rows), slim, snippets)
+        return build_prompt(s["question"], s["as_of"], asker, feats, "\n".join(rows), slim, snippets, calendar)
 
     def _build(self):
         g = StateGraph(State)
