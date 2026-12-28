@@ -144,14 +144,14 @@ def date_claims(evidence: list[Evidence], tickets: list[dict], features: set[str
     for e in evidence:
         if e.source not in ("meeting", "slack", "figma"):
             continue
-        lines = e.text.splitlines()
+        dated = [(ln, found) for ln in e.text.splitlines()
+                 if (found := [_parse_date(m, as_of.year) for m in DATE_RE.finditer(ln)])]
         # a date first given for a design review stays a design-review date in this item
-        other = {_parse_date(m, as_of.year) for ln in lines if NOT_DELIVERY.search(ln) for m in DATE_RE.finditer(ln)}
-        for line in lines:
+        other = {dt for ln, found in dated if NOT_DELIVERY.search(ln) for dt in found}
+        for line, found in dated:
             if not DELIVERY.search(line) or NOT_DELIVERY.search(line):
                 continue
-            for m in DATE_RE.finditer(line):
-                dt = _parse_date(m, as_of.year)
+            for dt in found:
                 if not dt or not (lo <= dt <= hi) or dt in other:
                     continue
                 feats = tagger.features(line) & features
@@ -253,13 +253,14 @@ def blockers(evidence: list[Evidence], tickets: list[dict], features: set[str], 
         blocked = sorted(k for k in c.tickets if tix[k]["issuetype"] != "Epic")
         # A ticket tracks the blocker if it was filed around/after it was raised and shares
         # at least two specific words with what people said, and isn't the blocked work itself.
+        # A ticket approved from a meeting also says which work it blocks.
         tracking = None
         for t in tickets:
             if t["key"] in blocked or t["issuetype"] == "Epic" or d(t["created"]) > as_of:
                 continue
             if d(t["created"]) < d(first["said_on"]) - timedelta(days=1):
                 continue
-            if len(_terms(t["summary"], drop) & c.terms) >= 2:
+            if set(t.get("blocks") or []) & set(blocked) or len(_terms(t["summary"], drop) & c.terms) >= 2:
                 tracking = t
                 break
         quotes = " ".join(m["quote"] for m in c.mentions[-3:])
