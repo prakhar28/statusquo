@@ -1,29 +1,31 @@
-"""Copy the connected Jira projects into Postgres, and deliver approved tickets to Jira.
+"""Reads the connected Jira projects, and runs the worker that also delivers approved tickets.
 
     python -m statusquo jira sync      one complete read
     python -m statusquo jira run       the background worker (docker-compose.jira.yml)
 
 Every minute the worker reads what changed in the last while; every hour it reads everything,
 which also notices tickets that were deleted or moved away. Jira's search can lag behind a write,
-so the windows overlap, an older copy never replaces a newer one, and a ticket stored in the last
-few minutes is never taken for deleted.
+so the windows overlap, and a ticket stored in the last few minutes is never taken for deleted.
 
-Everything is fetched before the database is touched, and stored in one transaction. A failed
-read keeps the last good copy and records why.
+Storing, and what happens when a read fails, is the shared part's job (statusquo/connectors/sync.py).
+A ticket's text goes there. The facts the checks need (status, due date, activity) are Jira's own
+table, jira.issues, written in the same transaction.
 """
 from __future__ import annotations
 
 import json
 import logging
-import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from ..connectors import sync as shared
+from ..connectors.base import Batch, Item, Known, Source
+from ..connectors.spec import ConfigError
 from ..corpus import Tagger
 from ..db import OWNER_URL, connect
 from ..store import IndexStore
 from .client import DELIVER, JiraClient, JiraError
-from .config import ConfigError, JiraSource, load_source, read_token, site
+from .config import JiraSource, load_source, read_token, site
 from .items import MAX_COMMENTS, Builder, Ticket, status_names
 
 log = logging.getLogger("statusquo.jira")
@@ -33,16 +35,18 @@ GRACE = timedelta(minutes=15)
 CHANGED_EVERY_S, FULL_EVERY_S, DELIVER_EVERY_S = 60, 3600, 2
 
 
-def ensure_schema(conn) -> None:
-    with conn.cursor() as cur:
+def ensure_schema(url: str | None = None) -> None:
+    shared.ensure_schema(url)
+    with connect(url or OWNER_URL) as db, db.cursor() as cur:
         cur.execute("SELECT pg_advisory_xact_lock(hashtext('statusquo jira schema'))")
         cur.execute(SCHEMA.read_text())
-    conn.commit()
 
 
-class Connection:
+class Connection(Source):
     """One Jira site and what's known about it: field ids and statuses, looked up again on every
     complete read."""
+
+    connector = "jira"
 
     def __init__(self, client: JiraClient, source: JiraSource, store: IndexStore | None = None):
         self.client, self.source = client, source
@@ -54,6 +58,14 @@ class Connection:
     def from_env(cls) -> "Connection":
         store = IndexStore()
         return cls(JiraClient(site(), DELIVER, read_token()), load_source(store.world), store)
+
+    @property
+    def account(self) -> str:
+        return self.client.site
+
+    @property
+    def requests(self) -> int:
+        return self.client.requests
 
     def learn(self) -> Builder:
         names: dict[str, str] = {}
@@ -100,108 +112,74 @@ class Connection:
         b = self.builder or self.learn()
         return self.tickets([self.client.call("GET", f"/issue/{key}", {"fields": ",".join(b.fields)})])[0]
 
+    def read(self, since: datetime | None, known: dict[str, Known]) -> Batch:
+        started = datetime.now(timezone.utc)
+        tickets = self.fetch(since)
+        gone: set[str] = set()
+        if since is None:
+            if known and not tickets:
+                raise JiraError("Jira returned no tickets at all, so the last copy was kept", 400)
+            seen = {t.evidence.id for t in tickets}
+            gone = {i for i, k in known.items() if i not in seen and k.read_at < started - GRACE}
+        return Batch(tickets, gone, {"tickets": len(tickets)})
+
+    def save(self, cur, batch: Batch) -> None:
+        cur.execute("DELETE FROM jira.issues WHERE key = ANY(%s)", ([i.removeprefix("jira:") for i in batch.gone],))
+        shared.remove_items(cur, self, batch.gone)
+        store_tickets(cur, batch.items, self)
+
 
 COLS = ("issue_id, key, project, scope, people, issuetype, summary, description, status, assignee, reporter, labels, duedate, "
-        "estimate_days, epic, created, updated, activity, blocks, draft_id, url, text")
+        "estimate_days, epic, created, updated, activity, blocks, draft_id, url")
 
 
-def store_tickets(cur, tickets: list[Ticket]) -> None:
+def store_tickets(cur, tickets: list[Ticket], conn: Connection) -> None:
     if not tickets:
         return
+    ids, keys = [t.issue_id for t in tickets], [t.key for t in tickets]
+    # A ticket that moved to another project has a new key: its text under the old one goes.
+    cur.execute("SELECT 'jira:' || i.key FROM jira.issues i JOIN unnest(%s::text[], %s::text[]) AS n(id, key) ON i.issue_id = n.id "
+                "WHERE i.key <> n.key AND NOT (i.key = ANY(%s))", (ids, keys, keys))
+    shared.remove_items(cur, conn, {r[0] for r in cur.fetchall()})
     # A key can pass from one ticket to another when tickets move between projects.
     cur.execute("DELETE FROM jira.issues i USING unnest(%s::text[], %s::text[]) AS n(id, key) "
-                "WHERE i.key = n.key AND i.issue_id <> n.id", ([t.issue_id for t in tickets], [t.key for t in tickets]))
+                "WHERE i.key = n.key AND i.issue_id <> n.id", (ids, keys))
     sets = ", ".join(f"{c} = excluded.{c}" for c in COLS.split(", ")[1:])
     cur.executemany(
-        f"INSERT INTO jira.issues ({COLS}) VALUES ({', '.join(['%s'] * 22)}) ON CONFLICT (issue_id) DO UPDATE "
+        f"INSERT INTO jira.issues ({COLS}) VALUES ({', '.join(['%s'] * 21)}) ON CONFLICT (issue_id) DO UPDATE "
         f"SET {sets}, read_at = now() WHERE excluded.updated >= jira.issues.updated",
         [(t.issue_id, t.key, t.project, sorted(t.scope), sorted(t.evidence.people), t.issuetype, t.summary, t.description,
           t.status, t.assignee, t.reporter, list(t.labels), t.duedate, t.estimate_days, t.epic, t.created, t.updated,
-          json.dumps(t.activity), t.blocks, t.draft_id, t.url, t.evidence.text) for t in tickets])
+          json.dumps(t.activity), t.blocks, t.draft_id, t.url) for t in tickets])
+    shared.store_items(cur, conn, [Item(t.evidence, t.updated, t.url) for t in tickets])
 
 
 def sync(conn: Connection, full: bool = True, url: str | None = None) -> dict:
-    """One read. Raises nothing for a Jira problem: it is recorded and reported."""
-    c = conn.client
-    n0, started = c.requests, datetime.now(timezone.utc)
-    rep: dict = {"ok": True, "full": full}
-    try:
-        with connect(url or OWNER_URL) as db, db.cursor() as cur:
-            cur.execute("SELECT synced_at, site FROM jira.sync")
-            last, was = cur.fetchone()
-        if was and was != c.site:
-            raise JiraError(f"the database holds tickets from {was}: run `python -m statusquo jira forget` to switch sites", 400)
-        full = rep["full"] = full or last is None
-        tickets = conn.fetch(None if full else last)
-        with connect(url or OWNER_URL) as db, db.cursor() as cur:
-            cur.execute("SELECT pg_advisory_xact_lock(hashtext('statusquo jira sync'))")
-            gone = 0
-            if full:
-                cur.execute("SELECT count(*) FROM jira.issues")
-                if cur.fetchone()[0] and not tickets:
-                    raise JiraError("Jira returned no tickets at all, so the last copy was kept", 400)
-                cur.execute("DELETE FROM jira.issues WHERE NOT (issue_id = ANY(%s)) AND read_at < %s",
-                            ([t.issue_id for t in tickets], started - GRACE))
-                gone = cur.rowcount
-            store_tickets(cur, tickets)
-            cur.execute("UPDATE jira.sync SET site = %s, synced_at = %s, full_at = CASE WHEN %s THEN %s ELSE full_at END, "
-                        "error = NULL, error_at = NULL", (c.site, started, full, started))
-        rep.update(tickets=len(tickets), removed=gone)
-    except (JiraError, TypeError, ValueError, KeyError, AttributeError) as e:
-        why = str(e)
-        if not isinstance(e, JiraError):       # Jira sent something in a shape we don't know
-            log.exception("reading Jira failed")
-            why = f"Jira's answer couldn't be read ({type(e).__name__}); the worker's log has the details"
-        rep.update(ok=False, error=why)
-        with connect(url or OWNER_URL) as db, db.cursor() as cur:
-            cur.execute("UPDATE jira.sync SET error = %s, error_at = now()", (why,))
-    rep["requests"] = c.requests - n0
-    return rep
+    return shared.sync(conn, full, url)
+
+
+def forget_tickets(url: str | None = None) -> None:
+    with connect(url or OWNER_URL) as db, db.cursor() as cur:
+        cur.execute("DELETE FROM jira.issues")
 
 
 def forget(url: str | None = None) -> None:
     """Remove everything read from Jira. Approvals and the tickets in Jira stay."""
-    with connect(url or OWNER_URL) as db, db.cursor() as cur:
-        cur.execute("DELETE FROM jira.issues")
-        cur.execute("UPDATE jira.sync SET site = NULL, synced_at = NULL, full_at = NULL, error = NULL, error_at = NULL")
-
-
-def main_sync() -> int:
-    with connect(OWNER_URL) as db:
-        ensure_schema(db)
-    rep = sync(Connection.from_env())
-    print(json.dumps(rep), flush=True)
-    return 0 if rep["ok"] else 1
+    forget_tickets(url)
+    shared.forget("jira", url)
 
 
 def run() -> int:
-    """The worker. Survives anything but a missing configuration."""
     from .deliver import deliver_due
 
-    logging.basicConfig(level=logging.INFO, format="%(levelname)s:     %(name)s %(message)s")
-    logging.getLogger("httpx").setLevel(logging.WARNING)
+    ensure_schema()
     conn = Connection.from_env()
-    ready, next_changed, next_full = False, 0.0, 0.0
-    while True:
-        try:
-            if not ready:
-                with connect(OWNER_URL) as db:
-                    ensure_schema(db)
-                ready = True
-            for r in deliver_due(conn):
-                log.info("delivery %s", json.dumps(r))
-            now = time.monotonic()
-            if now >= next_changed:
-                next_changed = now + CHANGED_EVERY_S
-                full = now >= next_full
-                rep = sync(conn, full=full)
-                if full and rep["ok"]:
-                    next_full = now + FULL_EVERY_S
-                (log.info if rep["ok"] else log.error)("sync %s", json.dumps(rep))
-        except Exception:                 # e.g. the database is restarting
-            log.exception("trying again shortly")
-            time.sleep(10)
-        time.sleep(DELIVER_EVERY_S)
+
+    def tick() -> None:
+        for r in deliver_due(conn):
+            log.info("delivery %s", json.dumps(r))
+
+    return shared.run([conn], FULL_EVERY_S, CHANGED_EVERY_S, tick, DELIVER_EVERY_S)
 
 
-__all__ = ["Connection", "ConfigError", "sync", "run", "main_sync", "ensure_schema", "forget", "store_tickets"]
+__all__ = ["Connection", "ConfigError", "sync", "run", "ensure_schema", "forget", "store_tickets"]

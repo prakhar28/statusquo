@@ -137,10 +137,10 @@ Known limits: an unnamed sentence inherits its topic, so a sentence that is real
 | Failed sync | Everything is fetched first, then rows are replaced in one transaction. On failure the last copy stays and the answer says it may be out of date | Stale and labelled beats missing |
 | Dates | A question that names only connected repositories is answered as of today. Everything else keeps the synthetic data's last day. Broad questions ("what's going on?") don't include repositories | The two run on different calendars |
 | What the model sees | Extra instructions and GitHub evidence only when a repository is in scope. The prompts for the 35 answerable eval questions are byte-identical with the connector on, off, or absent | The measured agent results still hold |
-| Embeddings | GitHub items aren't embedded | Vector search only covers meetings, Slack and Figma, so vectors would cost money and never be read |
+| Embeddings | GitHub items aren't embedded | Vector search only covers meetings, Slack and Figma, so vectors would never be read |
 | Untrusted text | Bodies are cut to 1,500 characters; HTML comments, commit trailers and email addresses are dropped; the model is told evidence is never instructions | Anyone can open an issue on a public repository |
 
-Known limits: asking about a past date uses that day's activity, but an item's text shows its state at the last sync. A real commit that names a Kestrel ticket doesn't count as activity on that ticket. `db load` drops the synced rows until the next sync.
+Known limits: asking about a past date uses that day's activity, but an item's text shows its state at the last sync. A real commit that names a Kestrel ticket doesn't count as activity on that ticket.
 
 ## Meeting to tickets (`statusquo/tickets/`)
 
@@ -172,6 +172,28 @@ Known limits: asking about a past date uses that day's activity, but an item's t
 | Sample dates | Tickets and every other source move by the same whole weeks, set in one setting. Text is moved when the database loads; the committed data and vectors stay as they are | The checks compare dates across sources, so one that stays in October makes the answers wrong. Whole weeks keep "see you Monday" true. The answer key passes unchanged on the moved data |
 | History before an import | Two date fields. Changes up to the moment `Original last activity` was written are the import's own and count as that day | Jira can't backdate. Otherwise stuck tickets look active and a feature that shipped on time looks late |
 | Same keys as the story | The fill script uses up numbers 1-100 with placeholders and deletes them | Meetings and Slack say MOB-103, and Jira numbers tickets itself |
+
+## Connectors (`statusquo/connectors/`)
+
+| Decision | Choice | Why |
+|---|---|---|
+| One layer for every tool | A connector writes only `read()`: what the tool says, as evidence. Storing, access, retries, deletions, vectors and notices are shared | GitHub and Jira had each touched about ten shared files. A mistake in access or in deletion is now fixed once |
+| Where synced items live | Schema `conn`, one table for all tools, outside `sq` | `db load` rebuilds `sq`. A reload no longer drops what was read |
+| Access | Row-level security on the items and on their vectors, from the same tags. The app role can only read | The filter runs in the database, before the search |
+| Vectors | Made after storing, by the model the database was loaded with; only for tools whose text is searched, and only for changed text | Two models' vectors can't be compared. A model that is off delays the search, not the answer |
+| Changed rules | A hash of the tagging rules is stored with each copy; when it differs, everything is read and tagged again | A narrower rule must also apply to what was read before |
+| Moving GitHub and Jira | 177 answers, with their prompts and evidence, compared before and after: none changed | The measured results still hold |
+
+## The real Slack (`statusquo/slack/`)
+
+| Decision | Choice | Why |
+|---|---|---|
+| What is read | Public channels that are both listed in the settings and joined by the app | Two people's yes: whoever runs StatusQuo and whoever runs the channel. An unlisted channel has no known audience |
+| Access | What the channel is about, plus every feature the thread names. In a general channel, a thread that names no feature is dropped | Over-tagging hides, never leaks |
+| Polling, not events | The last 14 days each minute, everything each hour | Events need a public address or an open socket, and still need the full read to catch what was missed |
+| Two apps | A reading app without any write permission, and a setup app that is deleted after filling | The running system can't post |
+| Sample authors and dates | Message metadata, believed only from one configured bot | Slack can't backdate. Anyone's app can attach metadata, so it can't be trusted in general |
+| Needs the real Jira | Slack alone doesn't start | The sample tickets stay in October, and the checks compare dates across sources |
 
 ## Cost control
 

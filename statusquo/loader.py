@@ -162,10 +162,11 @@ def load(url: str | None = None, use_hash: bool = False, with_raw: bool = True, 
 
 
 def load_tickets_schema(conn, ev_scope: dict[str, frozenset]) -> dict:
-    """Schema tix (meeting-to-tickets and the mock Jira). Kept across reloads: it seeds the
+    """Schema tix (meeting-to-tickets and the mock Jira) and what connectors store. Kept across reloads: it seeds the
     synthetic Jira issues only where missing, and never removes approved tickets."""
     cur = conn.cursor()
     cur.execute((ROOT / "db" / "tickets_schema.sql").read_text())
+    cur.execute((ROOT / "db" / "connectors_schema.sql").read_text())
     cur.execute((ROOT / "db" / "jira_schema.sql").read_text())
     jira = json.loads((DATA / "artifacts" / "jira.json").read_text())["issues"]
     rows, nxt = [], {}

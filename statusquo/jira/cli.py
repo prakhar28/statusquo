@@ -4,9 +4,8 @@ from __future__ import annotations
 
 import getpass
 import json
-import sys
 
-from ..db import OWNER_URL, connect
+from ..connectors import cli
 from ..store import IndexStore
 from ..story_dates import shift_from_env
 from .client import DELIVER, SETUP, JiraClient, JiraError
@@ -25,16 +24,10 @@ def main_jira(args) -> int:
             from .fill import main_fill
             return main_fill(args.apply)
         from . import sync as S
-        if args.action == "forget":
-            with connect(OWNER_URL) as db:
-                S.ensure_schema(db)
-            S.forget()
-            print("Removed the local copy of Jira's tickets. Nothing in Jira changed.")
-            return 0
-        return S.run() if args.action == "run" else S.main_sync()
+        S.ensure_schema()
+        return cli.handle("jira", "Jira", args.action, S.Connection.from_env, S.run, S.forget_tickets)
     except (ConfigError, JiraError) as e:
-        print(f"Stopped: {e}", file=sys.stderr)
-        return 1
+        return cli.stopped(e)
 
 
 def login(setup: bool) -> int:

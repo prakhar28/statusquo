@@ -268,6 +268,41 @@ Known limits: the fictional company stops working on its last day, so the longer
 
 Tested against a stand-in Jira written from Atlassian's documentation (`tests/fake_jira.py`), not yet against a real site.
 
+## The real Slack
+
+With `docker-compose.slack.yml` next to the Jira one, Slack threads come from your workspace instead of the sample data. Slack's free plan is enough.
+
+- **What is read:** only public channels listed in `config/connectors.json` that you also added the app to. Never private channels or direct messages: the app has no permission for them. Channels shared with another company are skipped.
+- **Who sees it:** the settings say what each channel is about. A thread gets that feature's access tag, plus the tags of any other feature it names, and a person needs all of them.
+- **When:** a `slack-sync` worker reads the last 14 days every minute, and everything once an hour. New replies, edits and deletions follow. Slack is never called while someone waits. If the copy is more than 15 minutes old, the answer says so.
+- **Search by meaning:** new messages get vectors from the same model as the rest of the database. If that model is off, they wait for it, and answers still use them.
+
+Set it up once, with a new, empty workspace, after the real Jira:
+
+1. On api.slack.com/apps, choose **Create New App**, **From a manifest**, and paste `config/slack/reading-app.json`. Install it. Do the same with `config/slack/setup-app.json`.
+2. Copy each app's **Bot User OAuth Token** from its OAuth & Permissions page into the hidden prompt:
+
+```bash
+python -m statusquo slack login            # the reading app's token
+python -m statusquo slack login --setup    # the setup app's token
+python -m statusquo slack fill             # says what it would create
+python -m statusquo slack fill --apply     # 11 channels, 147 messages of the fictional company; prints a line for config/.env
+python -m statusquo slack check            # can it do its job, and no more?
+docker compose -p statusquo -f docker-compose.yml -f docker-compose.jira.yml -f docker-compose.slack.yml up -d --build
+```
+
+3. Delete the setup app. The running app never needs it.
+
+Slack stamps every message with the time it was posted, so the sample messages carry their story date and author in hidden metadata. That is believed only from the setup app's bot, so no other app can pose as a colleague or change a date.
+
+Known limits: Slack's free plan hides messages after 90 days and deletes them after a year. Everyone in the workspace can read its public channels: StatusQuo's access rules apply in StatusQuo. Tested against a stand-in Slack written from Slack's documentation (`tests/fake_slack.py`), not yet against a real workspace.
+
+## Adding another tool
+
+GitHub, Jira and Slack share one layer, `statusquo/connectors/`. It owns what has to be right for every tool: access tags with row-level security, retries and rate limits, keeping the last good copy, noticing deletions, vectors, the "last read" notice and the **Connections** page. A new tool is a folder with a client, a `Source` that turns its items into evidence, and a few lines of settings. The steps are at the top of `statusquo/connectors/__init__.py`.
+
+Figma, calendar and meetings are still sample data.
+
 ## Synthetic data
 
 There's no real company to test against, so StatusQuo ships its own: **Kestrel**, a fake B2B SaaS with 3 teams, 20 people and 6 features, over 4 weeks (Oct 5 – Oct 30, 2026). The answer key is written first, in code, and the messy text is generated from it, so every eval has a known correct answer.

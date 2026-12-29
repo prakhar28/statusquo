@@ -270,7 +270,7 @@ def test_deleted_tickets_go_and_fresh_ones_stay(jira):
     assert {"MOB-110", "MOB-111"} <= rows_()
     jira.lag.clear()
     with sqdb.connect(sqdb.OWNER_URL) as c:
-        c.execute("UPDATE jira.issues SET read_at = now() - interval '1 hour'")
+        c.execute("UPDATE conn.items SET read_at = now() - interval '1 hour'")
     assert jira.sync()["removed"] == 1
     assert "MOB-110" not in rows_() and "MOB-111" in rows_()
 
@@ -286,7 +286,7 @@ def test_a_failed_read_keeps_the_last_copy_and_says_why(jira, how):
         jira.lag = set(jira.issues)
     r = jira.sync()
     assert not r["ok"] and rows("SELECT count(*) FROM jira.issues") == [(59,)]
-    err, at = rows("SELECT error, synced_at FROM jira.sync")[0]
+    err, at = rows("SELECT error, synced_at FROM conn.sync WHERE connector = 'jira'")[0]
     assert err == r["error"] and at
 
 
@@ -300,7 +300,7 @@ def test_an_answer_in_an_unknown_shape_is_recorded_and_keeps_the_last_copy(jira,
     monkeypatch.setattr(jira.conn.client, "changelogs", lambda ids, _: {i: [{"created": None, "items": [{}]}] for i in ids})
     r = jira.sync()
     assert not r["ok"] and "couldn't be read (TypeError)" in r["error"]
-    assert rows("SELECT error FROM jira.sync") == [(r["error"],)] and rows("SELECT count(*) FROM jira.issues") == [(59,)]
+    assert rows("SELECT error FROM conn.sync WHERE connector = 'jira'") == [(r["error"],)] and rows("SELECT count(*) FROM jira.issues") == [(59,)]
 
 
 def test_the_fill_joins_the_administrators_it_needs_to_delete_placeholders():
@@ -316,7 +316,7 @@ def test_an_older_copy_never_replaces_a_newer_one(jira):
     jira.move("MOB-105", "Done")
     jira.sync(full=False)
     with sqdb.connect(sqdb.OWNER_URL) as c, c.cursor() as cur:
-        store_tickets(cur, [old])
+        store_tickets(cur, [old], jira.conn)
     assert rows("SELECT status FROM jira.issues WHERE key = 'MOB-105'") == [("Done",)]
 
 
@@ -482,7 +482,7 @@ def test_the_app_role_cant_forge_or_alter_deliveries(jira):
     for sql, args in ((ins, (["usage-billing"], "omar")), (ins, (["mobile-approvals"], "elena")),
                       ("UPDATE jira.outbox SET payload = '{}'", ()), ("UPDATE jira.outbox SET issue_key = 'MOB-1'", ()),
                       ("INSERT INTO jira.issues (issue_id) VALUES ('1')", ()), ("DELETE FROM jira.outbox", ()),
-                      ("UPDATE jira.sync SET error = 'x'", ())):
+                      ("UPDATE conn.sync SET error = 'x'", ())):
         with pytest.raises(psycopg.errors.InsufficientPrivilege), sqdb.viewer_session(conn, "omar") as cur:
             cur.execute(sql, args)
     with sqdb.viewer_session(conn, "omar") as cur:
@@ -577,7 +577,7 @@ def test_the_chat_says_when_jira_is_out_of_date(jira):
     from statusquo.jira.sync import forget
     q = "What's the status of Mobile approvals?"
     with sqdb.connect(sqdb.OWNER_URL) as c:
-        c.execute("UPDATE jira.sync SET synced_at = now() - interval '2 hours'")
+        c.execute("UPDATE conn.sync SET synced_at = now() - interval '2 hours' WHERE connector = 'jira'")
     assert re.search(r"Jira was last read at \d{4}-", StatusAgent().ask("omar", q)["notice"])
     forget()
     assert "hasn't been read yet" in StatusAgent().ask("omar", q)["notice"]
