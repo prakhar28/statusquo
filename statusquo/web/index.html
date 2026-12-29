@@ -36,6 +36,7 @@
         <button type="button" class="tab active" data-view="chat" role="tab">Status chat</button>
         <button type="button" class="tab" data-view="meetings" role="tab">Meetings to tickets</button>
         <button type="button" class="tab" data-view="jira" role="tab" id="jira-tab">Mock Jira</button>
+        <button type="button" class="tab" data-view="connections" role="tab">Connections</button>
       </nav>
     </div>
     <div class="who">
@@ -50,6 +51,11 @@
   <div class="layout">
     <main>
       <div id="scope" class="scope"></div>
+      <section id="view-connections" class="view" hidden>
+        <h3>Where answers come from</h3>
+        <p class="small muted">Real tools are read in the background, never while you wait. The counts are what you may see.</p>
+        <div id="connections"></div>
+      </section>
       <section id="view-meetings" class="view" hidden>
         <div class="meetings-layout">
           <div class="meeting-list">

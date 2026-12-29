@@ -8,11 +8,12 @@
     python -m statusquo db load --if-needed                skip if this dataset is already loaded
     python -m statusquo users seed                         demo users in the Firebase Auth emulator
     python -m statusquo serve [--port 8000]                API + web app
-    python -m statusquo github sync [--every SECONDS]      copy the connected GitHub repositories (read-only)
+    python -m statusquo github|jira|slack sync             read it once
+    python -m statusquo github|jira|slack run | forget     the background worker | drop the local copy
     python -m statusquo jira login [--setup]               store a Jira credential on this machine
     python -m statusquo jira check                         can the app's credential do its job?
     python -m statusquo jira fill [--apply]                put the sample work into an empty Jira site
-    python -m statusquo jira sync | run | forget           read Jira once | the background worker | drop the copy
+    python -m statusquo slack login | check | fill         the same for Slack (docs in the README)
     python -m statusquo tickets --as <person> <meeting id> [--model] [--save]   draft tickets from a meeting
 """
 from __future__ import annotations
@@ -21,6 +22,7 @@ import argparse
 import json
 import sys
 
+from .connectors.spec import registered
 from .retrieval import Retriever
 
 
@@ -43,13 +45,9 @@ def main(argv=None) -> int:
     db.add_argument("action", choices=["load"])
     db.add_argument("--hash", action="store_true", help="offline hash vectors instead of the committed cache")
     db.add_argument("--if-needed", action="store_true", help="do nothing if this dataset is already loaded")
-    gh = sub.add_parser("github", help="the read-only GitHub connector (config/connectors.json)")
-    gh.add_argument("action", choices=["sync"])
-    gh.add_argument("--every", type=int, default=None, help="keep syncing, this many seconds apart (60 or more)")
-    ji = sub.add_parser("jira", help="the real Jira connection (STATUSQUO_JIRA_SITE, config/connectors.json)")
-    ji.add_argument("action", choices=["login", "check", "fill", "sync", "run", "forget"])
-    ji.add_argument("--setup", action="store_true", help="login: store the administrator's token for `fill`, not the app's")
-    ji.add_argument("--apply", action="store_true", help="fill: do it (default: only say what it would do)")
+    connectors = {c.name: c for c in registered()}
+    for c in connectors.values():
+        c.add_args(sub.add_parser(c.name, help=f"the real {c.label} connection (config/connectors.json)"))
     us = sub.add_parser("users", help="Firebase Auth emulator users")
     us.add_argument("action", choices=["seed"])
     sv = sub.add_parser("serve", help="run the API and web app")
@@ -110,14 +108,8 @@ def main(argv=None) -> int:
             return 0
         print(json.dumps(load(use_hash=args.hash), indent=2))
         return 0
-    if args.cmd == "github":
-        if args.every is not None and args.every < 60:
-            ap.error("--every must be 60 or more")
-        from .github.sync import main_sync
-        return main_sync(args.every)
-    if args.cmd == "jira":
-        from .jira.cli import main_jira
-        return main_jira(args)
+    if args.cmd in connectors:
+        return connectors[args.cmd].main(args)
     if args.cmd == "users":
         from .api.auth import seed_users
         from .api.settings import ApiSettings

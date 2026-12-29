@@ -3,17 +3,8 @@
 -- only to someone who may see every feature in its scope, and row-level security enforces it.
 CREATE SCHEMA IF NOT EXISTS jira;
 
--- One row: how the last reads of Jira went. Names no ticket, so everyone signed in may see it.
-CREATE TABLE IF NOT EXISTS jira.sync (
-  one         boolean PRIMARY KEY DEFAULT true CHECK (one),
-  site        text,
-  synced_at   timestamptz,          -- last successful read; NULL: none yet
-  full_at     timestamptz,          -- last complete read, which also notices deleted tickets
-  error       text,                 -- why the latest attempt failed; NULL: it didn't
-  error_at    timestamptz
-);
-INSERT INTO jira.sync DEFAULT VALUES ON CONFLICT DO NOTHING;
-
+-- The facts of each ticket that the checks and the Jira tab use. Its text, which citations show, is
+-- in conn.items, and how the last reads went in conn.sync (connectors_schema.sql).
 CREATE TABLE IF NOT EXISTS jira.issues (
   issue_id       text PRIMARY KEY,          -- Jira's id: a key changes when a ticket moves project
   key            text NOT NULL UNIQUE,
@@ -36,9 +27,15 @@ CREATE TABLE IF NOT EXISTS jira.issues (
   blocks         text[] NOT NULL DEFAULT '{}',
   draft_id       text,                      -- the approved draft it was created from
   url            text NOT NULL,
-  text           text NOT NULL,             -- the evidence a citation shows
   read_at        timestamptz NOT NULL DEFAULT now()
 );
+DROP TABLE IF EXISTS jira.sync;             -- now conn.sync
+-- From before conn existed. The column stays, unused, so that going back a version still works.
+DO $$ BEGIN
+  IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = 'jira' AND table_name = 'issues' AND column_name = 'text') THEN
+    ALTER TABLE jira.issues ALTER COLUMN text DROP NOT NULL;
+  END IF;
+END $$;
 CREATE INDEX IF NOT EXISTS jira_issues_scope ON jira.issues USING gin (scope);
 CREATE INDEX IF NOT EXISTS jira_issues_draft ON jira.issues (draft_id) WHERE draft_id IS NOT NULL;
 
@@ -61,7 +58,7 @@ CREATE TABLE IF NOT EXISTS jira.outbox (
 CREATE INDEX IF NOT EXISTS jira_outbox_due ON jira.outbox (next_at) WHERE state IN ('pending', 'sending');
 
 DO $$ DECLARE t text; BEGIN
-  FOREACH t IN ARRAY ARRAY['sync', 'issues', 'outbox'] LOOP
+  FOREACH t IN ARRAY ARRAY['issues', 'outbox'] LOOP
     EXECUTE format('ALTER TABLE jira.%I ENABLE ROW LEVEL SECURITY', t);
     EXECUTE format('ALTER TABLE jira.%I FORCE ROW LEVEL SECURITY', t);
     EXECUTE format('DROP POLICY IF EXISTS owner_all ON jira.%I', t);
@@ -69,7 +66,6 @@ DO $$ DECLARE t text; BEGIN
     EXECUTE format('DROP POLICY IF EXISTS viewer_scope ON jira.%I', t);
   END LOOP;
 END $$;
-CREATE POLICY viewer_scope ON jira.sync   FOR SELECT TO statusquo_app USING (tix.viewer() IS NOT NULL);
 CREATE POLICY viewer_scope ON jira.issues FOR SELECT TO statusquo_app USING (scope <@ tix.viewer_features());
 CREATE POLICY viewer_scope ON jira.outbox FOR ALL TO statusquo_app
   USING (scope <@ tix.viewer_features()) WITH CHECK (scope <@ tix.viewer_features());
@@ -83,6 +79,6 @@ CREATE POLICY retry_failed ON jira.outbox AS RESTRICTIVE FOR UPDATE TO statusquo
   USING (state = 'failed') WITH CHECK (state = 'pending');
 
 GRANT USAGE ON SCHEMA jira TO statusquo_app;
-GRANT SELECT ON jira.sync, jira.issues, jira.outbox TO statusquo_app;
+GRANT SELECT ON jira.issues, jira.outbox TO statusquo_app;
 GRANT INSERT (draft_id, scope, payload, approved_by) ON jira.outbox TO statusquo_app;
 GRANT UPDATE (state, next_at, error) ON jira.outbox TO statusquo_app;

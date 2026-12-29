@@ -205,14 +205,14 @@ def test_rls_alone_limits_github_rows(r):
     want = {"elena": 8, "marcus": 7, "omar": 0, "zoe": 0, "mallory": 0}   # #3 also needs Mobile approvals
     for person, n in want.items():
         with sqdb.viewer_session(r.conn, person) as cur:
-            cur.execute("SELECT count(*) FROM sq.github_items")
+            cur.execute("SELECT count(*) FROM conn.items WHERE connector = 'github'")
             assert cur.fetchone()[0] == n, person
-            cur.execute("SELECT count(*) FROM sq.evidence WHERE id LIKE '%%prakhar28/statusquo%%'")
+            cur.execute("SELECT count(*) FROM conn.items WHERE id LIKE '%%prakhar28/statusquo%%'")
             assert cur.fetchone()[0] == n, person
-            cur.execute("SELECT count(*) FROM sq.github_sync")
+            cur.execute("SELECT count(*) FROM conn.sync WHERE connector = 'github'")
             assert cur.fetchone()[0] == (n > 0), person
     with r.conn.cursor() as cur:
-        cur.execute("SELECT count(*) FROM sq.github_items")
+        cur.execute("SELECT count(*) FROM conn.items WHERE connector = 'github'")
         assert cur.fetchone()[0] == 0
 
 

@@ -19,5 +19,20 @@
     "estimate_field": "Estimate (days)",
     "created_field": "Original created",
     "last_activity_field": "Original last activity"
+  },
+  "slack": {
+    "channels": {
+      "feat-sso-scim": "feature:sso-scim",
+      "feat-audit-log-export": "feature:audit-log-export",
+      "feat-usage-billing": "feature:usage-billing",
+      "feat-self-serve-checkout": "feature:self-serve-checkout",
+      "feat-mobile-approvals": "feature:mobile-approvals",
+      "feat-offline-mode": "feature:offline-mode",
+      "team-platform": "team:platform",
+      "team-billing": "team:billing",
+      "team-mobile": "team:mobile",
+      "incidents": "named",
+      "announcements": "named"
+    }
   }
 }

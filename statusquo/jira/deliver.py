@@ -80,7 +80,7 @@ def _deliver(conn: Connection, url: str, draft_id: str, p: dict, attempts: int, 
         log.warning("created %s but couldn't read it back: %s", key, e)
     with connect(url) as db, db.cursor() as cur:
         if ticket:
-            store_tickets(cur, [ticket])
+            store_tickets(cur, [ticket], conn)
         cur.execute("UPDATE jira.outbox SET state = 'created', issue_key = %s, error = NULL, warning = %s WHERE draft_id = %s",
                     (key, "; ".join(warnings) or None, draft_id))
         cur.execute("UPDATE tix.drafts SET issue_key = %s WHERE id = %s", (key, draft_id))

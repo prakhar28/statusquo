@@ -29,6 +29,7 @@ from typing import Any, TypedDict
 from langgraph.graph import END, StateGraph
 
 from ..access import Viewer
+from ..connectors.spec import Spec
 from ..db_retrieval import DbRetriever
 from ..retrieval import PARTIAL, REFUSAL
 from . import checks as C
@@ -61,6 +62,7 @@ class State(TypedDict, total=False):
     tickets: list[dict]
     hits: list[dict]
     github: dict[str, dict]           # connected repositories only
+    links: dict[str, str]             # evidence id -> its address in the real tool
     checks: dict
     prompt: str
     answer: dict
@@ -68,15 +70,13 @@ class State(TypedDict, total=False):
     audit: dict
 
 
-JIRA_LATE_S = 15 * 60
-
-
-def _late(jira: dict) -> str | None:
-    """A line for the reader when what we hold may no longer be what Jira says."""
-    if not jira["synced_at"]:
-        return "Jira hasn't been read yet, so this answer knows about no tickets."
-    if jira["age_s"] > JIRA_LATE_S:
-        return f"Jira was last read at {jira['synced_at'][:16].replace('T', ' ')} UTC, so ticket changes since then are missing here."
+def _late(c: Spec, last: dict) -> str | None:
+    """A line for the reader when what we hold may no longer be what the tool says."""
+    if not last["synced_at"]:
+        return f"{c.label} hasn't been read yet, so this answer knows about no {c.holds}."
+    if last["age_s"] > c.late_after_s:
+        return (f"{c.label} was last read at {last['synced_at'][:16].replace('T', ' ')} UTC, so "
+                f"{c.changes} since then are missing here.")
     return None
 
 
@@ -108,8 +108,9 @@ class StatusAgent:
                     "as_of": s["as_of"] or s["default_as_of"]}
         # Real repositories are asked about as of today, the synthetic company as of its last day.
         live = wanted <= self.r.connected
-        # The real Jira too: its tickets are as they are now.
-        today = live or self.r.jira
+        # Real tools that replace sample data too: what they hold is as it is now.
+        real = [c for c in self.r.live.values() if c.replaces_sample]
+        today = live or bool(real)
         as_of = s["as_of"] or (datetime.now(timezone.utc).date().isoformat() if today else s["default_as_of"])
         # A repository has no Jira tickets to put in order, so there it stays a status question.
         next_for = None if live else N.intent(s["question"], s["asker"], self.names)
@@ -117,11 +118,10 @@ class StatusAgent:
         about_status = N.is_status_question(s["question"]) or self.r.topic(s["question"], s["asker"]).features
         if isinstance(self.answerer, RulesAnswerer) and not next_for and not about_status:
             notices.append(ONLY_REPORTS)
-        jira = self.r.jira_state(viewer) if self.r.jira and not live else None
-        if jira and (late := _late(jira)):
-            notices.append(late)
+        last = {c.name: self.r.sync_state(viewer, c.name) for c in real} if not live else {}
+        notices += [late for c in real if c.name in last and (late := _late(c, last[c.name]))]
         notice = " ".join(notices) or None
-        return {"jira": jira, "next_for": next_for, "viewer": viewer, "refused": False, "reason": None, "notice": notice, "wanted": sorted(wanted),
+        return {"jira": last.get("jira"), "next_for": next_for, "viewer": viewer, "refused": False, "reason": None, "notice": notice, "wanted": sorted(wanted),
                 "as_of": as_of}
 
     def refuse(self, s: State) -> State:
@@ -150,7 +150,7 @@ class StatusAgent:
         # Only evidence that the access-filtered read released may be used.
         hits = [h for h in hits if h["evidence_id"] in ev]
         github = self.r.github(v, wanted) if wanted & self.r.connected else {}
-        return {"evidence": ev, "tickets": tickets, "hits": hits, "github": github,
+        return {"evidence": ev, "tickets": tickets, "hits": hits, "github": github, "links": dict(self.r.links),
                 "audit": {"db_queries": self.r.queries - q0, "evidence_released": len(ev),
                           "vector_hits": len(hits), **res.audit}}
 

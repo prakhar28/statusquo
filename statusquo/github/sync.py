@@ -1,27 +1,24 @@
-"""Copy the connected repositories into Postgres. The indexing step: no user, no model.
+"""Reads the connected repositories. What happens to the result is the shared part's job
+(statusquo/connectors/sync.py).
 
     python -m statusquo github sync                 once
-    python -m statusquo github sync --every 1800    keep going (the github-sync service)
+    python -m statusquo github run --every 1800     keep going (the github-sync service)
 
-Everything is fetched before the database is touched, then a repository's rows are replaced
-in one transaction, so a failed sync leaves the last good copy in place and records why.
-Runs as the owner role, like the loader. Repositories removed from the config are removed
-from the database too.
+Every read is complete. Repositories removed from the config are removed from the database too.
 """
 from __future__ import annotations
 
-import json
-import time
-from pathlib import Path
+from datetime import datetime, timezone
 
+from ..connectors import sync as shared
+from ..connectors.base import Batch, Item, Known, Source
 from ..corpus import Tagger
 from ..db import OWNER_URL, connect
 from ..store import IndexStore
-from .client import GitHubClient, GitHubError
+from .client import GitHubClient
 from .config import RepoSource, load_sources, overlay
 from .items import Builder, GitHubItem
 
-SCHEMA = Path(__file__).resolve().parents[2] / "db" / "github_schema.sql"
 MAX_COMMITS, MAX_PULLS, MAX_ISSUES = 500, 300, 300
 MAX_DETAILED = 20     # pull requests whose reviews are read: every open one first, then the latest
 
@@ -63,85 +60,55 @@ def fetch(source: RepoSource, tagger: Tagger, client: GitHubClient) -> tuple[lis
     return list(items.values()), cut
 
 
-def apply_config(cur, world: dict, sources: list[RepoSource]) -> None:
-    """Schema, features and access for exactly the configured repositories."""
-    cur.execute(SCHEMA.read_text())
-    keep = [s.feature for s in sources]
-    repos = [s.repo for s in sources]
-    cur.execute("SELECT feature FROM sq.github_sync WHERE NOT (feature = ANY(%s))", (keep,))
-    gone = [r[0] for r in cur.fetchall()]
-    cur.execute("DELETE FROM sq.evidence WHERE id IN (SELECT id FROM sq.github_items WHERE NOT (repo = ANY(%s)))", (repos,))
-    cur.execute("DELETE FROM sq.github_sync WHERE NOT (repo = ANY(%s))", (repos,))
-    cur.execute("DELETE FROM sq.feature_access WHERE feature = ANY(%s)", (gone + keep,))
-    cur.execute("DELETE FROM sq.features WHERE id = ANY(%s)", (gone,))
-    feats = {f["id"]: f for f in world["features"]}
-    for s in sources:
-        f = feats[s.feature]
+class RepositorySource(Source):
+    connector, only_one = "github", False
+
+    def __init__(self, repo: RepoSource, world: dict, tagger: Tagger, client: GitHubClient):
+        self.s, self.world, self.tagger, self.client = repo, world, tagger, client
+        self.account, self.scope = repo.repo, (repo.feature,)
+
+    @property
+    def requests(self) -> int:
+        return self.client.requests
+
+    def prepare(self, cur) -> None:
+        """The repository is a feature, and the config says who may see it."""
+        f = next(f for f in self.world["features"] if f["id"] == self.s.feature)
         cur.execute("INSERT INTO sq.features VALUES (%s,%s,%s,NULL) ON CONFLICT (id) DO UPDATE "
                     "SET name = excluded.name, team = excluded.team", (f["id"], f["name"], f["team"]))
+        cur.execute("DELETE FROM sq.feature_access WHERE feature = %s", (f["id"],))
         cur.executemany("INSERT INTO sq.feature_access VALUES (%s,%s)",
-                        [(p, s.feature) for p, fs in world["access"].items() if s.feature in fs])
-        cur.execute("INSERT INTO sq.github_sync (repo, feature) VALUES (%s,%s) ON CONFLICT (repo) DO UPDATE "
-                    "SET feature = excluded.feature", (s.repo, s.feature))
+                        [(p, f["id"]) for p, fs in self.world["access"].items() if f["id"] in fs])
+
+    def read(self, since: datetime | None, known: dict[str, Known]) -> Batch:
+        now = datetime.now(timezone.utc).isoformat()
+        got, cut = fetch(self.s, self.tagger, self.client)
+        items = [Item(g.evidence, now, g.url, {"feature": self.s.feature, "kind": g.kind, "number": g.number, "author": g.author,
+                                               "draft": g.draft, "activity": g.activity}) for g in got]
+        return Batch(items, set(known) - {i.id for i in items},
+                     {k: sum(g.kind == k for g in got) for k in ("commit", "pull_request", "issue")}, cut)
 
 
-def store_items(cur, source: RepoSource, items: list[GitHubItem], cut: list[str]) -> dict:
-    cur.execute("DELETE FROM sq.evidence WHERE id IN (SELECT id FROM sq.github_items WHERE repo = %s)", (source.repo,))
-    evs = [i.evidence for i in items]
-    cur.executemany(
-        "INSERT INTO sq.evidence (id, source, kind, at, at_raw, day, scope, people, title, text) "
-        "VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)",
-        [(e.id, e.source, e.kind, e.at, e.at, e.at[:10], sorted(e.scope), sorted(e.people), e.title, e.text) for e in evs])
-    cur.executemany(
-        "INSERT INTO sq.github_items (id, repo, feature, kind, number, author, draft, url, scope, activity) "
-        "VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)",
-        [(i.id, source.repo, source.feature, i.kind, i.number, i.author, i.draft, i.url, sorted(i.evidence.scope),
-          json.dumps(i.activity)) for i in items])
-    counts = {k: sum(i.kind == k for i in items) for k in ("commit", "pull_request", "issue")}
-    cur.execute("UPDATE sq.github_sync SET synced_at = now(), counts = %s, cut_short = %s, error = NULL, error_at = NULL "
-                "WHERE repo = %s", (json.dumps(counts), cut, source.repo))
-    return counts
-
-
-def sync(url: str | None = None, sources: list[RepoSource] | None = None, client_factory=GitHubClient) -> list[dict]:
+def connected(sources: list[RepoSource] | None = None, client_factory=GitHubClient, url: str | None = None) -> list[RepositorySource]:
+    """One Source for each repository in the config. The ones no longer there are removed."""
     sources = load_sources() if sources is None else sources
     store = IndexStore(sources=[])
     world = overlay(store.world, sources)
     tagger = Tagger(world, store.ticket_feature)
+    shared.ensure_schema(url)
+    shared.forget("github", url, keep=[s.repo for s in sources])
+    known, keep = [f["id"] for f in store.world["features"]], [s.feature for s in sources]
     with connect(url or OWNER_URL) as conn, conn.cursor() as cur:
-        cur.execute("SELECT pg_advisory_xact_lock(hashtext('statusquo github sync'))")
-        apply_config(cur, world, sources)
+        cur.execute("DELETE FROM sq.feature_access WHERE NOT (feature = ANY(%s))", (known + keep,))
+        cur.execute("DELETE FROM sq.features WHERE NOT (id = ANY(%s))", (known + keep,))
+    return [RepositorySource(s, world, tagger, client_factory(s.repo)) for s in sources]
+
+
+def sync(url: str | None = None, sources: list[RepoSource] | None = None, client_factory=GitHubClient) -> list[dict]:
     report = []
-    for s in sources:
-        client = client_factory(s.repo)
-        row = {"repo": s.repo, "ok": True}
+    for s in connected(sources, client_factory, url):
         try:
-            items, cut = fetch(s, tagger, client)
-            with connect(url or OWNER_URL) as conn, conn.cursor() as cur:
-                cur.execute("SELECT pg_advisory_xact_lock(hashtext('statusquo github sync'))")
-                row.update(store_items(cur, s, items, cut), cut_short=cut)
-        except GitHubError as e:
-            row.update(ok=False, error=str(e))
-            with connect(url or OWNER_URL) as conn, conn.cursor() as cur:
-                cur.execute("UPDATE sq.github_sync SET error = %s, error_at = now() WHERE repo = %s", (str(e), s.repo))
+            report.append(shared.sync(s, url=url))
         finally:
-            client.close()
-        row["requests"] = client.requests
-        report.append(row)
+            s.client.close()
     return report
-
-
-def main_sync(every: int | None = None) -> int:
-    while True:
-        try:
-            rep = sync()
-            print(json.dumps(rep), flush=True)
-            ok = all(r["ok"] for r in rep)
-        except Exception as e:          # e.g. the database is being reloaded: try again next time
-            if not every:
-                raise
-            print(json.dumps({"ok": False, "error": f"{type(e).__name__}: {e}"}), flush=True)
-            ok = False
-        if not every:
-            return 0 if ok else 1
-        time.sleep(every)

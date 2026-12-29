@@ -168,10 +168,11 @@ const KIND = { standup: "Standup", kickoff: "Kickoff", design: "Design review", 
 function showView(v) {
   VIEW = v;
   for (const t of document.querySelectorAll(".tab")) t.classList.toggle("active", t.dataset.view === v);
-  for (const name of ["chat", "meetings", "jira"]) $(`view-${name}`).hidden = name !== v;
+  for (const name of ["chat", "meetings", "jira", "connections"]) $(`view-${name}`).hidden = name !== v;
   closeSource();
   if (v === "meetings") loadMeetings();
   if (v === "jira") loadJira();
+  if (v === "connections") loadConnections();
 }
 
 // Connected GitHub repositories have no Jira project, so tickets can't be filed on them.
@@ -439,6 +440,36 @@ function jiraProgress(x, who, m) {
     setTimeout(look, j.error ? 20000 : 3000);
   }
   return box;
+}
+
+// Each tool: real or sample, and when it was last read. One row for each connected account.
+async function loadConnections() {
+  const box = $("connections");
+  box.replaceChildren(el("p", "muted", "Loading…"));
+  try {
+    const { connections } = await api("/api/connections");
+    const t = el("table", "jira");
+    const hr = el("tr");
+    for (const h of ["Tool", "Data", "Account", "Items you may see", "Last read"]) hr.append(el("th", null, h));
+    t.append(hr);
+    for (const c of connections) {
+      const rows = c.accounts.length ? c.accounts : [null];
+      for (const a of rows) {
+        const tr = el("tr");
+        const late = c.real && (!a || !a.synced_at || a.age_s > c.late_after_s);
+        const state = el("td");
+        if (c.real) state.append(el("span", `tag ${a?.error ? "bad" : late ? "warn" : "ok"}`, "real"));
+        if (c.sample) state.append(el("span", "tag", "sample"));
+        const when = el("td", null, !c.real ? "" : a?.synced_at ? new Date(a.synced_at).toLocaleString() : "Not read yet");
+        if (a?.error) when.append(el("div", "small error", `The latest attempt failed: ${a.error}`));
+        tr.append(el("td", null, c.label), state, el("td", null, a ? a.account : ""), el("td", null, a ? a.items : ""), when);
+        t.append(tr);
+      }
+    }
+    box.replaceChildren(t);
+  } catch (e) {
+    box.replaceChildren(el("p", "error", `Error: ${e.message}`));
+  }
 }
 
 // Only our own Jira site's address, which the server built, becomes a link.
@@ -749,12 +780,18 @@ function ghLink(url, text) {
   return a;
 }
 
+function slackLink(url) {
+  const a = el("a", null, "Open in Slack");
+  if (/^https:\/\/[a-z0-9-]+(\.enterprise)?\.slack\.com\/archives\/[A-Z0-9]+\/p\d+$/.test(url || "")) { a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer"; }
+  return a;
+}
+
 function openSource(id, s) {
   $("source-panel").hidden = false;
   $("source-title").textContent = s ? s.title : id;
   $("source-meta").textContent = s ? `${s.source} · ${s.at || ""} · ${id}` : id;
   if (s && s.url) $("source-meta").append(document.createTextNode(" · "),
-    s.source === "jira" ? jiraLink("Open in Jira", s.url) : ghLink(s.url, "Open on GitHub"));
+    s.source === "jira" ? jiraLink("Open in Jira", s.url) : s.source === "slack" ? slackLink(s.url) : ghLink(s.url, "Open on GitHub"));
   $("source-text").textContent = s ? s.text : "(source text not returned)";
 }
 function closeSource() { $("source-panel").hidden = true; }

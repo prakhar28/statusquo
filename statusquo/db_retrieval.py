@@ -20,7 +20,7 @@ import numpy as np
 
 from .access import Viewer
 from .corpus import Evidence
-from .jira.config import enabled as jira_enabled
+from .connectors.spec import live
 from .db import APP_URL, borrow, connect, viewer_session
 from .retrieval import Retriever
 from .store import IndexStore, scope_key
@@ -28,7 +28,7 @@ from .store import IndexStore, scope_key
 SEARCH_SQL = """
 WITH permitted AS MATERIALIZED (
     SELECT id, evidence_id, scope, text, embedding
-    FROM sq.chunks
+    FROM {chunks}
     WHERE scope <@ %(visible)s            -- the asker's access, before anything else
       AND scope && %(wanted)s             -- the features the question is about
       AND day <= %(as_of)s
@@ -41,14 +41,23 @@ LIMIT %(k)s
 """
 
 
-# With the real Jira connected, its tickets stand in for the synthetic Jira's. Row-level security
-# applies to both tables, and callers filter this on scope like the plain table.
-JIRA_EVIDENCE = """(
-    SELECT id, source, kind, at_raw, day, scope, people, title, text FROM sq.evidence WHERE source <> 'jira'
+def _sources(replaced: list[str], live: list[str]) -> tuple[str, str]:
+    """What stands in for sq.evidence and sq.chunks when real tools are connected: everything
+    synced from them, and the sample data except where a real tool replaces it. Row-level security
+    applies to every table, and callers filter these on scope like the plain ones."""
+    if not live:
+        return "sq.evidence", "sq.chunks"
+    gone, on = (", ".join(f"'{n}'" for n in names) or "''" for names in (replaced, live))     # names from the code, never from a request
+    return (f"""(
+    SELECT id, source, kind, at_raw, day, scope, people, title, text, NULL::text AS url FROM sq.evidence WHERE source NOT IN ({gone})
     UNION ALL
-    SELECT 'jira:' || key, 'jira', 'issue', to_char(updated AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"'),
-           (updated AT TIME ZONE 'UTC')::date, scope, people, summary, text FROM jira.issues
-) AS evidence"""
+    SELECT id, source, kind, at_raw, day, scope, people, title, text, url FROM conn.items WHERE connector IN ({on})
+) AS evidence""", f"""(
+    SELECT id, evidence_id, day, scope, text, embedding FROM sq.chunks WHERE split_part(evidence_id, ':', 1) NOT IN ({gone})
+    UNION ALL
+    SELECT id, item_id, day, scope, text, embedding FROM conn.chunks
+    WHERE connector IN ({on}) AND embedder = (SELECT value->>'embedder' FROM sq.meta WHERE key = 'load')
+) AS chunks""")
 
 
 class DbStore(IndexStore):
@@ -65,7 +74,11 @@ class DbRetriever(Retriever):
         """conn: a connection, or a pool (db.make_pool)."""
         super().__init__(DbStore())
         self.conn = conn or connect(url or APP_URL, autocommit=True)
-        self.jira = jira_enabled()     # tickets come from the real Jira, not the synthetic one
+        self.live = {s.name: s for s in live()}        # the real tools that are connected
+        self.jira = "jira" in self.live                # tickets come from the real Jira, not the synthetic one
+        self._evidence_rows, chunks = _sources([n for n, s in self.live.items() if s.replaces_sample], list(self.live))
+        self._search = SEARCH_SQL.replace("{chunks}", chunks)
+        self.links: dict[str, str] = {}                # evidence id -> its address in the tool, for what was read
         self.queries = 0  # number of evidence queries sent; refusals must leave this at 0
 
     def for_request(self) -> "DbRetriever":
@@ -74,6 +87,7 @@ class DbRetriever(Retriever):
         r.store = copy.copy(self.store)
         r.store.opened = []
         r.queries = 0
+        r.links = {}
         return r
 
     def _session(self, viewer: Viewer):
@@ -87,19 +101,24 @@ class DbRetriever(Retriever):
                 self.store.opened.append(k)
 
     @property
-    def _evidence_rows(self) -> str:
-        return JIRA_EVIDENCE if self.jira else "sq.evidence"
+    def _cols(self) -> str:
+        return "id, source, kind, at_raw, day, scope, people, title, text" + (", url" if self.live else "")
+
+    def _items(self, rows) -> list[Evidence]:
+        if self.live:
+            self.links.update({r[0]: r[9] for r in rows if r[9]})
+        return [_ev(r) for r in rows]
 
     # ---------------------------------------------------------------- Retriever hook
     def _read(self, viewer: Viewer, wanted: set[str], as_of: str | None):
         with self._session(viewer) as cur:
             cur.execute(
-                f"SELECT id, source, kind, at_raw, day, scope, people, title, text "
+                f"SELECT {self._cols} "
                 f"FROM {self._evidence_rows} WHERE scope <@ %(visible)s AND scope && %(wanted)s "
                 "AND day <= %(as_of)s",
                 {"visible": sorted(viewer.features), "wanted": sorted(wanted), "as_of": as_of or "9999-12-31"})
             rows = cur.fetchall()
-        items = [_ev(r) for r in rows]
+        items = self._items(rows)
         self._note({e.scope for e in items})
         return sorted({scope_key(e.scope) for e in items}), items
 
@@ -109,7 +128,7 @@ class DbRetriever(Retriever):
         if not viewer.features or not wanted:
             return []
         with self._session(viewer) as cur:
-            cur.execute(SEARCH_SQL, {"visible": sorted(viewer.features), "wanted": sorted(wanted & viewer.features),
+            cur.execute(self._search, {"visible": sorted(viewer.features), "wanted": sorted(wanted & viewer.features),
                                      "as_of": as_of or "9999-12-31", "sources": sources,
                                      "q": np.asarray(query_vec, dtype=np.float32), "k": k})
             rows = cur.fetchall()
@@ -123,12 +142,12 @@ class DbRetriever(Retriever):
             return []
         with self._session(viewer) as cur:
             cur.execute(
-                "SELECT id, source, kind, at_raw, day, scope, people, title, text "
+                f"SELECT {self._cols} "
                 f"FROM {self._evidence_rows} WHERE scope <@ %(visible)s AND day <= %(as_of)s "
                 "AND (id = ANY(%(ids)s) OR id LIKE ANY(%(like)s))",
                 {"visible": sorted(viewer.features), "as_of": as_of or "9999-12-31",
                  "ids": ids or [], "like": like or []})
-            items = [_ev(r) for r in cur.fetchall()]
+            items = self._items(cur.fetchall())
         self._note({e.scope for e in items})
         return items
 
@@ -171,13 +190,30 @@ class DbRetriever(Retriever):
             r["from_meeting"] = True
         return rows
 
-    def jira_state(self, viewer: Viewer) -> dict:
-        """When Jira was last read, and why the latest attempt failed if it did."""
+    def read_state(self, viewer: Viewer) -> list[dict]:
+        """Each connected account this person may know about: when it was last read, and why the latest
+        attempt failed if it did."""
+        if not self.live:
+            return []
         with viewer_session(self.conn, viewer.id) as cur:
-            cur.execute("SELECT synced_at, error, extract(epoch FROM now() - synced_at)::float FROM jira.sync")
-            at, err, age = cur.fetchone() or (None, None, None)
-        return {"synced_at": at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") if at else None,
-                "error": err, "age_s": age}
+            cur.execute("SELECT connector, account, scope, synced_at, error, extract(epoch FROM now() - synced_at)::float, notes "
+                        "FROM conn.sync WHERE connector = ANY(%s) ORDER BY connector, account", (list(self.live),))
+            return [{"connector": c, "account": a, "scope": s, "synced_at": _iso(at), "error": err, "age_s": age, "notes": notes}
+                    for c, a, s, at, err, age, notes in cur.fetchall()]
+
+    def item_counts(self, viewer: Viewer) -> dict[tuple[str, str], int]:
+        """How many synced items this person may see, by connector and account."""
+        if not self.live:
+            return {}
+        with viewer_session(self.conn, viewer.id) as cur:
+            cur.execute("SELECT connector, account, count(*) FROM conn.items WHERE connector = ANY(%s) AND scope <@ %s GROUP BY 1, 2",
+                        (list(self.live), sorted(viewer.features)))
+            return {(c, a): n for c, a, n in cur.fetchall()}
+
+    def sync_state(self, viewer: Viewer, name: str) -> dict:
+        """The same for a connector with one account, also before its first read."""
+        got = next((x for x in self.read_state(viewer) if x["connector"] == name), {})
+        return {k: got.get(k) for k in ("synced_at", "error", "age_s")}
 
     def github(self, viewer: Viewer, wanted: set[str]) -> dict[str, dict]:
         """Connected repositories by feature: when each was last synced, and the facts about
@@ -186,20 +222,14 @@ class DbRetriever(Retriever):
         out: dict[str, dict] = {f: {"synced_at": None, "error": None, "cut_short": [], "items": []} for f in feats}
         if not feats:
             return out
+        for x in self.read_state(viewer):
+            if x["connector"] == "github" and x["scope"][0] in out:
+                out[x["scope"][0]].update(synced_at=x["synced_at"], error=x["error"], cut_short=x["notes"])
         with self._session(viewer) as cur:
-            cur.execute("SELECT to_regclass('sq.github_items') IS NOT NULL")
-            if not cur.fetchone()[0]:
-                return out          # never synced
-            cur.execute("SELECT feature, synced_at, error, cut_short FROM sq.github_sync WHERE feature = ANY(%s)", (feats,))
-            for f, at, err, cut in cur.fetchall():
-                out[f].update(synced_at=at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") if at else None,
-                              error=err, cut_short=cut)
-            cur.execute("SELECT i.feature, i.id, i.kind, i.number, i.author, i.draft, i.url, i.activity, i.scope, e.title "
-                        "FROM sq.github_items i JOIN sq.evidence e USING (id) "
-                        "WHERE i.scope <@ %(visible)s AND i.feature = ANY(%(feats)s)",
+            cur.execute("SELECT id, title, url, scope, facts FROM conn.items WHERE connector = 'github' "
+                        "AND scope <@ %(visible)s AND facts->>'feature' = ANY(%(feats)s)",
                         {"visible": sorted(viewer.features), "feats": feats})
-            cols = [d.name for d in cur.description]
-            rows = [dict(zip(cols, r)) for r in cur.fetchall()]
+            rows = [{**r[4], "id": r[0], "title": r[1], "url": r[2], "scope": r[3]} for r in cur.fetchall()]
         self._note({frozenset(r["scope"]) for r in rows})
         for r in rows:
             out[r["feature"]]["items"].append(r)
@@ -222,6 +252,10 @@ class DbRetriever(Retriever):
             cur.execute("SELECT value->>'embedder' FROM sq.meta WHERE key = 'load'")
             row = cur.fetchone()
         return row[0] if row else "unknown"
+
+
+def _iso(at) -> str | None:
+    return at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") if at else None
 
 
 def _ev(r) -> Evidence:

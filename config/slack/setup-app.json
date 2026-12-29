@@ -1,0 +1,6 @@
+{
+  "display_information": {"name": "StatusQuo setup", "description": "Fills an empty workspace with the sample company, once. Remove it afterwards."},
+  "features": {"bot_user": {"display_name": "StatusQuo setup", "always_online": false}},
+  "oauth_config": {"scopes": {"bot": ["channels:read", "channels:history", "channels:manage", "chat:write", "chat:write.customize"]}},
+  "settings": {"org_deploy_enabled": false, "socket_mode_enabled": false, "token_rotation_enabled": false}
+}
