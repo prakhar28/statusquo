@@ -384,6 +384,31 @@ def test_only_changed_text_is_embedded_again(slack):
     assert len(sent) == 1 and "something new" in sent[0]
 
 
+@needs_db
+def test_vectors_stop_at_the_cost_limit_and_the_text_stays_usable(slack, tmp_path):
+    from dataclasses import replace
+
+    from statusquo.connectors import vectors
+    from synth.config import SETTINGS
+    from synth.llm import Ledger
+
+    class Paid:
+        ledger = Ledger(settings=replace(SETTINGS, max_cost_usd=0.0), log_path=tmp_path / "l", runs_path=tmp_path / "r")
+
+        def embed(self, *a, **k):
+            raise AssertionError("spent past the limit")
+    was = rows("SELECT value FROM sq.meta WHERE key = 'load'")[0][0]
+    n = rows("SELECT count(*) FROM conn.chunks WHERE connector = 'slack'")[0][0]
+    try:
+        with sqdb.connect(sqdb.OWNER_URL) as c:
+            c.execute("UPDATE sq.meta SET value = %s WHERE key = 'load'", (json.dumps({**was, "embedder": "gemini-of-another-kind"}),))
+        assert vectors.embed_waiting("slack", sqdb.OWNER_URL, lambda _: Paid()) == n
+    finally:
+        with sqdb.connect(sqdb.OWNER_URL) as c:
+            c.execute("UPDATE sq.meta SET value = %s WHERE key = 'load'", (json.dumps(was),))
+    assert rows("SELECT count(*) FROM conn.items WHERE connector = 'slack'")[0][0] > 0
+
+
 # ---------------------------------------------------------------- upgrading
 
 @needs_db

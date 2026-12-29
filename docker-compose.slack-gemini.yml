@@ -1,0 +1,14 @@
+# Add this last when the real Slack and Gemini are both on. The database then holds Gemini's vectors,
+# so new Slack messages need vectors from the same model, and the worker needs Google credentials.
+#   docker compose -p statusquo -f docker-compose.yml -f docker-compose.jira.yml -f docker-compose.gemini.yml \
+#     -f docker-compose.slack.yml -f docker-compose.slack-gemini.yml up -d
+# Without it, new messages still reach the answers, but not the search by meaning. Costs money: every
+# call is logged with its token cost in var/sync_generation_log.jsonl.
+services:
+  slack-sync:
+    environment:
+      GOOGLE_CLOUD_PROJECT: statusquo-518219
+      GOOGLE_CLOUD_LOCATION: global
+      MAX_COST_USD: "0.10"                                   # at most this for one round of new messages
+    volumes:
+      - ${HOME}/.config/gcloud:/home/app/.config/gcloud:ro   # Application Default Credentials

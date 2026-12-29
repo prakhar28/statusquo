@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Callable
 
 from ..db import connect
-from ..embed import make_embedder
+from ..embed import EMBED_PRICE_PER_M, estimate_tokens, is_vertex_model, make_embedder
 
 log = logging.getLogger("statusquo.connectors")
 AT_ONCE = 100
@@ -47,6 +47,8 @@ def embed_waiting(connector: str, url: str, make: Callable | None = None) -> int
             return 0
         try:
             emb = emb or (make or _make)(name)
+            if is_vertex_model(name) and (ledger := getattr(emb, "ledger", None)) is not None:     # MAX_COST_USD, for one round
+                ledger.check_budget(sum(estimate_tokens(r[2]) for r in rows) * EMBED_PRICE_PER_M / 1_000_000)
             vecs = emb.embed([r[2] for r in rows], purpose="embed-sync")
         except Exception as e:          # the model is off, over budget, or has no credentials
             _close(emb, connector)

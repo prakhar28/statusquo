@@ -293,6 +293,8 @@ docker compose -p statusquo -f docker-compose.yml -f docker-compose.jira.yml -f 
 
 3. Delete the setup app. The running app never needs it.
 
+With Gemini on as well, add `-f docker-compose.gemini.yml` before the Slack file and `-f docker-compose.slack-gemini.yml` at the end, so that new messages get Gemini vectors like the rest.
+
 Slack stamps every message with the time it was posted, so the sample messages carry their story date and author in hidden metadata. That is believed only from the setup app's bot, so no other app can pose as a colleague or change a date.
 
 Known limits: Slack's free plan hides messages after 90 days and deletes them after a year. Everyone in the workspace can read its public channels: StatusQuo's access rules apply in StatusQuo. Tested against a stand-in Slack written from Slack's documentation (`tests/fake_slack.py`), not yet against a real workspace.
