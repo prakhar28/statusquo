@@ -21,14 +21,12 @@ from pathlib import Path
 
 from synth import config as _config  # noqa: F401  (loads config/.env)
 
+from ..connectors.secrets import SECRETS, save_secret  # noqa: F401
+from ..connectors.spec import ConfigError, switched_on
+
 PATH = Path(__file__).resolve().parents[2] / "config" / "connectors.json"
 SITE_RE = re.compile(r"https://[a-z0-9][a-z0-9-]*\.atlassian\.net")
 KEY_RE = re.compile(r"[A-Z][A-Z0-9]{1,9}")
-SECRETS = Path.home() / ".config" / "statusquo"
-
-
-class ConfigError(RuntimeError):
-    pass
 
 
 @dataclass(frozen=True)
@@ -47,7 +45,7 @@ class JiraSource:
 
 
 def enabled() -> bool:
-    return os.environ.get("STATUSQUO_JIRA", "0").strip().lower() in {"1", "true", "yes", "on"}
+    return switched_on("jira")
 
 
 def load_source(world: dict, path: Path | None = None) -> JiraSource:
@@ -97,12 +95,3 @@ def read_setup() -> tuple[str, str]:
         return d["email"], d["token"]
     except (OSError, ValueError, KeyError):
         raise ConfigError(f"no setup credential in {setup_file()}: run `python -m statusquo jira login --setup`") from None
-
-
-def save_secret(path: Path, text: str) -> None:
-    """Readable by this user only, from the moment it exists."""
-    path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
-    path.unlink(missing_ok=True)
-    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-    with os.fdopen(fd, "w") as f:
-        f.write(text)

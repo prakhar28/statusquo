@@ -18,6 +18,7 @@
                                         in the real Jira within seconds (draft.jira says how it's going)
     POST /api/drafts/{id}/retry         real Jira only: try again after Jira refused the ticket
     POST /api/drafts/{id}/reject        {note?}
+    GET  /api/connections               which tools are real, and when each was last read
     GET  /api/jira                      Jira tickets this person may see {origin?}
 
 Who is asking comes only from the verified Firebase ID token (auth.py). The request body
@@ -48,7 +49,7 @@ from ..agent.graph import StatusAgent
 from ..agent.llm import RulesAnswerer
 from ..db import make_pool
 from ..db_retrieval import DbRetriever
-from ..jira.config import enabled as jira_enabled
+from ..connectors.spec import live, registered
 from ..store import IndexStore
 from ..corpus import Tagger
 from ..tickets import upload as up
@@ -61,6 +62,7 @@ from .settings import ApiSettings
 
 log = logging.getLogger("statusquo.api")
 WEB = Path(__file__).resolve().parent.parent / "web"
+SAMPLE_ONLY = [("meeting", "Meetings"), ("figma", "Figma"), ("calendar", "Calendar")]      # no connector yet
 COST_DIR = Path(os.environ.get("API_COST_DIR", Path(__file__).resolve().parents[2] / "var"))
 SNIPPET = 700
 
@@ -165,7 +167,8 @@ def create_app(settings: ApiSettings | None = None, verifier: Verifier | None = 
     people = {p["id"]: p for p in world["people"]}
     features = {f["id"]: f for f in world["features"]}
     connected = {i for i, f in features.items() if f.get("connected")}
-    real_jira = jira_enabled()
+    real = {c.name: c for c in live()}      # connected for real; a missing setting stops the server here
+    real_jira = "jira" in real
     state: dict = {}
 
     def as_of_max() -> str:
@@ -244,6 +247,18 @@ def create_app(settings: ApiSettings | None = None, verifier: Verifier | None = 
         return {"person": p["id"], "name": p["name"], "role": p["role"], "team": p.get("team"),
                 "email": who.email, "features": [{"id": f, "name": features[f]["name"], "connected": f in connected} for f in fs],
                 "assignable": assignable}
+
+    @app.get("/api/connections")
+    def connections(who: Who):
+        """Where answers come from: which tools are connected for real and when each was last read, and
+        what is sample data. A connected account someone may not know about isn't listed for them."""
+        r, v = state["retriever"], viewer_of(who)
+        seen, n = r.read_state(v), r.item_counts(v)
+        out = [{"name": c.name, "label": c.label, "real": c.name in real, "sample": c.name not in real or not c.replaces_sample,
+                "late_after_s": c.late_after_s,
+                "accounts": [{**{k: x[k] for k in ("account", "synced_at", "error", "age_s")}, "items": n.get((c.name, x["account"]), 0)}
+                             for x in seen if x["connector"] == c.name]} for c in registered()]
+        return {"connections": out + [{"name": n, "label": label, "real": False, "sample": True, "accounts": []} for n, label in SAMPLE_ONLY]}
 
     @app.get("/api/engine")
     def engine(who: Who):
@@ -470,7 +485,7 @@ def create_app(settings: ApiSettings | None = None, verifier: Verifier | None = 
     def jira(who: Who, origin: str | None = None):
         v = viewer_of(who)
         return {"issues": [public_draft(i) for i in TicketRepo(state["db"]).issues(v, origin=origin)],
-                "sync": state["retriever"].jira_state(v) if real_jira else None}
+                "sync": state["retriever"].sync_state(v, "jira") if real_jira else None}
 
     # -------------------------------------------------------------- web app
     if WEB.exists():
@@ -527,7 +542,7 @@ def _response(s: dict, answerer: str, cost, features: dict, ms: int, opened: lis
         cited += x["citations"]
     ev = s.get("evidence") or {}
     tickets = {f"jira:{t['key']}": t for t in s.get("tickets") or []}
-    links = {i["id"]: i["url"] for g in (s.get("github") or {}).values() for i in g["items"]}
+    links = s.get("links") or {}
     sources = {}
     for i in dict.fromkeys(c for c in cited if c):
         if i in ev:

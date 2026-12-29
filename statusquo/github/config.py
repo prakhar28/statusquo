@@ -11,12 +11,13 @@ from __future__ import annotations
 
 import copy
 import json
-import os
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
 from synth import config as _config  # noqa: F401  (loads config/.env)
+
+from ..connectors.spec import switched_on
 
 PATH = Path(__file__).resolve().parents[2] / "config" / "connectors.json"
 REPO_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9_.-]+")
@@ -35,7 +36,7 @@ class RepoSource:
 
 
 def enabled() -> bool:
-    return os.environ.get("STATUSQUO_GITHUB", "0").strip().lower() in {"1", "true", "yes", "on"}
+    return switched_on("github")
 
 
 def load_sources(path: Path | None = None) -> list[RepoSource]:

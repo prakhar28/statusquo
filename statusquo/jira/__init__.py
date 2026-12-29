@@ -4,7 +4,7 @@
   client.py   the only code that talks to Jira: fixed host, allowed paths, retries that can't duplicate
   adf.py      Jira's rich text to plain text and back
   items.py    Jira JSON -> access-tagged tickets
-  sync.py     background: Jira -> schema `jira` in Postgres
+  sync.py     background: Jira -> Postgres, through the shared part (statusquo/connectors/)
   deliver.py  background: approved drafts -> Jira tickets
   fill.py     one-off: put the fictional company's work into an empty site
 

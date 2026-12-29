@@ -1,0 +1,38 @@
+# Connects the real Slack, next to the real Jira: threads come from your workspace.
+#   python -m statusquo slack login     once: stores the reading app's token on this machine
+#   docker compose -p statusquo -f docker-compose.yml -f docker-compose.jira.yml -f docker-compose.slack.yml up -d
+# Only the slack-sync worker gets the token. To go back to the sample Slack, leave this file out and
+# add --remove-orphans.
+services:
+  slack-sync:                           # what changed every minute, everything every hour
+    image: statusquo-app
+    pull_policy: never
+    container_name: statusquo-slack-sync
+    command: ["python", "-m", "statusquo", "slack", "run"]
+    env_file:                           # STATUSQUO_SLACK_SAMPLE_BOT, as `slack fill` printed it
+      - path: config/.env
+        required: true
+    environment:                        # these win over config/.env, whose URLs are for running outside Docker
+      DATABASE_URL: postgresql://statusquo:statusquo@db:5432/statusquo
+      STATUSQUO_JIRA: "1"
+      STATUSQUO_SLACK: "1"
+      STATUSQUO_GITHUB: "0"
+      STATUSQUO_SLACK_FILE: /run/secrets/slack
+      LOCAL_LLM_BASE_URL: http://host.docker.internal:1234/v1        # LM Studio makes the vectors for new messages
+      API_COST_DIR: /app/var
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./var:/app/var                  # token and cost log of every embedding call
+    secrets: [slack]
+    depends_on:
+      loader: { condition: service_completed_successfully }
+    restart: unless-stopped
+
+  api:
+    environment:
+      STATUSQUO_SLACK: "1"
+
+secrets:
+  slack:
+    file: ${HOME}/.config/statusquo/slack.json
