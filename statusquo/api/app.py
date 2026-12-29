@@ -11,6 +11,7 @@
     Meeting-to-tickets (statusquo/tickets):
     GET  /api/meetings                  meetings with a part this person may read
     POST /api/meetings                  upload a transcript {title, date, context, text}
+    POST /api/transcripts/text          the text of a Word file (the body), to check before uploading; saves nothing
     GET  /api/meetings/{id}             the parts of it this person may read, and its drafts
     POST /api/meetings/{id}/drafts      run the flow {model?}: draft tickets for review
     GET  /api/drafts                    drafts this person may see {meeting_id?, status?}
@@ -41,6 +42,7 @@ from typing import Annotated
 
 import psycopg
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
+from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, field_validator
@@ -56,6 +58,7 @@ from ..tickets import upload as up
 from ..tickets.extract import TYPES
 from ..tickets.graph import TicketFlow
 from ..tickets.repo import Conflict, NotFound, TicketRepo
+from ..tickets.word import MAX_FILE, WordError, docx_text
 from .auth import AuthError, FirebaseVerifier, Principal, Verifier, demo_users, seed_users
 from .engine import Engine, query_embedder
 from .settings import ApiSettings
@@ -371,7 +374,9 @@ def create_app(settings: ApiSettings | None = None, verifier: Verifier | None = 
             raise HTTPException(403, "pick one of your own features or your team as the context")
         try:
             lines = up.parse(body.text)
-            seg = up.segment(world, ticket_feature, v, body.title.strip(), f"{body.date}T12:00:00+00:00", ctx, lines)
+            visible = {i["key"] for i in TicketRepo(state["db"]).issues(v)}
+            seg = up.segment(world, ticket_feature, v, body.title.strip(), f"{body.date}T12:00:00+00:00", ctx, lines,
+                             visible)
         except up.UploadError as e:
             raise HTTPException(422, str(e)) from None
         if not seg.kept:
@@ -383,6 +388,22 @@ def create_app(settings: ApiSettings | None = None, verifier: Verifier | None = 
                  len(seg.kept), seg.dropped)
         return {"meeting_id": seg.meeting_id, "lines": seg.lines, "saved_segments": len(seg.kept),
                 "dropped_segments": seg.dropped, "features": sorted({f for s in seg.kept for f in s["scope"]})}
+
+    @app.post("/api/transcripts/text")
+    async def transcript_text(request: Request, who: Who):
+        data = bytearray()
+        async for chunk in request.stream():
+            data += chunk
+            if len(data) > MAX_FILE:      # stop reading, whatever content-length said
+                raise HTTPException(413, f"that file is over {MAX_FILE // 1_000_000} MB")
+        try:
+            text = await run_in_threadpool(docx_text, bytes(data))
+        except WordError as e:
+            raise HTTPException(422, str(e)) from None
+        if len(text) > up.MAX_CHARS:
+            raise HTTPException(422, f"transcript is longer than {up.MAX_CHARS:,} characters")
+        log.info("word file read person=%s bytes=%s chars=%s", who.person, len(data), len(text))
+        return {"text": text}
 
     @app.get("/api/meetings/{meeting_id}")
     def meeting(meeting_id: str, who: Who):

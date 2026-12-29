@@ -205,7 +205,8 @@ class _Builder:
         for t in world["teams"]:
             self.channel_scope[t["slack"]] = self.team_features[t["id"]]
         for f in world["features"]:
-            self.channel_scope[f["slack_channel"]] = frozenset([f["id"]])
+            if f.get("slack_channel"):      # a connected repository has none
+                self.channel_scope[f["slack_channel"]] = frozenset([f["id"]])
 
     def _pid(self, name_or_id: str | None) -> str | None:
         if name_or_id in self.people:

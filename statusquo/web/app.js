@@ -824,8 +824,24 @@ async function boot() {
   $("up-file").addEventListener("change", async (e) => {
     const f = e.target.files[0];
     if (!f) return;
-    if (f.size > 200000) { $("up-msg").textContent = "That file is over 200 KB."; return; }
-    $("up-text").value = await f.text();
+    const word = /\.docx?$/i.test(f.name);
+    const msg = $("up-msg");
+    msg.className = "small";
+    msg.textContent = "";
+    $("up-text").value = "";             // never leave the last file's text under this file's name
+    if (f.size > (word ? 5000000 : 200000)) { msg.textContent = `That file is over ${word ? "5 MB" : "200 KB"}.`; return; }
+    $("up-btn").disabled = true;
+    try {
+      const text = word ? (await api("/api/transcripts/text", { method: "POST", body: f })).text : await f.text();
+      if ($("up-file").files[0] !== f) return;   // another file was picked while this one was read
+      $("up-text").value = text;
+    } catch (e) {
+      msg.className = "small error";
+      msg.textContent = e.message;
+      return;
+    } finally {
+      $("up-btn").disabled = false;
+    }
     if (!$("up-title").value) $("up-title").value = f.name.replace(/\.[^.]+$/, "");
   });
   $("jira-all").addEventListener("change", loadJira);
