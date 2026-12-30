@@ -190,7 +190,10 @@ Known limits: asking about a past date uses that day's activity, but an item's t
 |---|---|---|
 | What is read | Public channels that are both listed in the settings and joined by the app | Two people's yes: whoever runs StatusQuo and whoever runs the channel. An unlisted channel has no known audience |
 | Access | What the channel is about, plus every feature the thread names. In a general channel, a thread that names no feature is dropped | Over-tagging hides, never leaks |
-| Polling, not events | The last 14 days each minute, everything each hour | Events need a public address or an open socket, and still need the full read to catch what was missed |
+| When it reads | At once when Slack says something was posted (Socket Mode), and anyway the last 14 days each minute and everything each hour | A question asked seconds after a message used to miss it, and nothing said so. The connection is opened from our side, so it needs no public address |
+| What an event does | It only triggers the normal read. Its content isn't used | One place decides what is read, who may see it and what is deleted. A lost event costs a minute, not a message |
+| How often | Never more often than Slack's 50 history requests a minute allow: with 11 channels, one read every 15 seconds | A busy channel can't use up the limit |
+| The live connection's token | A second token of the same app, which can only open connections. Without it, Slack is read every minute | Nothing breaks when it is missing or revoked |
 | Two apps | A reading app without any write permission, and a setup app that is deleted after filling | The running system can't post |
 | Sample authors and dates | Message metadata, believed only from one configured bot | Slack can't backdate. Anyone's app can attach metadata, so it can't be trusted in general |
 | Needs the real Jira | Slack alone doesn't start | The sample tickets stay in October, and the checks compare dates across sources |

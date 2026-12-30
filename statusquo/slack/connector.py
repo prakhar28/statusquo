@@ -8,6 +8,7 @@ from ..connectors.spec import Spec
 def add_args(p) -> None:
     p.add_argument("action", choices=["login", "check", "fill", *cli.SHARED])
     p.add_argument("--setup", action="store_true", help="login: store the setup app's token for `fill`, not the reading app's")
+    p.add_argument("--live", action="store_true", help="login: add the reading app's app-level token (xapp-), so new messages arrive at once")
     p.add_argument("--apply", action="store_true", help="fill: do it (default: only say what it would do)")
 
 

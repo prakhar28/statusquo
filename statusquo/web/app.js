@@ -646,6 +646,8 @@ function renderAnswer(res) {
                 el("div", "foot muted", "Nothing was read from the database for this question (0 queries)."));
     return card;
   }
+  const read = lastRead(res.last_read);
+  if (read) card.append(el("p", "small muted", read));
   if (res.notice) card.append(el("p", "notice", res.notice));
   if (res.fallback) card.append(el("p", "fallback", fallbackText(res.fallback, "answer")));
   card.append(el("p", "summary", a.summary));
@@ -759,6 +761,13 @@ function renderAnswer(res) {
   if (res.cost) foot.push(`$${res.cost.usd.toFixed(4)}`);
   card.append(el("div", "foot muted", foot.join(" · ")));
   return card;
+}
+
+// A message posted after this moment can't be in the answer, so the answer says when that was.
+function lastRead(tools) {
+  const known = (tools || []).filter((t) => t.synced_at);
+  const at = (t) => new Date(t.synced_at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit", second: "2-digit" });
+  return known.length ? `Last read: ${known.map((t) => `${t.label} ${at(t)}`).join(", ")}` : "";
 }
 
 function nameOf(res, fid) {

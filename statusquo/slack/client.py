@@ -1,7 +1,8 @@
-"""Slack's Web API. Two clients, for two apps:
+"""Slack's Web API. Two clients, for two apps, and one for the reading app's other token:
 
     READ    the running app: lists public channels, reads the ones it was added to, looks up names
     SETUP   `slack fill` only: creates channels and posts the sample company's messages
+    LIVE    asks for a live connection (live.py)
 
 Slack answers 200 with {"ok": false, "error": "..."} when it refuses.
 """
@@ -20,6 +21,7 @@ READ = [("POST", "/auth.test"), ("GET", "/conversations.list"), ("GET", "/conver
         ("GET", "/conversations.replies"), ("GET", "/users.info")]
 SETUP = [("POST", "/auth.test"), ("GET", "/conversations.list"), ("GET", "/conversations.history"), ("GET", "/conversations.replies"),
          ("POST", "/conversations.create"), ("POST", "/conversations.invite"), ("POST", "/chat.postMessage")]
+LIVE = [("POST", "/apps.connections.open")]
 READ_SCOPES = {"channels:read", "channels:history", "users:read"}
 SETUP_SCOPES = {"channels:read", "channels:history", "channels:manage", "chat:write", "chat:write.customize"}
 
@@ -28,7 +30,8 @@ WHY = {"invalid_auth": "the token was rejected: it may be mistyped", "not_authed
        "account_inactive": "the app was removed from the workspace",
        "missing_scope": "the app lacks a permission: compare its scopes with config/slack/reading-app.json, then install it again",
        "not_in_channel": "the app isn't in that channel: add it there", "channel_not_found": "no such channel, or it is private",
-       "ratelimited": "rate limit reached"}
+       "not_allowed_token_type": "that is another kind of token",
+       "socket_mode_not_enabled": "turn on Socket Mode in the app's settings", "ratelimited": "rate limit reached"}
 AGAIN = {"internal_error", "fatal_error", "service_unavailable", "request_timeout", "team_added_to_org"}
 
 
@@ -46,7 +49,7 @@ class Uncertain(SlackError):
 
 class SlackClient(Client):
     tool, Error, Uncertain = "Slack", SlackError, Uncertain
-    safe_posts = frozenset({"/auth.test"})
+    safe_posts = frozenset({"/auth.test", "/apps.connections.open"})
 
     def __init__(self, token: str, allow: list = READ, transport: httpx.BaseTransport | None = None, sleep=time.sleep):
         super().__init__(API, allow, {"Authorization": f"Bearer {token}"}, transport=transport, sleep=sleep)

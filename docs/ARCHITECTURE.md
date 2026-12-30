@@ -50,7 +50,7 @@ flowchart LR
         loader["Loader<br/>sample data"]
         ghsync["GitHub sync<br/>every 30 minutes"]
         jirasync["Jira sync<br/>every minute"]
-        slacksync["Slack sync<br/>every minute"]
+        slacksync["Slack sync<br/>when posted, and every minute"]
         db[("Postgres<br/>+ pgvector")]
     end
 

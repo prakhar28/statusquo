@@ -52,6 +52,7 @@ class State(TypedDict, total=False):
     as_of: str | None
     default_as_of: str
     jira: dict | None                 # with the real Jira connected: when it was last read
+    last_read: list[dict]             # each real tool that replaces sample data: when it was last read
     viewer: Viewer
     refused: bool
     reason: str | None
@@ -121,7 +122,8 @@ class StatusAgent:
         last = {c.name: self.r.sync_state(viewer, c.name) for c in real} if not live else {}
         notices += [late for c in real if c.name in last and (late := _late(c, last[c.name]))]
         notice = " ".join(notices) or None
-        return {"jira": last.get("jira"), "next_for": next_for, "viewer": viewer, "refused": False, "reason": None, "notice": notice, "wanted": sorted(wanted),
+        return {"jira": last.get("jira"), "last_read": [{"name": c.name, "label": c.label, "synced_at": last[c.name]["synced_at"]}
+                                                       for c in real if c.name in last], "next_for": next_for, "viewer": viewer, "refused": False, "reason": None, "notice": notice, "wanted": sorted(wanted),
                 "as_of": as_of}
 
     def refuse(self, s: State) -> State:
