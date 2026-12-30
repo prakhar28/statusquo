@@ -10,7 +10,7 @@ What identifies the workspace is kept with the credential, because the repositor
 
     STATUSQUO_SLACK              1: Slack threads come from the workspace, not from the sample data
     STATUSQUO_SLACK_FILE         the reading app's credential (default ~/.config/statusquo/slack.json;
-                                 `slack login` writes it)
+                                 `slack login` writes it, `slack login --live` adds to it)
     STATUSQUO_SLACK_SAMPLE_BOT   the bot that `slack fill` posted as. Only its messages may say who
                                  wrote them and when. Leave empty when there is no sample data.
 """
@@ -39,6 +39,7 @@ class Credential:
     team: str           # the workspace's id
     url: str            # https://<name>.slack.com/
     user: str           # the bot's user id: who to add to a channel
+    live: str = ""      # the app-level token, for the live connection; "": read every minute only
 
     @property
     def account(self) -> str:
@@ -75,7 +76,7 @@ def read_credential(path: Path | None = None) -> Credential:
     path = path or credential_file()
     try:
         d = json.loads(path.read_text())
-        c = Credential(d["token"], d["team"], d["url"], d["user"])
+        c = Credential(d["token"], d["team"], d["url"], d["user"], d.get("live") or "")
     except (OSError, ValueError, KeyError, TypeError):
         raise ConfigError(f"no Slack credential in {path}: run `python -m statusquo slack login"
                           f"{' --setup' if path == SETUP_FILE else ''}`") from None

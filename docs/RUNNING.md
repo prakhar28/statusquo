@@ -96,7 +96,7 @@ With `docker-compose.slack.yml` next to the Jira one, Slack threads come from yo
 
 - **What is read:** only public channels listed in `config/connectors.json` that you also added the app to. Never private channels or direct messages: the app has no permission for them. Channels shared with another company are skipped.
 - **Who sees it:** the settings say what each channel is about. A thread gets that feature's access tag, plus the tags of any other feature it names, and a person needs all of them.
-- **When:** a `slack-sync` worker reads the last 14 days every minute, and everything once an hour. New replies, edits and deletions follow. Slack is never called while someone waits. If the copy is more than 15 minutes old, the answer says so.
+- **When:** a `slack-sync` worker reads the last 14 days every minute, and everything once an hour. With the live connection (below), Slack also says when something is posted, and the worker reads it within seconds. New replies, edits and deletions follow. Slack is never called while someone waits. Every answer shows when Slack was last read, and says so clearly if that is more than 15 minutes ago.
 - **Search by meaning:** new messages get vectors from the same model as the rest of the database. If that model is off, they wait for it, and answers still use them.
 
 Set it up once, with a new, empty workspace, after the real Jira:
@@ -114,6 +114,7 @@ docker compose -p statusquo -f docker-compose.yml -f docker-compose.jira.yml -f 
 ```
 
 3. Delete the setup app. The running app never needs it.
+4. For the live connection, open the reading app's **Basic Information** page, then **App-Level Tokens**, and generate a token with the scope `connections:write`. Then run `python -m statusquo slack login --live`, paste it, and restart the worker. An app made before Dec 30, 2026 first needs the current `config/slack/reading-app.json` pasted into its **App Manifest** page.
 
 With Gemini on as well, add `-f docker-compose.gemini.yml` before the Slack file and `-f docker-compose.slack-gemini.yml` at the end, so that new messages get Gemini vectors like the rest.
 

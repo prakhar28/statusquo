@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import logging
+import threading
 from datetime import datetime, timedelta, timezone
 
 from ..connectors import sync as shared
@@ -28,6 +29,7 @@ from .items import Builder, version
 log = logging.getLogger("statusquo.slack")
 WINDOW = timedelta(days=14)
 CHANGED_EVERY_S, FULL_EVERY_S = 60, 3600
+HISTORY_PER_MIN = 45
 
 
 class Workspace(Source):
@@ -122,4 +124,10 @@ class Workspace(Source):
 
 
 def run() -> int:
-    return shared.run([Workspace.from_env()], FULL_EVERY_S, CHANGED_EVERY_S)
+    ws, news = Workspace.from_env(), None
+    if ws.cred.live:
+        from .live import Listener
+        news = threading.Event()
+        Listener(ws.cred.live, ws.cred.team, news).start()
+    # A read asks for each channel's history once, and Slack allows 50 of those a minute.
+    return shared.run([ws], FULL_EVERY_S, CHANGED_EVERY_S, news=news, news_gap_s=len(ws.channels) * 60 / HISTORY_PER_MIN)

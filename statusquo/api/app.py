@@ -582,6 +582,7 @@ def _response(s: dict, answerer: str, cost, features: dict, ms: int, opened: lis
             "features_in_scope": [{"id": f, "name": features[f]["name"]} for f in s.get("wanted", []) if f in features],
             # Connected repositories: exact facts, straight from the check, whoever wrote the answer.
             "jira": s.get("jira"),
+            "last_read": s.get("last_read") or [],
             "github": (s.get("checks") or {}).get("github", []),
             "verify": s.get("verify", {}), "audit": {**(s.get("audit") or {}), "scopes_read": len(opened)},
             "answerer": answerer, "cost": cost, "ms": ms, "as_of": s.get("as_of")}

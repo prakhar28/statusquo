@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
+import threading
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -22,6 +23,7 @@ from .http import ConnectorError
 from .vectors import embed_waiting
 
 log = logging.getLogger("statusquo.connectors")
+SETTLE_S = 0.5              # people send two messages in a row, and a tool may announce one just before it can be read
 SCHEMA = Path(__file__).resolve().parents[2] / "db" / "connectors_schema.sql"
 
 
@@ -133,13 +135,15 @@ def sync(s: Source, full: bool = True, url: str | None = None, embedder: Callabl
 # ---------------------------------------------------------------- the worker
 
 def run(sources: list[Source], full_every_s: float, changed_every_s: float | None = None, tick: Callable | None = None,
-        tick_every_s: float = 2, url: str | None = None) -> int:
+        tick_every_s: float = 2, url: str | None = None, news: threading.Event | None = None, news_gap_s: float = 0) -> int:
     """Forever. Survives anything but a missing configuration. tick: something else to do in between,
-    like delivering what people approved."""
+    like delivering what people approved. news: set by a connector whose tool says when something
+    changed; then it reads at once, but not sooner than news_gap_s after the last read began."""
     logging.basicConfig(level=logging.INFO, format="%(levelname)s:     %(name)s %(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)
     ready = False
-    next_changed, next_full = 0.0, {id(s): 0.0 for s in sources}
+    pause = tick_every_s if tick else min(5, changed_every_s or full_every_s)
+    earliest, next_changed, next_full = 0.0, 0.0, {id(s): 0.0 for s in sources}
     while True:
         try:
             if not ready:
@@ -148,8 +152,10 @@ def run(sources: list[Source], full_every_s: float, changed_every_s: float | Non
             if tick:
                 tick()
             now = time.monotonic()
-            if now >= next_changed:
-                next_changed = now + (changed_every_s or full_every_s)
+            if now >= next_changed or (news is not None and news.is_set() and now >= earliest):
+                if news is not None:
+                    news.clear()                    # before reading: what comes in meanwhile is read next
+                earliest, next_changed = now + news_gap_s, now + (changed_every_s or full_every_s)
                 for s in sources:
                     full = now >= next_full[id(s)]
                     rep = sync(s, full, url)
@@ -159,7 +165,10 @@ def run(sources: list[Source], full_every_s: float, changed_every_s: float | Non
         except Exception:                 # e.g. the database is restarting
             log.exception("trying again shortly")
             time.sleep(10)
-        time.sleep(tick_every_s if tick else min(5, changed_every_s or full_every_s))
+        if news is None:
+            time.sleep(pause)
+        elif news.wait(pause):
+            time.sleep(max(SETTLE_S, min(pause, earliest - time.monotonic())))
 
 
 __all__ = ["Batch", "ensure_schema", "forget", "known_items", "remove_items", "run", "store_items", "sync"]

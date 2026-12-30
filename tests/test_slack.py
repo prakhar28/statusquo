@@ -259,7 +259,9 @@ def test_a_blocker_posted_in_slack_reaches_the_right_people(slack):
         b = next(b for b in r["answer"]["blockers"] if iid in b["citations"])
         assert b["status"] == "active" and not b["tracked_in_jira"]
         assert r["sources"][iid]["url"].startswith(f"{URL}archives/") and "legal" in r["sources"][iid]["text"]
+        assert {x["name"] for x in r["last_read"]} == {"jira", "slack"} and all(x["synced_at"] for x in r["last_read"])
         no = c.post("/api/ask", headers=H("tom"), json=q).json()
+        assert no["last_read"] == []
         assert no["refused"] and no["audit"]["db_queries"] == 0 and "keychain" not in json.dumps(no)
         cs = {x["name"]: x for x in c.get("/api/connections", headers=H("omar")).json()["connections"]}
         assert cs["slack"]["real"] and cs["slack"]["accounts"][0]["items"] == len(ids("omar")) and not cs["figma"]["real"]
