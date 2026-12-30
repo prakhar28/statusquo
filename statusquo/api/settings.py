@@ -8,7 +8,7 @@
                                      tokens, so it is only allowed with a demo- project.
     FIREBASE_AUTH_PUBLIC_URL         the emulator as the browser reaches it (http://localhost:9099).
     FIREBASE_API_KEY                 web API key. Any string works against the emulator.
-    STATUSQUO_DEMO                   1: seed the 20 demo users and show the "sign in as" switcher.
+    STATUSQUO_DEMO                   1: seed the 20 demo users and show the "sign in as" list on the sign-in page.
     DEMO_PASSWORD                    the demo users' shared password (local only).
     LLM_PROVIDER                     gemini (default) or local (LM Studio etc., see synth/config.py).
     STATUSQUO_ALLOW_MODEL            1: answers are written by that model whenever it can be used, and by
@@ -61,4 +61,4 @@ class ApiSettings:
             raise RuntimeError("FIREBASE_AUTH_EMULATOR_HOST is set, which accepts unsigned tokens. "
                                "It is only allowed with a demo- project id (e.g. demo-statusquo).")
         if self.demo and not self.emulator_host:
-            raise RuntimeError("STATUSQUO_DEMO=1 (shared demo password, 'sign in as' switcher) needs the Auth emulator.")
+            raise RuntimeError("STATUSQUO_DEMO=1 (shared demo password, 'sign in as' list) needs the Auth emulator.")

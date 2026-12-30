@@ -120,23 +120,10 @@ async function enterApp() {
   $("who-name").textContent = ME.name;
   $("who-role").textContent = ROLE[ME.role] || ME.role;
 
-  const sw = $("switcher");
-  sw.replaceChildren();
-  sw.hidden = !CFG.demo;
-  sw.parentElement.hidden = !CFG.demo;
-  if (CFG.demo) {
-    for (const p of CFG.demo.people) {
-      const o = el("option", null, `${p.display_name} (${ROLE[p.role] || p.role})`);
-      o.value = p.email;
-      if (p.email === ME.email) o.selected = true;
-      sw.append(o);
-    }
-  }
-
   const scope = $("scope");
-  scope.replaceChildren(el("span", "muted", "You can see: "));
-  if (!ME.features.length) scope.append(el("span", "chip none", "no features"));
-  for (const f of ME.features) scope.append(el("span", "chip", f.connected ? `${f.name} (live GitHub)` : f.name));
+  scope.replaceChildren();
+  if (!ME.features.length) scope.append(el("li", "none", "No features"));
+  for (const f of ME.features) scope.append(el("li", null, f.connected ? `${f.name} (live GitHub)` : f.name));
 
   const sg = $("suggestions");
   sg.replaceChildren();
@@ -144,11 +131,11 @@ async function enterApp() {
   for (const q of [...(ME.role === "director" ? SUGGEST.director : SUGGEST.default), ...live]) {
     const b = el("button", "suggest", q);
     b.type = "button";
-    b.addEventListener("click", () => { $("question").value = q; $("question").focus(); });
+    b.addEventListener("click", () => sendQuestion(q));
     sg.append(b);
   }
-  $("thread").replaceChildren();
-  closeSource();
+  $("welcome-title").textContent = `Hi ${ME.name.split(" ")[0]}, what do you want to check?`;
+  newChat();
   CURRENT_MEETING = null;
   $("meeting-detail").replaceChildren(el("p", "muted", "Pick a meeting to draft tickets from it."));
   const ctx = $("up-context");
@@ -167,7 +154,11 @@ const KIND = { standup: "Standup", kickoff: "Kickoff", design: "Design review", 
 
 function showView(v) {
   VIEW = v;
-  for (const t of document.querySelectorAll(".tab")) t.classList.toggle("active", t.dataset.view === v);
+  for (const t of document.querySelectorAll(".tab")) {
+    const on = t.dataset.view === v;
+    t.classList.toggle("active", on);
+    if (on) t.setAttribute("aria-current", "page"); else t.removeAttribute("aria-current");
+  }
   for (const name of ["chat", "meetings", "jira", "connections"]) $(`view-${name}`).hidden = name !== v;
   closeSource();
   if (v === "meetings") loadMeetings();
@@ -203,7 +194,7 @@ async function loadMeetings() {
       const d = m.drafts || {};
       const counts = [d.draft && `${d.draft} to review`, d.approved && `${d.approved} approved`].filter(Boolean).join(", ");
       b.append(el("div", "mt", m.title),
-               el("div", "mm", `${(m.at || "").slice(0, 10)} · ${KIND[m.kind] || m.kind}${counts ? " · " + counts : ""}`));
+               el("div", "mm", `${day(m.at)} · ${KIND[m.kind] || m.kind}${counts ? " · " + counts : ""}`));
       b.addEventListener("click", () => openMeeting(m));
       box.append(b);
     }
@@ -240,7 +231,7 @@ function renderMeeting(m, d, run) {
   box.replaceChildren();
   const head = el("div", "detail-head");
   head.append(el("h3", null, m.title),
-              el("div", "muted small", `${(m.at || "").slice(0, 10)} · ${KIND[m.kind] || m.kind} · ` +
+              el("div", "muted small", `${day(m.at)} · ${KIND[m.kind] || m.kind} · ` +
                  `${d.segments.length} part(s) you can see · about ${m.features.map(featureName).join(", ")}`));
   const segs = el("details", "segments");
   segs.append(el("summary", null, "Transcript (only the parts about your features)"));
@@ -534,11 +525,12 @@ async function loadJira() {
       const src = i.source ? i.source.meeting_id : "";
       for (const v of [i.url ? jiraLink(i.key, i.url) : i.key, i.issuetype, i.summary, i.scope.map(featureName).join(", "), i.status,
                        i.assignee ? personName(i.assignee) : "Unassigned", i.estimate_days ?? "", i.reporter ? personName(i.reporter) : "",
-                       (i.created || "").slice(0, 10), src]) {
+                       day(i.created), src]) {
         const td = el("td");
         td.append(v);
         tr.append(td);
       }
+      for (const n of [0, 4, 8]) tr.children[n].className = "nowrap";      // key, status, created
       t.append(tr);
     }
     box.append(t);
@@ -582,38 +574,87 @@ function waiting(node, text) {
 // the last day of the synthetic data.
 let AS_OF_PICKED = false;
 
-async function ask(ev) {
+// The question being answered now, so that a new chat or signing out can drop it.
+let ASKING = null;
+
+function newChat() {
+  if (ASKING) ASKING.abort();
+  ASKING = null;
+  $("thread").replaceChildren();
+  $("welcome").hidden = false;
+  $("new-chat").hidden = true;
+  $("ask-btn").disabled = false;
+  $("question").value = "";
+  growQuestion();
+  closeSource();
+}
+
+// The box grows with the question, up to the height the stylesheet allows.
+function growQuestion() {
+  const t = $("question");
+  t.style.height = "auto";
+  if (t.scrollHeight) t.style.height = `${t.scrollHeight}px`;
+}
+
+function ask(ev) {
   ev.preventDefault();
-  const q = $("question").value.trim();
-  if (q.length < 3) return;
-  const thread = $("thread");
+  sendQuestion($("question").value.trim());
+}
+
+async function sendQuestion(q) {
+  if (q.length < 3 || ASKING) return;
+  const mine = ASKING = new AbortController();
+  $("welcome").hidden = true;
+  $("new-chat").hidden = false;
   const you = el("div", "msg you");
   you.append(el("div", "bubble", q));
-  thread.append(you);
   const bot = el("div", "msg bot");
   const pending = el("div", "bubble pending");
   const stop = waiting(pending, "Checking the sources you can see…");
   bot.append(pending);
-  thread.append(bot);
-  bot.scrollIntoView({ behavior: "smooth", block: "end" });
+  $("thread").append(you, bot);
+  bot.scrollIntoView({ block: "end" });
   $("question").value = "";
+  growQuestion();
   $("ask-btn").disabled = true;
   try {
     const body = { question: q, as_of: AS_OF_PICKED ? $("as-of").value || null : null };
     const res = await api("/api/ask", { method: "POST", headers: { "content-type": "application/json" },
-                                        body: JSON.stringify(body) });
-    bot.replaceChildren(renderAnswer(res));
+                                        body: JSON.stringify(body), signal: mine.signal });
+    if (ASKING === mine) bot.replaceChildren(renderAnswer(res));
   } catch (e) {
-    bot.replaceChildren(el("div", "bubble error", `Error: ${e.message}`));
+    if (ASKING === mine) {
+      bot.replaceChildren(el("div", "bubble error", `Error: ${e.message}`));
+      if (!$("question").value) { $("question").value = q; growQuestion(); }     // so it can be sent again
+    }
   } finally {
     stop();
-    loadEngine();
-    $("ask-btn").disabled = false;
-    bot.scrollIntoView({ behavior: "smooth", block: "end" });
+    if (ASKING === mine) {
+      ASKING = null;
+      $("ask-btn").disabled = false;
+      you.scrollIntoView({ block: "start" });      // long answers are read from the top
+      loadEngine();
+    }
   }
 }
 
 // ------------------------------------------------------------------ answer rendering
+const SOURCE = { meeting: "Meeting", slack: "Slack", jira: "Jira", github: "GitHub", figma: "Figma", calendar: "Calendar" };
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+// "2027-02-02" as "Feb 2, 2027". Anything that isn't a date comes back as it was.
+function day(v, year = true) {
+  const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(v || "");
+  if (!m || !MONTHS[m[2] - 1]) return v || "";
+  return `${MONTHS[m[2] - 1]} ${Number(m[3])}${year ? `, ${m[1]}` : ""}`;
+}
+
+// Dates and full timestamps inside a sentence. Times stay in the time zone they were written in.
+function plainTimes(text) {
+  return String(text ?? "").replace(/(^|[\s(])(\d{4}-\d\d-\d\d)(?![\w-])/g, (_, before, d) => before + day(d)).replace(/\b(\d{4}-\d\d-\d\d)T(\d\d):(\d\d)(?::\d\d(?:\.\d+)?)?(?:Z|[+-]\d\d:\d\d)?/g,
+    (_, d, h, m) => `${day(d)}, ${h % 12 || 12}:${m} ${h < 12 ? "AM" : "PM"}`);
+}
+
 function cites(ids, sources) {
   const w = el("span", "cites");
   for (const id of (ids || []).slice(0, 6)) {
@@ -629,12 +670,10 @@ function cites(ids, sources) {
 }
 
 function shortSource(id, s) {
-  const day = (s.at || "").slice(5, 10);
-  const label = { meeting: "Meeting", slack: "Slack", jira: "Jira", github: "GitHub", figma: "Figma", calendar: "Calendar" }[s.source] || s.source;
   if (s.source === "jira") return id.replace("jira:", "");
   const live = s.url && id.match(/^github:(pr|issue):.*#(\d+)$/);
   if (live) return `${live[1] === "pr" ? "PR" : "Issue"} #${live[2]}`;
-  return `${label} ${day}`;
+  return `${SOURCE[s.source] || s.source} ${day(s.at, false)}`.trim();
 }
 
 function renderAnswer(res) {
@@ -650,7 +689,7 @@ function renderAnswer(res) {
   if (read) card.append(el("p", "small muted", read));
   if (res.notice) card.append(el("p", "notice", res.notice));
   if (res.fallback) card.append(el("p", "fallback", fallbackText(res.fallback, "answer")));
-  card.append(el("p", "summary", a.summary));
+  card.append(el("p", "summary", plainTimes(a.summary)));
 
   const differs = res.verify?.disagreements || [];
   if (differs.length) {
@@ -667,7 +706,7 @@ function renderAnswer(res) {
     const ol = el("ol", "steps");
     for (const x of a.next_steps) {
       const li = el("li");
-      li.append(el("strong", null, x.action), el("div", null, x.why));
+      li.append(el("strong", null, x.action), el("div", null, plainTimes(x.why)));
       li.append(cites(x.citations, res.sources));
       ol.append(li);
     }
@@ -683,11 +722,11 @@ function renderAnswer(res) {
     row.append(head);
     const dates = el("div", "dates muted");
     dates.textContent = gh
-      ? `Live from ${gh.repo} · as of ${res.as_of} · synced ${gh.synced_at ? new Date(gh.synced_at).toLocaleString() : "never"}`
-      : `Projected ${f.projected_date || "can't project"} · Jira due ${f.jira_due || "none"}`;
+      ? `Live from ${gh.repo} · as of ${day(res.as_of)} · synced ${gh.synced_at ? new Date(gh.synced_at).toLocaleString() : "never"}`
+      : `Projected ${day(f.projected_date) || "can't project"} · Jira due ${day(f.jira_due) || "none"}`;
     row.append(dates);
-    if (f.reported_status) row.append(el("div", "reported", `Reported: ${f.reported_status}`));
-    const reason = el("div", "reason", f.reason);
+    if (f.reported_status) row.append(el("div", "reported", `Reported: ${plainTimes(f.reported_status)}`));
+    const reason = el("div", "reason", plainTimes(f.reason));
     reason.append(cites(f.citations, res.sources));
     row.append(reason);
     card.append(row);
@@ -708,9 +747,9 @@ function renderAnswer(res) {
 
   section(card, "Blockers", a.blockers, (b) => {
     const li = el("li");
-    const tag = b.tracked_in_jira ? el("span", "tag ok", `ticket ${b.ticket || ""}`.trim()) : el("span", "tag bad", "NO TICKET");
+    const tag = b.tracked_in_jira ? el("span", "tag ok", `ticket ${b.ticket || ""}`.trim()) : el("span", "tag bad", "no ticket");
     li.append(el("span", `tag ${b.status === "active" ? "warn" : "ok"}`, b.status), tag,
-              el("span", null, ` ${nameOf(res, b.feature)}: ${b.summary}`));
+              el("span", null, ` ${nameOf(res, b.feature)}: ${plainTimes(b.summary)}`));
     li.append(cites(b.citations, res.sources));
     return li;
   });
@@ -718,21 +757,21 @@ function renderAnswer(res) {
   section(card, "In Progress with no activity", a.stale_tickets, (s) => {
     const li = el("li");
     li.append(el("strong", null, s.ticket),
-              el("span", null, ` (${s.owner || "unassigned"}) idle ${s.idle_working_days ?? "?"} working days since ${s.last_activity || "?"}. ${s.note || ""}`));
+              el("span", null, ` (${s.owner ? personName(s.owner) : "unassigned"}) idle ${s.idle_working_days ?? "?"} working days since ${day(s.last_activity) || "?"}. ${plainTimes(s.note)}`));
     li.append(cites(s.citations, res.sources));
     return li;
   });
 
   section(card, "Sources disagree", a.contradictions, (c) => {
     const li = el("li", "contra");
-    li.append(el("div", null, `${nameOf(res, c.feature)} (${c.topic}): ${c.what}`));
+    li.append(el("div", null, `${nameOf(res, c.feature)} (${c.topic}): ${plainTimes(c.what)}`));
     const ul = el("ul");
     for (const x of c.claims || []) {
-      const cl = el("li", null, x.claim);
+      const cl = el("li", null, plainTimes(x.claim));
       cl.append(cites([x.citation], res.sources));
       ul.append(cl);
     }
-    li.append(ul, el("div", "assess", `Assessment: ${c.assessment}`));
+    li.append(ul, el("div", "assess", `Assessment: ${plainTimes(c.assessment)}`));
     return li;
   });
 
@@ -745,7 +784,7 @@ function renderAnswer(res) {
     t.append(hr);
     for (const x of a.dates) {
       const tr = el("tr");
-      for (const v of [nameOf(res, x.feature), x.date, x.source, x.said_by || "", x.said_on || ""]) tr.append(el("td", null, v));
+      for (const v of [nameOf(res, x.feature), day(x.date), SOURCE[x.source] || x.source, x.said_by || "", day(x.said_on)]) tr.append(el("td", null, v));
       const td = el("td");
       td.append(cites([x.citation], res.sources));
       tr.append(td);
@@ -759,7 +798,9 @@ function renderAnswer(res) {
   const foot = [`${res.answerer}`, `${au.db_queries ?? "?"} DB queries`, `${au.evidence_released ?? "?"} items you may see`,
                 `${res.verify?.dropped_citations ?? 0} citations dropped`, `${res.ms} ms`];
   if (res.cost) foot.push(`$${res.cost.usd.toFixed(4)}`);
-  card.append(el("div", "foot muted", foot.join(" · ")));
+  const how = el("details", "foot muted");
+  how.append(el("summary", null, "How this was answered"), el("div", null, foot.join(" · ")));
+  card.append(how);
   return card;
 }
 
@@ -798,7 +839,7 @@ function slackLink(url) {
 function openSource(id, s) {
   $("source-panel").hidden = false;
   $("source-title").textContent = s ? s.title : id;
-  $("source-meta").textContent = s ? `${s.source} · ${s.at || ""} · ${id}` : id;
+  $("source-meta").textContent = s ? [SOURCE[s.source] || s.source, plainTimes(day(s.at) === s.at ? "" : s.at.length > 10 ? s.at : day(s.at)), id].filter(Boolean).join(" · ") : id;
   if (s && s.url) $("source-meta").append(document.createTextNode(" · "),
     s.source === "jira" ? jiraLink("Open in Jira", s.url) : s.source === "slack" ? slackLink(s.url) : ghLink(s.url, "Open on GitHub"));
   $("source-text").textContent = s ? s.text : "(source text not returned)";
@@ -821,10 +862,11 @@ async function boot() {
   });
   $("ask-form").addEventListener("submit", ask);
   $("question").addEventListener("keydown", (e) => {
-    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("ask-form").requestSubmit(); }
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("ask-form").requestSubmit(); }
   });
-  $("signout").addEventListener("click", () => { clearSession(); ME = null; renderSignin(); });
-  $("switcher").addEventListener("change", (e) => doSignIn(e.target.value, CFG.demo.password));
+  $("signout").addEventListener("click", () => { newChat(); clearSession(); ME = null; renderSignin(); });
+  $("new-chat").addEventListener("click", () => { newChat(); $("question").focus(); });
+  $("question").addEventListener("input", growQuestion);
   $("source-close").addEventListener("click", closeSource);
   for (const t of document.querySelectorAll(".tab")) t.addEventListener("click", () => showView(t.dataset.view));
   $("upload-open").addEventListener("click", () => { $("upload-form").hidden = !$("upload-form").hidden; });
