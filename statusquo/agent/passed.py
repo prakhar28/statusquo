@@ -24,7 +24,7 @@ _PASSED = re.compile(
 _DUE = re.compile(r"\b(?:due|target|launch|release|delivery|ship)\s+date\b|\bdeadline\b", re.I)
 _NOT_YET = re.compile(r"\b(?:once|until|till|if|when|whenever|after|by the time|before|unless|will|would|could|may|might|not|never|no|"
                       r"hasn't|haven't|isn't|aren't|wasn't)\b|n't\b", re.I)
-_OWN_WORDS = {"summary", "reason", "note", "what", "assessment", "action", "why"}
+_OWN_WORDS = {"summary", "reason", "note", "what", "assessment", "action", "why", "text", "not_known"}
 
 
 def _day(y: int, m: int, d: int) -> date | None:

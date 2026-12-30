@@ -99,6 +99,9 @@ main { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: colu
 .engine { font-size: 13px; color: var(--muted); }
 .engine::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); margin-right: 6px; }
 .engine.on::before { background: var(--ok); }
+.route { font-size: 13px; margin-top: 10px; }
+.not-known { color: var(--warn); font-size: 14px; }
+.facts { border-left: 3px solid var(--line); padding-left: 10px; margin-top: 10px; font-size: 14px; }
 .fallback { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
 .notice { color: var(--warn); font-weight: 600; margin-top: 0; }
 .refusal-title { font-weight: 600; color: var(--warn); }

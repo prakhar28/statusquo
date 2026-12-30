@@ -24,12 +24,12 @@ A project board shows what people typed. StatusQuo checks it against what happen
 flowchart LR
     access["1. Check<br/>what you<br/>may see"] --> read["2. Read<br/>only that"]
     read --> check["3. Code<br/>compares<br/>the sources"]
-    check --> ai["4. AI writes<br/>the answer"]
+    check --> ai["4. Code or AI<br/>writes the<br/>answer"]
     ai --> verify["5. Code<br/>checks the<br/>answer"]
     access -->|no access| no["Refuse,<br/>read nothing"]
 ```
 
-FastAPI, LangGraph, Postgres with pgvector, and Firebase Auth's local emulator, all in Docker Compose. The AI is a free local model or Gemini. Without either, built-in rules answer status questions.
+FastAPI, LangGraph, Postgres with pgvector, and Firebase Auth's local emulator, all in Docker Compose. Built-in rules answer status, blocker and date questions. Anything else goes to AI, a free local model or Gemini.
 
 **[How StatusQuo works](docs/ARCHITECTURE.md)** explains each part with diagrams.
 

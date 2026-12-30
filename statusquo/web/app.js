@@ -539,8 +539,8 @@ async function loadJira() {
   }
 }
 
-// What writes the next answer: the local model, Gemini, or the rules. The server decides on each
-// request; this only shows it. Checked again while the page is open, so starting or stopping
+// Which model answers questions that need AI, or none. The server decides from each question whether
+// it needs AI; this only shows what it would use. Checked again while the page is open, so starting or stopping
 // LM Studio shows up without a reload.
 let ENGINE = null;
 
@@ -549,7 +549,7 @@ async function loadEngine() {
   try { ENGINE = await api("/api/engine"); } catch { ENGINE = null; }
   const box = $("engine");
   box.className = `engine ${ENGINE && ENGINE.active !== "rules" ? "on" : ""}`;
-  box.textContent = ENGINE ? `Next answer: ${ENGINE.label}` : "";
+  box.textContent = ENGINE ? (ENGINE.active === "rules" ? "AI for open questions: not available" : `AI for open questions: ${ENGINE.label}`) : "";
   box.title = ENGINE?.reason || "";
 }
 
@@ -702,6 +702,24 @@ function renderAnswer(res) {
     card.append(box);
   }
 
+  if ((a.points || []).length) {
+    section(card, "Based on", a.points, (x) => {
+      const li = el("li", null, x.text);
+      li.append(cites(x.citations, res.sources));
+      return li;
+    });
+  }
+  if (a.not_known) card.append(el("p", "not-known", `Not in the sources: ${a.not_known}`));
+  if ((a.facts || []).length) {
+    const box = el("div", "facts");
+    section(box, "Computed from the sources, without AI", a.facts, (x) => {
+      const li = el("li", null, x.text);
+      li.append(cites(x.citations, res.sources));
+      return li;
+    });
+    card.append(box);
+  }
+
   if ((a.next_steps || []).length) {
     const ol = el("ol", "steps");
     for (const x of a.next_steps) {
@@ -794,6 +812,9 @@ function renderAnswer(res) {
     card.append(d);
   }
 
+  if (res.route && !res.fallback) {
+    card.append(el("div", "route muted", `${res.route.used_ai ? "Answered with AI" : "Answered without AI"}. ${res.route.why}`));
+  }
   const au = res.audit || {};
   const foot = [`${res.answerer}`, `${au.db_queries ?? "?"} DB queries`, `${au.evidence_released ?? "?"} items you may see`,
                 `${res.verify?.dropped_citations ?? 0} citations dropped`, `${res.ms} ms`];

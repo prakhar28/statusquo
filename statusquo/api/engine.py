@@ -1,6 +1,7 @@
-"""Which engine writes the next answer: a model, or the rules (no model).
+"""Which model answers a question that needs AI, if one can be used right now.
 
-Decided on every request, so nobody has to tick a box or restart anything:
+Whether a question needs AI at all is decided first, from the question (agent/router.py). This
+is checked on every such request, so nobody has to tick a box or restart anything:
 
     LLM_PROVIDER=local    the local model when its server answers, else the rules
     LLM_PROVIDER=gemini   Gemini when STATUSQUO_ALLOW_MODEL=1, credentials exist and the

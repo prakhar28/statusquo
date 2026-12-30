@@ -38,7 +38,7 @@ The first start builds the image and loads the sample company. Pick anyone under
 | `docker compose up -d` | The model LM Studio is serving on this machine, free | The rules, with no AI. Never Gemini |
 | plus `docker-compose.gemini.yml` | Gemini, costs money | The rules: no credentials, an error, or `API_MAX_COST_USD` used up |
 
-The server checks on every request, so LM Studio can be started or stopped at any time. An answer that had to do without the model says so and why. If the model fails partway, the rules answer the same question. Every model call's tokens and cost are logged in `var/`.
+Status, blocker, date and "what first?" questions never need a model. For the rest, the server checks on every request, so LM Studio can be started or stopped at any time. An answer that had to do without the model says so and why. If the model fails partway, the rules answer the same question. Every model call's tokens and cost are logged in `var/`.
 
 ### A local model (free)
 

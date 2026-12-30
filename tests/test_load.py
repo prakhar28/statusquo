@@ -14,7 +14,7 @@ from synth.llm import Ledger, Usage
 from tests.test_api import FakeGemini, FakeLedger, H, client
 
 needs_db = pytest.mark.skipif(not sqdb.available(sqdb.APP_URL), reason="no Postgres (docker compose up -d db)")
-ASK = {"question": "Status of Mobile approvals?"}
+ASK = {"question": "Why is Mobile approvals late?"}      # needs AI
 
 
 class SlowModel(FakeGemini):
@@ -41,6 +41,8 @@ def test_a_model_that_is_writing_holds_no_database_connection():
             r = c.post("/api/ask", headers=H("omar"), json=ASK).json()   # a third AI answer: the rules instead
             assert r["answerer"] == "rules (no model)" and "Too many" in r["fallback"]
             assert c.post("/api/ask", headers=H("omar"), json={**ASK, "model": True}).status_code == 429
+            r = c.post("/api/ask", headers=H("omar"), json={"question": "Status of Mobile approvals?"}).json()
+            assert r["answerer"] == "rules (no model)" and r["fallback"] is None    # needs no AI, so nothing to wait for
         finally:
             m.finish.set()
         assert [f.result().json()["answerer"] for f in slow] == ["fake-gemini"] * 2

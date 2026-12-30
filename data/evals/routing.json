@@ -1,0 +1,420 @@
+{
+ "about": "Does the question need AI? Checked by tests/test_router.py against statusquo/agent/router.py. Asked as omar.",
+ "questions": [
+  {
+   "question": "What should I work on first?",
+   "needs_ai": false,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "what should be my priority or what task i should work on first",
+   "needs_ai": false,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "What should I do first, and why?",
+   "needs_ai": false,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "What needs my attention first?",
+   "needs_ai": false,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "Which features will miss their dates?",
+   "needs_ai": false,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "Are any dates slipping?",
+   "needs_ai": false,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "What's blocking us right now?",
+   "needs_ai": false,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "What's the status of my features?",
+   "needs_ai": false,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "Is SSO + SCIM on track?",
+   "needs_ai": false,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "how is offline mode going?",
+   "needs_ai": false,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "Will mobile approvals ship on time?",
+   "needs_ai": false,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "Any risks this week?",
+   "needs_ai": false,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "Are we going to miss Nov 13 for self-serve checkout?",
+   "needs_ai": false,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "Give me an update on everything",
+   "needs_ai": false,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "What is stuck?",
+   "needs_ai": false,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "Anything I should worry about?",
+   "needs_ai": false,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "Do we have any blockers?",
+   "needs_ai": false,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "when will offline mode ship",
+   "needs_ai": false,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "Which tickets are idle?",
+   "needs_ai": false,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "Do the sources disagree on any dates?",
+   "needs_ai": false,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "hey, can you give me a quick status update on the Billing team please",
+   "needs_ai": false,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "Why is offline mode late?",
+   "needs_ai": true,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "Why is Mobile approvals behind and what can we do about it?",
+   "needs_ai": true,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "Compare Mobile approvals with Offline mode",
+   "needs_ai": true,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "Who is on my team?",
+   "needs_ai": true,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "What did Jae say about the APNs key?",
+   "needs_ai": true,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "Should we ship mobile approvals without push?",
+   "needs_ai": true,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "How can we unblock mobile approvals?",
+   "needs_ai": true,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "What should I work on first and how do I unblock it?",
+   "needs_ai": true,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "What happened in the last director review?",
+   "needs_ai": true,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "Summarize yesterday's standup",
+   "needs_ai": true,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "What is Tom working on?",
+   "needs_ai": true,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "What if we move Ravi to offline mode?",
+   "needs_ai": true,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "Is the Jira date for SSO realistic?",
+   "needs_ai": true,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "How many tickets are open?",
+   "needs_ai": true,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "Who is blocked?",
+   "needs_ai": true,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "What are the risks of launching checkout on Nov 13?",
+   "needs_ai": true,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "Draft an update to the CEO about billing",
+   "needs_ai": true,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "Explain the Kafka duplicate events problem",
+   "needs_ai": true,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "What did we decide about proration?",
+   "needs_ai": true,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "Can we still make Nov 13 if we cut scope?",
+   "needs_ai": true,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "When did the date slip?",
+   "needs_ai": true,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "What caused the delay?",
+   "needs_ai": true,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "Which feature is most at risk?",
+   "needs_ai": true,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "How long has the blocker been open?",
+   "needs_ai": true,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "Do we need more people on offline mode?",
+   "needs_ai": true,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "What are customers waiting for?",
+   "needs_ai": true,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "Is anyone waiting on design?",
+   "needs_ai": true,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "Should I be worried about the vendor?",
+   "needs_ai": true,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "Has the blocker been escalated?",
+   "needs_ai": true,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "Are the tickets blocking the release assigned?",
+   "needs_ai": true,
+   "first_seen": "while writing the router"
+  },
+  {
+   "question": "Where do we stand on usage-based billing?",
+   "needs_ai": false,
+   "first_seen": "after it was written"
+  },
+  {
+   "question": "Is anything late?",
+   "needs_ai": false,
+   "first_seen": "after it was written"
+  },
+  {
+   "question": "What are the current blockers for Mobile?",
+   "needs_ai": false,
+   "first_seen": "after it was written"
+  },
+  {
+   "question": "Is checkout ready to launch?",
+   "needs_ai": false,
+   "first_seen": "after it was written"
+  },
+  {
+   "question": "Status?",
+   "needs_ai": false,
+   "first_seen": "after it was written"
+  },
+  {
+   "question": "Has offline mode slipped?",
+   "needs_ai": false,
+   "first_seen": "after it was written"
+  },
+  {
+   "question": "Which projects are at risk right now?",
+   "needs_ai": false,
+   "first_seen": "after it was written"
+  },
+  {
+   "question": "What should my team tackle next?",
+   "needs_ai": false,
+   "first_seen": "after it was written"
+  },
+  {
+   "question": "Show me stale tickets",
+   "needs_ai": false,
+   "first_seen": "after it was written"
+  },
+  {
+   "question": "What is due this month?",
+   "needs_ai": false,
+   "first_seen": "after it was written"
+  },
+  {
+   "question": "Is audit log export done?",
+   "needs_ai": false,
+   "first_seen": "after it was written"
+  },
+  {
+   "question": "are we on schedule",
+   "needs_ai": false,
+   "first_seen": "after it was written"
+  },
+  {
+   "question": "What is the biggest reason mobile is slipping?",
+   "needs_ai": true,
+   "first_seen": "after it was written"
+  },
+  {
+   "question": "Who should I talk to about the APNs key?",
+   "needs_ai": true,
+   "first_seen": "after it was written"
+  },
+  {
+   "question": "Give me three talking points for my 1:1 with Omar",
+   "needs_ai": true,
+   "first_seen": "after it was written"
+  },
+  {
+   "question": "Is the team overloaded?",
+   "needs_ai": true,
+   "first_seen": "after it was written"
+  },
+  {
+   "question": "What did the design review conclude?",
+   "needs_ai": true,
+   "first_seen": "after it was written"
+  },
+  {
+   "question": "Can we trust the Nov 13 date?",
+   "needs_ai": true,
+   "first_seen": "after it was written"
+  },
+  {
+   "question": "How confident are you in the billing date?",
+   "needs_ai": true,
+   "first_seen": "after it was written"
+  },
+  {
+   "question": "What decisions were made this week?",
+   "needs_ai": true,
+   "first_seen": "after it was written"
+  },
+  {
+   "question": "Has anyone fixed the Kafka issue?",
+   "needs_ai": true,
+   "first_seen": "after it was written"
+  },
+  {
+   "question": "What do customers think of checkout?",
+   "needs_ai": true,
+   "first_seen": "after it was written"
+  },
+  {
+   "question": "Which blocker matters most?",
+   "needs_ai": true,
+   "first_seen": "after it was written"
+  },
+  {
+   "question": "Should I escalate the vendor problem?",
+   "needs_ai": true,
+   "first_seen": "after it was written"
+  },
+  {
+   "question": "Is it a people problem or a technical problem?",
+   "needs_ai": true,
+   "first_seen": "after it was written"
+  },
+  {
+   "question": "What changed since last week?",
+   "needs_ai": true,
+   "first_seen": "after it was written"
+  },
+  {
+   "question": "Write a short status update for the board",
+   "needs_ai": true,
+   "first_seen": "after it was written"
+  },
+  {
+   "question": "Is Sofia blocked?",
+   "needs_ai": true,
+   "first_seen": "after it was written"
+  },
+  {
+   "question": "What would it take to ship billing by Nov 10?",
+   "needs_ai": true,
+   "first_seen": "after it was written"
+  },
+  {
+   "question": "Do the estimates look realistic?",
+   "needs_ai": true,
+   "first_seen": "after it was written"
+  },
+  {
+   "question": "Tell me about the APNs problem",
+   "needs_ai": true,
+   "first_seen": "after it was written"
+  },
+  {
+   "question": "What was the status last week?",
+   "needs_ai": true,
+   "first_seen": "after it was written"
+  }
+ ]
+}
