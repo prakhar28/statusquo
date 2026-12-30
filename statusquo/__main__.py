@@ -13,7 +13,7 @@
     python -m statusquo jira login [--setup]               store a Jira credential on this machine
     python -m statusquo jira check                         can the app's credential do its job?
     python -m statusquo jira fill [--apply]                put the sample work into an empty Jira site
-    python -m statusquo slack login | check | fill         the same for Slack (docs in the README)
+    python -m statusquo slack login | check | fill         the same for Slack (docs/RUNNING.md)
     python -m statusquo tickets --as <person> <meeting id> [--model] [--save]   draft tickets from a meeting
 """
 from __future__ import annotations

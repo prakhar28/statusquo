@@ -59,7 +59,7 @@ def _why_rejected(c: JiraClient, token: str, email: str | None) -> str:
     got = f"Received {len(token)} characters.{odd}"
     if email and c.works_without_scopes():
         return (f"{got} This is a plain token, made with \"Create API token\". Make one with \"Create API token with "
-                "scopes\" instead, choose Jira, and tick the scopes in the README.")
+                "scopes\" instead, choose Jira, and tick the scopes in docs/RUNNING.md.")
     if email:
         return (f"{got} The email must be the account that made the token. A token of a service account goes in "
                 "`jira login` without --setup.")

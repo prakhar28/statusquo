@@ -2,7 +2,7 @@
 
 StatusQuo is an agent that turns engineering meeting transcripts into Jira tickets a human approves, and answers a director's status questions by checking transcripts, Jira, GitHub, Slack, Figma and calendar against each other. It cites its sources and flags where they disagree.
 
-Target: ship by Dec 31, 2026. This file records what was decided and why, so later work doesn't re-open it.
+This file records what was decided and why, so later work doesn't re-open it. For how the finished parts work, with diagrams, see [ARCHITECTURE.md](ARCHITECTURE.md). Being ready to use matters more than the original Dec 31, 2026 target.
 
 ## Product
 
@@ -25,7 +25,7 @@ Target: ship by Dec 31, 2026. This file records what was decided and why, so lat
 - Python 3.12 in a `.venv`, FastAPI backend, web app, Postgres 17 + pgvector, LangGraph, Firebase Auth (emulator), all in local Docker Compose (`docker compose up -d --build`).
 - Gemini on Vertex AI: project `statusquo-518219`, location `global`, model `gemini-3.5-flash`.
   - `us-central1` returned 404 for this model; `global` works (tested Dec 19, 2026).
-  - Billing: the Firebase Payment account's $10/month Google Developer Program credit. Budget alert "Gemini credit guard" emails at $5, $8 and $10. Alerts are not a cap.
+  - Billing: the Firebase Payment account's $10/month Google Developer Program credit. The spending limit is $20 a month, and the budget alert "Gemini credit guard" emails at $10, $16 and $20. Alerts are not a cap.
   - Use Flash for bulk work. Log token cost on every generation run.
   - Auth is Application Default Credentials on Prakhar's Mac. No API keys in code.
 
@@ -74,7 +74,7 @@ The first stage of the read side. Given an asker and a question, it returns only
 | Decision | Choice | Why |
 |---|---|---|
 | Access first, then data | Indexing (`python -m statusquo index`) reads every artifact once, offline, and writes `data/index/` split into one file per scope. A request resolves the asker's access from `world.json` first, refuses before opening any file if the question is out of bounds, and otherwise opens only the partitions inside that access | Restricted evidence never enters the request's memory, not just the prompt. A test corrupts every partition Omar may not see and checks his requests still run |
-| Identity | For now the asker is a person id. The FastAPI endpoint will take a signed-in user and map it to that id | Comes with the API, not this layer |
+| Identity | This layer takes a person id. The API gets that id from the verified sign-in token | Keeps sign-in out of retrieval |
 | Unit of permission | An evidence item: a Jira issue, a commit, a PR, a Slack thread, a Figma comment thread, a calendar event, or a meeting (or a segment of one) | Small enough to filter precisely, big enough to cite |
 | Rule | An item is visible only if its scope (the features it is about) is non-empty and every feature in it is visible to the asker | One rule, fail closed. Over-tagging hides evidence; under-tagging would leak it, so when in doubt the tagger tags more |
 | Attendance | Does **not** grant access. The Mobile EM who sat in the director review can't later pull the Billing part of it | Matches the access rules in `world.json`, which are about features, not meetings |
@@ -154,7 +154,7 @@ Known limits: asking about a past date uses that day's activity, but an item's t
 | Already tracked | The model names the existing ticket (only keys from the visible ticket list survive verify); a deterministic word-overlap check adds a "looks like" hint | Re-running a meeting shouldn't create duplicates, and the reviewer sees why |
 | Verify | Drop a draft that cites no segment it was given, files on a feature outside access or outside the cited segments, or names a hidden feature (its summary is withheld in the drop list). Clear an assignee who can't see the feature | The model can be wrong or prompted by the transcript; none of that can widen access |
 | Approval | Anyone who can see the draft's feature can approve, edit or reject it, recorded as themselves. Edits are checked again (feature, assignee, text) against the reviewer's access, in the same transaction as the insert | Review is the human gate. Restricting it to EMs and PMs is a one-line change if wanted |
-| Mock Jira | `tix.issues`, seeded from the synthetic Jira, next key per project from `tix.counters`; links the blocked ticket and records the source meeting and approver. Schema `tix` survives `db load` | Approved tickets shouldn't vanish on a reload. A real Jira sandbox is the stretch goal |
+| Mock Jira | `tix.issues`, seeded from the synthetic Jira, next key per project from `tix.counters`; links the blocked ticket and records the source meeting and approver. Schema `tix` survives `db load` | Approved tickets shouldn't vanish on a reload. The real Jira is optional, below |
 | Status chat and new tickets | The status chat reads approved tickets under the same access rule. An approved ticket that blocks the same work as a reported blocker counts as tracking it. Uploaded meetings aren't read by the chat yet | Approving a ticket should change the answer. The evals leave approved tickets out, because the answer key doesn't know about them. The synthetic company's calendar ends Oct 30, so a later approval counts as created that day |
 
 ## The real Jira (`statusquo/jira/`)

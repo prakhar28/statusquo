@@ -26,7 +26,7 @@ SETUP_SCOPES = {"channels:read", "channels:history", "channels:manage", "chat:wr
 WHY = {"invalid_auth": "the token was rejected: it may be mistyped", "not_authed": "no token was sent",
        "token_revoked": "the token was revoked", "token_expired": "the token expired",
        "account_inactive": "the app was removed from the workspace",
-       "missing_scope": "the app lacks a permission: compare its scopes with the README, then install it again",
+       "missing_scope": "the app lacks a permission: compare its scopes with config/slack/reading-app.json, then install it again",
        "not_in_channel": "the app isn't in that channel: add it there", "channel_not_found": "no such channel, or it is private",
        "ratelimited": "rate limit reached"}
 AGAIN = {"internal_error", "fatal_error", "service_unavailable", "request_timeout", "team_added_to_org"}
