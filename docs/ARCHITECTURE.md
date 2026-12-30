@@ -384,7 +384,7 @@ The planted problems are two blockers with no ticket, two idle tickets and two f
 | Meetings | Sample transcripts, plus any you upload to draft tickets from |
 | Slack | The sample threads by default. The public channels you choose in your own workspace with `docker-compose.slack.yml`, which also needs the real Jira |
 | Figma, calendar | Sample data only |
-| Sign-in | 20 sample users with a "Sign in as" switcher, on Firebase's local emulator |
+| Sign-in | 20 sample users picked from a "Sign in as" list, on Firebase's local emulator |
 
 ## 12. Where to find things in the code
 

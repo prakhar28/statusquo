@@ -129,7 +129,7 @@ GitHub, Jira and Slack share one layer, `statusquo/connectors/`. It owns what ha
 
 ## The real GitHub repository
 
-StatusQuo also reads one real repository: this one. `docker compose up -d --build` starts a `github-sync` service that copies its pull requests, reviews, commits and issues into Postgres every 30 minutes. Sign in as **Elena Ruiz** and ask "What's happening in the StatusQuo repo?": you get the open pull requests and how long they've waited, what merged in the last 7 days, and a link to each on GitHub. Switch to **Omar Haddad** and the same question is refused with zero database queries.
+StatusQuo also reads one real repository: this one. `docker compose up -d --build` starts a `github-sync` service that copies its pull requests, reviews, commits and issues into Postgres every 30 minutes. Sign in as **Elena Ruiz** and ask "What's happening in the StatusQuo repo?": you get the open pull requests and how long they've waited, what merged in the last 7 days, and a link to each on GitHub. Sign out, sign in as **Omar Haddad**, and the same question is refused with zero database queries.
 
 ```bash
 python -m statusquo github sync                                                # one sync (no token needed for a public repo)

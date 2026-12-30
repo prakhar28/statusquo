@@ -9,7 +9,7 @@
 <body>
 <div id="signin" class="screen" hidden>
   <div class="signin-card">
-    <h1>StatusQuo</h1>
+    <h1><span class="mark" aria-hidden="true">S</span>StatusQuo</h1>
     <p class="tagline">The real status, quoted with sources.</p>
     <section id="demo-block" hidden>
       <h2>Sign in as</h2>
@@ -29,34 +29,55 @@
 </div>
 
 <div id="app" class="screen" hidden>
-  <header>
-    <div class="brand-row">
-      <div class="brand">StatusQuo</div>
-      <nav class="tabs" role="tablist">
-        <button type="button" class="tab active" data-view="chat" role="tab">Status chat</button>
-        <button type="button" class="tab" data-view="meetings" role="tab">Meetings to tickets</button>
-        <button type="button" class="tab" data-view="jira" role="tab" id="jira-tab">Mock Jira</button>
-        <button type="button" class="tab" data-view="connections" role="tab">Connections</button>
-      </nav>
+  <aside class="sidebar">
+    <div class="brand"><span class="mark" aria-hidden="true">S</span>StatusQuo</div>
+    <nav class="tabs" aria-label="Main">
+      <button type="button" class="tab active" data-view="chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Status chat</span></button>
+      <button type="button" class="tab" data-view="meetings"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Meetings to tickets</span></button>
+      <button type="button" class="tab" data-view="jira"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 12l3 3 5-6"/></svg><span id="jira-tab">Mock Jira</span></button>
+      <button type="button" class="tab" data-view="connections"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7H7a5 5 0 0 0 0 10h2M15 7h2a5 5 0 0 1 0 10h-2M8 12h8"/></svg><span>Connections</span></button>
+    </nav>
+    <div class="scope-box">
+      <div class="side-label">You can see</div>
+      <ul id="scope" class="scope"></ul>
     </div>
     <div class="who">
-      <span id="who-name"></span>
-      <span id="who-role" class="badge"></span>
-      <label class="switch-label">Switch to
-        <select id="switcher" aria-label="Sign in as someone else"></select>
-      </label>
-      <button id="signout" class="ghost">Sign out</button>
+      <div class="who-text"><span id="who-name"></span><span id="who-role"></span></div>
+      <button id="signout" type="button" class="ghost small">Sign out</button>
     </div>
-  </header>
+  </aside>
   <div class="layout">
     <main>
-      <div id="scope" class="scope"></div>
+      <section id="view-chat" class="chat">
+        <div class="chat-head">
+          <h2>Status chat</h2>
+          <button id="new-chat" type="button" class="ghost small" hidden>New chat</button>
+        </div>
+        <div id="chat-scroll" class="chat-scroll">
+          <div id="welcome" class="welcome">
+            <h1 id="welcome-title"></h1>
+            <p class="muted">Answers come from meetings, Jira, GitHub, Slack, Figma and calendar, with a source for each claim.</p>
+            <div id="suggestions" class="suggestions"></div>
+          </div>
+          <div id="thread" class="thread" role="log" aria-live="polite"></div>
+        </div>
+        <form id="ask-form" class="ask">
+          <textarea id="question" rows="1" maxlength="500" aria-label="Your question" placeholder="Ask about status, blockers, dates or what to do first" required></textarea>
+          <div class="ask-row">
+            <label>As of <input id="as-of" type="date"></label>
+            <span id="engine" class="engine" role="status"></span>
+            <button id="ask-btn" type="submit">Ask</button>
+          </div>
+        </form>
+        <p class="ask-note">Each question is answered on its own, so name the feature every time.</p>
+      </section>
       <section id="view-connections" class="view" hidden>
-        <h3>Where answers come from</h3>
+        <h2>Where answers come from</h2>
         <p class="small muted">Real tools are read in the background, never while you wait. The counts are what you may see.</p>
         <div id="connections"></div>
       </section>
       <section id="view-meetings" class="view" hidden>
+        <h2>Meetings to tickets</h2>
         <div class="meetings-layout">
           <div class="meeting-list">
             <div class="list-head"><strong>Meetings</strong><button id="upload-open" type="button" class="ghost small">Upload transcript</button></div>
@@ -78,26 +99,14 @@
         </div>
       </section>
       <section id="view-jira" class="view" hidden>
-        <div class="list-head"><strong id="jira-title">Mock Jira</strong>
+        <div class="list-head"><h2 id="jira-title">Mock Jira</h2>
           <label class="small muted"><input id="jira-all" type="checkbox"> Show the existing tickets too</label></div>
         <p id="jira-sync" class="muted small" hidden></p>
         <div id="jira-table"></div>
       </section>
-      <section id="view-chat" class="view">
-      <div id="thread" class="thread" aria-live="polite"></div>
-      <div id="suggestions" class="suggestions"></div>
-      <form id="ask-form" class="ask">
-        <textarea id="question" rows="2" maxlength="500" placeholder="Ask about status, blockers, dates or what to do first…" required></textarea>
-        <div class="ask-row">
-          <label>As of <input id="as-of" type="date"></label>
-          <span id="engine" class="engine" role="status"></span>
-          <button id="ask-btn" type="submit">Ask</button>
-        </div>
-      </form>
-      </section>
     </main>
-    <aside id="source-panel" hidden>
-      <div class="panel-head"><strong id="source-title"></strong><button id="source-close" class="ghost" aria-label="Close">×</button></div>
+    <aside id="source-panel" aria-label="Source" hidden>
+      <div class="panel-head"><strong id="source-title"></strong><button id="source-close" type="button" class="ghost small" aria-label="Close source">Close</button></div>
       <div id="source-meta" class="muted"></div>
       <pre id="source-text"></pre>
     </aside>
